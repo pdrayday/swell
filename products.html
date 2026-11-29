@@ -1809,6 +1809,20 @@ html body .hash.type-on .caret { display: inline-block; width: .06em; min-width:
 @keyframes caret-blink { 50% { opacity: 0; } }
 /* flavor shelf without its heading: filters sit at the right of the top bar */
 html body section.shelf .shelf-top { justify-content: flex-end !important; margin-bottom: 12px !important; }
+/* center the handwritten Lovely by its visual weight (the L loop and y tail make the box-center look off) */
+html body .hstage .hs-word.hs-draw, html body .shelf-word { transform: translate(-50%, -50%) translateX(-3.9%) !important; }
+@media (max-width: 860px) {
+  html body .hstage .hs-word.hs-draw, html body .shelf-word { transform: translate(-50%, -50%) translate(2.1%, 9.4%) rotate(-90deg) !important; }
+}
+@media (min-width: 861px) { html body .shelf-word { width: min(94vw, 1340px) !important; } }
+/* Pass: QR as big as before (card nearly full width, thin white margin around the code) */
+html body .passsheet .pass-card { max-width: 400px !important; padding: 14px 12px 0 !important; }
+html body .passsheet .pass-top { padding: 0 6px; margin-bottom: 10px !important; }
+html body .passsheet .qrwrap { padding: 8px !important; border-radius: 16px !important; }
+html body .passsheet .pass-meta { padding-left: 8px !important; padding-right: 8px !important; }
+html body .passsheet .pass-timer { margin: 0 -12px !important; }
+html body .passsheet .qrwrap { margin: 0 !important; }
+html body .passsheet .qrwrap svg { max-width: none !important; }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
@@ -1932,7 +1946,7 @@ html body section.shelf .shelf-top { justify-content: flex-end !important; margi
   </div>
 </article>
 <article class="st-card" data-cat="membership" data-price="19" data-order="10" data-new="0">
-  <a class="st-img photo" href="index.html#lovelypass"><img src="img/shot_pass.webp?v=30" alt="The member pass on a phone, a QR code you scan at the fridge" width="540" height="760" loading="lazy"></a>
+  <a class="st-img photo" href="index.html#lovelypass"><img src="img/shot_pass.webp?v=31" alt="The member pass on a phone, a QR code you scan at the fridge" width="540" height="760" loading="lazy"></a>
   <div class="st-body">
     <h3><a href="index.html#lovelypass">Fridge Membership</a></h3>
     <p class="st-var">5 fridge shakes a month · member prices after</p>
