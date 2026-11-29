@@ -1251,8 +1251,8 @@ html body .tag.new { background: var(--tomato) !important; color: #fff !importan
 html body :focus-visible { outline-color: #c22d62 !important; }
 /* the 30g + 50g photo sits on its own red card */
 html body .every-pic img[src*="size_compare"] { filter: none !important; border-radius: 22px; }
-html body .pdp-main:has(img[src*="size_compare"]) { background: #d6402a !important; }
-html body .pdp-main img[src*="size_compare"], html body #pdp-thumbs img[src*="size_compare"] { object-fit: contain !important; padding: 0 !important; filter: none !important; background: #d6402a; }
+html body .pdp-main:has(img[src*="size_compare"]) { background: linear-gradient(140deg, #e2567c 0%, #d63e3a 60%, #c03034 100%) !important; }
+html body .pdp-main img[src*="size_compare"], html body #pdp-thumbs img[src*="size_compare"] { object-fit: cover !important; padding: 0 !important; filter: none !important; background: transparent; }
 /* creatine gummies: even rows on phones */
 @media (max-width: 860px) {
   html body .cr-all .gm-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -1268,8 +1268,11 @@ html body .pdp-main img[src*="size_compare"], html body #pdp-thumbs img[src*="si
 html body .hstage { position: relative; min-height: 100svh; padding: 0 !important; background: #eab1cd url(img/hero_bd_w.webp) center / cover no-repeat !important; overflow: hidden; isolation: isolate; }
 html body .hstage::after { content: ""; position: absolute; inset: auto 0 0 0; height: 58%; z-index: 0; pointer-events: none; background: linear-gradient(to top, rgba(170, 44, 104, .62), rgba(170, 44, 104, .28) 45%, rgba(170, 44, 104, 0)); }
 html body .hstage > .wrap { z-index: 1; }
-html body .hstage .hs-word, html body .hstage .hs-glow, html body .hstage .hs-orbit { display: none !important; }
-html body .hstage > .wrap { position: relative; min-height: 100svh; box-sizing: border-box; display: grid !important; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); grid-template-rows: 1fr auto; column-gap: clamp(24px, 4vw, 64px); padding-top: clamp(96px, 11vh, 128px) !important; padding-bottom: clamp(36px, 6vh, 64px) !important; align-items: end; }
+html body .hstage .hs-glow, html body .hstage .hs-orbit { display: none !important; }
+html body .hstage .hs-word { display: block !important; z-index: 0 !important; top: 46% !important; opacity: .5 !important; pointer-events: none; }
+html body .hstage .hs-word .swl, html body .hstage .hs-word .swl > span { background-color: #fff !important; }
+@media (max-width: 860px) { html body .hstage .hs-word { display: none !important; } }
+html body .hstage > .wrap { position: relative; min-height: 100svh; box-sizing: border-box; display: grid !important; grid-template-columns: minmax(0, 1.5fr) minmax(0, .55fr); grid-template-rows: 1fr auto; column-gap: clamp(24px, 4vw, 64px); padding-top: clamp(96px, 11vh, 128px) !important; padding-bottom: clamp(36px, 6vh, 64px) !important; align-items: end; }
 html body .hstage .hs-copy { display: contents !important; }
 html body .hstage .hs-stage { grid-column: 1; grid-row: 1; align-self: center; justify-self: center; min-height: 0 !important; padding: 0 !important; }
 html body .hstage .hs-bottles:has(.hpk) { height: clamp(200px, 30vh, 340px) !important; width: min(600px, 50vw); }
@@ -1342,6 +1345,27 @@ html body .page-h.phx .aff-stats > div { background: rgba(255,255,255,.18) !impo
   html body .hstage .hs-stage { justify-self: stretch; }
   html body .hstage .hs-bottles:has(.hpk) { height: min(32svh, 270px) !important; width: 100% !important; }
   html body .hstage h1 { margin-top: 18px !important; }
+}
+/* big hero pack */
+html body .hstage .hs-stage { justify-self: stretch !important; width: 100%; }
+html body .hstage .hs-bottles:has(.hpk) { width: 100% !important; height: min(calc(100svh - 420px), 64vw, 600px) !important; min-height: 300px; }
+html body .hstage .hs-b.hpk { width: 100% !important; height: 100% !important; max-width: none !important; object-fit: contain !important; left: 0 !important; right: 0 !important; margin: 0 !important; transform: none !important; }
+@media (max-width: 860px) {
+  html body .hstage .hs-stage { margin-inline: 0; width: 100%; }
+  html body .hstage .hs-bottles:has(.hpk) { height: calc((100vw) * .63) !important; max-height: 340px; min-height: 0 !important; }
+}
+@media (min-width: 861px) {
+  html body .hstage .ctas { flex-direction: column !important; }
+  html body .hstage .ctas .btn { flex: none !important; width: 100% !important; }
+  html body .hstage .lead { margin-bottom: 128px !important; }
+}
+/* phone polish */
+html body main :is(h1, h2, h3):not(.hstage *):not(.phx *):not(.wc *):not(.aff-apply *):not(.cat *) { color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; text-shadow: none !important; }
+html.hero-cta-vis body a.mbar, html.hero-cta-vis body #scanfab { opacity: 0 !important; transform: translateY(24px) !important; pointer-events: none !important; }
+html body a.mbar, html body #scanfab { transition: opacity .3s ease, transform .3s ease !important; }
+html body .page-h.phx + section, html body .page-h.phx + section > .wrap { padding-top: clamp(28px, 6vw, 56px) !important; }
+@media (max-width: 860px) {
+  html body .wrap.aff-apply { margin-inline: 16px !important; width: auto !important; border-radius: 22px !important; }
 }
 /* retro script on headline accents, sitewide */
 html body main h2 em, html body section h2 em { font-family: "Lovely Script", "Source Serif 4", Georgia, serif !important; font-style: italic !important; font-weight: 700 !important; letter-spacing: 0 !important; }
@@ -2240,10 +2264,10 @@ html body .cat-sub { display: block; margin-top: 8px; text-align: center; font: 
   var q = new URLSearchParams(location.search), st = { f: N[q.get("f")] ? q.get("f") : "choc", p: q.get("p") === "50" ? 50 : 30, plan: "sub", img: 0 };
   function m(v) { return "$" + v.toFixed(2); }
   function pics() { var f = st.f, w = st.p === 50;
-    if (f === "mix") return [["img/lineup_mix.webp?v=20", "Protein shakes in every flavor, 30g and 50g bottles", 0], ["img/size_compare.webp?v=14", "30g and 50g bottles side by side", 0], ["img/pack_choc.webp?v=21", "A 12-bottle pack", 0]];
+    if (f === "mix") return [["img/lineup_mix.webp?v=20", "Protein shakes in every flavor, 30g and 50g bottles", 0], ["img/size_compare_sq.webp?v=1", "30g and 50g bottles side by side", 0], ["img/pack_choc.webp?v=21", "A 12-bottle pack", 0]];
     return [[w ? "img/pack_swoll_" + f + ".webp?v=22" : "img/pack_" + f + ".webp?v=22", N[f] + " protein shake, " + st.p + "g, with its pack", 0],
       [w ? "img/sw_" + f + "_lg.webp?v=20" : "img/b_" + f + ".webp?v=23", N[f] + " protein shake bottle, " + st.p + "g protein", 1],
-      ["img/size_compare.webp?v=14", "30g and 50g bottles side by side", 0], ["img/lineup_mix.webp?v=20", "Every flavor in 30g and 50g bottles", 0]]; }
+      ["img/size_compare_sq.webp?v=1", "30g and 50g bottles side by side", 0], ["img/lineup_mix.webp?v=20", "Every flavor in 30g and 50g bottles", 0]]; }
   function draw() {
     var r = PR[st.p], P = pics(), cur = P[Math.min(st.img, P.length - 1)], mix = st.f === "mix", price = st.plan === "sub" ? r.sub : r.once;
     var im = $("pdp-img"); im.src = cur[0]; im.alt = cur[1]; im.className = cur[2] ? "fit" : "";
