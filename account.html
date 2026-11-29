@@ -1620,6 +1620,11 @@ html body .nf, html body .nf * { color: #e00d7a !important; -webkit-text-fill-co
 html body .nf h3 { font: 700 32px/1 var(--body) !important; letter-spacing: -.01em !important; }
 html body .nf .r b, html body .nf .srv b, html body .nf .cal { font-weight: 700 !important; }
 html body .nf .cal span:last-child { font-weight: 700 !important; }
+/* phones: hero sized to the screen actually showing, text kept clear of the real Build a box bar (measured on the device) */
+@media (max-width: 860px) {
+  html body .hstage, html body .hstage > .wrap { min-height: var(--hero-h, 100svh) !important; }
+  html body .hstage > .wrap { padding-bottom: var(--bar-gap, calc(96px + env(safe-area-inset-bottom, 0px))) !important; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">

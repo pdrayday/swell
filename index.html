@@ -1887,6 +1887,11 @@ html body .nf, html body .nf * { color: #e00d7a !important; -webkit-text-fill-co
 html body .nf h3 { font: 700 32px/1 var(--body) !important; letter-spacing: -.01em !important; }
 html body .nf .r b, html body .nf .srv b, html body .nf .cal { font-weight: 700 !important; }
 html body .nf .cal span:last-child { font-weight: 700 !important; }
+/* phones: hero sized to the screen actually showing, text kept clear of the real Build a box bar (measured on the device) */
+@media (max-width: 860px) {
+  html body .hstage, html body .hstage > .wrap { min-height: var(--hero-h, 100svh) !important; }
+  html body .hstage > .wrap { padding-bottom: var(--bar-gap, calc(96px + env(safe-area-inset-bottom, 0px))) !important; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
@@ -2847,5 +2852,6 @@ function tab(){document.querySelectorAll(".post:not([tabindex])").forEach(functi
 <script>/* Pick your bottle: packs rotate through the flavors, the two tiles take turns */(function(){var g=document.querySelectorAll(".wc .wc-packs");if(!g.length||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var t=0;setInterval(function(){var el=g[t%g.length],im=el.querySelectorAll("img"),i=[].findIndex.call(im,function(x){return x.classList.contains("on")});im[i].classList.remove("on");im[(i+1)%im.length].classList.add("on");t++},1600)})();</script>
 <script>/* computers: start the intro text level with the headline's first line */(function(){var h=document.querySelector(".hstage h1"),l=document.querySelector(".hstage .lead");if(!h||!l)return;function f(){l.style.removeProperty("margin-bottom");if(innerWidth<861)return;var r=document.createRange();r.selectNodeContents(h);var lines=r.getClientRects(),top=lines.length?lines[0].top:h.getBoundingClientRect().top,lt=l.getBoundingClientRect().top,d=lt-top-6;if(d>0)l.style.setProperty("margin-bottom",Math.round(d)+"px","important")}addEventListener("load",f);addEventListener("resize",f);setTimeout(f,300);if(document.fonts)document.fonts.ready.then(f)})();</script>
 <script>/* #lifeislovely types itself out, pauses, deletes, repeats (starts when on screen) */(function(){var h=document.querySelector(".hash.type-on"),t=h&&h.querySelector(".tw");if(!t)return;var s="#lifeislovely",i=0,dir=1,run=false,tm;function step(){t.textContent=s.slice(0,i);var d=90+Math.random()*70;if(dir>0){if(i<s.length){i++}else{dir=-1;d=2600}}else{if(i>0){i--;d=45}else{dir=1;d=700}}tm=setTimeout(step,d)}if(matchMedia("(prefers-reduced-motion: reduce)").matches){t.textContent=s;return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!run){run=true;step()}else if(!e.isIntersecting&&run){run=false;clearTimeout(tm)}})},{threshold:.4});o.observe(h)})();</script>
+<script>/* phones: fit the hero to the visible screen and keep the intro text above the floating bar */(function(){var r=document.documentElement,bar=document.getElementById("mbar"),lastW=0;function fit(force){if(innerWidth>860){r.style.removeProperty("--hero-h");r.style.removeProperty("--bar-gap");return}if(!force&&innerWidth===lastW)return;lastW=innerWidth;var h=innerHeight;r.style.setProperty("--hero-h",h+"px");if(bar){var t=bar.getBoundingClientRect().top;if(t>0&&t<h)r.style.setProperty("--bar-gap",Math.round(h-t+16)+"px")}}fit(true);addEventListener("load",function(){fit(true)});addEventListener("orientationchange",function(){setTimeout(function(){fit(true)},350)});addEventListener("resize",function(){fit(false)});setTimeout(function(){fit(true)},800)})();</script>
 </body>
 </html>
