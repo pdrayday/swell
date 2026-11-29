@@ -1412,14 +1412,13 @@ html body .endcta .btn.alt { background: rgba(255,255,255,.14) !important; borde
 @media (max-width: 860px) { html body .endcta { background-image: url(img/hero_bd_m.webp); } html body .endcta .ec-ctas, html body .endcta .btn { width: 100%; } }
 /* desktop: pack as big as the screen allows */
 @media (min-width: 861px) {
-  html body .hstage > .wrap { width: min(100% - 48px, 1320px) !important; max-width: none !important; padding-top: clamp(78px, 9vh, 96px) !important; padding-bottom: clamp(24px, 4vh, 44px) !important; row-gap: 0; }
-  html body .hstage .hs-stage { grid-column: 1 / -1 !important; grid-row: 1; justify-self: start !important; align-self: stretch !important; width: calc(100% - min(30%, 330px) - 24px) !important; display: flex !important; align-items: center; justify-content: center; }
-  html body .hstage .hs-bottles:has(.hpk) { width: 100% !important; height: min(calc((100svh - 270px) * .72), calc((100vw - 48px - min(30vw, 330px)) * .4), 395px) !important; min-height: 280px; }
+  html body .hstage > .wrap { width: min(100% - 2 * clamp(48px, 9vw, 150px), 1140px) !important; max-width: none !important; padding-top: clamp(78px, 9vh, 96px) !important; padding-bottom: clamp(24px, 4vh, 44px) !important; row-gap: 0; }
+  html body .hstage .hs-stage { grid-column: 1 / -1 !important; grid-row: 1; justify-self: start !important; align-self: stretch !important; width: calc(100% - clamp(270px, 25vw, 330px) - 24px) !important; display: flex !important; align-items: center; justify-content: center; }
+  html body .hstage .hs-bottles:has(.hpk) { width: 100% !important; height: min(calc((100svh - 270px) * .72), calc((100vw - 2 * clamp(48px, 9vw, 150px) - clamp(270px, 25vw, 330px)) * .4), 395px) !important; min-height: 280px; }
   html body .hstage .hx-card { width: min(100%, 330px) !important; }
+  html body .hstage > .wrap { grid-template-columns: minmax(0, 1fr) clamp(270px, 25vw, 330px) !important; }
   /* pack and headline share one left edge */
   html body .hstage .hs-b.hpk { object-position: left center !important; }
-  html body .hstage .hs-stage { padding-left: clamp(0px, 2vw, 32px) !important; box-sizing: border-box; }
-  html body .hstage h1 { margin-left: clamp(0px, 2vw, 32px) !important; }
   html body .hstage h1 { margin-top: 18px !important; font-size: clamp(40px, min(5vw, 8.6vh), 82px) !important; line-height: 1.02 !important; margin-bottom: 0 !important; }
   html body .hstage .lead { font-size: 14.5px !important; grid-row: 1 !important; align-self: end !important; margin: 0 0 16px !important; }
   html body .hstage .ctas { grid-row: 2 !important; align-self: end !important; margin: 0 !important; }
