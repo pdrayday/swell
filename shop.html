@@ -1666,6 +1666,35 @@ html body .every-sec .never.lbl .lb-f { font-size: 12.5px !important; }
   html body .every-sec .never.lbl .lb-h h3#h-never { font-size: 21px !important; }
   html body .every-sec .never.lbl ul li, html body .every-sec .never.lbl ul li * { font-size: 12.5px !important; }
 }
+/* flavor shelf in the hero look: soft-focus backdrop, handwritten Lovely behind, frosted flavor cards */
+html body section.shelf { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(48px, 6vw, 84px) clamp(48px, 6vw, 80px) !important; background: #e7a6c6 url(img/hero_bd_w.webp) center 55% / cover no-repeat !important; }
+html body section.shelf::after { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgba(170,44,104,.10), rgba(170,44,104,.42)); pointer-events: none; }
+html body section.shelf > .wrap { position: relative; z-index: 1; }
+html body .shelf-word { position: absolute; z-index: -1; left: 50%; top: 52%; width: min(104vw, 1500px); transform: translate(-50%, -50%); opacity: .42; pointer-events: none; }
+html body .shelf-word svg { display: block; width: 100%; height: auto; overflow: visible; }
+html body .shelf-word path { fill: #fff; fill-opacity: 0; fill-rule: evenodd; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; animation: lv-write 10s cubic-bezier(.55,.1,.35,1) infinite; animation-delay: calc(var(--i) * .45s + 1.2s); }
+@media (prefers-reduced-motion: reduce) { html body .shelf-word path { animation: none; stroke-dashoffset: 0; fill-opacity: 1; } }
+html body section.shelf .shelf-top h2, html body section.shelf .shelf-top h2 * { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 2px 24px rgba(130,30,80,.2) !important; }
+html body section.shelf .shelf-top h2 { font-family: var(--body) !important; font-weight: 400 !important; letter-spacing: -.045em !important; }
+html body section.shelf .filters button, html body section.shelf .segline button { background: rgba(255,255,255,.16) !important; border: 1px solid rgba(255,255,255,.6) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body section.shelf .filters button[aria-pressed="true"], html body section.shelf .segline button[aria-pressed="true"] { background: #fff !important; border-color: #fff !important; color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; }
+html body section.shelf .segline button .swl, html body section.shelf .segline button .swl > span { background-color: currentColor !important; }
+html body section.shelf .bottle-view p, html body section.shelf .bottle-view p * { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body section.shelf .fl { background: rgba(255,255,255,.2) !important; border: 1px solid rgba(255,255,255,.65) !important; -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1); box-shadow: 0 30px 60px -36px rgba(80,10,45,.5) !important; border-radius: 26px !important; }
+html body section.shelf .fl h3, html body section.shelf .fl h3 .nlink { font-family: var(--body) !important; font-weight: 400 !important; font-style: normal !important; letter-spacing: -.035em !important; color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 1px 14px rgba(130,30,80,.25) !important; }
+html body section.shelf .fl .nf-link { color: #fff !important; -webkit-text-fill-color: #fff !important; text-decoration-color: rgba(255,255,255,.7) !important; }
+html body section.shelf .fl .add { background: #fff !important; border-color: #fff !important; color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; box-shadow: 0 12px 24px -14px rgba(80,10,45,.5) !important; }
+html body section.shelf .fl .add * { color: inherit !important; -webkit-text-fill-color: inherit !important; }
+html body section.shelf .fl .tag.classic { background: rgba(255,255,255,.92) !important; color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; }
+@media (max-width: 860px) {
+  html body section.shelf { background-image: url(img/hero_bd_m.webp) !important; }
+  html body .shelf-word { width: min(150vw, 92vh); top: 54%; transform: translate(-50%, -50%) rotate(-90deg); opacity: .36; }
+}
+html body main section.shelf .shelf-top h2#shelf-shakes { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body section.shelf .bottle-view { background: rgba(255,255,255,.18) !important; border: 1px solid rgba(255,255,255,.6) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+html body section.shelf .bottle-view p { font-size: 15px !important; opacity: 1 !important; }
+html body section.shelf .segline button .swl, html body section.shelf .segline button .swl > span { background-color: #fff !important; }
+html body section.shelf .segline button[aria-pressed="true"] .swl, html body section.shelf .segline button[aria-pressed="true"] .swl > span { background-color: #c22d62 !important; }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
