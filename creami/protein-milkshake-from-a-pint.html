@@ -1151,8 +1151,8 @@ html body .pdp-main img[src*="size_compare"], html body #pdp-thumbs img[src*="si
 /* pink + red: end */
 
 /* premium hero + etsy touches: start */
-@font-face { font-family: "Lovely Script"; src: url(fonts/lobster-two-700i.woff2), url(../fonts/lobster-two-700i.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
-html body .hstage { position: relative; min-height: 100svh; padding: 0 !important; background: #eab1cd url(img/hero_bd_w.webp) center / cover no-repeat !important; overflow: hidden; isolation: isolate; }
+@font-face { font-family: "Lovely Script"; src: url(../fonts/lobster-two-700i.woff2), url(../fonts/lobster-two-700i.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+html body .hstage { position: relative; min-height: 100svh; padding: 0 !important; background: #eab1cd url(../img/hero_bd_w.webp) center / cover no-repeat !important; overflow: hidden; isolation: isolate; }
 html body .hstage::after { content: ""; position: absolute; inset: auto 0 0 0; height: 58%; z-index: 0; pointer-events: none; background: linear-gradient(to top, rgba(170, 44, 104, .62), rgba(170, 44, 104, .28) 45%, rgba(170, 44, 104, 0)); }
 html body .hstage > .wrap { z-index: 1; }
 html body .hstage .hs-glow, html body .hstage .hs-orbit { display: none !important; }
@@ -1193,7 +1193,7 @@ html body .hstage .hx-av img:first-child { margin-left: 0; }
 html body .hstage .hx-av img[src*="sw_"] { background: #fde0da; }
 html body .hstage .hx-s { font: 500 12.5px/1.3 var(--body); opacity: .9; }
 @media (max-width: 860px) {
-  html body .hstage { background-image: url(img/hero_bd_m.webp) !important; min-height: 0; }
+  html body .hstage { background-image: url(../img/hero_bd_m.webp) !important; min-height: 0; }
   html body .hstage > .wrap { min-height: 0; grid-template-columns: 1fr; grid-template-rows: auto; padding-top: 92px !important; padding-bottom: 30px !important; align-items: start; }
   html body .hstage .hs-stage { grid-column: 1; grid-row: 1; }
   html body .hstage .hs-bottles:has(.hpk) { width: 100%; }
@@ -1215,7 +1215,7 @@ html body .hstage .hx-k .swl { height: 1.6em; }
 html body .hstage .hx-t { font-size: 20px; }
 html body .topbox, html body #gummies, html body #creatine, html body .ds-sec, html body .rev-sec, html body #machines, html body #host { display: none !important; }
 /* the hero look, carried onto inner page headers */
-html body .page-h.phx, html body .st-top.phx { position: relative; isolation: isolate; margin-top: calc(-1 * var(--hh, 66px)); padding-top: calc(var(--hh, 66px) + clamp(28px, 6vw, 72px)) !important; padding-bottom: clamp(32px, 5vw, 56px) !important; background: #e7a6c6 url(img/hero_bd_w.webp) center 40% / cover no-repeat; color: #fff; overflow: hidden; }
+html body .page-h.phx, html body .st-top.phx { position: relative; isolation: isolate; margin-top: calc(-1 * var(--hh, 66px)); padding-top: calc(var(--hh, 66px) + clamp(28px, 6vw, 72px)) !important; padding-bottom: clamp(32px, 5vw, 56px) !important; background: #e7a6c6 url(../img/hero_bd_w.webp) center 40% / cover no-repeat; color: #fff; overflow: hidden; }
 html body .page-h.phx::after, html body .st-top.phx::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(170,44,104,.55), rgba(170,44,104,.12)); }
 html body .page-h.phx h1, html body .st-top.phx h1 { font: 400 clamp(42px, 5.2vw, 80px)/.98 var(--body) !important; letter-spacing: -.045em !important; color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 2px 24px rgba(130,30,80,.22); }
 html body .page-h.phx h1 em { font: italic 500 1.04em/.98 "Source Serif 4", Georgia, serif !important; letter-spacing: -.03em !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
@@ -1227,7 +1227,24 @@ html body .page-h.phx .ctas .btn:not(.alt) { background: #fff !important; color:
 html body .page-h.phx .ctas .btn.alt { background: rgba(255,255,255,.14) !important; border: 1px solid rgba(255,255,255,.85) !important; color: #fff !important; }
 html body .page-h.phx .aff-stats b, html body .page-h.phx .aff-stats span { color: #fff !important; }
 html body .page-h.phx .aff-stats > div { background: rgba(255,255,255,.18) !important; border: 1px solid rgba(255,255,255,.45) !important; }
-@media (max-width: 860px) { html body .page-h.phx, html body .st-top.phx { background-image: url(img/hero_bd_m.webp); } }
+@media (max-width: 860px) { html body .page-h.phx, html body .st-top.phx { background-image: url(../img/hero_bd_m.webp); } }
+/* Shop all band: chips and sort as glass on the backdrop */
+html body .st-top.phx .st-cats button { background: rgba(255,255,255,.18) !important; border: 1px solid rgba(255,255,255,.6) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body .st-top.phx .st-cats button small { color: inherit !important; -webkit-text-fill-color: inherit !important; opacity: .8; background: transparent !important; }
+html body .st-top.phx .st-cats button[aria-pressed="true"] { background: #fff !important; border-color: #fff !important; color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; }
+html body .st-top.phx :is(.st-sort, .st-sort label, label) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body .st-top.phx select { background-color: #fff !important; border-color: transparent !important; color: #c22d62 !important; }
+html body .st-top.phx .st-bar { border-color: rgba(255,255,255,.4) !important; }
+html body .st-top.phx select { -webkit-text-fill-color: #c22d62 !important; }
+/* backdrop only behind the title + filters, not the product grid */
+html body .st-top.phx { background: transparent !important; }
+html body .st-top.phx::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--band-h, 300px); z-index: -2; background: #e7a6c6 url(../img/hero_bd_w.webp) center 40% / cover no-repeat; }
+html body .st-top.phx::after { bottom: auto !important; height: var(--band-h, 300px); }
+@media (max-width: 860px) { html body .st-top.phx::before { background-image: url(../img/hero_bd_m.webp); } }
+html body .st-top.phx + section, html body .st-top.phx + section > .wrap { padding-top: clamp(24px, 5vw, 48px) !important; }
+/* every other page title in the same thin type as the home page */
+html body main h1:not(.hstage *):not(.phx *) { font-family: var(--body) !important; font-weight: 400 !important; letter-spacing: -.035em !important; line-height: 1.02 !important; }
+html body main h1:not(.hstage *):not(.phx *) em { font-family: "Source Serif 4", Georgia, serif !important; font-style: italic !important; font-weight: 500 !important; }
 @media (max-width: 860px) {
   html body .hstage .hs-stage { justify-self: stretch; }
   html body .hstage .hs-bottles:has(.hpk) { height: min(32svh, 270px) !important; width: 100% !important; }
@@ -1257,17 +1274,18 @@ html body .hs-draw path { fill: #fff; fill-opacity: 0; fill-rule: evenodd; strok
 html body main section:not(.hstage) h2:not(.eyebrow):not(.cat *) { font-family: var(--body) !important; font-weight: 400 !important; letter-spacing: -.035em !important; }
 html body main section:not(.hstage) h2 em { font-family: "Source Serif 4", Georgia, serif !important; font-style: italic !important; font-weight: 500 !important; letter-spacing: -.02em !important; }
 /* Lovely Pass on the hero backdrop with glass cards */
-html body .pass-sec { position: relative; isolation: isolate; background: #e7a6c6 url(img/hero_bd_w.webp) center / cover no-repeat !important; }
+html body .pass-sec { position: relative; isolation: isolate; background: #e7a6c6 url(../img/hero_bd_w.webp) center / cover no-repeat !important; }
 html body .pass-sec::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(170,44,104,.18), rgba(170,44,104,.45)); }
 html body .pass-sec :is(h2, h2 *, .sec-h p, .kick, .pass-shot figcaption) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 html body .pass-sec .swl, html body .pass-sec .swl > span { background-color: #fff !important; }
+html body .pass-sec .btn:not(.alt) .swl, html body .pass-sec .btn:not(.alt) .swl > span { background-color: #c22d62 !important; }
 html body .pass-sec .psteps li { background: rgba(176,46,106,.32) !important; border: 1px solid rgba(255,255,255,.5) !important; -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 18px 40px rgba(150,40,90,.12) !important; }
 html body .pass-sec .psteps li :is(h3, h3 *, p) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 html body .pass-sec .psteps li b { background: #fff !important; color: #c22d62 !important; }
 html body .pass-sec .ph { color: #fff !important; border-color: rgba(255,255,255,.7) !important; }
-@media (max-width: 860px) { html body .pass-sec { background-image: url(img/hero_bd_m.webp) !important; } }
+@media (max-width: 860px) { html body .pass-sec { background-image: url(../img/hero_bd_m.webp) !important; } }
 /* closing call to action, hero style */
-html body .endcta { position: relative; isolation: isolate; overflow: hidden; padding: clamp(80px, 12vw, 160px) 0 clamp(48px, 7vw, 88px) !important; background: #e7a6c6 url(img/hero_bd_w.webp) center 70% / cover no-repeat; color: #fff; }
+html body .endcta { position: relative; isolation: isolate; overflow: hidden; padding: clamp(80px, 12vw, 160px) 0 clamp(48px, 7vw, 88px) !important; background: #e7a6c6 url(../img/hero_bd_w.webp) center 70% / cover no-repeat; color: #fff; }
 html body .endcta::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(170,44,104,.6), rgba(170,44,104,.1)); }
 html body .endcta .ec-k { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.5); font: 500 12px/1 var(--body); letter-spacing: .06em; color: #fff; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 html body .endcta .ec-k .swl, html body .endcta .ec-k .swl > span { background-color: #fff !important; }
@@ -1278,22 +1296,40 @@ html body .endcta .ec-row p { max-width: 34ch; margin: 0; color: #fff; font: 400
 html body .endcta .ec-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
 html body .endcta .btn { height: 52px; padding: 0 26px !important; min-width: 0 !important; }
 html body .endcta .btn.alt { background: rgba(255,255,255,.14) !important; border: 1px solid rgba(255,255,255,.85) !important; color: #fff !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-@media (max-width: 860px) { html body .endcta { background-image: url(img/hero_bd_m.webp); } html body .endcta .ec-ctas, html body .endcta .btn { width: 100%; } }
+@media (max-width: 860px) { html body .endcta { background-image: url(../img/hero_bd_m.webp); } html body .endcta .ec-ctas, html body .endcta .btn { width: 100%; } }
 /* desktop: pack as big as the screen allows */
 @media (min-width: 861px) {
   html body .hstage > .wrap { width: min(100% - 48px, 1320px) !important; max-width: none !important; padding-top: clamp(78px, 9vh, 96px) !important; padding-bottom: clamp(24px, 4vh, 44px) !important; row-gap: 0; }
   html body .hstage .hs-stage { grid-column: 1 / -1 !important; grid-row: 1; justify-self: start !important; align-self: stretch !important; width: calc(100% - min(30%, 330px) - 24px) !important; display: flex !important; align-items: center; justify-content: center; }
   html body .hstage .hs-bottles:has(.hpk) { width: 100% !important; height: min(calc(100svh - 270px), calc((100vw - 48px - min(30vw, 330px)) * .6), 760px) !important; min-height: 280px; }
   html body .hstage .hx-card { width: min(100%, 330px) !important; }
+  /* pack and headline share one left edge */
+  html body .hstage .hs-b.hpk { object-position: left center !important; }
+  html body .hstage .hs-stage { padding-left: clamp(0px, 2vw, 32px) !important; box-sizing: border-box; }
+  html body .hstage h1 { margin-left: clamp(0px, 2vw, 32px) !important; }
   html body .hstage h1 { margin-top: 18px !important; font-size: clamp(40px, min(5vw, 8.6vh), 82px) !important; line-height: 1.02 !important; margin-bottom: 0 !important; }
   html body .hstage .lead { font-size: 14.5px !important; grid-row: 1 !important; align-self: end !important; margin: 0 0 16px !important; }
   html body .hstage .ctas { grid-row: 2 !important; align-self: end !important; margin: 0 !important; }
   html body .hstage .hx-card { align-self: start !important; }
 }
 /* phone polish */
-html body main :is(h1, h2, h3):not(.hstage *):not(.phx *):not(.wc *):not(.aff-apply *):not(.cat *) { color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; text-shadow: none !important; }
-html.hero-cta-vis body a.mbar, html.hero-cta-vis body #scanfab { opacity: 0 !important; transform: translateY(24px) !important; pointer-events: none !important; }
+html body main :is(h1, h2, h3):not(.hstage *):not(.phx *):not(.wc *):not(.aff-apply *):not(.cat *):not(.pass-sec *) { color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; text-shadow: none !important; }
+/* phones: Build a box bar + Pass scan button never hide */
+@media (max-width: 960px) {
+  html body a.mbar, html body a.mbar.hide, html body a.mbar.pre, html.bars-away body a.mbar, html body #scanfab, html.bars-away body #scanfab { opacity: 1 !important; transform: none !important; visibility: visible !important; pointer-events: auto !important; }
+}
 html body a.mbar, html body #scanfab { transition: opacity .3s ease, transform .3s ease !important; }
+@media (max-width: 899px) {
+  html body .mbar-nav { display: block !important; }
+  html body #mbar { display: flex !important; }
+  html body #scanfab { display: grid !important; }
+  html.pdp-stuck body #mbar, html.pdp-stuck body #scanfab { visibility: visible !important; opacity: 1 !important; }
+}
+/* phone hero: the floating bar is the Build a box button, so the hero keeps just Find a fridge, clear of the bar */
+@media (max-width: 860px) {
+  html body .hstage > .wrap { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+  html body .hstage .ctas a.btn[href="shop.html"], html body .hstage .ctas a.btn[href^="shop.html#"] { display: none !important; }
+}
 html body .page-h.phx + section, html body .page-h.phx + section > .wrap { padding-top: clamp(28px, 6vw, 56px) !important; }
 @media (max-width: 860px) {
   html body .wrap.aff-apply { margin-inline: 16px !important; width: auto !important; border-radius: 22px !important; }
@@ -1315,6 +1351,8 @@ html body .cat-sub { display: block; margin-top: 8px; text-align: center; font: 
   html body .cats-grid { grid-template-columns: 1fr; gap: 30px; }
   html body .cat figure { aspect-ratio: 4 / 3; }
 }
+html body .why .big b, html body .why .big b * { color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; } html body .why .big b .swl, html body .why .big b .swl > span { background-color: #c22d62 !important; }
+html body .pn { color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; opacity: .75 !important; }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top"><div class="wrap">
@@ -1338,7 +1376,8 @@ html body .cat-sub { display: block; margin-top: 8px; text-align: center; font: 
 <p class="tipbox"><b>Tip:</b> Cookie Butter plus a shot of espresso tastes like a speculoos latte.</p>
 <p class="small" style="margin-top:12px">New to protein in a Creami? <a href="../products.html#creami">Read the 2-minute guide</a> for settings and fixes.</p>
 <div class="ctas"><button type="button" class="add" data-add="cbutter" style="padding:16px 24px;font-size:15.5px">Add Cookie Butter to my box</button></div></div></article>
-<section><h2 style="font-size:30px;margin-bottom:12px">More recipes</h2><ul><li><a href="strawberry-cheesecake-protein-ice-cream.html">Strawberry Cheesecake Protein Ice Cream</a></li><li><a href="chocolate-fudge-protein-ice-cream.html">Chocolate Fudge Protein Ice Cream</a></li><li><a href="matcha-latte-protein-ice-cream.html">Matcha Latte Protein Ice Cream</a></li></ul></section></div></main>
+<section><h2 style="font-size:30px;margin-bottom:12px">More recipes</h2><ul><li><a href="strawberry-cheesecake-protein-ice-cream.html">Strawberry Cheesecake Protein Ice Cream</a></li><li><a href="chocolate-fudge-protein-ice-cream.html">Chocolate Fudge Protein Ice Cream</a></li><li><a href="matcha-latte-protein-ice-cream.html">Matcha Latte Protein Ice Cream</a></li></ul></section></div><section class="endcta" aria-labelledby="h-end"><div class="wrap"><p class="ec-k"><span class="swl"><span>Lovely</span></span> · life is lovely</p><h2 id="h-end">Your first box is <em>one tap away.</em></h2><div class="ec-row"><p>12 or 24 bottles. Any flavors, 30g or 50g. Skip or pause anytime.</p><div class="ec-ctas"><a class="btn" href="../shop.html">Build a box</a><a class="btn alt" href="../index.html#find">Find a fridge</a></div></div></div></section>
+</main>
 <footer class="site"><div class="wrap">
   <div class="cols">
     <div><a class="logo" href="../index.html"><img src="../img/logo.png" alt="Lovely" width="416" height="159" loading="lazy"></a><p class="small" style="margin-top:12px;max-width:22em">Protein shakes that taste like dessert, not drywall. 30g protein, lactose-free. Made in Utah County.</p></div>

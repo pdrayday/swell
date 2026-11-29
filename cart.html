@@ -1223,6 +1223,23 @@ html body .page-h.phx .ctas .btn.alt { background: rgba(255,255,255,.14) !import
 html body .page-h.phx .aff-stats b, html body .page-h.phx .aff-stats span { color: #fff !important; }
 html body .page-h.phx .aff-stats > div { background: rgba(255,255,255,.18) !important; border: 1px solid rgba(255,255,255,.45) !important; }
 @media (max-width: 860px) { html body .page-h.phx, html body .st-top.phx { background-image: url(img/hero_bd_m.webp); } }
+/* Shop all band: chips and sort as glass on the backdrop */
+html body .st-top.phx .st-cats button { background: rgba(255,255,255,.18) !important; border: 1px solid rgba(255,255,255,.6) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body .st-top.phx .st-cats button small { color: inherit !important; -webkit-text-fill-color: inherit !important; opacity: .8; background: transparent !important; }
+html body .st-top.phx .st-cats button[aria-pressed="true"] { background: #fff !important; border-color: #fff !important; color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; }
+html body .st-top.phx :is(.st-sort, .st-sort label, label) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body .st-top.phx select { background-color: #fff !important; border-color: transparent !important; color: #c22d62 !important; }
+html body .st-top.phx .st-bar { border-color: rgba(255,255,255,.4) !important; }
+html body .st-top.phx select { -webkit-text-fill-color: #c22d62 !important; }
+/* backdrop only behind the title + filters, not the product grid */
+html body .st-top.phx { background: transparent !important; }
+html body .st-top.phx::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--band-h, 300px); z-index: -2; background: #e7a6c6 url(img/hero_bd_w.webp) center 40% / cover no-repeat; }
+html body .st-top.phx::after { bottom: auto !important; height: var(--band-h, 300px); }
+@media (max-width: 860px) { html body .st-top.phx::before { background-image: url(img/hero_bd_m.webp); } }
+html body .st-top.phx + section, html body .st-top.phx + section > .wrap { padding-top: clamp(24px, 5vw, 48px) !important; }
+/* every other page title in the same thin type as the home page */
+html body main h1:not(.hstage *):not(.phx *) { font-family: var(--body) !important; font-weight: 400 !important; letter-spacing: -.035em !important; line-height: 1.02 !important; }
+html body main h1:not(.hstage *):not(.phx *) em { font-family: "Source Serif 4", Georgia, serif !important; font-style: italic !important; font-weight: 500 !important; }
 @media (max-width: 860px) {
   html body .hstage .hs-stage { justify-self: stretch; }
   html body .hstage .hs-bottles:has(.hpk) { height: min(32svh, 270px) !important; width: 100% !important; }
@@ -1256,6 +1273,7 @@ html body .pass-sec { position: relative; isolation: isolate; background: #e7a6c
 html body .pass-sec::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(170,44,104,.18), rgba(170,44,104,.45)); }
 html body .pass-sec :is(h2, h2 *, .sec-h p, .kick, .pass-shot figcaption) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 html body .pass-sec .swl, html body .pass-sec .swl > span { background-color: #fff !important; }
+html body .pass-sec .btn:not(.alt) .swl, html body .pass-sec .btn:not(.alt) .swl > span { background-color: #c22d62 !important; }
 html body .pass-sec .psteps li { background: rgba(176,46,106,.32) !important; border: 1px solid rgba(255,255,255,.5) !important; -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 18px 40px rgba(150,40,90,.12) !important; }
 html body .pass-sec .psteps li :is(h3, h3 *, p) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 html body .pass-sec .psteps li b { background: #fff !important; color: #c22d62 !important; }
@@ -1280,15 +1298,33 @@ html body .endcta .btn.alt { background: rgba(255,255,255,.14) !important; borde
   html body .hstage .hs-stage { grid-column: 1 / -1 !important; grid-row: 1; justify-self: start !important; align-self: stretch !important; width: calc(100% - min(30%, 330px) - 24px) !important; display: flex !important; align-items: center; justify-content: center; }
   html body .hstage .hs-bottles:has(.hpk) { width: 100% !important; height: min(calc(100svh - 270px), calc((100vw - 48px - min(30vw, 330px)) * .6), 760px) !important; min-height: 280px; }
   html body .hstage .hx-card { width: min(100%, 330px) !important; }
+  /* pack and headline share one left edge */
+  html body .hstage .hs-b.hpk { object-position: left center !important; }
+  html body .hstage .hs-stage { padding-left: clamp(0px, 2vw, 32px) !important; box-sizing: border-box; }
+  html body .hstage h1 { margin-left: clamp(0px, 2vw, 32px) !important; }
   html body .hstage h1 { margin-top: 18px !important; font-size: clamp(40px, min(5vw, 8.6vh), 82px) !important; line-height: 1.02 !important; margin-bottom: 0 !important; }
   html body .hstage .lead { font-size: 14.5px !important; grid-row: 1 !important; align-self: end !important; margin: 0 0 16px !important; }
   html body .hstage .ctas { grid-row: 2 !important; align-self: end !important; margin: 0 !important; }
   html body .hstage .hx-card { align-self: start !important; }
 }
 /* phone polish */
-html body main :is(h1, h2, h3):not(.hstage *):not(.phx *):not(.wc *):not(.aff-apply *):not(.cat *) { color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; text-shadow: none !important; }
-html.hero-cta-vis body a.mbar, html.hero-cta-vis body #scanfab { opacity: 0 !important; transform: translateY(24px) !important; pointer-events: none !important; }
+html body main :is(h1, h2, h3):not(.hstage *):not(.phx *):not(.wc *):not(.aff-apply *):not(.cat *):not(.pass-sec *) { color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; text-shadow: none !important; }
+/* phones: Build a box bar + Pass scan button never hide */
+@media (max-width: 960px) {
+  html body a.mbar, html body a.mbar.hide, html body a.mbar.pre, html.bars-away body a.mbar, html body #scanfab, html.bars-away body #scanfab { opacity: 1 !important; transform: none !important; visibility: visible !important; pointer-events: auto !important; }
+}
 html body a.mbar, html body #scanfab { transition: opacity .3s ease, transform .3s ease !important; }
+@media (max-width: 899px) {
+  html body .mbar-nav { display: block !important; }
+  html body #mbar { display: flex !important; }
+  html body #scanfab { display: grid !important; }
+  html.pdp-stuck body #mbar, html.pdp-stuck body #scanfab { visibility: visible !important; opacity: 1 !important; }
+}
+/* phone hero: the floating bar is the Build a box button, so the hero keeps just Find a fridge, clear of the bar */
+@media (max-width: 860px) {
+  html body .hstage > .wrap { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+  html body .hstage .ctas a.btn[href="shop.html"], html body .hstage .ctas a.btn[href^="shop.html#"] { display: none !important; }
+}
 html body .page-h.phx + section, html body .page-h.phx + section > .wrap { padding-top: clamp(28px, 6vw, 56px) !important; }
 @media (max-width: 860px) {
   html body .wrap.aff-apply { margin-inline: 16px !important; width: auto !important; border-radius: 22px !important; }
@@ -1310,9 +1346,11 @@ html body .cat-sub { display: block; margin-top: 8px; text-align: center; font: 
   html body .cats-grid { grid-template-columns: 1fr; gap: 30px; }
   html body .cat figure { aspect-ratio: 4 / 3; }
 }
+html body .why .big b, html body .why .big b * { color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; } html body .why .big b .swl, html body .why .big b .swl > span { background-color: #c22d62 !important; }
+html body .pn { color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; opacity: .75 !important; }
 /* premium hero + etsy touches: end */
 </style>
-<header class="top"><div class="wrap">
+<header class="top over"><div class="wrap">
   <button type="button" class="burger press" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   <a class="logo" href="index.html" aria-label="Lovely home"><img src="img/logo.png" alt="Lovely" width="416" height="159"></a>
   <nav class="tabs" aria-label="Main"><a href="shop.html">Build a box</a><a href="products.html">Products</a><a href="index.html#find">Find a fridge</a><a href="blog.html">Blog</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="affiliate.html" class="aff">Become an affiliate</a></nav>
@@ -1324,7 +1362,7 @@ html body .cat-sub { display: block; margin-top: 8px; text-align: center; font: 
   <nav><a href="index.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></i><b>Home</b><span></span></a><a href="shop.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></i><b>Build a box</b><span>Mix your flavors</span></a><a href="products.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11h8l-4 10z"/><path d="M7.5 11a4.5 4.5 0 0 1 9 0"/></svg></i><b>Products</b><span>Creatine, ice cream, recipes</span></a><a href="index.html#find"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></i><b>Find a fridge</b><span>Coming soon</span></a><a href="blog.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></svg></i><b>Blog</b><span>#lifeislovely</span></a><a href="about.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></i><b>About</b><span>Our story</span></a><a href="faq.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.6v.1"/></svg></i><b>FAQ</b><span>Questions</span></a><a href="affiliate.html" class="aff"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.2v3.6a1 1 0 0 0 1 1H7l6 4.2V5L7 9.2H4.5a1 1 0 0 0-1 1z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></i><b>Become an affiliate</b><span>Get paid to post</span></a></nav>
   <button type="button" class="btn alt pass-open" data-pass>Show my <span class="swl"><span>Lovely</span></span> Pass</button>
   <a class="btn" href="shop.html">Build a box <span class="boxcount" hidden>0</span></a>
-</aside><main id="main"><section class="page-h"><div class="wrap"><a class="backlink press" href="shop.html" data-back><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Keep shopping</span></a><h1>Your cart</h1><p class="lead">Review your boxes, then reserve. No payment until your box ships.</p></div></section><section style="padding-block:8px 64px"><div class="wrap"><div id="cartpage"></div></div></section></main>
+</aside><main id="main"><section class="page-h phx"><div class="wrap"><a class="backlink press" href="shop.html" data-back><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Keep shopping</span></a><h1>Your cart</h1><p class="lead">Review your boxes, then reserve. No payment until your box ships.</p></div></section><section style="padding-block:8px 64px"><div class="wrap"><div id="cartpage"></div></div></section></main>
 <footer class="site"><div class="wrap">
   <div class="cols">
     <div><a class="logo" href="index.html"><img src="img/logo.png" alt="Lovely" width="416" height="159" loading="lazy"></a><p class="small" style="margin-top:12px;max-width:22em">Protein shakes that taste like dessert, not drywall. 30g protein, lactose-free. Made in Utah County.</p></div>
@@ -2133,5 +2171,6 @@ html body .cat-sub { display: block; margin-top: 8px; text-align: center; font: 
   if (document.getElementById("cartpage") && location.hash === "#checkout") setTimeout(function () { var x = document.getElementById("c-email"); if (x) x.focus(); }, 300);
 })();</script>
 <script>/* back buttons */document.querySelectorAll("[data-back]").forEach(function (a) { a.addEventListener("click", function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} }); });</script><script src="search.js?v=10" defer></script>
+<script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 </body>
 </html>
