@@ -1726,6 +1726,13 @@ html body section.shelf .shelf-top { display: none !important; }
   html body section.shelf .fl .fl-size { display: grid; width: calc(100% - 8px); box-sizing: border-box; }
   html body section.shelf .fl .fl-size button { padding: 6px 4px; font-size: 11.5px; min-width: 0; }
 }
+/* hover motion only on devices with a real mouse; none on phones/touch */
+@media (hover: none), (max-width: 860px) {
+  html body .fl:hover .pic img, html body .fl:active .pic img, html body .fl .pic img { transform: none !important; }
+  html body .cat:hover img, html body .icc:hover .icpic img, html body .gm-grid figure:hover img { transform: none !important; }
+  html body .wclass .wc:hover img:not(.wc-packs img) { transform: rotate(8deg) !important; }
+  html body .wclass .wc:hover .wc-packs img.on { transform: none !important; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
