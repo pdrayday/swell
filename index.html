@@ -1955,6 +1955,10 @@ html body .hstage h1::before { text-shadow: none !important; }
 .nextbox .nb-acts .btn.alt { background: #fff !important; border: 1.5px solid rgba(194,45,98,.4) !important; color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; }
 .nextbox .nb-acts .btn:not(.alt) { background: var(--pr-grad-soft, #c22d62) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
 @media (max-width: 860px) { html body .acct-grid > div:nth-child(2) { order: -1; } }
+/* category names + lines in white, with a raspberry glow so they read on the pink */
+html body .cats .cat-draw path { fill: #fff !important; stroke: #fff !important; }
+html body .cats .cat-draw { filter: drop-shadow(0 0 6px rgba(160,26,88,.55)) drop-shadow(0 1px 2px rgba(160,26,88,.5)); }
+html body .cats .cat-sub { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 0 10px rgba(160,26,88,.75), 0 1px 3px rgba(160,26,88,.7), 0 0 2px rgba(160,26,88,.6) !important; }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
