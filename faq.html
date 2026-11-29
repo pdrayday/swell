@@ -1205,7 +1205,7 @@ html body .hstage .hx-card { gap: 10px; padding: 20px 22px; }
 html body .hstage .hx-k { font: 700 11.5px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
 html body .hstage .hx-k .swl { height: 1.6em; }
 html body .hstage .hx-t { font-size: 20px; }
-html body .topbox, html body #gummies, html body #creatine, html body .ds-sec, html body .rev-sec, html body #machines, html body #host { display: none !important; }
+html body .topbox, html body #gummies, html body #creatine, html body .rev-sec, html body #machines, html body #host { display: none !important; }
 /* the hero look, carried onto inner page headers */
 html body .page-h.phx, html body .st-top.phx { position: relative; isolation: isolate; margin-top: calc(-1 * var(--hh, 66px)); padding-top: calc(var(--hh, 66px) + clamp(28px, 6vw, 72px)) !important; padding-bottom: clamp(32px, 5vw, 56px) !important; background: #e7a6c6 url(img/hero_bd_w.webp) center 40% / cover no-repeat; color: #fff; overflow: hidden; }
 html body .page-h.phx::after, html body .st-top.phx::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(170,44,104,.55), rgba(170,44,104,.12)); }
@@ -1356,7 +1356,7 @@ html body .hstage > .wrap { padding-top: max(clamp(78px, 9vh, 96px), calc(var(--
 }
 /* phones: the handwritten Lovely runs vertically up the hero */
 @media (max-width: 860px) {
-  html body .hstage .hs-word.hs-draw { display: block !important; width: min(170vw, 88svh) !important; left: 50% !important; top: calc(50svh + 20px) !important; transform: translate(-50%, -50%) rotate(-90deg) !important; opacity: .46 !important; z-index: 0 !important; pointer-events: none; }
+  html body .hstage .hs-word.hs-draw { display: block !important; width: min(170vw, 80svh) !important; left: 50% !important; top: calc(var(--hh, 62px) + 28px + min(170vw, 80svh) / 2) !important; transform: translate(-50%, -50%) rotate(-90deg) !important; opacity: .46 !important; z-index: 0 !important; pointer-events: none; }
 }
 /* Build a box page: compact band so the product still shows on the first screen */
 html body .page-h.phx.shop-h { padding-top: calc(var(--hh, 66px) + clamp(18px, 3vw, 36px)) !important; padding-bottom: clamp(22px, 3vw, 34px) !important; }
@@ -1366,6 +1366,29 @@ html body .page-h.phx.shop-h + .pdp { padding-top: clamp(22px, 3vw, 40px) !impor
 html body .page-h.phx.shop-h + .pdp > .wrap { padding-top: 0 !important; }
 html body #box-title { font: 400 clamp(26px, 2.4vw, 34px)/1.05 var(--body) !important; letter-spacing: -.035em !important; }
 html body #bp-total { font-family: var(--body) !important; font-weight: 500 !important; letter-spacing: -.035em !important; }
+/* Build a box page: one soft-focus stage behind the title + product, frosted panels keep every control readable */
+html body .shop-stage { position: relative; isolation: isolate; margin-top: calc(-1 * var(--hh, 66px)); padding-top: var(--hh, 66px); padding-bottom: clamp(36px, 5vw, 72px); background: #e7a6c6 url(img/hero_bd_w.webp) center 30% / cover no-repeat; }
+html body .shop-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(170,44,104,.10), rgba(170,44,104,.42)); }
+html body .shop-stage .page-h.phx.shop-h { margin-top: 0 !important; padding-top: clamp(26px, 4vw, 52px) !important; background: transparent !important; }
+html body .shop-stage .page-h.phx.shop-h::after { display: none !important; }
+html body .shop-stage .page-h.phx.shop-h h1 { font-size: clamp(44px, 6vw, 92px) !important; }
+html body .shop-stage .page-h.phx.shop-h .lead { font-size: clamp(16px, 1.4vw, 19px) !important; }
+html body .shop-stage .pdp { background: transparent !important; padding-top: clamp(8px, 1.5vw, 20px) !important; padding-bottom: 0 !important; }
+html body .shop-stage .pdp-main { background: rgba(255,255,255,.26) !important; border: 1px solid rgba(255,255,255,.6) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 30px 60px -30px rgba(120,20,70,.35); }
+html body .shop-stage .pdp-thumbs > * { background: rgba(255,255,255,.4) !important; }
+html body .shop-stage .pdp-info { align-self: start; background: rgba(255,247,251,.88) !important; -webkit-backdrop-filter: blur(20px) saturate(1.1); backdrop-filter: blur(20px) saturate(1.1); border: 1px solid rgba(255,255,255,.85); border-radius: 28px; padding: clamp(20px, 2.4vw, 34px) !important; box-shadow: 0 30px 70px -30px rgba(120,20,70,.4); }
+html body #build.pdp-build { position: relative; isolation: isolate; background: #e7a6c6 url(img/hero_bd_w.webp) center 60% / cover no-repeat !important; padding-block: clamp(48px, 7vw, 96px) !important; }
+html body #build.pdp-build::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(170,44,104,.38), rgba(170,44,104,.18)); }
+html body #build .st-secth :is(h2, h2 *, p) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body #build .st-secth h2 { font-size: clamp(40px, 5vw, 76px) !important; }
+html body #build .builder .steps { background: rgba(255,247,251,.88); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.85); border-radius: 28px; padding: clamp(18px, 2.4vw, 32px); box-shadow: 0 30px 70px -30px rgba(120,20,70,.4); }
+html body #build .builder .summary { box-shadow: 0 30px 70px -30px rgba(120,20,70,.45) !important; }
+@media (max-width: 860px) {
+  html body .shop-stage, html body #build.pdp-build { background-image: url(img/hero_bd_m.webp) !important; }
+  html body .shop-stage .pdp-info { padding: 20px !important; border-radius: 22px; margin-top: 4px; }
+  html body #build .builder .steps { padding: 16px; border-radius: 22px; }
+}
+html body .ds-sec h2, html body .ds-sec h2 * { font-family: var(--body) !important; font-weight: 400 !important; font-style: normal !important; letter-spacing: -.045em !important; }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
