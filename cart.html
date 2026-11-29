@@ -1693,6 +1693,27 @@ html body .hstage h1::before { text-shadow: none !important; }
 html body .cats .cat-draw path { fill: #fff !important; stroke: #fff !important; }
 html body .cats .cat-draw { filter: drop-shadow(0 0 6px rgba(160,26,88,.55)) drop-shadow(0 1px 2px rgba(160,26,88,.5)); }
 html body .cats .cat-sub { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 0 10px rgba(160,26,88,.75), 0 1px 3px rgba(160,26,88,.7), 0 0 2px rgba(160,26,88,.6) !important; }
+/* phones: one flavor card at a time, fully on screen, with swipe dots + hint */
+@media (max-width: 860px) {
+  html body section.shelf .rail { grid-auto-columns: 100% !important; gap: 14px !important; scroll-snap-type: x mandatory !important; scrollbar-width: none; padding-bottom: 4px !important; overscroll-behavior-x: contain; }
+  html body section.shelf .rail::-webkit-scrollbar { display: none; }
+  html body section.shelf .rail .fl { scroll-snap-align: center !important; scroll-snap-stop: always; display: grid !important; grid-template-rows: auto 1fr auto auto auto; justify-items: center; max-height: calc(100svh - 170px); padding-bottom: 16px !important; }
+  html body section.shelf .rail .fl .pic { height: min(450px, calc(100svh - 380px)) !important; display: flex; align-items: center; justify-content: center; }
+  html body section.shelf .rail .fl .pic img { height: 100% !important; width: auto !important; max-height: 455px !important; }
+  html body section.shelf .rail .fl .add { width: 100%; }
+  html body section.shelf .rail .fl > .tag { justify-self: start; }
+}
+html body section.shelf .rail-nav { display: none; }
+@media (max-width: 860px) {
+  html body section.shelf .rail-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 2px 0; }
+  .rail-dots { display: flex; gap: 7px; }
+  .rail-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: rgba(255,255,255,.5); cursor: pointer; transition: width .25s ease, background .25s ease; }
+  .rail-dots button[aria-current="true"] { width: 22px; background: #fff; }
+  .rail-hint { display: inline-flex; align-items: center; gap: 6px; font: 600 13px/1 var(--body); color: #fff; text-shadow: 0 1px 8px rgba(150,24,86,.5); border: 0; background: none; padding: 6px 0; cursor: pointer; }
+  .rail-hint svg { animation: rail-nudge 1.6s ease-in-out infinite; }
+  .rail-hint.end svg { animation: none; transform: scaleX(-1); }
+  @keyframes rail-nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
