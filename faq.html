@@ -1623,6 +1623,69 @@ html body .nf .cal span:last-child { font-weight: 700 !important; }
   html body .hstage, html body .hstage > .wrap { min-height: var(--hero-h, 100svh) !important; }
   html body .hstage > .wrap { padding-bottom: var(--bar-gap, calc(96px + env(safe-area-inset-bottom, 0px))) !important; }
 }
+/* hero text glow for readability over the backdrop */
+html body .hstage h1, html body .hstage h1 * { text-shadow: 0 0 22px rgba(150,24,86,.55), 0 2px 12px rgba(150,24,86,.35), 0 0 2px rgba(150,24,86,.25) !important; }
+html body .hstage .lead { text-shadow: 0 0 16px rgba(150,24,86,.6), 0 1px 6px rgba(150,24,86,.4) !important; }
+html body .hstage h1::before { text-shadow: none !important; }
+/* cart v2: reward bar, subscribe/one-time toggle, savings, trust, starters */
+.cdrawer { display: flex; flex-direction: column; }
+.cdrawer .cscroll { flex: 1 1 auto; overflow: auto; min-height: 0; }
+.creward { margin: 0 0 12px; padding: 12px 14px; border-radius: 16px; background: #fff; border: 1px solid rgba(194,45,98,.18); }
+.creward p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.35; color: #c22d62; }
+.creward .cbar { position: relative; height: 8px; border-radius: 99px; background: #f6d3e5; overflow: hidden; }
+.creward .cbar i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--pr-grad, linear-gradient(90deg,#e8538b,#e6404c)); transition: width .4s ease; }
+.creward .cbar span { position: absolute; right: 6px; top: -1px; font: 700 9px/10px var(--body); color: #c22d62; }
+.creward.done { background: #fff; }
+.creward .cup { margin-top: 10px; width: 100%; padding: 10px 12px; border-radius: 99px; border: 1.5px solid #c22d62; background: transparent; color: #c22d62; font: 700 13px/1.2 var(--body); cursor: pointer; }
+.creward .cup:hover { background: #c22d62; color: #fff; }
+.cplan { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 6px; }
+.cplan button { display: grid; gap: 1px; text-align: left; padding: 7px 10px; border-radius: 12px; border: 1.5px solid rgba(194,45,98,.25); background: #fff; color: #c22d62; cursor: pointer; font: inherit; }
+.cplan button b { font: 700 12.5px/1.2 var(--body); } .cplan button small { font: 500 11.5px/1.2 var(--body); opacity: .85; }
+.cplan button[aria-pressed="true"] { border-color: #c22d62; background: #fdebf4; box-shadow: inset 0 0 0 1px #c22d62; }
+.cevery { display: flex; align-items: center; gap: 6px; font: 500 12px/1.2 var(--body); color: #c22d62; margin-bottom: 6px; }
+.cevery select { font: 600 12px/1 var(--body); color: #c22d62; border: 1px solid rgba(194,45,98,.3); border-radius: 8px; padding: 4px 6px; background: #fff; }
+.cqty a.crm { margin-left: 8px; }
+.csum .cgift span em, .csum .cgift span em { font-style: normal; font-size: 11px; opacity: .75; margin-left: 4px; }
+.csum .cgift b, .csum .csave b { color: #1f8a4c !important; -webkit-text-fill-color: #1f8a4c !important; }
+.csum > div { display: flex; justify-content: space-between; }
+.ctrust { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
+.ctrust li { position: relative; padding-left: 20px; font: 500 12px/1.35 var(--body); color: #c22d62; }
+.ctrust li::before { content: ""; position: absolute; left: 2px; top: 3px; width: 11px; height: 6px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+.cempty .cempty-h { font: 400 24px/1.1 var(--body); letter-spacing: -.02em; color: #c22d62; margin: 0 0 4px; }
+.cstart { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; text-align: left; }
+.cstart li { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 14px; background: #fff; border: 1px solid rgba(194,45,98,.15); }
+.cstart img { width: 34px; height: 64px; object-fit: contain; }
+.cstart b { display: block; font: 700 14px/1.2 var(--body); color: #c22d62; } .cstart small { font: 500 12px/1.3 var(--body); color: #c22d62; opacity: .85; }
+#cartpage { display: grid; grid-template-columns: minmax(0,1fr) 360px; gap: 24px; align-items: start; }
+#cartpage .cmain { min-width: 0; }
+#cartpage .cempty, #cartpage.done { grid-column: 1 / -1; }
+@media (max-width: 860px) { #cartpage { grid-template-columns: 1fr; } }
+.creward .cup { display: block !important; text-align: center !important; white-space: normal !important; }
+.cline .cinfo { flex: 1 1 auto; min-width: 0; }
+.cqty a.crm, .cqty .crm { white-space: nowrap; }
+/* builder: plan choice + trust list */
+.summary .bx-plan { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.summary .bx-plan button { display: grid; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 14px; border: 1.5px solid rgba(194,45,98,.25); background: #fff; color: #c22d62; cursor: pointer; font: inherit; }
+.summary .bx-plan button b { font: 700 13.5px/1.2 var(--body); } .summary .bx-plan button small { font: 500 12px/1.25 var(--body); opacity: .85; }
+.summary .bx-plan button[aria-pressed="true"] { border-color: #c22d62; background: #fdebf4; box-shadow: inset 0 0 0 1px #c22d62; }
+.summary label.subq input[type=checkbox] { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+.summary label.subq.bx-off { display: none !important; }
+.summary .bx-trust { margin-top: 2px; }
+/* account: next box card */
+.acard.nextbox { background: #fff !important; border: 1.5px solid rgba(194,45,98,.25) !important; }
+.nextbox .nb-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.nextbox h2 { margin: 6px 0 2px !important; font: 400 clamp(26px,3vw,34px)/1.05 var(--body) !important; letter-spacing: -.03em !important; }
+.nextbox small { display: block; font: 500 13px/1.35 var(--body); color: #c22d62; opacity: .9; }
+.nextbox .nb-pics { display: flex; flex: none; }
+.nextbox .nb-pics img { width: 26px; height: 74px; object-fit: contain; margin-left: -4px; }
+.nextbox .nb-list { margin: 10px 0 12px; font: 500 13px/1.45 var(--body); color: #c22d62; }
+.nextbox .nb-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.nextbox .nb-every { display: inline-flex; align-items: center; gap: 6px; font: 600 13px/1 var(--body); color: #c22d62; margin-left: auto; }
+.nextbox .nb-every select { font: 600 13px/1 var(--body); color: #c22d62; border: 1px solid rgba(194,45,98,.3); border-radius: 10px; padding: 6px 8px; background: #fff; }
+@media (max-width: 600px) { .nextbox .nb-every { margin-left: 0; } .nextbox .nb-pics img { width: 20px; height: 58px; } }
+.nextbox .nb-acts .btn.alt { background: #fff !important; border: 1.5px solid rgba(194,45,98,.4) !important; color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; }
+.nextbox .nb-acts .btn:not(.alt) { background: var(--pr-grad-soft, #c22d62) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+@media (max-width: 860px) { html body .acct-grid > div:nth-child(2) { order: -1; } }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
@@ -2298,6 +2361,28 @@ html body .nf .cal span:last-child { font-weight: 700 !important; }
     svg.addEventListener("pointerleave", hide);
   }
   // ---- account page ----
+  function nextBoxCard(m) {
+    var bs = m.boxSub; if (!bs || bs.status !== "active") return "";
+    var NMx = { choc: "Chocolate", van: "Vanilla", cbutter: "Cookie Butter", matcha: "Matcha", pb: "Peanut Butter" }, items = null;
+    try { var o = JSON.parse(localStorage.getItem("swell-orders")) || []; for (var i = o.length - 1; i >= 0 && !items; i--) (o[i].cart || []).forEach(function (b) { if (!items && b.sub) { items = b.items; } }); } catch (e) {}
+    if (!items) items = bs.size === 24 ? { choc: 5, van: 5, pb: 5, matcha: 5, cbutter: 4 } : { choc: 3, van: 3, pb: 2, matcha: 2, cbutter: 2 };
+    var ks = Object.keys(items).filter(function (k) { return items[k]; });
+    var pics = ks.slice(0, 5).map(function (k) { var b = k.replace(/~50$/, ""); return '<img src="' + P + "img/" + (/~50$/.test(k) ? "sw_" : "b_") + b + '.webp?v=24" alt="">'; }).join("");
+    var list = ks.map(function (k) { return NMx[k.replace(/~50$/, "")] + (/~50$/.test(k) ? " 50g" : "") + " × " + items[k]; }).join(" · ");
+    var days = Math.max(0, Math.round((new Date(bs.next + "T12:00") - new Date()) / 864e5));
+    return '<div class="acard nextbox"><div class="nb-top"><div><span class="tagp">Next box</span><h2>' + nice(bs.next) + '</h2><small>' + (days === 0 ? "Ships today" : "Ships in " + days + " day" + (days === 1 ? "" : "s")) + " · " + (bs.size || 12) + ' bottles · double points</small></div><div class="nb-pics">' + pics + '</div></div>' +
+      '<p class="nb-list">' + list + '</p>' +
+      '<div class="nb-acts"><a class="btn sm" href="' + P + 'shop.html#build">Edit flavors</a><button type="button" class="btn sm alt" data-nb="skip">Skip this box</button><button type="button" class="btn sm alt" data-nb="sooner">Ship a week sooner</button>' +
+      '<label class="nb-every">Every <select data-nbevery>' + [2, 4, 6, 8].map(function (n) { return '<option value="' + n + '"' + ((bs.every || 4) === n ? " selected" : "") + ">" + n + " weeks</option>"; }).join("") + "</select></label></div></div>";
+  }
+  function ordersCard() { var o = []; try { o = JSON.parse(localStorage.getItem("swell-orders")) || []; } catch (e) {}
+    if (!o.length) return "";
+    return '<div class="acard"><h2>Order history</h2>' + o.slice(-5).reverse().map(function (x) { var n = (x.cart || []).reduce(function (a, b) { return a + (b.qty || 1); }, 0); return '<div class="arow"><span>' + new Date(x.at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) + " · " + n + (n === 1 ? " box" : " boxes") + '</span><b>Reserved</b></div>'; }).join("") + '<p class="small" style="margin-top:8px;color:var(--muted)">Reservations are charged when your box ships.</p></div>'; }
+  document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-nb]"); if (!t) return; var m = me(); if (!m || !m.boxSub) return; var bs = m.boxSub, d = new Date(bs.next + "T12:00"), wk = bs.every || 4;
+    if (t.dataset.nb === "skip") { d.setDate(d.getDate() + 7 * wk); toast("Skipped. Your next box ships " + nice(d.toISOString().slice(0, 10)) + "."); }
+    else if (t.dataset.nb === "sooner") { var min = new Date(); min.setDate(min.getDate() + 1); d.setDate(d.getDate() - 7); if (d < min) d = min; toast("Moved up. Your box ships " + nice(d.toISOString().slice(0, 10)) + "."); }
+    bs.next = d.toISOString().slice(0, 10); saveMe(m); paintAccount(); });
+  document.addEventListener("change", function (e) { var s = e.target.closest && e.target.closest("[data-nbevery]"); if (!s) return; var m = me(); if (!m || !m.boxSub) return; m.boxSub.every = +s.value; saveMe(m); paintAccount(); toast("Your box now ships every " + s.value + " weeks."); });
   function paintAccount() {
     var host = $("acct"); if (!host) return; var m = me();
     if (!m) { host.innerHTML = '<div class="acard">' + signinHtml("acct") + "</div>"; wireSignin(host); return; }
@@ -2322,14 +2407,14 @@ html body .nf .cal span:last-child { font-weight: 700 !important; }
         : '<button type="button" class="btn sm" data-box="active">' + (bs.status === "paused" ? "Resume" : "Start box delivery") + "</button>") + "</div>" +
       '<p class="small" style="margin-top:12px"><span class="ph">Mock-up plans and prices for layout. Nothing is billed.</span></p></div>';
     host.innerHTML = '<div class="acct-grid"><div><div class="acard"><div class="who-hi"><label class="pav pavedit" for="photo-in" title="Change profile photo">' + avatar(m) + '<span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span></label>' +
-      '<input type="file" id="photo-in" accept="image/*" class="sr" aria-label="Upload a profile photo"><div><b>' + m.name + '</b><small>' + (m.email || "") + " · " + m.provider + (m.demo ? " (demo)" : "") + '</small><span class="photobtns"><label for="photo-in" class="linkbtn">' + (m.photo ? "Change photo" : "Add a photo") + '</label>' + (m.photo ? '<button type="button" class="linkbtn" data-rmphoto>Remove</button>' : "") + '</span></div></div>' +
+      '<input type="file" id="photo-in" accept="image/*" class="sr" aria-label="Upload a profile photo"><div><b>' + m.name + '</b><small>' + (m.email || "") + (m.provider ? " · " + m.provider : "") + (m.demo ? " · demo" : "") + '</small><span class="photobtns"><label for="photo-in" class="linkbtn">' + (m.photo ? "Change photo" : "Add a photo") + '</label>' + (m.photo ? '<button type="button" class="linkbtn" data-rmphoto>Remove</button>' : "") + '</span></div></div>' +
       '<button type="button" class="btn" data-pass2 style="width:100%">Show my Lovely Pass</button>' + '<a class="btn alt" href="#affiliate" style="width:100%;margin-top:8px">' + (store("swell-aff") ? "Affiliate dashboard" : "Become an affiliate") + "</a></div>" +
       '<div class="acard" id="pay"><h2>Payment</h2>' + (m.card ? '<div class="arow"><b>' + m.card.brand + " •••• " + m.card.last4 + '</b><span>Default' + (m.card.demo ? " · demo" : "") + '</span></div><div class="arow"><button type="button" class="btn sm alt" data-rmcard>Remove card</button></div>'
                                                      : '<p style="color:var(--muted);font-size:15px">Attach a card for your box and for Lovely fridges.</p><button type="button" class="btn" data-addcard>Add card</button>') +
       '<p class="small" style="margin-top:12px"><span class="ph">Demo: no real card is collected. Live cards connect through a secure payment processor (for example Stripe, Apple Pay or Google Pay).</span></p></div>' +
       '<div class="acard"><h2>Settings</h2><div class="arow"><span>Member ID</span><b style="font-family:ui-monospace,Menlo,monospace">' + m.id + '</b></div><div class="arow"><span>Member since</span><b>' + m.since + '</b></div>' +
       '<div class="arow"><span>Favorite bottle</span><b>' + (box.protein === 50 ? "Lovely · 50g" : "Lovely · 30g") + '</b></div><div class="arow"><button type="button" class="btn sm alt" data-signout>Sign out</button></div></div></div>' +
-      '<div>' + subCard + '<div class="acard" id="points"><h2>Points</h2><div class="arow"><span>Balance</span><b>' + pts(m) + ' points</b></div><div class="pbar" aria-hidden="true"><i style="width:' + (pts(m) % 50 / 50 * 100) + '%"></i></div>' +
+      '<div>' + nextBoxCard(m) + subCard + ordersCard() + '<div class="acard" id="points"><h2>Points</h2><div class="arow"><span>Balance</span><b>' + pts(m) + ' points</b></div><div class="pbar" aria-hidden="true"><i style="width:' + (pts(m) % 50 / 50 * 100) + '%"></i></div>' +
       '<p class="small" style="margin-top:6px;color:var(--muted)">' + (50 - pts(m) % 50) + ' more to a free Lovely. 1 point per $1 at home or at the fridge; box subscribers earn double.</p></div>' +
       '<div class="acard"><h2>Fridge history</h2><div class="arow"><span>Bottles from fridges</span><b>' + (m.pulls || []).length + '</b></div><div class="arow"><span>Total charged</span><b>$' + spent.toFixed(2) + '</b></div>' +
       (pulls ? '<ul class="pulls">' + pulls + "</ul>" : '<p style="color:var(--muted);font-size:15px;margin-top:10px">No fridge scans yet. Lovely fridges come after launch; once they\'re in, tap <b>Scan</b> at one and your shakes show up here.</p>') +
@@ -2404,37 +2489,67 @@ html body .nf .cal span:last-child { font-weight: 700 !important; }
   function put(c) { try { localStorage.setItem("swell-cart", JSON.stringify(c)); } catch (e) {} paint(); }
   function w(k) { return /~50$/.test(k); } function bk(k) { return k.replace(/~50$/, ""); }
   function counts(b) { var a = 0, z = 0; for (var k in b.items) { if (w(k)) z += b.items[k]; else a += b.items[k]; } return [a, z]; }
-  function price(b) { var c = counts(b), t = Math.round((c[0] * (b.sub ? 4.25 : 5) + c[1] * (b.sub ? 4.99 : 7)) * 100) / 100; if (Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
-  function ship(b) { return b.size === 24 ? 0 : (b.sub ? 4.99 : 7.99); }
+  function priceAs(b, sub) { var c = counts(b), t = Math.round((c[0] * (sub ? 4.25 : 5) + c[1] * (sub ? 4.99 : 7)) * 100) / 100; if (Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
+  function price(b) { return priceAs(b, b.sub); }
+  function shipAs(b, size, sub) { return size === 24 ? 0 : (sub ? 4.99 : 7.99); }
+  function ship(b) { return shipAs(b, b.size, b.sub); }
   function money(v) { return "$" + v.toFixed(2); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
   function title(b) { var c = counts(b); return b.size + " bottles · " + (c[0] && c[1] ? "30g + 50g mix" : c[1] ? "50g protein" : "30g protein"); }
   function mix(b) { return Object.keys(b.items).filter(function (k) { return b.items[k]; }).map(function (k) { return NM[bk(k)] + (w(k) ? " 50g" : "") + " × " + b.items[k]; }).join(", "); }
-  function plan(b) { return b.sub ? "Subscription · every " + (b.every || 4) + " weeks" : "One-time order"; }
-  function pics(b) { return Object.keys(b.items).filter(function (k) { return b.items[k]; }).slice(0, 3).map(function (k) { return '<img src="' + P + "img/" + (w(k) ? "sw_" : "b_") + bk(k) + '.webp?v=20" alt="">'; }).join(""); }
-  function totals(c) { var s = 0, h = 0, n = 0; c.forEach(function (b) { s += price(b) * b.qty; h += ship(b) * b.qty; n += b.qty; }); return { sub: s, ship: h, total: s + h, n: n }; }
-  function line(b, i) { return '<li class="cline"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + "</b><span>" + mix(b) + "</span><span>" + plan(b) + '</span><div class="cqty"><button type="button" data-cdec="' + i + '" aria-label="One fewer box">−</button><output>' + b.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more box">+</button><button type="button" class="crm" data-crm="' + i + '">Remove</button></div></div><b class="cprice">' + money(price(b) * b.qty) + "</b></li>"; }
-  function sum(t) { return '<div class="csum"><div><span>Subtotal</span><b>' + money(t.sub) + "</b></div><div><span>Shipping</span><b>" + (t.ship ? money(t.ship) : "Free") + '</b></div><div class="ctot"><span>Total</span><b>' + money(t.total) + "</b></div><p>No payment today. Your card is charged when your box ships. First box comes with a free shaker.</p></div>"; }
-  var EMPTY = '<div class="cempty"><p>Your cart is empty.</p><a class="btn" href="' + P + 'shop.html">Build a box</a></div>';
+  function pics(b) { return Object.keys(b.items).filter(function (k) { return b.items[k]; }).slice(0, 3).map(function (k) { return '<img src="' + P + "img/" + (w(k) ? "sw_" : "b_") + bk(k) + '.webp?v=24" alt="">'; }).join(""); }
+  function totals(c) { var s = 0, h = 0, n = 0, save = 0; c.forEach(function (b) { s += price(b) * b.qty; h += ship(b) * b.qty; n += b.qty; if (b.sub) save += (priceAs(b, false) - price(b) + shipAs(b, b.size, false) - ship(b)) * b.qty; }); return { sub: s, ship: h, total: s + h, n: n, save: save }; }
+  function planCtl(b, i) {
+    var one = priceAs(b, false), sub = priceAs(b, true), pct = Math.round((1 - sub / one) * 100);
+    return '<div class="cplan" role="group" aria-label="How often">' +
+      '<button type="button" data-cplan="' + i + '" data-v="sub" aria-pressed="' + !!b.sub + '"><b>Subscribe</b><small>' + money(sub) + " · save " + pct + "%</small></button>" +
+      '<button type="button" data-cplan="' + i + '" data-v="one" aria-pressed="' + !b.sub + '"><b>One time</b><small>' + money(one) + "</small></button></div>" +
+      (b.sub ? '<label class="cevery">Delivers every <select data-cevery="' + i + '">' + [2, 4, 6, 8].map(function (n) { return '<option value="' + n + '"' + ((b.every || 4) === n ? " selected" : "") + ">" + n + " weeks</option>"; }).join("") + "</select></label>" : "");
+  }
+  function line(b, i) { return '<li class="cline"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + "</b><span>" + mix(b) + "</span>" + planCtl(b, i) +
+    '<div class="cqty"><button type="button" data-cdec="' + i + '" aria-label="One fewer box">−</button><output>' + b.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more box">+</button><a class="crm" href="' + P + 'shop.html#build">Edit flavors</a><button type="button" class="crm" data-crm="' + i + '">Remove</button></div></div><b class="cprice">' + money(price(b) * b.qty) + "</b></li>"; }
+  /* reward bar: free shipping + double points on 24-bottle boxes */
+  function reward(c) {
+    var small = c.map(function (b, i) { return b.size === 12 ? i : -1; }).filter(function (i) { return i > -1; });
+    if (!small.length) return '<div class="creward done"><p><b>Free shipping unlocked</b> and double points on every box.</p><div class="cbar"><i style="width:100%"></i></div></div>';
+    var b = c[small[0]], save = ship(b);
+    return '<div class="creward"><p>Make it a 24 for <b>free shipping</b>' + (save ? " (save " + money(save) + ")" : "") + ' and <b>double points</b>.</p><div class="cbar"><i style="width:50%"></i><span>12 of 24</span></div><button type="button" class="cup" data-cup="' + small[0] + '">Upgrade to 24 bottles · same mix, doubled</button></div>';
+  }
+  function trust() { return '<ul class="ctrust"><li>No charge until your box ships</li><li>Skip, swap or pause anytime</li><li>Free shaker with your first box</li></ul>'; }
+  function sum(t) { return '<div class="csum"><div><span>Subtotal</span><b>' + money(t.sub) + "</b></div><div><span>Shipping</span><b>" + (t.ship ? money(t.ship) : "Free") + "</b></div>" +
+    '<div class="cgift"><span>Shaker bottle <em>first box</em></span><b>Free</b></div>' +
+    (t.save > 0.004 ? '<div class="csave"><span>Subscribe savings</span><b>−' + money(t.save) + "</b></div>" : "") +
+    '<div class="ctot"><span>Total</span><b>' + money(t.total) + "</b></div></div>"; }
+  var STARTERS = [
+    { k: "choc", t: "Chocolate", s: "12 bottles · the best seller", items: { choc: 12 }, size: 12 },
+    { k: "van", t: "All five flavors", s: "24 bottles · free shipping", items: { choc: 5, van: 5, pb: 5, matcha: 5, cbutter: 4 }, size: 24 },
+    { k: "matcha", t: "Matcha", s: "12 bottles · new", items: { matcha: 12 }, size: 12 } ];
+  function empty() { return '<div class="cempty"><p class="cempty-h">Your cart is empty.</p><p>Start with a favorite, or build your own.</p><ul class="cstart">' +
+    STARTERS.map(function (s, i) { return '<li><img src="' + P + "img/b_" + s.k + '.webp?v=24" alt=""><div><b>' + s.t + "</b><small>" + s.s + '</small></div><button type="button" class="btn sm" data-cstart="' + i + '">Add</button></li>'; }).join("") +
+    '</ul><a class="btn alt" href="' + P + 'shop.html#build">Build your own box</a></div>'; }
   var sc = document.createElement("div"), dr = document.createElement("aside");
   sc.className = "cscrim"; dr.className = "cdrawer"; dr.id = "cdrawer"; dr.setAttribute("aria-label", "Your cart"); dr.setAttribute("aria-hidden", "true"); dr.setAttribute("inert", "");
   document.body.appendChild(sc); document.body.appendChild(dr);
   function paint() { var c = get(), t = totals(c);
     document.querySelectorAll(".cartcount").forEach(function (x) { x.hidden = !t.n; x.textContent = t.n; });
     dr.innerHTML = '<div class="chead"><h2>Your cart' + (t.n ? " <small>(" + t.n + (t.n > 1 ? " boxes" : " box") + ")</small>" : "") + '</h2><button type="button" class="cx" data-cclose aria-label="Close cart">×</button></div>' +
-      (c.length ? '<ul class="clist">' + c.map(line).join("") + '</ul><div class="cfoot">' + sum(t) + '<a class="btn" href="' + P + 'cart.html#checkout">Checkout</a><a class="btn alt" href="' + P + 'cart.html">View cart</a></div>' : EMPTY);
+      (c.length ? '<div class="cscroll">' + reward(c) + '<ul class="clist">' + c.map(line).join("") + "</ul></div>" + '<div class="cfoot">' + sum(t) + '<a class="btn" href="' + P + 'cart.html#checkout">Checkout · ' + money(t.total) + '</a>' + trust() + "</div>" : empty());
     var pg = document.getElementById("cartpage");
-    if (pg && !pg.classList.contains("done")) pg.innerHTML = c.length ? '<ul class="clist">' + c.map(line).join("") + '</ul><div class="cside">' + sum(t) +
-      '<form id="cform" novalidate><label for="c-email">Email for your reservation</label><input type="email" id="c-email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Reserve my order</button><p class="cmsg" id="c-msg" aria-live="polite"></p></form><a class="ckeep" href="' + P + 'shop.html">Keep shopping</a></div>' : EMPTY; }
+    if (pg && !pg.classList.contains("done")) pg.innerHTML = c.length ? '<div class="cmain">' + reward(c) + '<ul class="clist">' + c.map(line).join("") + '</ul></div><div class="cside">' + sum(t) +
+      '<form id="cform" novalidate><label for="c-email">Email for your reservation</label><input type="email" id="c-email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Reserve my order · ' + money(t.total) + '</button><p class="cmsg" id="c-msg" aria-live="polite"></p></form>' + trust() + '<a class="ckeep" href="' + P + 'shop.html">Keep shopping</a></div>' : empty(); }
   function open() { paint(); dr.removeAttribute("inert"); dr.setAttribute("aria-hidden", "false"); dr.classList.add("on"); sc.classList.add("on"); document.documentElement.classList.add("cart-open"); var x = dr.querySelector(".cx"); if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, 60); }
   function close() { dr.classList.remove("on"); sc.classList.remove("on"); dr.setAttribute("aria-hidden", "true"); dr.setAttribute("inert", ""); document.documentElement.classList.remove("cart-open"); }
   sc.addEventListener("click", close);
   addEventListener("keydown", function (e) { if (e.key === "Escape" && dr.classList.contains("on")) close(); });
+  document.addEventListener("change", function (e) { var s = e.target.closest && e.target.closest("[data-cevery]"); if (!s) return; var c = get(), i = +s.getAttribute("data-cevery"); if (c[i]) { c[i].every = +s.value; put(c); } });
   document.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("[data-cart-open],[data-cclose],[data-cinc],[data-cdec],[data-crm]"); if (!t) return;
+    var t = e.target.closest && e.target.closest("[data-cart-open],[data-cclose],[data-cinc],[data-cdec],[data-crm],[data-cplan],[data-cup],[data-cstart]"); if (!t) return;
     if (t.hasAttribute("data-cart-open")) { if (document.getElementById("cartpage")) return; e.preventDefault(); open(); return; }
     if (t.hasAttribute("data-cclose")) { close(); return; }
     var c = get(), i;
+    if ((i = t.getAttribute("data-cstart")) !== null) { var s = STARTERS[+i]; c.push({ size: s.size, items: JSON.parse(JSON.stringify(s.items)), sub: true, every: 4, qty: 1 }); put(c); return; }
+    if ((i = t.getAttribute("data-cplan")) !== null) { if (c[i]) { c[i].sub = t.getAttribute("data-v") === "sub"; if (c[i].sub && !c[i].every) c[i].every = 4; } put(c); return; }
+    if ((i = t.getAttribute("data-cup")) !== null) { var b = c[i]; if (b && b.size === 12) { for (var k in b.items) b.items[k] *= 2; b.size = 24; } put(c); return; }
     if ((i = t.getAttribute("data-cinc")) !== null) c[i].qty = Math.min(9, c[i].qty + 1);
     else if ((i = t.getAttribute("data-cdec")) !== null) { c[i].qty--; if (c[i].qty < 1) c.splice(i, 1); }
     else if ((i = t.getAttribute("data-crm")) !== null) c.splice(i, 1);
@@ -2450,7 +2565,8 @@ html body .nf .cal span:last-child { font-weight: 700 !important; }
   window.SwellCart = { add: function (b) { var c = get(); b.qty = 1; c.push(b); put(c); open(); }, open: open, close: close };
   paint();
   if (document.getElementById("cartpage") && location.hash === "#checkout") setTimeout(function () { var x = document.getElementById("c-email"); if (x) x.focus(); }, 300);
-})();</script>
+})();
+</script>
 <script>/* back buttons */document.querySelectorAll("[data-back]").forEach(function (a) { a.addEventListener("click", function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} }); });</script><script src="search.js?v=10" defer></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 </body>
