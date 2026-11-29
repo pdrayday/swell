@@ -1868,6 +1868,12 @@ html body .passsheet .pass-meta { padding-left: 8px !important; padding-right: 8
 html body .passsheet .pass-timer { margin: 0 -12px !important; }
 html body .passsheet .qrwrap { margin: 0 !important; }
 html body .passsheet .qrwrap svg { max-width: none !important; }
+/* phones: hero fills the whole screen (even with Safari's bars hidden), intro text sits just above the Build a box bar, ticker starts below the fold */
+@media (max-width: 860px) {
+  html body .hstage { min-height: 100vh !important; min-height: 100lvh !important; }
+  html body .hstage > .wrap { min-height: 100vh !important; min-height: 100lvh !important; grid-template-rows: auto auto 1fr !important; padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)) !important; }
+  html body .hstage .lead { grid-row: 3 !important; align-self: end !important; margin: 18px 0 0 !important; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
