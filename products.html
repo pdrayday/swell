@@ -1674,6 +1674,34 @@ html body .wclass .wc:hover .wc-packs img.on { transform: translateY(-4px) !impo
   html body .wclass .wc .wc-packs { top: auto; bottom: 8px; right: 6px; left: 6px; width: auto; transform: none; }
   html body .wclass .wc-t { max-width: 100%; }
 }
+/* hero v3: no buttons, slim Pass card, rotating bottle sits right above the intro text */
+html body .hstage .ctas { display: none !important; }
+html body .hstage .hx-card { gap: 4px !important; padding: 12px 16px !important; border-radius: 16px !important; margin-top: 0 !important; }
+html body .hstage .hx-card .hx-k { font-size: 10.5px !important; }
+html body .hstage .hx-card .hx-t { font-size: 14.5px !important; line-height: 1.25 !important; padding-right: 36px !important; }
+html body .hstage .hx-card .hx-arrow { width: 30px !important; height: 30px !important; top: 10px !important; right: 10px !important; }
+html body .hstage .hx-card .hx-arrow svg { width: 14px; height: 14px; }
+@media (min-width: 861px) {
+  html body .hstage > .wrap { grid-template-rows: auto 1fr auto !important; }
+  html body .hstage .hx-card { grid-column: 2 !important; grid-row: 1 !important; align-self: start !important; justify-self: stretch !important; width: auto !important; }
+  html body .hstage .hs-stage { grid-column: 2 !important; grid-row: 2 !important; justify-self: stretch !important; align-self: end !important; width: 100% !important; transform: none !important; padding: 0 !important; display: flex !important; justify-content: flex-start !important; }
+  html body .hstage .hs-bottles:has(.hbot) { width: 100% !important; height: clamp(250px, calc(100svh - 400px), 520px) !important; min-height: 0 !important; transform: none !important; margin: 10px 0 8px !important; }
+  html body .hstage .hs-b.hpk.hbot { object-position: center bottom !important; }
+  html body .hstage .lead { grid-column: 2 !important; grid-row: 3 !important; align-self: end !important; margin: 0 !important; }
+  html body .hstage h1 { grid-column: 1 !important; grid-row: 1 / 4 !important; align-self: end !important; }
+}
+@media (max-width: 860px) {
+  html body .hstage h1 { grid-row: 1 !important; margin-top: 4px !important; }
+  html body .hstage .hs-stage { grid-row: 2 !important; margin-top: 18px !important; }
+  html body .hstage .lead { grid-row: 3 !important; }
+  html body .hstage .hx-card { grid-row: 4 !important; margin-top: 4px !important; }
+  html body .hstage .hs-bottles:has(.hbot) { height: min(calc(100vw * .55), 230px) !important; }
+  html body .hstage .hs-b.hpk.hbot { object-position: center bottom !important; }
+}
+/* Made Without: page pink, asterisk before each item */
+html body .every-sec .never.lbl { background: transparent !important; box-shadow: none !important; }
+html body main .every-sec .never.lbl .lb-h h3#h-never { color: #d93a1f !important; -webkit-text-fill-color: #d93a1f !important; }
+html body .every-sec .never.lbl ul li::before { content: "*" !important; display: inline !important; position: static !important; background: none !important; width: auto !important; height: auto !important; margin: 0 1px 0 0 !important; color: inherit; }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
@@ -1698,7 +1726,7 @@ html body .wclass .wc:hover .wc-packs img.on { transform: translateY(-4px) !impo
   </div>
   <div class="st-grid" id="st-grid">
 <article class="st-card" data-cat="shakes" data-price="101.99" data-order="0" data-new="0" data-k="choc" data-p="30">
-  <a class="st-img bottle" href="shop.html?f=choc" aria-label="Chocolate protein shake"><img class="alt" src="img/pack_choc_sm.webp?v=21" data-30="img/pack_choc_sm.webp?v=21" data-50="img/pack_swoll_choc_sm.webp?v=21" alt="" width="768" height="512" loading="lazy" aria-hidden="true"><img class="main" src="img/b_choc.webp?v=23" data-30="img/b_choc.webp?v=23" data-50="img/sw_choc_lg.webp?v=20" alt="Chocolate protein shake, 30g protein" width="204" height="700" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img bottle" href="shop.html?f=choc" aria-label="Chocolate protein shake"><img class="alt" src="img/pack_choc.webp?v=21" data-30="img/pack_choc.webp?v=21" data-50="img/pack_swoll_choc.webp?v=22" alt="" width="768" height="512" loading="lazy" aria-hidden="true"><img class="main" src="img/b_choc.webp?v=24" data-30="img/b_choc.webp?v=24" data-50="img/sw_choc_lg.webp?v=20" alt="Chocolate protein shake, 30g protein" width="204" height="700" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=choc">Chocolate Protein Shake</a></h3>
     <p class="st-var"><span data-var>24 bottles · 30g protein</span></p>
@@ -1708,7 +1736,7 @@ html body .wclass .wc:hover .wc-packs img.on { transform: translateY(-4px) !impo
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="101.99" data-order="1" data-new="0" data-k="van" data-p="30">
-  <a class="st-img bottle" href="shop.html?f=van" aria-label="Vanilla protein shake"><img class="alt" src="img/pack_van_sm.webp?v=21" data-30="img/pack_van_sm.webp?v=21" data-50="img/pack_swoll_van_sm.webp?v=21" alt="" width="768" height="512" loading="lazy" aria-hidden="true"><img class="main" src="img/b_van.webp?v=23" data-30="img/b_van.webp?v=23" data-50="img/sw_van_lg.webp?v=20" alt="Vanilla protein shake, 30g protein" width="204" height="700" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img bottle" href="shop.html?f=van" aria-label="Vanilla protein shake"><img class="alt" src="img/pack_van.webp?v=21" data-30="img/pack_van.webp?v=21" data-50="img/pack_swoll_van.webp?v=22" alt="" width="768" height="512" loading="lazy" aria-hidden="true"><img class="main" src="img/b_van.webp?v=24" data-30="img/b_van.webp?v=24" data-50="img/sw_van_lg.webp?v=20" alt="Vanilla protein shake, 30g protein" width="204" height="700" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=van">Vanilla Protein Shake</a></h3>
     <p class="st-var"><span data-var>24 bottles · 30g protein</span></p>
@@ -1718,7 +1746,7 @@ html body .wclass .wc:hover .wc-packs img.on { transform: translateY(-4px) !impo
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="101.99" data-order="2" data-new="0" data-k="pb" data-p="30">
-  <a class="st-img bottle" href="shop.html?f=pb" aria-label="Peanut Butter protein shake"><img class="alt" src="img/pack_pb_sm.webp?v=21" data-30="img/pack_pb_sm.webp?v=21" data-50="img/pack_swoll_pb_sm.webp?v=21" alt="" width="768" height="512" loading="lazy" aria-hidden="true"><img class="main" src="img/b_pb.webp?v=23" data-30="img/b_pb.webp?v=23" data-50="img/sw_pb_lg.webp?v=20" alt="Peanut Butter protein shake, 30g protein" width="204" height="700" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img bottle" href="shop.html?f=pb" aria-label="Peanut Butter protein shake"><img class="alt" src="img/pack_pb.webp?v=21" data-30="img/pack_pb.webp?v=21" data-50="img/pack_swoll_pb.webp?v=22" alt="" width="768" height="512" loading="lazy" aria-hidden="true"><img class="main" src="img/b_pb.webp?v=24" data-30="img/b_pb.webp?v=24" data-50="img/sw_pb_lg.webp?v=20" alt="Peanut Butter protein shake, 30g protein" width="204" height="700" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=pb">Peanut Butter Protein Shake</a></h3>
     <p class="st-var"><span data-var>24 bottles · 30g protein</span></p>
@@ -1728,7 +1756,7 @@ html body .wclass .wc:hover .wc-packs img.on { transform: translateY(-4px) !impo
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="101.99" data-order="3" data-new="1" data-k="matcha" data-p="30">
-  <a class="st-img bottle" href="shop.html?f=matcha" aria-label="Matcha protein shake"><img class="alt" src="img/pack_matcha_sm.webp?v=21" data-30="img/pack_matcha_sm.webp?v=21" data-50="img/pack_swoll_matcha_sm.webp?v=21" alt="" width="768" height="512" loading="lazy" aria-hidden="true"><img class="main" src="img/b_matcha.webp?v=23" data-30="img/b_matcha.webp?v=23" data-50="img/sw_matcha_lg.webp?v=20" alt="Matcha protein shake, 30g protein" width="204" height="700" loading="lazy"><span class="st-badges"><em class="nw">New</em></span></a>
+  <a class="st-img bottle" href="shop.html?f=matcha" aria-label="Matcha protein shake"><img class="alt" src="img/pack_matcha.webp?v=21" data-30="img/pack_matcha.webp?v=21" data-50="img/pack_swoll_matcha.webp?v=22" alt="" width="768" height="512" loading="lazy" aria-hidden="true"><img class="main" src="img/b_matcha.webp?v=24" data-30="img/b_matcha.webp?v=24" data-50="img/sw_matcha_lg.webp?v=20" alt="Matcha protein shake, 30g protein" width="204" height="700" loading="lazy"><span class="st-badges"><em class="nw">New</em></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=matcha">Matcha Protein Shake</a></h3>
     <p class="st-var"><span data-var>24 bottles · 30g protein</span></p>
@@ -1738,7 +1766,7 @@ html body .wclass .wc:hover .wc-packs img.on { transform: translateY(-4px) !impo
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="101.99" data-order="4" data-new="1" data-k="cbutter" data-p="30">
-  <a class="st-img bottle" href="shop.html?f=cbutter" aria-label="Cookie Butter protein shake"><img class="alt" src="img/pack_cbutter_sm.webp?v=21" data-30="img/pack_cbutter_sm.webp?v=21" data-50="img/pack_swoll_cbutter_sm.webp?v=21" alt="" width="768" height="512" loading="lazy" aria-hidden="true"><img class="main" src="img/b_cbutter.webp?v=23" data-30="img/b_cbutter.webp?v=23" data-50="img/sw_cbutter_lg.webp?v=20" alt="Cookie Butter protein shake, 30g protein" width="204" height="700" loading="lazy"><span class="st-badges"><em class="nw">New</em></span></a>
+  <a class="st-img bottle" href="shop.html?f=cbutter" aria-label="Cookie Butter protein shake"><img class="alt" src="img/pack_cbutter.webp?v=21" data-30="img/pack_cbutter.webp?v=21" data-50="img/pack_swoll_cbutter.webp?v=22" alt="" width="768" height="512" loading="lazy" aria-hidden="true"><img class="main" src="img/b_cbutter.webp?v=24" data-30="img/b_cbutter.webp?v=24" data-50="img/sw_cbutter_lg.webp?v=20" alt="Cookie Butter protein shake, 30g protein" width="204" height="700" loading="lazy"><span class="st-badges"><em class="nw">New</em></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=cbutter">Cookie Butter Protein Shake</a></h3>
     <p class="st-var"><span data-var>24 bottles · 30g protein</span></p>
@@ -1748,7 +1776,7 @@ html body .wclass .wc:hover .wc-packs img.on { transform: translateY(-4px) !impo
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="101.99" data-order="5" data-new="0">
-  <a class="st-img photo mixfit" href="shop.html#build"><img src="img/lineup_mix_sm.webp?v=20" srcset="img/lineup_mix_sm.webp?v=20 660w, img/lineup_mix.webp?v=20 1315w" sizes="(max-width: 700px) 46vw, 280px" alt="Protein shakes in all five flavors, 30g pink and 50g red bottles" width="1315" height="867" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img photo mixfit" href="shop.html#build"><img src="img/lineup_mix.webp?v=20" alt="Protein shakes in all five flavors, 30g pink and 50g red bottles" width="1315" height="867" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html#build">Mix &amp; Match 24-Pack</a></h3>
     <p class="st-var">Pick any flavors · 30g, 50g or both</p>
@@ -1777,11 +1805,11 @@ html body .wclass .wc:hover .wc-packs img.on { transform: translateY(-4px) !impo
   </div>
 </article>
 <article class="st-card" data-cat="creatine" data-price="29.99" data-order="8" data-new="1">
-  <a class="st-img photo" href="#gummies-info"><img src="img/gummies/strawberry_sm.webp?v=2" alt="Creatine Gummies, Strawberry" width="560" height="700" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
+  <a class="st-img photo" href="#gummies-info"><img src="img/gummies/strawberry.webp?v=2" alt="Creatine Gummies, Strawberry" width="560" height="700" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
   <div class="st-body">
     <h3><a href="#gummies-info">Creatine Gummies</a></h3>
     <p class="st-var"><span data-var>Strawberry</span> · 60 gummies</p>
-    <div class="st-sw" role="group" aria-label="Flavor"><button type="button" data-img="img/gummies/strawberry_sm.webp?v=2" data-v="Strawberry" aria-label="Strawberry" aria-pressed="true" style="--c:#b3123f"></button><button type="button" data-img="img/gummies/blue_sm.webp?v=2" data-v="Blue Raspberry" aria-label="Blue Raspberry" aria-pressed="false" style="--c:#2236c9"></button><button type="button" data-img="img/gummies/watermelon_sm.webp?v=2" data-v="Watermelon" aria-label="Watermelon" aria-pressed="false" style="--c:#d81f2a"></button><button type="button" data-img="img/gummies/pina_sm.webp?v=2" data-v="Piña Colada" aria-label="Piña Colada" aria-pressed="false" style="--c:#85590a"></button><button type="button" data-img="img/gummies/apple_sm.webp?v=2" data-v="Sour Apple" aria-label="Sour Apple" aria-pressed="false" style="--c:#3f7a1f"></button></div>
+    <div class="st-sw" role="group" aria-label="Flavor"><button type="button" data-img="img/gummies/strawberry.webp?v=2" data-v="Strawberry" aria-label="Strawberry" aria-pressed="true" style="--c:#b3123f"></button><button type="button" data-img="img/gummies/blue.webp?v=2" data-v="Blue Raspberry" aria-label="Blue Raspberry" aria-pressed="false" style="--c:#2236c9"></button><button type="button" data-img="img/gummies/watermelon.webp?v=2" data-v="Watermelon" aria-label="Watermelon" aria-pressed="false" style="--c:#d81f2a"></button><button type="button" data-img="img/gummies/pina.webp?v=2" data-v="Piña Colada" aria-label="Piña Colada" aria-pressed="false" style="--c:#85590a"></button><button type="button" data-img="img/gummies/apple.webp?v=2" data-v="Sour Apple" aria-label="Sour Apple" aria-pressed="false" style="--c:#3f7a1f"></button></div>
     <p class="st-price"><b>$29.99</b> <span>subscribed</span></p>
     <a class="st-btn ghost" href="#notify" data-notify>Notify me</a>
   </div>
@@ -1811,7 +1839,7 @@ html body .wclass .wc:hover .wc-packs img.on { transform: translateY(-4px) !impo
 <section class="cr-all" id="creatine-info" aria-labelledby="h-crall"><div class="wrap">
   <div class="cr-top"><span class="soon">Coming soon</span><h2 id="h-crall">Lovely Creatine. <em>Chew it or stir it.</em></h2><p class="lead">Daily creatine, two ways.</p></div>
   <div class="cr-part" id="gummies-info"><div class="cr-ph"><h3>Gummies</h3><p>2 hearts = 3g creatine. 60 to a jar. No shaker.</p></div>
-  <div class="gm-grid"><figure><img src="img/gummies/strawberry.webp?v=2" srcset="img/gummies/strawberry_sm.webp?v=2 560w, img/gummies/strawberry.webp?v=2 1100w" sizes="(max-width: 860px) 46vw, 330px" alt="Lovely Creatine Gummies, Strawberry: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#b3123f"><b>Strawberry</b></figcaption></figure><figure><img src="img/gummies/blue.webp?v=2" srcset="img/gummies/blue_sm.webp?v=2 560w, img/gummies/blue.webp?v=2 1100w" sizes="(max-width: 860px) 46vw, 330px" alt="Lovely Creatine Gummies, Blue Raspberry: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#2236c9"><b>Blue Raspberry</b></figcaption></figure><figure><img src="img/gummies/watermelon.webp?v=2" srcset="img/gummies/watermelon_sm.webp?v=2 560w, img/gummies/watermelon.webp?v=2 1100w" sizes="(max-width: 860px) 46vw, 330px" alt="Lovely Creatine Gummies, Watermelon: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#d81f2a"><b>Watermelon</b></figcaption></figure><figure><img src="img/gummies/pina.webp?v=2" srcset="img/gummies/pina_sm.webp?v=2 560w, img/gummies/pina.webp?v=2 1100w" sizes="(max-width: 860px) 46vw, 330px" alt="Lovely Creatine Gummies, Piña Colada: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#85590a"><b>Piña Colada</b></figcaption></figure><figure><img src="img/gummies/apple.webp?v=2" srcset="img/gummies/apple_sm.webp?v=2 560w, img/gummies/apple.webp?v=2 1100w" sizes="(max-width: 860px) 46vw, 330px" alt="Lovely Creatine Gummies, Sour Apple: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#3f7a1f"><b>Sour Apple</b></figcaption></figure></div></div>
+  <div class="gm-grid"><figure><img src="img/gummies/strawberry.webp?v=2" alt="Lovely Creatine Gummies, Strawberry: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#b3123f"><b>Strawberry</b></figcaption></figure><figure><img src="img/gummies/blue.webp?v=2" alt="Lovely Creatine Gummies, Blue Raspberry: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#2236c9"><b>Blue Raspberry</b></figcaption></figure><figure><img src="img/gummies/watermelon.webp?v=2" alt="Lovely Creatine Gummies, Watermelon: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#d81f2a"><b>Watermelon</b></figcaption></figure><figure><img src="img/gummies/pina.webp?v=2" alt="Lovely Creatine Gummies, Piña Colada: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#85590a"><b>Piña Colada</b></figcaption></figure><figure><img src="img/gummies/apple.webp?v=2" alt="Lovely Creatine Gummies, Sour Apple: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#3f7a1f"><b>Sour Apple</b></figcaption></figure></div></div>
   <div class="cr-part" id="sticks-info"><div class="cr-ph"><h3>Sticks</h3><p>Flavorless goes in your shake. Flavors go in water.</p></div>
   <div class="cr-types" role="group" aria-label="Choose a creatine">
     <button type="button" class="cr-type" data-t="mono" aria-pressed="false"><b>Creatine Monohydrate</b><span>5g creatine. That's it.</span></button>
@@ -1848,7 +1876,7 @@ html body .wclass .wc:hover .wc-packs img.on { transform: translateY(-4px) !impo
 <section style="padding-top:0" aria-label="Troubleshooting and upgrades"><div class="wrap"><div class="cmore"><details><summary>Fix the usual problems</summary><ul class="cups"><li><b>Powdery or crumbly after the first spin.</b> Normal with protein. Don't panic. Make a well, add 1 to 2 tbsp milk and re-spin. It almost always turns creamy on the second spin.</li><li><b>Icy instead of creamy.</b> Whisk in 1 tbsp sugar-free pudding mix (or a pinch of xanthan or guar gum) before you freeze. They thicken the base so fewer ice crystals form.</li><li><b>A hump in the middle.</b> Freeze with the lid off on a flat shelf. If it still domes, scrape the top level before spinning so the blade doesn&#x27;t strain.</li><li><b>Rock hard the next day.</b> Leave it in the pint, smooth the top, and re-spin straight from the freezer. Don&#x27;t microwave it. We know. Don&#x27;t.</li><li><b>Melts too fast.</b> Spin straight from a very cold freezer, then put the pint back for 10 minutes before you scoop.</li><li><b>Mix-ins pulverized.</b> Add them last with the Mix-in button, and freeze chocolate or cookies first so they stay chunky.</li></ul></details><details><summary>Upgrade any pint</summary><ul class="cups"><li><b>Pudding mix.</b> 1 tbsp of a matching sugar-free flavor. The single best upgrade: thicker and less icy.</li><li><b>Greek yogurt or cottage cheese.</b> 1/4 cup, blended in first. More protein and a cheesecake or froyo tang.</li><li><b>A pinch of salt.</b> Makes chocolate, peanut butter and caramel flavors taste richer.</li><li><b>Espresso.</b> A shot in Vanilla, Chocolate or Cookie Butter makes a latte pint.</li><li><b>Two bottles, one pint.</b> Half Chocolate and half Vanilla, or half Matcha and half Vanilla. Pour both in and freeze.</li><li><b>Fruit.</b> Blend 1/2 cup strawberries into Vanilla before freezing for a strawberry pint.</li></ul></details></div></div></section>
 <section id="recipes" style="padding-top:0" aria-labelledby="h-rec"><div class="wrap">
   <div class="sec-h"><h2 id="h-rec">Popular recipes</h2></div>
-  <div class="recipes"><a class="rc" href="creami/strawberry-cheesecake-protein-ice-cream.html"><div class="stage rphoto"><img src="img/creami/van_sm.webp?v=7" alt="Vanilla protein ice cream in a Ninja Creami pint next to a pink Lovely 30g Vanilla bottle" width="480" height="600" loading="lazy"></div><div class="t"><span class="rset">Lite Ice Cream</span><h3>Strawberry Cheesecake Protein Ice Cream</h3><span class="go">Get the recipe →</span></div></a><a class="rc" href="creami/chocolate-fudge-protein-ice-cream.html"><div class="stage rphoto"><img src="img/creami/choc_sm.webp?v=13" alt="Chocolate protein ice cream in a Ninja Creami pint next to a light-blue Lovely 50g Chocolate bottle" width="480" height="600" loading="lazy"></div><div class="t"><span class="rset">Lite Ice Cream</span><h3>Chocolate Fudge Protein Ice Cream</h3><span class="go">Get the recipe →</span></div></a><a class="rc" href="creami/matcha-latte-protein-ice-cream.html"><div class="stage rphoto"><img src="img/creami/matcha_sm.webp?v=7" alt="Matcha protein ice cream in a Ninja Creami pint next to a pink Lovely 30g Matcha bottle" width="480" height="600" loading="lazy"></div><div class="t"><span class="rset">Lite Ice Cream</span><h3>Matcha Latte Protein Ice Cream</h3><span class="go">Get the recipe →</span></div></a><a class="rc" href="creami/protein-milkshake-from-a-pint.html"><div class="stage rphoto"><img src="img/creami/cbutter_sm.webp?v=13" alt="Cookie butter protein ice cream in a Ninja Creami pint next to a light-blue Lovely 50g Cookie Butter bottle" width="480" height="600" loading="lazy"></div><div class="t"><span class="rset">Milkshake</span><h3>Thick Protein Milkshake from Any Pint</h3><span class="go">Get the recipe →</span></div></a></div>
+  <div class="recipes"><a class="rc" href="creami/strawberry-cheesecake-protein-ice-cream.html"><div class="stage rphoto"><img src="img/creami/van.webp?v=7" alt="Vanilla protein ice cream in a Ninja Creami pint next to a pink Lovely 30g Vanilla bottle" width="480" height="600" loading="lazy"></div><div class="t"><span class="rset">Lite Ice Cream</span><h3>Strawberry Cheesecake Protein Ice Cream</h3><span class="go">Get the recipe →</span></div></a><a class="rc" href="creami/chocolate-fudge-protein-ice-cream.html"><div class="stage rphoto"><img src="img/creami/choc.webp?v=13" alt="Chocolate protein ice cream in a Ninja Creami pint next to a light-blue Lovely 50g Chocolate bottle" width="480" height="600" loading="lazy"></div><div class="t"><span class="rset">Lite Ice Cream</span><h3>Chocolate Fudge Protein Ice Cream</h3><span class="go">Get the recipe →</span></div></a><a class="rc" href="creami/matcha-latte-protein-ice-cream.html"><div class="stage rphoto"><img src="img/creami/matcha.webp?v=7" alt="Matcha protein ice cream in a Ninja Creami pint next to a pink Lovely 30g Matcha bottle" width="480" height="600" loading="lazy"></div><div class="t"><span class="rset">Lite Ice Cream</span><h3>Matcha Latte Protein Ice Cream</h3><span class="go">Get the recipe →</span></div></a><a class="rc" href="creami/protein-milkshake-from-a-pint.html"><div class="stage rphoto"><img src="img/creami/cbutter.webp?v=13" alt="Cookie butter protein ice cream in a Ninja Creami pint next to a light-blue Lovely 50g Cookie Butter bottle" width="480" height="600" loading="lazy"></div><div class="t"><span class="rset">Milkshake</span><h3>Thick Protein Milkshake from Any Pint</h3><span class="go">Get the recipe →</span></div></a></div>
 </div></section>
 <section id="notify" style="padding-top:0"><div class="wrap"><div class="host">
   <div><h2>Be first in line.</h2><p>One email when creatine, gummies and pints drop. Just one.</p></div>
