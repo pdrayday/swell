@@ -1131,6 +1131,8 @@ html body .wclass .wc.heavy .wc-go * { color: #c32a2f !important; -webkit-text-f
 html body .wclass .wc.lite { background: linear-gradient(150deg, #ffffff 0%, #fbe3ef 60%, #f6c9de 100%) !important; }
 html body ::selection { background: #ed83b1; color: #fff; }
 html body .pdp-sticky { display: none !important; }
+/* no double-tap zoom on fast taps (pinch zoom still works) */
+html, html body, html body * { touch-action: manipulation; }
 /* little red pops */
 html body .tag.new { background: var(--tomato) !important; color: #fff !important; }
 html body :focus-visible { outline-color: #c22d62 !important; }
