@@ -1613,6 +1613,13 @@ html body .passsheet .qrwrap svg { max-width: none !important; }
   html body .hstage > .wrap { min-height: 100vh !important; min-height: 100lvh !important; grid-template-rows: auto auto 1fr !important; padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)) !important; }
   html body .hstage .lead { grid-row: 3 !important; align-self: end !important; margin: 18px 0 0 !important; }
 }
+/* phones: bottle grows to fill the open space, bigger intro text, no dead gap above the bar */
+@media (max-width: 860px) {
+  html body .hstage > .wrap { grid-template-rows: auto minmax(0, 1fr) auto !important; padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)) !important; }
+  html body .hstage .hs-stage { grid-row: 2 !important; align-self: stretch !important; position: relative; min-height: 220px; margin-top: 14px !important; }
+  html body .hstage .hs-bottles:has(.hbot) { position: absolute !important; inset: 0 !important; height: auto !important; width: auto !important; margin: 0 !important; }
+  html body .hstage .lead { grid-row: 3 !important; font-size: 18px !important; line-height: 1.5 !important; margin: 16px 0 0 !important; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top"><div class="wrap">
