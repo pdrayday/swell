@@ -1528,6 +1528,16 @@ html body #pass .sh-x:focus-visible { outline: 2px solid #fff !important; outlin
   html body .hstage .hs-bottles:has(.hbot) { height: min(calc(100vw * .82), 330px) !important; }
 }
 html body .hstage .hx-card { display: none !important; }
+@media (max-width: 899px) { html body header.top .logo img { transform: translateX(-4%); } }
+html body .cats .cat-draw path[fill-rule="evenodd"] { fill-rule: evenodd; }
+/* What's in it: heading above the bottle on phones */
+@media (max-width: 860px) {
+  html body .every-sec .every-in { display: flex !important; flex-direction: column !important; }
+  html body .every-sec .every-in > div:not(.every-pic) { display: contents !important; }
+  html body .every-sec .every-in #h-every { order: -1; margin: 0 0 18px !important; }
+  html body .every-sec .every-in .every-pic { order: 0; }
+  html body .every-sec .every-in > div:not(.every-pic) > *:not(#h-every) { order: 1; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
