@@ -36,4 +36,5 @@ export function bottleLights(THREE, scene, renderer, RoomEnvironment, L = [1.0, 
   scene.add(new THREE.HemisphereLight(0xffffff, 0xf0c8dc, L[0]));
   const key = new THREE.DirectionalLight(0xffffff, L[1]); key.position.set(-2.2, 1.4, 2.6); scene.add(key);
   const rim = new THREE.DirectionalLight(0xffffff, L[2]); rim.position.set(3, 0.5, -1.5); scene.add(rim);
+  return { hemi: scene.children[scene.children.length - 3], key, rim, set(l) { this.hemi.intensity = l[0]; key.intensity = l[1]; rim.intensity = l[2]; scene.environmentIntensity = l[3]; } };
 }

@@ -6,7 +6,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FRAME = { 30: [217, 1396], 50: [72, 1397] }, WIDTH = { 30: 340, 50: 370 };
 const K = 1 / 1000, IW = 408, IH = 1400;
 let libs = null, profP = null;
-function lib() { return libs || (libs = Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=2')])); }
+function lib() { return libs || (libs = Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=3')])); }
 function prof() { return profP || (profP = fetch(base + 'img/spin/profile.json?v=2').then(r => r.json())); }
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
 if (cards.length && !reduce && hasGL()) cards.forEach(setup);
@@ -23,7 +23,9 @@ function setup(fl) {
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.setClearColor(0x000000, 0);
     const cv = r.domElement; cv.className = 'spin-cv'; cv.setAttribute('aria-hidden', 'true');
     const scene = new THREE.Scene();
-    B.bottleLights(THREE, scene, r, RoomEnvironment, window.__SPIN_L);
+    const LT = B.bottleLights(THREE, scene, r, RoomEnvironment, [1.0, 0.85, 0.5, 0.35]);
+    // 30g: blush-gold soft matte with a fine glimmer; 50g: matte red
+    const LOOK = { 30: { L: [0.92, 0.9, 0.55, 0.9], mat: { metalness: 0.5, roughness: 0.66 }, mm: true }, 50: { L: [0.92, 0.9, 0.55, 0.9], mat: { metalness: 0.5, roughness: 0.66 }, mm: true } };
     const geo = B.bottleGeometry(THREE, P, { K });
     const mat = new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0 });
     const mesh = new THREE.Mesh(geo, mat); scene.add(mesh);
@@ -32,10 +34,13 @@ function setup(fl) {
     const size = () => fl.dataset.p === '50' ? 50 : 30;
     function frame(p) { const f = FRAME[p], sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30]; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
     async function tex(p) {
-      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=2').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
+      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=4').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
       return texs[p];
     }
-    async function apply() { const want = size(), t = await tex(want); if (size() !== want) return; mat.map = t; mat.needsUpdate = true; frame(want); }
+    const aux = {}; function auxTex(u) { return aux[u] || (aux[u] = loader.loadAsync(base + u).then(t => { t.wrapS = THREE.RepeatWrapping; if (u.indexOf('mm_') > -1) t.offset.x = 0.5; return t; })); }
+    async function apply() { const want = size(), lk = LOOK[want], t = await tex(want);
+      const mm = lk.mm ? await auxTex('img/spin/mm_' + id + want + '.webp?v=4') : null, rm = lk.mm ? await auxTex('img/spin/flake.webp?v=3') : null;
+      if (size() !== want) return; mat.map = t; mat.metalnessMap = mm; mat.roughnessMap = rm; Object.assign(mat, lk.mat); mat.needsUpdate = true; LT.set(lk.L); frame(want); }
     await apply();
     pic.style.position = 'relative'; pic.appendChild(cv);
     function fit() {
