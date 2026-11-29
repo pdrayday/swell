@@ -1798,6 +1798,17 @@ html body section.shelf .bottle-view { background: rgba(255,255,255,.18) !import
 html body section.shelf .bottle-view p { font-size: 15px !important; opacity: 1 !important; }
 html body section.shelf .segline button .swl, html body section.shelf .segline button .swl > span { background-color: #fff !important; }
 html body section.shelf .segline button[aria-pressed="true"] .swl, html body section.shelf .segline button[aria-pressed="true"] .swl > span { background-color: #c22d62 !important; }
+@media (max-width: 860px) {
+  html body .every-sec .every-in { align-items: stretch !important; }
+  html body .every-sec .every-in > div:not(.every-pic) > .never.lbl, html body .every-sec .never.lbl { align-self: stretch !important; width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+  html body .every-sec .every-in .eben { align-self: stretch !important; width: 100% !important; }
+}
+/* typed #lifeislovely */
+html body .hash.type-on { display: inline-flex; align-items: center; min-height: 1.1em; min-width: 1ch; }
+html body .hash.type-on .caret { display: inline-block; width: .06em; min-width: 2px; height: .9em; margin-left: .06em; background: currentColor; animation: caret-blink 1s steps(1) infinite; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+/* flavor shelf without its heading: filters sit at the right of the top bar */
+html body section.shelf .shelf-top { justify-content: flex-end !important; margin-bottom: 12px !important; }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
