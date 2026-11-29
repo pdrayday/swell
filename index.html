@@ -1526,7 +1526,7 @@ html body .hstage .hs-b.hpk { width: 100% !important; height: 100% !important; m
 }
 /* handwritten Lovely, on repeat */
 html body .hstage .hs-stage, html body .hstage h1, html body .hstage .lead, html body .hstage .ctas, html body .hstage .hx-card { position: relative; z-index: 2; }
-html body .hstage .hs-word.hs-draw { font: 0/0 a !important; width: min(96vw, 1340px); left: 50% !important; top: 56% !important; transform: translate(-50%, -50%) !important; opacity: .55 !important; text-shadow: none !important; }
+html body .hstage .hs-word.hs-draw { font: 0/0 a !important; width: min(96vw, 1340px); left: 50% !important; top: 47% !important; transform: translate(-50%, -50%) !important; opacity: .55 !important; text-shadow: none !important; }
 html body .hs-draw svg { display: block; width: 100%; height: auto; overflow: visible; }
 html body .hs-draw path { fill: #fff; fill-opacity: 0; fill-rule: evenodd; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: lv-write 10s cubic-bezier(.55,.1,.35,1) infinite; animation-delay: calc(var(--i) * .45s); vector-effect: non-scaling-stroke; }
 @keyframes lv-write { 0% { stroke-dashoffset: 1; fill-opacity: 0; opacity: 1; } 26% { stroke-dashoffset: 0; fill-opacity: 0; } 38% { fill-opacity: 1; } 78% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 0; } }
@@ -2621,5 +2621,6 @@ h.querySelectorAll(".hs-size button").forEach(function(b){b.addEventListener("cl
 bs.forEach(function(im){if(im.loading==="lazy")im.loading="eager"});show(0);restart();})();</script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 <script>/* category names write themselves when they scroll into view */(function(){var c=document.querySelectorAll(".cats .cat");if(!("IntersectionObserver" in window)){c.forEach(function(e){e.classList.add("in")});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("in",e.isIntersecting)})},{threshold:.35});c.forEach(function(e){o.observe(e)})})();</script>
+<script>/* center the hero pack on the handwritten Lovely behind it (computers) */(function(){var h=document.querySelector(".hstage"),w=h&&h.querySelector(".hs-word.hs-draw"),b=h&&h.querySelector(".hs-bottles"),t=h&&h.querySelector("h1");if(!w||!b||!t)return;function f(){b.style.transform="";if(innerWidth<861||getComputedStyle(w).display==="none")return;var wr=w.getBoundingClientRect(),br=b.getBoundingClientRect(),tr=t.getBoundingClientRect();var d=(wr.top+wr.height/2)-(br.top+br.height/2);var room=tr.top-16-br.bottom;if(d>room)d=room;if(d<0)d=0;b.style.transform="translateY("+Math.round(d)+"px)"}addEventListener("load",f);addEventListener("resize",f);setTimeout(f,300);if(document.fonts)document.fonts.ready.then(f)})();</script>
 </body>
 </html>
