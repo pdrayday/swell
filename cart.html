@@ -1104,9 +1104,9 @@ footer.site h2, footer.site h3, footer.site b, footer.site h2 .swl span { color:
 .cmp thead th, .cmp thead th b, .cmp thead th b .swl span { color: #c22d62 !important; text-shadow: none !important; }
 .backlink { color: #c22d62; }
 /* pink + red: start */
-:root { --tomato: #f2462b; --tomato-deep: #d93a1f; --pr-grad: linear-gradient(90deg, #ec81af 0%, #e84981 42%, #e64356 74%, #d2303b 100%); --pr-grad-soft: linear-gradient(90deg, #ea5c94 0%, #e84981 40%, #e64356 75%, #d2303b 100%); }
+:root { --tomato: #f2462b; --tomato-deep: #d93a1f; --pr-grad: linear-gradient(90deg, #e8538b 0%, #e74880 30%, #e6404c 58%, #c32a2f 85%, #ac232a 100%); --pr-grad-soft: linear-gradient(90deg, #e8538b 0%, #e74880 38%, #e6404c 72%, #cf2e36 100%); }
 /* pink-to-red gradient on the big filled pieces */
-html body .tick { background: var(--pr-grad-soft) !important; border-color: transparent !important; }
+html body .tick { background: var(--pr-grad) !important; border-color: transparent !important; }
 html body .ctas a.btn.alt[href], html body .btn.alt.pass-open, html body .wc-go, html body form button.btn:not(.alt), html body .mbar .go { background: var(--pr-grad-soft) !important; border-color: transparent !important; color: #fff !important; box-shadow: 0 10px 24px rgba(216,48,59,.22) !important; }
 html body .ctas a.btn.alt[href] .swl, html body .btn.alt.pass-open .swl, html body .wc-go .swl { background-color: #fff !important; }
 html body .wclass .wc.heavy .wc-go { background: #fff !important; box-shadow: none !important; color: #d93a1f !important; -webkit-text-fill-color: #d93a1f !important; }
@@ -1117,6 +1117,14 @@ html body h1 em, html body h2 em, html body .hs-kick em { color: var(--tomato-de
 html body .wclass .wc-h em { color: var(--tomato-deep) !important; }
 /* search button as visible as cart and account */
 html body header.top .srch-btn .sav { background: #fff !important; color: #e0457a !important; }
+/* wider palette, used sparingly */
+html body .ctas a.btn.alt[href], html body .btn.alt.pass-open, html body .wc-go, html body form button.btn:not(.alt), html body .mbar .go { background-size: 160% 100% !important; background-position: 0 0 !important; transition: background-position .35s ease, transform .2s ease !important; }
+@media (hover: hover) { html body .ctas a.btn.alt[href]:hover, html body .btn.alt.pass-open:hover, html body .wc-go:hover, html body form button.btn:not(.alt):hover { background-position: 100% 0 !important; } }
+html body .wclass .wc.heavy { background: linear-gradient(150deg, #e94665 0%, #e6404c 45%, #c32a2f 100%) !important; }
+html body .wclass .wc.heavy .wc-go { color: #c32a2f !important; -webkit-text-fill-color: #c32a2f !important; }
+html body .wclass .wc.heavy .wc-go * { color: #c32a2f !important; -webkit-text-fill-color: #c32a2f !important; }
+html body .wclass .wc.lite { background: linear-gradient(150deg, #ffffff 0%, #fbe3ef 60%, #f6c9de 100%) !important; }
+html body ::selection { background: #ed83b1; color: #fff; }
 /* little red pops */
 html body .tag.new { background: var(--tomato) !important; color: #fff !important; }
 html body :focus-visible { outline-color: #c22d62 !important; }
