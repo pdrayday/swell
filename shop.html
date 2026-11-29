@@ -1466,6 +1466,16 @@ html body .cat-sub { display: block; margin-top: 8px; text-align: center; font: 
 }
 html body .why .big b, html body .why .big b * { color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; } html body .why .big b .swl, html body .why .big b .swl > span { background-color: #c22d62 !important; }
 html body .pn { color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; opacity: .75 !important; }
+/* hero always starts below the real header height (iPhone adds the notch + blur gap to the header) */
+html body .hstage > .wrap { padding-top: max(clamp(78px, 9vh, 96px), calc(var(--hh, 62px) + 16px)) !important; }
+@media (max-width: 860px) {
+  html body .hstage > .wrap { padding-top: calc(var(--hh, 62px) + 26px) !important; }
+  html body .hstage .hs-bottles:has(.hpk) { height: min(calc(100vw * .56), 250px) !important; }
+  html body .hstage .ctas { display: none !important; }
+  html body .hstage .lead { font-size: 15.5px !important; }
+  html body .hstage h1 { font-size: clamp(38px, 11vw, 52px) !important; margin-top: 18px !important; }
+  html body .hstage .lead { margin-top: 14px !important; font-size: 16px !important; line-height: 1.5 !important; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top"><div class="wrap">
