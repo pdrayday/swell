@@ -1832,6 +1832,22 @@ html body section.shelf .rail-nav { display: none; }
   .rail-hint.end svg { animation: none; transform: scaleX(-1); }
   @keyframes rail-nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
 }
+/* per-flavor 30g / 50g tabs on the shelf cards */
+html body section.shelf .fl .fl-size { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; margin: 6px 0 8px; border-radius: 999px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.6); justify-self: center; }
+html body section.shelf .fl .fl-size button { display: inline-flex; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; padding: 7px 12px; border: 0; border-radius: 999px; background: transparent; color: #fff; -webkit-text-fill-color: #fff; font: 700 13px/1 var(--body); cursor: pointer; }
+html body section.shelf .fl .fl-size button .swl, html body section.shelf .fl .fl-size button .swl > span { background-color: #fff !important; }
+html body section.shelf .fl .fl-size button[aria-selected="true"] { background: #fff; color: #c22d62; -webkit-text-fill-color: #c22d62; box-shadow: 0 6px 14px -8px rgba(80,10,45,.5); }
+html body section.shelf .fl .fl-size button[aria-selected="true"] .swl, html body section.shelf .fl .fl-size button[aria-selected="true"] .swl > span { background-color: #c22d62 !important; }
+html body section.shelf .fl .fl-size button[data-fp="50"][aria-selected="true"] { color: #d93a1f; -webkit-text-fill-color: #d93a1f; }
+html body section.shelf .fl .fl-size button[data-fp="50"][aria-selected="true"] .swl, html body section.shelf .fl .fl-size button[data-fp="50"][aria-selected="true"] .swl > span { background-color: #d93a1f !important; }
+html body section.shelf .shelf-top { display: none !important; }
+@media (max-width: 860px) {
+  html body section.shelf .rail .fl { grid-template-rows: 1fr auto auto auto auto !important; }
+}
+@media (min-width: 861px) {
+  html body section.shelf .fl .fl-size { display: grid; width: calc(100% - 8px); box-sizing: border-box; }
+  html body section.shelf .fl .fl-size button { padding: 6px 4px; font-size: 11.5px; min-width: 0; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
@@ -1901,7 +1917,7 @@ html body section.shelf .rail-nav { display: none; }
 <footer class="site"><div class="wrap">
   <div class="cols">
     <div><a class="logo" href="index.html"><img src="img/logo.png" alt="Lovely" width="416" height="159" loading="lazy"></a><p class="small" style="margin-top:12px;max-width:22em">Protein shakes that taste like dessert, not drywall. 30g protein, lactose-free. Made in Utah County.</p></div>
-    <div><h2>Shop</h2><ul><li><a href="shop.html">Build a box</a></li><li><a href="index.html#shelf-shakes">Flavors</a></li><li><a href="shop.html?f=matcha">New: Matcha</a></li><li><a href="index.html#lovelypass"><span class="swl"><span>Lovely</span></span> Pass</a></li></ul></div>
+    <div><h2>Shop</h2><ul><li><a href="shop.html">Build a box</a></li><li><a href="index.html#shelf-shakes">Flavors</a></li><li><a href="shop.html?f=matcha">Matcha</a></li><li><a href="index.html#lovelypass"><span class="swl"><span>Lovely</span></span> Pass</a></li></ul></div>
     <div><h2><span class="swl"><span>Lovely</span></span></h2><ul><li><a href="index.html#find"><span class="swl"><span>Lovely</span></span> fridges</a></li><li><a href="products.html#creami">Creami recipes</a></li><li><a href="about.html">About</a></li></ul></div>
     <div><h2>Help</h2><ul><li><a href="faq.html">FAQ</a></li><li><a href="index.html#host">Stock <span class="swl"><span>Lovely</span></span> at your studio</a></li><li><a href="affiliate.html">Become an affiliate</a></li><li><a href="account.html#affiliate-demo">Affiliate dashboard (demo)</a></li></ul></div>
   </div>
