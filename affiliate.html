@@ -1196,6 +1196,33 @@ html body .hstage .hx-s { font: 500 12.5px/1.3 var(--body); opacity: .9; }
   html body .hstage .hx-card { grid-column: 1; grid-row: 6; justify-self: stretch; width: auto; margin-top: 22px; }
   html body .hstage .hx-t { font-size: 19px; }
 }
+/* less is more: one clear path on the home page */
+html body .hstage .hs-under, html body .hstage .hs-chips, html body .hstage .hs-kick { display: none !important; }
+html body .hstage .hs-bottles:has(.hpk) { height: clamp(240px, 38vh, 400px) !important; }
+html body .hstage .hx-card { gap: 10px; padding: 20px 22px; }
+html body .hstage .hx-k { font: 700 11.5px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+html body .hstage .hx-k .swl { height: 1.6em; }
+html body .hstage .hx-t { font-size: 20px; }
+html body .topbox, html body #gummies, html body #creatine, html body .ds-sec, html body .rev-sec, html body #machines, html body #host { display: none !important; }
+/* the hero look, carried onto inner page headers */
+html body .page-h.phx, html body .st-top.phx { position: relative; isolation: isolate; margin-top: calc(-1 * var(--hh, 66px)); padding-top: calc(var(--hh, 66px) + clamp(28px, 6vw, 72px)) !important; padding-bottom: clamp(32px, 5vw, 56px) !important; background: #e7a6c6 url(img/hero_bd_w.webp) center 40% / cover no-repeat; color: #fff; overflow: hidden; }
+html body .page-h.phx::after, html body .st-top.phx::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(170,44,104,.55), rgba(170,44,104,.12)); }
+html body .page-h.phx h1, html body .st-top.phx h1 { font: 400 clamp(42px, 5.2vw, 80px)/.98 var(--body) !important; letter-spacing: -.045em !important; color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 2px 24px rgba(130,30,80,.22); }
+html body .page-h.phx h1 em { font: italic 500 1.04em/.98 "Source Serif 4", Georgia, serif !important; letter-spacing: -.03em !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body .page-h.phx h1 .swl > span, html body .page-h.phx h1 .swl { background-color: #fff !important; }
+html body .page-h.phx .lead, html body .page-h.phx .lead b, html body .st-top.phx .st-count, html body .st-top.phx .st-crumb, html body .st-top.phx .st-crumb a { color: #fff !important; }
+html body .page-h.phx .lead .swl, html body .page-h.phx .lead .swl > span { background-color: #fff !important; }
+html body .page-h.phx .backlink { background: #fff !important; border: 0 !important; color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; }
+html body .page-h.phx .ctas .btn:not(.alt) { background: #fff !important; color: #c22d62 !important; }
+html body .page-h.phx .ctas .btn.alt { background: rgba(255,255,255,.14) !important; border: 1px solid rgba(255,255,255,.85) !important; color: #fff !important; }
+html body .page-h.phx .aff-stats b, html body .page-h.phx .aff-stats span { color: #fff !important; }
+html body .page-h.phx .aff-stats > div { background: rgba(255,255,255,.18) !important; border: 1px solid rgba(255,255,255,.45) !important; }
+@media (max-width: 860px) { html body .page-h.phx, html body .st-top.phx { background-image: url(img/hero_bd_m.webp); } }
+@media (max-width: 860px) {
+  html body .hstage .hs-stage { justify-self: stretch; }
+  html body .hstage .hs-bottles:has(.hpk) { height: min(32svh, 270px) !important; width: 100% !important; }
+  html body .hstage h1 { margin-top: 18px !important; }
+}
 /* retro script on headline accents, sitewide */
 html body main h2 em, html body section h2 em { font-family: "Lovely Script", "Source Serif 4", Georgia, serif !important; font-style: italic !important; font-weight: 700 !important; letter-spacing: 0 !important; }
 /* etsy-style category tiles */
@@ -1215,7 +1242,7 @@ html body .cat-sub { display: block; margin-top: 8px; text-align: center; font: 
 }
 /* premium hero + etsy touches: end */
 </style>
-<header class="top"><div class="wrap">
+<header class="top over"><div class="wrap">
   <button type="button" class="burger press" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   <a class="logo" href="index.html" aria-label="Lovely home"><img src="img/logo.png" alt="Lovely" width="416" height="159"></a>
   <nav class="tabs" aria-label="Main"><a href="shop.html">Build a box</a><a href="products.html">Products</a><a href="index.html#find">Find a fridge</a><a href="blog.html">Blog</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="affiliate.html" aria-current="page" class="aff">Become an affiliate</a></nav>
@@ -1228,7 +1255,7 @@ html body .cat-sub { display: block; margin-top: 8px; text-align: center; font: 
   <button type="button" class="btn alt pass-open" data-pass>Show my <span class="swl"><span>Lovely</span></span> Pass</button>
   <a class="btn" href="shop.html">Build a box <span class="boxcount" hidden>0</span></a>
 </aside><main id="main">
-<section class="page-h"><div class="wrap aff-hero">
+<section class="page-h phx"><div class="wrap aff-hero">
   <div><a class="backlink press" href="index.html" data-back><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></a><h1>Become a <span class="swl"><span>Lovely</span></span> affiliate</h1>
     <p class="lead">Get paid to share the shake you already drink. Yes, really.</p>
     <div class="ctas"><a class="btn" href="#apply">Apply now</a><a class="btn alt" href="#how">How it works</a><a class="btn alt" href="account.html#affiliate-demo">Preview the dashboard</a></div>
@@ -2074,5 +2101,6 @@ html body .cat-sub { display: block; margin-top: 8px; text-align: center; font: 
   if (document.getElementById("cartpage") && location.hash === "#checkout") setTimeout(function () { var x = document.getElementById("c-email"); if (x) x.focus(); }, 300);
 })();</script>
 <script>/* back buttons */document.querySelectorAll("[data-back]").forEach(function (a) { a.addEventListener("click", function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} }); });</script><script src="search.js?v=10" defer></script>
+<script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 </body>
 </html>
