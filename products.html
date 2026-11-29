@@ -1517,7 +1517,7 @@ html body .endcta .btn.alt { background: rgba(255,255,255,.14) !important; borde
 @media (min-width: 861px) {
   html body .hstage > .wrap { width: min(100% - 48px, 1320px) !important; max-width: none !important; padding-top: clamp(78px, 9vh, 96px) !important; padding-bottom: clamp(24px, 4vh, 44px) !important; row-gap: 0; }
   html body .hstage .hs-stage { grid-column: 1 / -1 !important; grid-row: 1; justify-self: start !important; align-self: stretch !important; width: calc(100% - min(30%, 330px) - 24px) !important; display: flex !important; align-items: center; justify-content: center; }
-  html body .hstage .hs-bottles:has(.hpk) { width: 100% !important; height: min(calc(100svh - 270px), calc((100vw - 48px - min(30vw, 330px)) * .6), 760px) !important; min-height: 280px; }
+  html body .hstage .hs-bottles:has(.hpk) { width: 100% !important; height: min(calc((100svh - 270px) * .72), calc((100vw - 48px - min(30vw, 330px)) * .4), 395px) !important; min-height: 280px; }
   html body .hstage .hx-card { width: min(100%, 330px) !important; }
   /* pack and headline share one left edge */
   html body .hstage .hs-b.hpk { object-position: left center !important; }
@@ -1583,6 +1583,14 @@ html body .hstage > .wrap { padding-top: max(clamp(78px, 9vh, 96px), calc(var(--
 @media (max-width: 860px) {
   html body .hstage .hs-word.hs-draw { display: block !important; width: min(170vw, 88svh) !important; left: 50% !important; top: calc(50svh + 20px) !important; transform: translate(-50%, -50%) rotate(-90deg) !important; opacity: .46 !important; z-index: 0 !important; pointer-events: none; }
 }
+/* Build a box page: compact band so the product still shows on the first screen */
+html body .page-h.phx.shop-h { padding-top: calc(var(--hh, 66px) + clamp(18px, 3vw, 36px)) !important; padding-bottom: clamp(22px, 3vw, 34px) !important; }
+html body .page-h.phx.shop-h h1 { font-size: clamp(36px, 4.4vw, 64px) !important; }
+html body .page-h.phx.shop-h .lead { margin-top: 8px !important; }
+html body .page-h.phx.shop-h + .pdp { padding-top: clamp(22px, 3vw, 40px) !important; }
+html body .page-h.phx.shop-h + .pdp > .wrap { padding-top: 0 !important; }
+html body #box-title { font: 400 clamp(26px, 2.4vw, 34px)/1.05 var(--body) !important; letter-spacing: -.035em !important; }
+html body #bp-total { font-family: var(--body) !important; font-weight: 500 !important; letter-spacing: -.035em !important; }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">

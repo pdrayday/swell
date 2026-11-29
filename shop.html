@@ -1414,7 +1414,7 @@ html body .endcta .btn.alt { background: rgba(255,255,255,.14) !important; borde
 @media (min-width: 861px) {
   html body .hstage > .wrap { width: min(100% - 48px, 1320px) !important; max-width: none !important; padding-top: clamp(78px, 9vh, 96px) !important; padding-bottom: clamp(24px, 4vh, 44px) !important; row-gap: 0; }
   html body .hstage .hs-stage { grid-column: 1 / -1 !important; grid-row: 1; justify-self: start !important; align-self: stretch !important; width: calc(100% - min(30%, 330px) - 24px) !important; display: flex !important; align-items: center; justify-content: center; }
-  html body .hstage .hs-bottles:has(.hpk) { width: 100% !important; height: min(calc(100svh - 270px), calc((100vw - 48px - min(30vw, 330px)) * .6), 760px) !important; min-height: 280px; }
+  html body .hstage .hs-bottles:has(.hpk) { width: 100% !important; height: min(calc((100svh - 270px) * .72), calc((100vw - 48px - min(30vw, 330px)) * .4), 395px) !important; min-height: 280px; }
   html body .hstage .hx-card { width: min(100%, 330px) !important; }
   /* pack and headline share one left edge */
   html body .hstage .hs-b.hpk { object-position: left center !important; }
@@ -1480,9 +1480,17 @@ html body .hstage > .wrap { padding-top: max(clamp(78px, 9vh, 96px), calc(var(--
 @media (max-width: 860px) {
   html body .hstage .hs-word.hs-draw { display: block !important; width: min(170vw, 88svh) !important; left: 50% !important; top: calc(50svh + 20px) !important; transform: translate(-50%, -50%) rotate(-90deg) !important; opacity: .46 !important; z-index: 0 !important; pointer-events: none; }
 }
+/* Build a box page: compact band so the product still shows on the first screen */
+html body .page-h.phx.shop-h { padding-top: calc(var(--hh, 66px) + clamp(18px, 3vw, 36px)) !important; padding-bottom: clamp(22px, 3vw, 34px) !important; }
+html body .page-h.phx.shop-h h1 { font-size: clamp(36px, 4.4vw, 64px) !important; }
+html body .page-h.phx.shop-h .lead { margin-top: 8px !important; }
+html body .page-h.phx.shop-h + .pdp { padding-top: clamp(22px, 3vw, 40px) !important; }
+html body .page-h.phx.shop-h + .pdp > .wrap { padding-top: 0 !important; }
+html body #box-title { font: 400 clamp(26px, 2.4vw, 34px)/1.05 var(--body) !important; letter-spacing: -.035em !important; }
+html body #bp-total { font-family: var(--body) !important; font-weight: 500 !important; letter-spacing: -.035em !important; }
 /* premium hero + etsy touches: end */
 </style>
-<header class="top"><div class="wrap">
+<header class="top over"><div class="wrap">
   <button type="button" class="burger press" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   <a class="logo" href="index.html" aria-label="Lovely home"><img src="img/logo.png" alt="Lovely" width="416" height="159"></a>
   <nav class="tabs" aria-label="Main"><a href="shop.html" aria-current="page">Build a box</a><a href="products.html">Products</a><a href="index.html#find">Find a fridge</a><a href="blog.html">Blog</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="affiliate.html" class="aff">Become an affiliate</a></nav>
@@ -1495,6 +1503,7 @@ html body .hstage > .wrap { padding-top: max(clamp(78px, 9vh, 96px), calc(var(--
   <button type="button" class="btn alt pass-open" data-pass>Show my <span class="swl"><span>Lovely</span></span> Pass</button>
   <a class="btn" href="shop.html">Build a box <span class="boxcount" hidden>0</span></a>
 </aside><main id="main">
+<section class="page-h phx shop-h"><div class="wrap"><h1>Build your <em>box.</em></h1><p class="lead">Pick your flavors, pick your weight class. We handle the heavy lifting.</p></div></section>
 <section class="pdp" aria-labelledby="pdp-h"><div class="wrap pdp-grid">
   <div class="pdp-gal">
     <div class="pdp-main"><img id="pdp-img" src="img/pack_choc.webp?v=21" alt="Chocolate protein shake, 30g, with its 12-bottle pack" width="1536" height="1024" fetchpriority="high"></div>
@@ -2397,5 +2406,6 @@ html body .hstage > .wrap { padding-top: max(clamp(78px, 9vh, 96px), calc(var(--
 })();</script>
 
 <script src="search.js?v=10" defer></script>
+<script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 </body>
 </html>
