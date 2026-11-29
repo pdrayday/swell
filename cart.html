@@ -1358,6 +1358,10 @@ html body .hstage > .wrap { padding-top: max(clamp(78px, 9vh, 96px), calc(var(--
   html body .hstage h1 { font-size: clamp(38px, 11vw, 52px) !important; margin-top: 18px !important; }
   html body .hstage .lead { margin-top: 14px !important; font-size: 16px !important; line-height: 1.5 !important; }
 }
+/* phones: the handwritten Lovely runs vertically up the hero */
+@media (max-width: 860px) {
+  html body .hstage .hs-word.hs-draw { display: block !important; width: min(170vw, 88svh) !important; left: 50% !important; top: calc(50svh + 20px) !important; transform: translate(-50%, -50%) rotate(-90deg) !important; opacity: .46 !important; z-index: 0 !important; pointer-events: none; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
