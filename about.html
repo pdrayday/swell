@@ -1388,6 +1388,14 @@ html body #build .builder .summary { box-shadow: 0 30px 70px -30px rgba(120,20,7
   html body #build .builder .steps { padding: 16px; border-radius: 22px; }
 }
 html body .ds-sec h2, html body .ds-sec h2 * { font-family: var(--body) !important; font-weight: 400 !important; font-style: normal !important; letter-spacing: -.045em !important; }
+/* category names: handwritten, like the Lovely in the hero */
+html body .cats .cat-name { display: block; line-height: 1 !important; }
+html body .cats .cat-draw { display: block; height: 1.25em; width: auto; max-width: 100%; margin: 0 auto; overflow: visible; }
+html body .cats .cat:nth-child(2) { --d: .5s; } html body .cats .cat:nth-child(3) { --d: 1s; }
+html body .cats .cat-draw path { fill: #c22d62; fill-opacity: 0; stroke: #c22d62; stroke-width: 1.3; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: cat-write 9s cubic-bezier(.5,.1,.35,1) infinite both; animation-delay: calc(var(--d, 0s) + var(--i) * .13s); animation-play-state: paused; }
+html body .cats .cat.in .cat-draw path { animation-play-state: running; }
+@keyframes cat-write { 0% { stroke-dashoffset: 1; fill-opacity: 0; opacity: 1; } 16% { stroke-dashoffset: 0; fill-opacity: 0; } 26% { fill-opacity: 1; } 90% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html body .cats .cat-draw path { animation: none !important; fill-opacity: 1; stroke-dashoffset: 0; } }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
