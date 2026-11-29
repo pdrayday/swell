@@ -2009,6 +2009,20 @@ html body section.shelf .shelf-top { display: none !important; }
 .fl .pic .spin-cv { position: absolute; pointer-events: none; filter: drop-shadow(0 10px 10px rgba(40, 10, 20, .22)); transition: transform .35s var(--spring); }
 .fl.spinning .pic img { opacity: 0; }
 @media (hover: hover) and (min-width: 861px) { .fl:hover .pic .spin-cv { transform: translateY(-5px) rotate(-2deg); } }
+
+/* header v3: floating frosted-glass pill (matches the shelf cards) */
+html body header.top, html body header.top.over, html body header.top.over.solid { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-bottom-color: transparent !important; box-shadow: none !important; padding-top: calc(env(safe-area-inset-top, 0px) + clamp(0px, env(safe-area-inset-top, 0px) * 1000, 40px) + 8px) !important; padding-bottom: 6px !important; }
+html body header.top > .wrap { position: relative !important; height: 60px !important; padding-inline: 14px 8px !important; border-radius: 999px !important; background: linear-gradient(135deg, rgba(255,255,255,.30), rgba(255,255,255,.08) 60%), rgba(208, 86, 146, .52) !important; backdrop-filter: blur(18px) saturate(150%) !important; -webkit-backdrop-filter: blur(18px) saturate(150%) !important; border: 1px solid rgba(255,255,255,.62) !important; box-shadow: 0 16px 36px -24px rgba(110, 16, 62, .7), inset 0 1px 0 rgba(255,255,255,.55) !important; box-sizing: border-box !important; transition: background-color .3s ease, box-shadow .3s ease !important; }
+html body header.top.over:not(.solid) > .wrap { background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.06) 60%), rgba(208, 86, 146, .22) !important; }
+html body header.top .tabs a { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 0 10px rgba(150, 20, 80, .55), 0 1px 2px rgba(150, 20, 80, .45) !important; }
+html body header.top .tabs a[aria-current="page"], html body header.top .tabs a[aria-current="location"] { background: #fff !important; color: #c22d62 !important; -webkit-text-fill-color: #c22d62 !important; text-shadow: none !important; box-shadow: 0 6px 14px -8px rgba(80, 10, 45, .5) !important; }
+html body header.top .tabs a[aria-current]::after { display: none !important; }
+html body header.top .right > a, html body header.top .right > button { box-shadow: 0 6px 16px -10px rgba(110, 16, 62, .65) !important; }
+html body header.top .logo img { filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(150, 20, 80, .45)) !important; }
+@media (max-width: 860px) {
+  html body header.top { padding-inline: 8px !important; }
+  html body header.top > .wrap { height: 56px !important; padding-inline: 6px 6px !important; max-width: none !important; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
@@ -3039,7 +3053,15 @@ cards.forEach(function(fl){fl.dataset.p=fl.dataset.p||"30";var t=document.create
 function sync(){t.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.fp===fl.dataset.p?"true":"false")});var id=fl.id.slice(7),im=fl.querySelector(".pic img");if(im){var w="img/"+(fl.dataset.p==="50"?"sw_":"b_")+id+".webp?v=24";if(im.getAttribute("src")!==w){im.setAttribute("src",w);im.alt="Lovely "+(fl.dataset.p==="50"?"50g ":"")+(h?h.textContent.trim():"")+" protein shake"}}fl.classList.toggle("is50",fl.dataset.p==="50")}
 t.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;fl.dataset.p=b.dataset.fp;sync()});sync()});
 var bv=document.querySelector("section.shelf .bottle-view");if(bv)bv.style.display="none"})();</script>
-<script>/* center the flavor-section Lovely on the bottles */(function(){var s=document.querySelector("section.shelf"),w=s&&s.querySelector(".shelf-word");if(!w)return;function f(){var im=s.querySelector(".rail .fl .pic img");if(!im)return;var r=im.getBoundingClientRect(),sr=s.getBoundingClientRect();if(!r.height)return;if(innerWidth<=860){var fl=s.querySelector(".rail .fl");if(fl){var c0=r.top+r.height/2,room=2*Math.min(c0-sr.top,sr.bottom-c0)-20;w.style.setProperty("width",Math.round(Math.min(fl.getBoundingClientRect().height*1.32,room/0.98))+"px","important")}}else w.style.removeProperty("width");var adj=innerWidth>860?w.getBoundingClientRect().height*0.052:0;w.style.setProperty("top",Math.round(r.top+r.height/2-sr.top+adj)+"px","important")}addEventListener("load",f);addEventListener("resize",f);setTimeout(f,400);setTimeout(f,1500);s.querySelectorAll(".pic img").forEach(function(i){i.addEventListener("load",f)})})();</script>
+<script>/* center the flavor-section Lovely on the bottles; on phones keep the whole word just inside the card */(function(){var s=document.querySelector("section.shelf"),w=s&&s.querySelector(".shelf-word");if(!w)return;
+function ink(){var r=null;w.querySelectorAll("path").forEach(function(p){var b=p.getBoundingClientRect();if(!b.width&&!b.height)return;r=r?{t:Math.min(r.t,b.top),b:Math.max(r.b,b.bottom),l:Math.min(r.l,b.left),r:Math.max(r.r,b.right)}:{t:b.top,b:b.bottom,l:b.left,r:b.right}});return r}
+function f(){var im=s.querySelector(".rail .fl .pic img");if(!im)return;var r=im.getBoundingClientRect(),sr=s.getBoundingClientRect();if(!r.height)return;
+if(innerWidth<=860){var fl=s.querySelector(".rail .fl");if(!fl)return;var fr=fl.getBoundingClientRect(),m=14,c0=r.top+r.height/2,W=parseFloat(w.style.width)||fr.height;
+w.style.setProperty("width",Math.round(W)+"px","important");w.style.setProperty("top",Math.round(c0-sr.top)+"px","important");
+for(var i=0;i<3;i++){var k=ink();if(!k||k.b-k.t<10)break;var room=fr.height-2*m,hh=k.b-k.t,wd=k.r-k.l;var sc=Math.min(room/hh,(fr.width-2*m)/wd);W=W*sc;w.style.setProperty("width",Math.round(W)+"px","important");
+k=ink();hh=k.b-k.t;var want=Math.min(Math.max(c0,fr.top+m+hh/2),fr.bottom-m-hh/2),cur=(k.t+k.b)/2,top=parseFloat(w.style.top)+(want-cur);w.style.setProperty("top",Math.round(top)+"px","important");var dx=(fr.left+fr.right)/2-(k.l+k.r)/2;w.style.setProperty("margin-left",Math.round((parseFloat(w.style.marginLeft)||0)+dx)+"px","important");}
+}else{w.style.removeProperty("width");w.style.removeProperty("margin-left");var adj=w.getBoundingClientRect().height*0.052;w.style.setProperty("top",Math.round(r.top+r.height/2-sr.top+adj)+"px","important")}}
+addEventListener("load",f);addEventListener("resize",f);setTimeout(f,400);setTimeout(f,1500);s.querySelectorAll(".pic img").forEach(function(i){i.addEventListener("load",f)})})();</script>
 <script type="module" src="vendor/three/spin.js?v=2"></script>
 </body>
 </html>
