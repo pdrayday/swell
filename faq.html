@@ -1735,6 +1735,11 @@ html body section.shelf .shelf-top { display: none !important; }
   html body .wclass .wc:hover .wc-packs img.on { transform: none !important; }
 }
 @media (max-width: 860px) { html body .ds-sec .mq-track .post { flex-basis: min(72vw, 300px) !important; width: min(72vw, 300px) !important; } }
+
+/* 360 spin canvas on shelf cards */
+.fl .pic .spin-cv { position: absolute; pointer-events: none; filter: drop-shadow(0 10px 10px rgba(40, 10, 20, .22)); transition: transform .35s var(--spring); }
+.fl.spinning .pic img { opacity: 0; }
+@media (hover: hover) and (min-width: 861px) { .fl:hover .pic .spin-cv { transform: translateY(-5px) rotate(-2deg); } }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
