@@ -2524,6 +2524,10 @@ html body .blog-title .hash > .tw-g, html body .blog-title .hash > .tw-l { grid-
 html body .blog-title .hash > .tw-g { visibility: hidden; }
 html body .blog-title .hash > .tw-l { display: inline-flex; align-items: center; justify-self: start; }
 html body .blog-title .caret { display: inline-block; width: .06em; min-width: 2px; height: .9em; margin-left: .06em; background: currentColor; animation: caret-blink 1s steps(1) infinite; }
+/* nutrition cards swap with the 30g / 50g bottle toggle */
+@keyframes eb-pop { 0% { transform: scale(.97); opacity: .55; } 100% { transform: none; opacity: 1; } }
+html body .eben > div.eb-pop { animation: eb-pop .35s ease-out; }
+@media (prefers-reduced-motion: reduce) { html body .eben > div.eb-pop { animation: none; } }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
@@ -2586,8 +2590,8 @@ html body .blog-title .caret { display: inline-block; width: .06em; min-width: 2
   <div class="every-pic nf-pic" data-nfspin><div class="nfs-stage"><img src="img/nf_label.webp?v=4" alt="Back of a Lovely 30g bottle: Nutrition Facts, 170 calories, 30g protein, ingredients, and the Made Without list" width="1054" height="3660" loading="lazy" class="nfs-fallback"></div><p class="nfs-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 4 0 0 0 16 0"/><path d="M17 9.5 20 12l-3 2.5"/></svg> Drag to spin</p><div class="nfs-tabs nfs-size" role="group" aria-label="Bottle"><button type="button" data-nfp="30" aria-pressed="true"><span class="swl"><span>Lovely</span></span> · 30g</button><button type="button" data-nfp="50" class="w" aria-pressed="false"><span class="swl"><span>Lovely</span></span> · 50g</button></div><div class="nfs-tabs nfs-flav" role="group" aria-label="Flavor"><button type="button" data-nff="choc" aria-pressed="false">Chocolate</button><button type="button" data-nff="van" aria-pressed="true">Vanilla</button><button type="button" data-nff="pb" aria-pressed="false">Peanut Butter</button><button type="button" data-nff="cbutter" aria-pressed="false">Cookie Butter</button><button type="button" data-nff="matcha" aria-pressed="false">Matcha</button></div><p class="nfs-cap sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" aria-live="polite"></p></div>
   <div><h2 id="h-every">What's in it. <em>What never is.</em></h2>
   
-  <div class="eben">
-   <div><b>30g</b><h3>Protein</h3><p>Complete milk protein. 50g in the red bottle, for overachievers.</p></div>
+  <div class="eben" id="eben" aria-live="polite">
+   <div class="eb-pro"><b data-v30="30g" data-v50="50g">30g</b><h3>Protein</h3><p data-v30="Complete milk protein. 50g in the red bottle, for overachievers." data-v50="Complete milk protein. Leg day, handled. 30g in the pink bottle.">Complete milk protein. 50g in the red bottle, for overachievers.</p></div>
    <div><b>25%</b><h3>Iron + vitamin C</h3><p>Daily iron, plus B12 and vitamin D.*</p></div>
    <div><b>2.5g</b><h3>Collagen peptides</h3><p>VERISOL. No taste, no grit.*</p></div>
    <div><b>6g</b><h3>Fiber</h3><p>Acacia, the gentle kind. Your 3pm meeting stays quiet.</p></div>
@@ -3584,5 +3588,6 @@ window.__fitLovely=fit;addEventListener("load",fit);addEventListener("resize",fu
 <script>/* flavor-row Lovely: restart the hand-writing whenever the row comes into view, and after back/forward or returning to the tab (iOS can freeze it) */(function(){var w=document.querySelector("section.shelf .shelf-word");if(!w)return;var ps=w.querySelectorAll("path"),seen=false;function go(){ps.forEach(function(p){p.style.animation="none"});void w.offsetWidth;ps.forEach(function(p){p.style.animation=""})}
 if("IntersectionObserver"in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;go()}else if(!e.isIntersecting)seen=false})},{threshold:.15}).observe(w.closest("section"))}
 addEventListener("pageshow",function(e){if(e.persisted)go()});document.addEventListener("visibilitychange",function(){if(!document.hidden)go()})})();</script>
+<script>/* nutrition cards follow the bottle picked above the spinning label (30g pink / 50g red) */(function(){var box=document.getElementById("eben");if(!box)return;function set(p){box.dataset.p=p;box.querySelectorAll("[data-v30]").forEach(function(e){var v=e.getAttribute("data-v"+p);if(v!=null&&e.textContent!==v){e.textContent=v;var c=e.closest("div");c.classList.remove("eb-pop");void c.offsetWidth;c.classList.add("eb-pop")}})}document.addEventListener("click",function(e){var b=e.target.closest("[data-nfp]");if(b)set(b.getAttribute("data-nfp")==="50"?"50":"30")});var on=document.querySelector('[data-nfp][aria-pressed="true"]');if(on&&on.getAttribute("data-nfp")==="50")set("50")})();</script>
 </body>
 </html>

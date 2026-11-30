@@ -2255,6 +2255,10 @@ html body .blog-title .hash > .tw-g, html body .blog-title .hash > .tw-l { grid-
 html body .blog-title .hash > .tw-g { visibility: hidden; }
 html body .blog-title .hash > .tw-l { display: inline-flex; align-items: center; justify-self: start; }
 html body .blog-title .caret { display: inline-block; width: .06em; min-width: 2px; height: .9em; margin-left: .06em; background: currentColor; animation: caret-blink 1s steps(1) infinite; }
+/* nutrition cards swap with the 30g / 50g bottle toggle */
+@keyframes eb-pop { 0% { transform: scale(.97); opacity: .55; } 100% { transform: none; opacity: 1; } }
+html body .eben > div.eb-pop { animation: eb-pop .35s ease-out; }
+@media (prefers-reduced-motion: reduce) { html body .eben > div.eb-pop { animation: none; } }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
