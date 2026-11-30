@@ -1770,6 +1770,44 @@ html body section.shelf .fl[id^="flavor-"]:not(#flavor-van) h3 .nlink { font-wei
 html body .drawer { background: linear-gradient(180deg, rgba(240, 186, 202, .5), rgba(194, 94, 126, .5)), url(img/hero_bd_m_bg.webp) center / cover no-repeat, #e8aec0 !important; }
 html body header.top.over.solid, html body header.top:not(.over) { background: linear-gradient(180deg, rgba(238, 182, 198, .92), rgba(228, 162, 182, .88)) !important; }
 html body .fl, html body section.shelf .rail .fl { background: linear-gradient(160deg, rgba(255, 234, 240, .26), rgba(255, 218, 230, .08)) !important; border-color: rgba(255, 236, 242, .65) !important; }
+
+/* What's in it: spinnable bottle viewer */
+html body .every-pic.nf-pic[data-nfspin] { flex-direction: column; align-items: center; gap: 10px; }
+html body .nfs-size { order: 1; } html body .nfs-flav { order: 2; } html body .nfs-hint { order: 3; } html body .nfs-stage { order: 4; }
+html body .nfs-stage { position: relative; width: min(340px, 80vw); }
+html body .nfs-stage img.nfs-fallback { display: block; width: 100% !important; max-width: none !important; height: auto !important; }
+html body .nfs-live .nfs-stage img.nfs-fallback { display: none !important; }
+html body .nfs-stage .nfs-cv { display: block; cursor: grab; touch-action: pan-y; outline: none; filter: drop-shadow(0 28px 36px rgba(150, 40, 90, .2)); transition: opacity .25s; }
+html body .nfs-stage .nfs-cv:active { cursor: grabbing; }
+html body .nfs-stage .nfs-cv:focus-visible { outline: 2px solid #fff; outline-offset: 6px; border-radius: 12px; }
+html body .nfs-stage.nfs-loading .nfs-cv { opacity: .55; }
+html body .nfs-hint { display: none; margin: 0; font: 600 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: #fff; opacity: .9; align-items: center; gap: 6px; text-shadow: 0 0 8px rgba(146, 36, 76, .45); }
+html body .nfs-live .nfs-hint { display: inline-flex; }
+html body .nfs-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 420px; }
+html body .nfs-tabs button { border: 1px solid rgba(255,255,255,.7); background: rgba(255,255,255,.22); color: #fff; -webkit-text-fill-color: #fff; font: 700 13px/1 var(--body); padding: 9px 14px; border-radius: 999px; cursor: pointer; min-height: 36px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); text-shadow: 0 0 6px rgba(146, 36, 76, .35); }
+html body .nfs-tabs button .swl, html body .nfs-tabs button .swl > span { background-color: #fff !important; }
+html body .nfs-tabs button[aria-pressed="true"] { background: #fff; color: #c22d62; -webkit-text-fill-color: #c22d62; text-shadow: none; box-shadow: 0 6px 14px -8px rgba(80, 10, 45, .5); }
+html body .nfs-tabs button[aria-pressed="true"] .swl, html body .nfs-tabs button[aria-pressed="true"] .swl > span { background-color: #c22d62 !important; }
+html body .nfs-tabs button.w[aria-pressed="true"] { color: #d93a1f; -webkit-text-fill-color: #d93a1f; }
+html body .nfs-tabs button.w[aria-pressed="true"] .swl, html body .nfs-tabs button.w[aria-pressed="true"] .swl > span { background-color: #d93a1f !important; }
+html body .nfs-flav button { font-size: 12px; padding: 8px 11px; min-height: 34px; }
+@media (hover: hover) and (min-width: 861px) { html body .nfs-tabs button:not([aria-pressed="true"]):hover { background: rgba(255,255,255,.38); } }
+@media (max-width: 860px) { html body .nfs-stage { width: min(310px, 80vw); } }
+
+/* Made Without: redesigned, red type + red hairlines only */
+html body .every-sec .never.lbl.mw2 { border: 0 !important; border-top: 2px solid #d93a1f !important; border-radius: 0 !important; padding: 18px 0 0 !important; background: transparent !important; }
+html body .never.lbl.mw2 .mw2-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; border: 0 !important; }
+html body main .every-sec .never.lbl.mw2 .mw2-h h3#h-never { margin: 0; font: 500 34px/1 "Source Serif 4", Georgia, serif !important; letter-spacing: -.02em !important; font-style: normal !important; }
+html body main .every-sec .never.lbl.mw2 .mw2-h h3#h-never em { font-style: italic; color: #d93a1f !important; -webkit-text-fill-color: #d93a1f !important; }
+html body .never.lbl.mw2 .mw2-h span { font: 700 11.5px/1 var(--body) !important; letter-spacing: .14em; text-transform: uppercase; }
+html body .every-sec .never.lbl.mw2 ul { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; margin: 0 !important; padding: 0 !important; list-style: none; border: 0 !important; }
+html body .every-sec .never.lbl.mw2 ul li { display: flex !important; align-items: center; gap: 9px; padding: 9px 14px !important; border: 1px solid rgba(217, 58, 31, .45) !important; border-radius: 999px !important; background: rgba(255,255,255,.3) !important; font: italic 500 15px/1.15 "Source Serif 4", Georgia, serif !important; }
+html body .every-sec .never.lbl.mw2 ul li::before { content: none !important; display: none !important; }
+html body .every-sec .never.lbl.mw2 ul li svg { flex: none; width: 18px; height: 18px; padding: 4px; box-sizing: border-box; border: 1px solid rgba(217, 58, 31, .6); border-radius: 50%; }
+html body .every-sec .never.lbl.mw2 ul li svg path { stroke: #d93a1f; }
+html body .every-sec .never.lbl.mw2 .lb-f { margin: 14px 0 0 !important; padding: 0 !important; border: 0 !important; font: 500 13.5px/1.4 var(--body) !important; }
+@media (max-width: 860px) { html body .every-sec .never.lbl.mw2 ul li { font-size: 13.5px !important; padding: 8px 11px !important; gap: 7px; } html body main .every-sec .never.lbl.mw2 .mw2-h h3#h-never { font-size: 28px !important; } }
+@media (max-width: 360px) { html body .every-sec .never.lbl.mw2 ul { grid-template-columns: 1fr !important; } }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
