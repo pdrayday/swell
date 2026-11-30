@@ -1134,6 +1134,35 @@ html body section.cats { padding-top: var(--tick-gap) !important; }
 html body section.cats > .wrap > h2.eyebrow:first-child { margin-top: 0 !important; }
 /* closing call-to-action: white headline like the hero */
 html body .endcta h2, html body .endcta h2 * { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 0 22px rgba(149,30,71,.45), 0 2px 12px rgba(149,30,71,.3) !important; }
+/* phones: hero bottle the same size as the shelf bottle (50g still reads bigger) */
+@media (max-width: 860px) {
+  html body .hstage > .wrap { grid-template-rows: auto auto auto !important; }
+  html body .hstage .hs-stage { align-self: start !important; min-height: 0 !important; margin-top: 10px !important; }
+  html body .hstage .hs-bottles:has(.hbot) { position: relative !important; inset: auto !important; width: 100% !important; height: var(--shelf-h, min(98vw, 440px)) !important; max-height: none !important; }
+}
+/* moving banner: detached from the hero, even space above and below */
+html body { --tick-gap: clamp(40px, 5vw, 64px); }
+html body .tick { margin-top: var(--tick-gap) !important; }
+html body section.cats { padding-top: var(--tick-gap) !important; }
+html body section.cats > .wrap > h2.eyebrow:first-child { margin-top: 0 !important; }
+/* closing call-to-action: white headline like the hero */
+html body .endcta h2, html body .endcta h2 * { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 0 22px rgba(149,30,71,.45), 0 2px 12px rgba(149,30,71,.3) !important; }
+/* phones: everything fits on one screen; smaller headline + intro, bottle as big as the space allows (up to the shelf bottle size) */
+@media (max-width: 860px) {
+  html body .hstage, html body .hstage > .wrap { height: var(--hero-h, 100svh) !important; min-height: 0 !important; }
+  html body .hstage > .wrap { grid-template-rows: auto minmax(0, 1fr) auto !important; }
+  html body .hstage h1 { font-size: clamp(30px, 8.6vw, 38px) !important; }
+  html body .hstage .hs-stage { align-self: stretch !important; position: relative; min-height: 0 !important; margin-top: 10px !important; }
+  html body .hstage .hs-bottles:has(.hbot) { position: absolute !important; inset: 0 !important; margin: auto !important; width: 100% !important; height: min(100%, var(--shelf-h, 100%)) !important; max-height: none !important; }
+  html body .hstage .lead { font-size: 15.5px !important; line-height: 1.45 !important; margin: 12px 0 0 !important; }
+}
+/* moving banner: detached from the hero, even space above and below */
+html body { --tick-gap: clamp(40px, 5vw, 64px); }
+html body .tick { margin-top: var(--tick-gap) !important; }
+html body section.cats { padding-top: var(--tick-gap) !important; }
+html body section.cats > .wrap > h2.eyebrow:first-child { margin-top: 0 !important; }
+/* closing call-to-action: white headline like the hero */
+html body .endcta h2, html body .endcta h2 * { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 0 22px rgba(149,30,71,.45), 0 2px 12px rgba(149,30,71,.3) !important; }
 
 /* pink + red: start */
 :root { --tomato: #f2462b; --tomato-deep: #d93a1f; --pr-grad: linear-gradient(90deg, #e98aa0 0%, #ee7584 30%, #f05f52 58%, #e04c40 85%, #c83c34 100%); --pr-grad-soft: linear-gradient(90deg, #e98aa0 0%, #ee7584 38%, #f05f52 72%, #dd4a3e 100%); }
@@ -1849,11 +1878,15 @@ html body .every-sec .never.lbl.mw2 .lb-f { margin: 14px 0 0 !important; padding
 html body section.wclass { padding-bottom: 80px !important; }
 @media (max-width: 860px) { html body section.wclass { padding-bottom: 42px !important; } }
 /* premium hero + etsy touches: end */
-/* phones: hero bottle the same size as the shelf bottle (50g still reads bigger) */
+/* phones: everything fits on one screen; smaller headline + intro, bottle as big as the space allows (up to the shelf bottle size) */
 @media (max-width: 860px) {
-  html body .hstage > .wrap { grid-template-rows: auto auto auto !important; }
-  html body .hstage .hs-stage { align-self: start !important; min-height: 0 !important; margin-top: 10px !important; }
-  html body .hstage .hs-bottles:has(.hbot) { position: relative !important; inset: auto !important; width: 100% !important; height: var(--shelf-h, min(98vw, 440px)) !important; max-height: none !important; }
+  html body .hstage, html body .hstage > .wrap { height: var(--hero-h, 100svh) !important; min-height: 0 !important; }
+  html body .hstage > .wrap { grid-template-rows: auto minmax(0, 1fr) auto !important; }
+  html body .hstage h1 { font-size: clamp(30px, 8.6vw, 38px) !important; max-width: 9em !important; }
+  html body .hstage h1 em { display: block !important; }
+  html body .hstage .hs-stage { align-self: stretch !important; position: relative; min-height: 0 !important; margin-top: 10px !important; }
+  html body .hstage .hs-bottles:has(.hbot) { position: absolute !important; inset: 0 !important; margin: auto !important; width: 100% !important; height: min(100%, var(--shelf-h, 100%)) !important; max-height: none !important; }
+  html body .hstage .lead { font-size: 15.5px !important; line-height: 1.45 !important; margin: 12px 0 0 !important; }
 }
 /* moving banner: detached from the hero, even space above and below */
 html body { --tick-gap: clamp(40px, 5vw, 64px); }
