@@ -98,7 +98,7 @@
     });
   }
   var st2 = document.createElement("style");
-  st2.textContent = "html body::before{background:color-mix(in srgb,#f4cfd6,#d9503f calc(var(--lv) * 100%)) !important}.lv-red{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--lv);border-radius:inherit;display:block}";
+  st2.textContent = "html{background-color:color-mix(in srgb,#f4cfd6,#d9503f calc(var(--lv) * 100%)) !important}html body::before{background:color-mix(in srgb,#f4cfd6,#d9503f calc(var(--lv) * 100%)) !important}.lv-red{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--lv);border-radius:inherit;display:block}";
   document.head.appendChild(st2);
   function run() {
     [].forEach.call(document.styleSheets, function (s) { if (s.ownerNode === st || s.ownerNode === st2) return; try { walk(s.cssRules); } catch (e) {} });
@@ -108,7 +108,7 @@
     });
   }
   /* the phone's status-bar strip and the browser tint follow the cycle too */
-  var meta = document.querySelector('meta[name="theme-color"]');
+  var meta = document.querySelector('meta[name="theme-color"]'); if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; meta.content = "#f4cfd6"; document.head.appendChild(meta); }
   function tick() {
     var lv = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lv")) || 0;
     var a = [244, 207, 214], b = [217, 80, 63], c = a.map(function (v, i) { return Math.round(v + (b[i] - v) * lv); });

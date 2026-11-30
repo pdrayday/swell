@@ -3133,6 +3133,6 @@ box.addEventListener("click",function(e){if(e.target===box||e.target.closest(".p
 document.addEventListener("click",function(e){var p=e.target.closest(".post");if(!p||p.closest(".pzoom")||e.target.closest("button,a"))return;e.preventDefault();open(p)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("post")){e.preventDefault();open(document.activeElement)}});
 function tab(){document.querySelectorAll(".post:not([tabindex])").forEach(function(p){if(!p.closest(".pzoom")){p.tabIndex=0;p.setAttribute("aria-label","Open post")}})}tab();addEventListener("load",tab);setTimeout(tab,1500)})();</script>
-<script src="vendor/tint-cycle.js?v=5"></script>
+<script src="vendor/tint-cycle.js?v=6"></script>
 </body>
 </html>
