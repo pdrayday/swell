@@ -2485,6 +2485,16 @@ html body .ds-ll.ll { margin: 0 0 2px; font-size: clamp(22px, 2.4vw, 32px); }
 html body footer.site .f-ll.ll { justify-content: center; margin: 30px 0 -14px; font-size: clamp(24px, 2.8vw, 36px); }
 html body .tk-ll { display: inline-flex; align-items: center; column-gap: .22em; text-transform: none !important; letter-spacing: 0 !important; font-size: 1.15em; }
 html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: -.02em !important; font-size: 1.1em; }
+/* Pick your bottle on phones: stacked (30g on top), packs full width */
+@media (max-width: 600px) {
+  html body .wclass .wc-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+  html body .wclass .wc { padding: 22px 20px calc((100vw - 52px) * .63) !important; border-radius: 26px !important; }
+  html body .wclass .wc .wc-packs { left: 4px !important; right: 4px !important; bottom: 4px !important; top: auto !important; width: auto !important; transform: none !important; }
+  html body .wclass .wc-g { font-size: 64px !important; }
+  html body .wclass .wc-s { max-width: none !important; font-size: 16px !important; }
+  html body .wclass .wc-k { font-size: 12.5px !important; }
+  html body .wclass .wc-go { font-size: 14px !important; padding: 11px 16px !important; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
