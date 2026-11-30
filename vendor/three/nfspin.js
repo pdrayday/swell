@@ -47,7 +47,7 @@ if (root) {
     async function show() {
       const my = ++token, f = state.f, p = state.p;
       stage.classList.add('nfs-loading');
-      const [map, mm, rm] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=1', true, true), load('img/spin/mm_' + f + p + '.webp?v=4', false, true), load('img/spin/flake.webp?v=3')]);
+      const [map, mm, rm] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=2', true, true), load('img/spin/mm_' + f + p + '.webp?v=4', false, true), load('img/spin/flake.webp?v=3')]);
       if (my !== token) return;
       mat.map = map; mat.metalnessMap = mm; mat.roughnessMap = rm; mat.needsUpdate = true; frame(p);
       cv.setAttribute('aria-label', 'Lovely ' + p + 'g ' + NAMES[f] + ' bottle. Drag to turn it and read the Nutrition Facts.');
