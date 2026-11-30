@@ -3016,11 +3016,11 @@ html body section.shelf .fl.fl.fl.fl#flavor-van h3 .nlink { text-shadow: 0 0 10p
   // ---------- drink detail sheet (nutrition facts) ----------
   var sheet = $("sheet"), shScrim = $("sheet-scrim"), shBody = $("sh-body"), shK = null, shP = 30, lastFocus = null;
   var NUT = { // target formula from the pitch deck (Lovely 30g Chocolate panel; Lovely 50g is a target until its label is set). Protein %DV is PDCAAS-corrected for collagen
-    30: [170, "3g", 4, "2g", 10, "30mg", 10, "230mg", 10, "16g", 6, "4g", 14, "4g", "0g", 0, "30g", 55, ["5mcg", 25], ["650mg", 50], ["4.5mg", 25], ["470mg", 10], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]],
-    50: [260, "3.5g", 4, "2g", 10, "45mg", 15, "320mg", 14, "17g", 6, "4g", 14, "5g", "0g", 0, "50g", 95, ["5mcg", 25], ["1000mg", 77], ["4.5mg", 25], ["650mg", 14], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]] };
+    30: [170, "3g", 4, "2g", 10, "30mg", 10, "230mg", 10, "20g", 7, "6g", 21, "4g", "0g", 0, "30g", 55, ["5mcg", 25], ["650mg", 50], ["4.5mg", 25], ["470mg", 10], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]],
+    50: [260, "3.5g", 4, "2g", 10, "45mg", 15, "320mg", 14, "21g", 8, "6g", 21, "5g", "0g", 0, "50g", 95, ["5mcg", 25], ["1000mg", 77], ["4.5mg", 25], ["650mg", 14], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]] };
   var ING = { choc: "cocoa (processed with alkali)", cbutter: "cinnamon", matcha: "matcha green tea powder", pb: "peanut flour", van: "" };
   var CAF = { matcha: "Contains about 50mg of naturally occurring caffeine from matcha. Best as a morning or afternoon drink.", choc: "Contains a small amount of naturally occurring caffeine from cocoa." };
-  function ingText(k) { return "Ultra-filtered nonfat milk, milk protein concentrate, allulose, cream, " + (ING[k] ? ING[k] + ", " : "") + "hydrolyzed bovine collagen peptides (VERISOL®). Contains 2% or less of: acacia gum (fiber), natural flavors, cellulose gel, cellulose gum, potassium citrate, sea salt, gellan gum, monk fruit extract, stevia leaf extract (Reb M), sucralose, lactase enzyme, ascorbic acid (vitamin C), ferric pyrophosphate (iron), vitamin A palmitate, vitamin D3, vitamin B12."; }
+  function ingText(k) { return "Ultra-filtered nonfat milk, milk protein concentrate, allulose, cream, " + (ING[k] ? ING[k] + ", " : "") + "hydrolyzed bovine collagen peptides (VERISOL®). Contains 2% or less of: acacia gum (fiber), natural flavors, potassium citrate, sea salt, gellan gum, monk fruit extract, stevia leaf extract (Reb M), sucralose, lactase enzyme, ascorbic acid (vitamin C), ferric pyrophosphate (iron), vitamin A palmitate, vitamin D3, vitamin B12."; }
   function nfHtml(v, sw) {
     function r(lbl, amt, dv, cls) { return '<div class="r ' + (cls || "") + '"><span>' + lbl + " " + amt + "</span><b>" + (dv === null ? "" : dv + "%") + "</b></div>"; }
     return '<section class="nf" aria-label="Nutrition Facts"><h3>Nutrition Facts</h3><div class="srv">1 serving per container<br><b>Serving size</b> <b style="float:right">1 bottle (' + (sw ? "473" : "414") + ' mL)</b></div>' +
@@ -3042,7 +3042,7 @@ html body section.shelf .fl.fl.fl.fl#flavor-van h3 .nlink { text-shadow: 0 0 10p
       '<div class="sh-ben"><b>In every bottle</b><ul><li><i>' + (sw ? "50g" : "30g") + '</i>protein</li><li><i>25%</i>iron + vitamin C</li><li><i>2.5g</i>collagen</li><li><i>0g</i>added sugar</li><li><i>0</i>lactose</li></ul><a href="' + P + 'index.html#every">Why it matters →</a></div>' +
       nfHtml(NUT[shP], sw) +
       '<div class="sh-extra"><p><b>Ingredients:</b> ' + ingText(shK) + '</p><p><b>Contains:</b> milk.</p>' +
-      '<p>Total carbohydrate includes 8g allulose (0.4 calories per gram; not counted as sugar). Lactose-free. 2.5g collagen peptides per bottle. Shelf stable. Refrigerate after opening. Shake well, serve cold.</p>' +
+      '<p>Total carbohydrate includes 10g allulose (0.4 calories per gram; not counted as sugar). Lactose-free. 2.5g collagen peptides per bottle. Shelf stable. Refrigerate after opening. Shake well, serve cold.</p>' +
       (CAF[shK] ? "<p><b>" + CAF[shK] + "</b></p>" : "") +
       '<p><span class="ph">' + (sw ? "Lovely 50g is a target formula; its final label follows once the formula is set." : "Target formula. Final numbers come from the co-packer's lab tests.") + '</span></p></div>';
     shBody.querySelectorAll("[data-shp]").forEach(function (b) { b.addEventListener("click", function () { shP = +b.dataset.shp; drawSheet(); }); });
