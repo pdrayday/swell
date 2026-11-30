@@ -1359,7 +1359,16 @@ html body .pdp-box .slots i.f[data-k] { cursor: pointer; }
 html body .pdp-box .slots i.f[data-k]:hover .b { opacity: .7; }
 html body .pdp-box .pdp-hint { font: 500 13.5px/1.3 var(--body); color: var(--fg); margin: 10px 4px 0; text-align: center; opacity: .85; }
 html body .pdp .pdp-gal > .pdp-box { margin-top: 0 !important; }
-html body .pdp-form .seg button[data-bcol="red"][aria-pressed="true"] { border-color: #d93a1f !important; }
+html body .pdp-form .seg button[data-bcol="red"][aria-pressed="true"] { border-color: #d93a1f !important; }/* #lifeislovely: one look everywhere (deck style): Instrument Sans italic, tight */
+html body .hash, html body .lvh { font-family: var(--body) !important; font-style: italic !important; font-weight: 500 !important; letter-spacing: -.03em !important; }
+html body .lvh { color: inherit; white-space: nowrap; }
+html body .ec-k .lvh { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.03em !important; text-transform: none; }
+html body .endcta .ec-k { text-transform: none !important; letter-spacing: 0 !important; }
+html body footer.site .f-hash { margin: 28px 0 6px; }
+html body footer.site .f-hash .hash { font-size: clamp(40px, 5.5vw, 72px); line-height: 1; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
+html body .pdp-hash { margin: 6px 0 2px; font-size: 22px; color: #b93a58; }
+html body .st-top .st-hash { font-size: clamp(22px, 2.4vw, 30px); color: #fff; margin: 6px 0 0; }
+
 /* pink + red: start */
 :root { --tomato: #f2462b; --tomato-deep: #d93a1f; --pr-grad: linear-gradient(90deg, #e98aa0 0%, #ee7584 30%, #f05f52 58%, #e04c40 85%, #c83c34 100%); --pr-grad-soft: linear-gradient(90deg, #e98aa0 0%, #ee7584 38%, #f05f52 72%, #dd4a3e 100%); }
 /* pink-to-red gradient on the big filled pieces */
@@ -2235,6 +2244,15 @@ html body section.shelf .fl h3, html body section.shelf .fl h3 .nlink { text-sha
 html body section.shelf .fl#flavor-van h3, html body section.shelf .fl#flavor-van h3 .nlink { text-shadow: 0 0 10px rgba(255,255,255,.55), 0 1px 12px rgba(120,20,40,.25) !important; }
 html body section.shelf .fl.fl.fl:is(#flavor-choc,#flavor-van,#flavor-pb,#flavor-cbutter,#flavor-matcha) h3 .nlink { text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 5px #fff, 0 0 10px #fff, 0 0 18px rgba(255,255,255,.95), 0 0 32px rgba(255,255,255,.7) !important; }
 html body section.shelf .fl.fl.fl.fl#flavor-van h3 .nlink { text-shadow: 0 0 10px rgba(255,255,255,.6), 0 1px 12px rgba(120,20,40,.3) !important; }
+/* #lifeislovely: one look everywhere (deck style): Instrument Sans italic, tight */
+html body .hash, html body .lvh { font-family: var(--body) !important; font-style: italic !important; font-weight: 500 !important; letter-spacing: -.03em !important; }
+html body .lvh { color: inherit; white-space: nowrap; }
+html body .ec-k .lvh { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.03em !important; text-transform: none; }
+html body .endcta .ec-k { text-transform: none !important; letter-spacing: 0 !important; }
+html body footer.site .f-hash { margin: 28px 0 6px; padding: 0; text-align: center; }
+html body footer.site .f-hash .hash { font-size: clamp(40px, 5.5vw, 72px); line-height: 1; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
+html body .pdp-hash { margin: 0 0 4px; font-size: 24px; line-height: 1.1; color: #b93a58; }
+html body .st-top .st-hash { font-size: clamp(22px, 2.4vw, 30px); color: #fff; margin: 0 auto 0 18px; align-self: center; }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top"><div class="wrap">
@@ -3121,6 +3139,6 @@ html body section.shelf .fl.fl.fl.fl#flavor-van h3 .nlink { text-shadow: 0 0 10p
 })();
 </script>
 <script>/* back buttons */document.querySelectorAll("[data-back]").forEach(function (a) { a.addEventListener("click", function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} }); });</script><script src="../search.js?v=10" defer></script>
-<script src="../vendor/tint-cycle.js?v=7"></script>
+<script src="../vendor/tint-cycle.js?v=8"></script>
 </body>
 </html>

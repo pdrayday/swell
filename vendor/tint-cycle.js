@@ -1,3 +1,20 @@
+/* #lifeislovely anywhere in the page text gets the hashtag look */
+(function () {
+  function wrap(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!/#lifeislovely/i.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement; if (!p || p.closest(".hash,.lvh,script,style,textarea,title,svg")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var list = [], n; while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (t) {
+      var parts = t.nodeValue.split(/(#lifeislovely)/i), f = document.createDocumentFragment();
+      parts.forEach(function (x) { if (!x) return; if (/^#lifeislovely$/i.test(x)) { var s = document.createElement("span"); s.className = "lvh"; s.textContent = x; f.appendChild(s); } else f.appendChild(document.createTextNode(x)); });
+      t.parentNode.replaceChild(f, t);
+    });
+  }
+  function go() { wrap(document.body); new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (x) { if (x.nodeType === 1) wrap(x); else if (x.nodeType === 3 && x.parentElement) wrap(x.parentElement); }); }); }).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
 /* Lovely color cycle: every pink in the site's own styling slowly shifts to the 50g coral red and back.
    Product photos and bottles are images, so they keep their real colors. Respects reduced motion. */
 (function () {
