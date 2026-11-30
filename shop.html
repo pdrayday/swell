@@ -1220,7 +1220,90 @@ header.top { background: var(--bg) !important; backdrop-filter: none !important;
 /* legible v2 */
 footer.site h2, footer.site h3, footer.site b, footer.site h2 .swl span { color: #b93a58 !important; text-shadow: none !important; }
 .cmp thead th, .cmp thead th b, .cmp thead th b .swl span { color: #b93a58 !important; text-shadow: none !important; }
-.backlink { color: #b93a58; }
+.backlink { color: #b93a58; }/* shop: product page + box builder in one */
+html body .pdp-info form.summary.pdp-form { position: static !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; gap: 18px !important; margin-top: 18px; color: var(--fg); }
+html body .pdp-form .bprice { padding-bottom: 16px; border-bottom: 1px solid rgba(185,58,88,.18); }
+html body .pdp-form .bprice b { font-size: clamp(30px, 3vw, 38px) !important; }
+html body .pdp-form fieldset.pdp-opt { border: 0; padding: 0; margin: 0; min-width: 0; }
+html body .pdp-form fieldset.pdp-opt legend { font: 600 15px/1 var(--body); color: var(--fg); margin-bottom: 10px; padding: 0; }
+html body .pdp-form .seg { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+html body .pdp-form .picks { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; }
+html body .pdp-form .pk { padding: 8px 10px !important; }
+html body .pdp-form .pk.cur { box-shadow: inset 0 0 0 1.5px rgba(185,58,88,.55) !important; }
+html body .pdp-form .pdp-prog { display: grid; gap: 8px; }
+html body .pdp-form .pdp-prog .links { display: flex; gap: 14px; }
+html body .pdp-box { margin-top: 18px; background: rgba(255,247,251,.88); border: 1px solid rgba(255,255,255,.85); border-radius: 24px; padding: 16px; box-shadow: 0 30px 70px -30px rgba(120,25,56,.4); }
+html body .pdp-box h3#box-title { font: 500 clamp(20px, 2vw, 26px)/1.15 var(--body) !important; color: var(--fg) !important; -webkit-text-fill-color: currentColor !important; margin: 2px 4px 12px !important; text-shadow: none !important; letter-spacing: -.02em; }
+html body .pdp-box .packband img { filter: brightness(0) invert(1) !important; }
+@media (min-width: 861px) { html body .pdp .pdp-gal { position: sticky !important; top: 90px; } }
+@media (max-width: 1100px) { html body .pdp-form .picks { grid-template-columns: 1fr; } }
+/* shop: product page + box builder in one */
+html body .pdp-info form.summary.pdp-form { position: static !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; gap: 18px !important; margin-top: 18px; color: var(--fg); }
+html body .pdp-form .bprice { padding-bottom: 16px; border-bottom: 1px solid rgba(185,58,88,.18); }
+html body .pdp-form .bprice b { font-size: clamp(30px, 3vw, 38px) !important; }
+html body .pdp-form fieldset.pdp-opt { border: 0; padding: 0; margin: 0; min-width: 0; }
+html body .pdp-form fieldset.pdp-opt legend { font: 600 15px/1 var(--body); color: var(--fg); margin-bottom: 10px; padding: 0; }
+html body .pdp-form .seg { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+html body .pdp-form .picks { display: grid !important; grid-template-columns: 1fr; gap: 8px !important; }
+html body .pdp-form .pk { padding: 8px 10px !important; }
+html body .pdp-form .pk.cur { box-shadow: inset 0 0 0 1.5px rgba(185,58,88,.55) !important; }
+html body .pdp-form .pdp-prog { display: grid; gap: 8px; }
+html body .pdp-form .pdp-prog .links { display: flex; gap: 14px; }
+html body .pdp-box { margin-top: 18px; background: rgba(255,247,251,.88); border: 1px solid rgba(255,255,255,.85); border-radius: 24px; padding: 16px; box-shadow: 0 30px 70px -30px rgba(120,25,56,.4); }
+html body .pdp-box h3#box-title { font: 500 clamp(20px, 2vw, 26px)/1.15 var(--body) !important; color: var(--fg) !important; -webkit-text-fill-color: currentColor !important; margin: 2px 4px 12px !important; text-shadow: none !important; letter-spacing: -.02em; }
+html body .pdp-box .packband img { filter: brightness(0) invert(1) !important; }
+@media (min-width: 861px) { html body .pdp .pdp-gal { position: sticky !important; top: 90px; } }
+@media (max-width: 1100px) { html body .pdp-form .picks { grid-template-columns: 1fr; } }
+/* shop: product page + box builder in one */
+html body .pdp-info form.summary.pdp-form { position: static !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; gap: 18px !important; margin-top: 18px; color: var(--fg); }
+html body .pdp-form .bprice { padding-bottom: 16px; border-bottom: 1px solid rgba(185,58,88,.18); }
+html body .pdp-form .bprice b { font-size: clamp(30px, 3vw, 38px) !important; }
+html body .pdp-form fieldset.pdp-opt { border: 0; padding: 0; margin: 0; min-width: 0; }
+html body .pdp-form fieldset.pdp-opt legend { font: 600 15px/1 var(--body); color: var(--fg); margin-bottom: 10px; padding: 0; }
+html body .pdp-form .seg { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+html body .pdp-form .picks { display: grid !important; grid-template-columns: 1fr; gap: 8px !important; }
+html body .pdp-form .pk { padding: 8px 10px !important; }
+html body .pdp-form .pk.cur { box-shadow: inset 0 0 0 1.5px rgba(185,58,88,.55) !important; }
+html body .pdp-form .pdp-prog { display: grid; gap: 8px; }
+html body .pdp-form .pdp-prog .links { display: flex; gap: 14px; }
+html body .pdp-box { margin-top: 18px; background: rgba(255,247,251,.88); border: 1px solid rgba(255,255,255,.85); border-radius: 24px; padding: 16px; box-shadow: 0 30px 70px -30px rgba(120,25,56,.4); }
+html body .pdp-box h3#box-title { font: 500 clamp(20px, 2vw, 26px)/1.15 var(--body) !important; color: var(--fg) !important; -webkit-text-fill-color: currentColor !important; margin: 2px 4px 12px !important; text-shadow: none !important; letter-spacing: -.02em; }
+html body .pdp-box .packband img { filter: brightness(0) invert(1) !important; }
+@media (min-width: 861px) { html body .pdp .pdp-gal { position: sticky !important; top: 90px; } }
+@media (max-width: 1100px) { html body .pdp-form .picks { grid-template-columns: 1fr; } }
+html body .pdp-form .seg button { background: rgba(255,255,255,.35) !important; border: 1.5px solid rgba(185,58,88,.2) !important; box-shadow: none !important; }
+html body .pdp-form .seg button[aria-pressed="true"] { background: #fff !important; border-color: #b93a58 !important; box-shadow: 0 8px 20px -14px rgba(120,25,56,.5) !important; }
+html body .pdp-form .seg button.swollbtn[aria-pressed="true"] { border-color: #d93a1f !important; }
+html body .pdp-form .pk { background: rgba(255,255,255,.45) !important; border: 1.5px solid transparent !important; }
+html body .pdp-form .pk.on { background: #fff !important; }
+html body .pdp-form .pk.cur { border-color: rgba(185,58,88,.45) !important; box-shadow: none !important; }
+/* shop: product page + box builder in one */
+html body .pdp-info form.summary.pdp-form { position: static !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; gap: 18px !important; margin-top: 18px; color: var(--fg); }
+html body .pdp-form .bprice { padding-bottom: 16px; border-bottom: 1px solid rgba(185,58,88,.18); }
+html body .pdp-form .bprice b { font-size: clamp(30px, 3vw, 38px) !important; }
+html body .pdp-form fieldset.pdp-opt { border: 0; padding: 0; margin: 0; min-width: 0; }
+html body .pdp-form fieldset.pdp-opt legend { font: 600 15px/1 var(--body); color: var(--fg); margin-bottom: 10px; padding: 0; }
+html body .pdp-form .seg { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+html body .pdp-form .picks { display: grid !important; grid-template-columns: 1fr; gap: 8px !important; }
+html body .pdp-form .pk { padding: 8px 10px !important; }
+html body .pdp-form .pk.cur { box-shadow: inset 0 0 0 1.5px rgba(185,58,88,.55) !important; }
+html body .pdp-form .pdp-prog { display: grid; gap: 8px; }
+html body .pdp-form .pdp-prog .links { display: flex; gap: 14px; }
+html body .pdp-box { margin-top: 18px; background: rgba(255,247,251,.88); border: 1px solid rgba(255,255,255,.85); border-radius: 24px; padding: 16px; box-shadow: 0 30px 70px -30px rgba(120,25,56,.4); }
+html body .pdp-box h3#box-title { font: 500 clamp(20px, 2vw, 26px)/1.15 var(--body) !important; color: var(--fg) !important; -webkit-text-fill-color: currentColor !important; margin: 2px 4px 12px !important; text-shadow: none !important; letter-spacing: -.02em; }
+html body .pdp-box .packband img { filter: brightness(0) invert(1) !important; }
+@media (min-width: 861px) { html body .pdp .pdp-gal { position: sticky !important; top: 90px; } }
+@media (max-width: 1100px) { html body .pdp-form .picks { grid-template-columns: 1fr; } }
+html body .pdp-form .seg button { background: rgba(255,255,255,.35) !important; border: 1.5px solid rgba(185,58,88,.2) !important; box-shadow: none !important; }
+html body .pdp-form .seg button[aria-pressed="true"] { background: #fff !important; border-color: #b93a58 !important; box-shadow: 0 8px 20px -14px rgba(120,25,56,.5) !important; }
+html body .pdp-form .seg button.swollbtn[aria-pressed="true"] { border-color: #d93a1f !important; }
+html body .pdp-form .pk { background: rgba(255,255,255,.45) !important; border: 1.5px solid transparent !important; }
+html body .pdp-form .pk.on { background: #fff !important; }
+html body .pdp-form .pk.cur { border-color: rgba(185,58,88,.45) !important; box-shadow: none !important; }
+html body .pdp-box .pdp-carton { margin: 16px 0 0; text-align: center; }
+html body .pdp-box .pdp-carton img { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+html body .pdp-box .pdp-carton figcaption { font: 500 14px/1.3 var(--body); color: var(--fg); margin-top: 4px; }
+
 /* pink + red: start */
 :root { --tomato: #f2462b; --tomato-deep: #d93a1f; --pr-grad: linear-gradient(90deg, #e98aa0 0%, #ee7584 30%, #f05f52 58%, #e04c40 85%, #c83c34 100%); --pr-grad-soft: linear-gradient(90deg, #e98aa0 0%, #ee7584 38%, #f05f52 72%, #dd4a3e 100%); }
 /* pink-to-red gradient on the big filled pieces */
@@ -2056,6 +2139,36 @@ html body .pass-sec .psteps li { background: rgba(255,255,255,.14) !important; }
   html body .pass-sec .pass-grid .pass-shot.phone img, html body .pass-sec .pass-grid .pass-shot.wide img { height: clamp(170px, calc(100svh - var(--hh, 66px) - 380px), 500px) !important; }
 }
 /* premium hero + etsy touches: end */
+/* shop: product page + box builder in one */
+html body .pdp-info form.summary.pdp-form { position: static !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; gap: 18px !important; margin-top: 18px; color: var(--fg); }
+html body .pdp-form .bprice { padding-bottom: 16px; border-bottom: 1px solid rgba(185,58,88,.18); }
+html body .pdp-form .bprice b { font-size: clamp(30px, 3vw, 38px) !important; }
+html body .pdp-form fieldset.pdp-opt { border: 0; padding: 0; margin: 0; min-width: 0; }
+html body .pdp-form fieldset.pdp-opt legend { font: 600 15px/1 var(--body); color: var(--fg); margin-bottom: 10px; padding: 0; }
+html body .pdp-form .seg { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+html body .pdp-form .picks { display: grid !important; grid-template-columns: 1fr; gap: 8px !important; }
+html body .pdp-form .pk { padding: 8px 10px !important; }
+html body .pdp-form .pk.cur { box-shadow: inset 0 0 0 1.5px rgba(185,58,88,.55) !important; }
+html body .pdp-form .pdp-prog { display: grid; gap: 8px; }
+html body .pdp-form .pdp-prog .links { display: flex; gap: 14px; }
+html body .pdp-box { margin-top: 18px; background: rgba(255,247,251,.88); border: 1px solid rgba(255,255,255,.85); border-radius: 24px; padding: 16px; box-shadow: 0 30px 70px -30px rgba(120,25,56,.4); }
+html body .pdp-box h3#box-title { font: 500 clamp(20px, 2vw, 26px)/1.15 var(--body) !important; color: var(--fg) !important; -webkit-text-fill-color: currentColor !important; margin: 2px 4px 12px !important; text-shadow: none !important; letter-spacing: -.02em; }
+html body .pdp-box .packband img { filter: brightness(0) invert(1) !important; }
+@media (min-width: 861px) { html body .pdp .pdp-gal { position: sticky !important; top: 90px; } }
+@media (max-width: 1100px) { html body .pdp-form .picks { grid-template-columns: 1fr; } }
+html body .pdp-form .seg button { background: rgba(255,255,255,.35) !important; border: 1.5px solid rgba(185,58,88,.2) !important; box-shadow: none !important; }
+html body .pdp-form .seg button[aria-pressed="true"] { background: #fff !important; border-color: #b93a58 !important; box-shadow: 0 8px 20px -14px rgba(120,25,56,.5) !important; }
+html body .pdp-form .seg button.swollbtn[aria-pressed="true"] { border-color: #d93a1f !important; }
+html body .pdp-form .pk { background: rgba(255,255,255,.45) !important; border: 1.5px solid transparent !important; }
+html body .pdp-form .pk.on { background: #fff !important; }
+html body .pdp-form .pk.cur { border-color: rgba(185,58,88,.45) !important; box-shadow: none !important; }
+html body .pdp-box .pdp-carton { margin: 16px 0 0; text-align: center; }
+html body .pdp-box .pdp-carton img { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+html body .pdp-box .pdp-carton figcaption { font: 500 14px/1.3 var(--body); color: var(--fg); margin-top: 4px; }
+@media (max-width: 860px) {
+  html body .pdp .pdp-gal { display: contents !important; }
+  html body .pdp .pdp-main { order: 1; } html body .pdp .pdp-thumbs { order: 2; } html body .pdp .pdp-info { order: 3; } html body .pdp .pdp-box { order: 4; margin-top: 0; }
+}
 </style>
 <header class="top over"><div class="wrap">
   <button type="button" class="burger press" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
@@ -2071,56 +2184,34 @@ html body .pass-sec .psteps li { background: rgba(255,255,255,.14) !important; }
   <a class="btn" href="shop.html">Build a box <span class="boxcount" hidden>0</span></a>
 </aside><main id="main">
 <div class="shop-stage"><section class="page-h phx shop-h"><div class="wrap"><h1>Build your <em>box.</em></h1><p class="lead">Pick your flavors, pick your bottle. We handle the heavy lifting.</p></div></section>
-<section class="pdp" aria-labelledby="pdp-h"><div class="wrap pdp-grid">
+<section class="pdp" id="build" aria-labelledby="pdp-h"><div class="wrap pdp-grid">
   <div class="pdp-gal">
     <div class="pdp-main"><img id="pdp-img" src="img/pack_choc.webp?v=44" alt="Chocolate protein shake, 30g, with its 12-bottle pack" width="1536" height="1024" fetchpriority="high"></div>
     <div class="pdp-thumbs" id="pdp-thumbs" role="group" aria-label="Product photos"></div>
+    <div class="pdp-box" aria-label="Your box"><h3 id="box-title">12 shakes · 30g protein</h3><div class="pack"><div class="packband"><img src="img/logo.png" alt="Lovely"><span id="packtxt">12 bottles · 30g 14 fl oz, 50g 16 fl oz</span></div><div class="slots" id="slots" role="group" aria-label="Bottles in your box"></div><div class="tally" id="tally" aria-live="polite"></div></div><figure class="pdp-carton"><img src="img/box_mixed.webp?v=1" alt="The Lovely mixed box: blush satin carton that holds pink 30g and red 50g bottles" width="1003" height="734" loading="lazy"><figcaption>Your bottles ship together in the Lovely mixed box.</figcaption></figure></div>
   </div>
   <div class="pdp-info">
     <nav class="st-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="products.html">Shop all</a><span aria-hidden="true">/</span><span aria-current="page">Protein shake</span></nav>
-        <h1 id="pdp-h">Premium Protein Shake</h1>
-    <p class="pdp-sum">Tastes like a milkshake. Lactose-free. Ships in cases of 24.</p>
-    <div class="pdp-price"><b id="pdp-now">$101.99</b><span id="pdp-per">Free shipping</span></div>
-    <fieldset class="pdp-opt"><legend>Flavor: <b id="pdp-flv">Chocolate</b></legend><div class="pdp-flavors"><button type="button" data-f="choc" aria-pressed="true" title="Chocolate"><img src="img/b_choc.webp?v=40" alt="" width="204" height="700"><span>Chocolate</span></button><button type="button" data-f="van" aria-pressed="false" title="Vanilla"><img src="img/b_van.webp?v=40" alt="" width="204" height="700"><span>Vanilla</span></button><button type="button" data-f="cbutter" aria-pressed="false" title="Cookie Butter"><img src="img/b_cbutter.webp?v=40" alt="" width="204" height="700"><span>Cookie Butter</span></button><button type="button" data-f="matcha" aria-pressed="false" title="Matcha"><img src="img/b_matcha.webp?v=40" alt="" width="204" height="700"><span>Matcha</span></button><button type="button" data-f="pb" aria-pressed="false" title="Peanut Butter"><img src="img/b_pb.webp?v=40" alt="" width="204" height="700"><span>Peanut Butter</span></button><button type="button" data-f="mix" aria-pressed="false" title="Mix flavors"><img src="img/lineup_mix.webp?v=41" alt="" width="660" height="435" class="mx"><span>Mix flavors</span></button></div></fieldset>
-    <fieldset class="pdp-opt"><legend>Protein: <b id="pdp-pro">30g</b></legend><div class="pdp-sizes"><button type="button" data-pp="30" aria-pressed="true"><b>30g protein</b><span>Pink bottle · 14 oz</span></button><button type="button" data-pp="50" aria-pressed="false"><b>50g protein</b><span>Red bottle · 16 oz</span></button></div></fieldset>
-    <fieldset class="pdp-opt pdp-plans"><legend class="sr">Purchase</legend>
-      <label class="pdp-plan"><input type="radio" name="pdp-plan" value="sub" checked><span class="pp-h"><b>Subscribe <em id="pdp-save2">Save 15%</em></b></span>
-        <span class="pp-d">Every <select id="pdp-every" aria-label="Delivery frequency"><option value="2">2 weeks</option><option value="4" selected>4 weeks</option><option value="6">6 weeks</option><option value="8">8 weeks</option></select> · skip or cancel anytime</span></label>
-      <label class="pdp-plan"><input type="radio" name="pdp-plan" value="once"><span class="pp-h"><b>One time</b></span></label>
-    </fieldset>
-    <button type="button" class="st-btn pdp-add" id="pdp-add">Add to cart</button>
-    <p class="pdp-note">Charged when it ships.</p>
-    <div class="pdp-acc">
-      <details open><summary>Details</summary><ul class="pdp-facts"><li><b id="pdp-g">30g</b> protein</li><li><b>0g</b> lactose</li><li><b>2.5g</b> collagen</li><li><b>25%</b> daily iron</li></ul><p>Thick, not chalky. Shake well, serve cold.</p></details>
-      <details><summary>Ingredients</summary><p id="pdp-ing"></p><p><b>Contains:</b> milk.</p><p><button type="button" class="nf-link" data-drink="choc" id="pdp-nf">View nutrition facts</button></p></details>
-      <details><summary>Shipping</summary><p>Cases of 24 ship free. Skip, swap or cancel anytime from your account.</p></details>
-      <details><summary>Ice cream hack</summary><p>Freeze one in a Ninja Creami pint for 24 hours. <a href="products.html#creami">Recipes</a></p></details>
-    </div>
-  </div>
-</div></section>
-</div>
-<section id="build" class="pdp-build" aria-labelledby="h-build"><div class="wrap"><div class="st-secth"><h2 id="h-build">Build a mixed box</h2><p>12 or 24 bottles, any flavors, any size.</p></div></div><div class="wrap builder">
-  <div class="steps">
-    <div class="step"><h2>1. Box size</h2><div class="seg" role="group" aria-label="Box size">
-      <button type="button" data-size="12" aria-pressed="true"><b>12 shakes</b><span></span></button>
-      <button type="button" data-size="24" aria-pressed="false"><b>24 shakes</b><span>Free shipping</span></button></div></div>
-    <div class="step"><h2>2. Bottle to add</h2><div class="seg" role="group" aria-label="Bottle to add">
-      <button type="button" data-protein="30" aria-pressed="true"><b><span class="swl"><span>Lovely</span></span> · 30g</b><span>Pink bottle</span></button>
-      <button type="button" data-protein="50" aria-pressed="false" class="swollbtn"><b>Lovely · 50g</b><span>Red bottle</span></button></div></div>
-    <div class="step"><h2>3. Flavors</h2>
-      <div class="picks"><div class="pk" data-id="choc"><img src="img/b_choc.webp?v=40" alt="" width="46" height="120" loading="lazy" data-drink="choc"><div><b>Chocolate</b><small><button type="button" class="nf-link sm" data-drink="choc">Nutrition</button></small></div><span class="pkmix" id="mix-choc"></span><div class="qty"><button type="button" data-dec="choc" aria-label="Remove one Chocolate">−</button><output id="q-choc">0</output><button type="button" data-inc="choc" aria-label="Add one Chocolate">+</button></div></div><div class="pk" data-id="van"><img src="img/b_van.webp?v=40" alt="" width="46" height="120" loading="lazy" data-drink="van"><div><b>Vanilla</b><small><button type="button" class="nf-link sm" data-drink="van">Nutrition</button></small></div><span class="pkmix" id="mix-van"></span><div class="qty"><button type="button" data-dec="van" aria-label="Remove one Vanilla">−</button><output id="q-van">0</output><button type="button" data-inc="van" aria-label="Add one Vanilla">+</button></div></div><div class="pk" data-id="cbutter"><img src="img/b_cbutter.webp?v=40" alt="" width="46" height="120" loading="lazy" data-drink="cbutter"><div><b>Cookie Butter</b><small><button type="button" class="nf-link sm" data-drink="cbutter">Nutrition</button></small></div><span class="pkmix" id="mix-cbutter"></span><div class="qty"><button type="button" data-dec="cbutter" aria-label="Remove one Cookie Butter">−</button><output id="q-cbutter">0</output><button type="button" data-inc="cbutter" aria-label="Add one Cookie Butter">+</button></div></div><div class="pk" data-id="matcha"><img src="img/b_matcha.webp?v=40" alt="" width="46" height="120" loading="lazy" data-drink="matcha"><div><b>Matcha</b><small><button type="button" class="nf-link sm" data-drink="matcha">Nutrition</button></small></div><span class="pkmix" id="mix-matcha"></span><div class="qty"><button type="button" data-dec="matcha" aria-label="Remove one Matcha">−</button><output id="q-matcha">0</output><button type="button" data-inc="matcha" aria-label="Add one Matcha">+</button></div></div><div class="pk" data-id="pb"><img src="img/b_pb.webp?v=40" alt="" width="46" height="120" loading="lazy" data-drink="pb"><div><b>Peanut Butter</b><small><button type="button" class="nf-link sm" data-drink="pb">Nutrition</button></small></div><span class="pkmix" id="mix-pb"></span><div class="qty"><button type="button" data-dec="pb" aria-label="Remove one Peanut Butter">−</button><output id="q-pb">0</output><button type="button" data-inc="pb" aria-label="Add one Peanut Butter">+</button></div></div></div></div>
-  </div>
-  <form class="summary" id="box-form" novalidate>
-    <h3 id="box-title">12 shakes · 30g protein</h3>
-    <div class="pack"><div class="packband"><img src="img/logo.png" alt="Lovely"><span id="packtxt">12 bottles · 30g 14 fl oz, 50g 16 fl oz</span></div><div class="slots" id="slots" role="group" aria-label="Bottles in your box"></div><div class="tally" id="tally" aria-live="polite"></div></div>
-    <div><div class="row"><span id="box-count">0 of 12</span><span class="ok" id="box-save">+ $4.99 shipping</span></div><div class="bar" style="margin-top:8px"><span id="box-bar"></span></div></div>
-    <div class="links"><button type="button" id="fill">Fill the rest for me</button><button type="button" id="clear">Clear</button></div>
+    <h1 id="pdp-h">Premium Protein Shake</h1>
+    <p class="pdp-sum">Tastes like a milkshake. Lactose-free. Mix any flavors, pink or red bottle.</p>
+    <form class="summary pdp-form" id="box-form" novalidate>
     <div class="bprice"><div><b id="bp-total">$50.99</b><span id="bp-per">$4.25 a 30g</span></div><span id="bp-ship">+ $4.99 shipping</span></div>
+    <fieldset class="pdp-opt"><legend>Box size</legend><div class="seg" role="group" aria-label="Box size">
+      <button type="button" data-size="12" aria-pressed="true"><b>12 shakes</b><span></span></button>
+      <button type="button" data-size="24" aria-pressed="false"><b>24 shakes</b><span>Free shipping</span></button></div></fieldset>
+    <fieldset class="pdp-opt"><legend>Bottle to add</legend><div class="seg" role="group" aria-label="Bottle to add">
+      <button type="button" data-protein="30" aria-pressed="true"><b><span class="swl"><span>Lovely</span></span> · 30g</b><span>Pink bottle</span></button>
+      <button type="button" data-protein="50" aria-pressed="false" class="swollbtn"><b>Lovely · 50g</b><span>Red bottle</span></button></div></fieldset>
+    <fieldset class="pdp-opt"><legend>Flavors</legend><div class="picks"><div class="pk" data-id="choc"><img src="img/b_choc.webp?v=40" alt="" width="46" height="120" loading="lazy" data-drink="choc"><div><b>Chocolate</b><small><button type="button" class="nf-link sm" data-drink="choc">Nutrition</button></small></div><span class="pkmix" id="mix-choc"></span><div class="qty"><button type="button" data-dec="choc" aria-label="Remove one Chocolate">−</button><output id="q-choc">0</output><button type="button" data-inc="choc" aria-label="Add one Chocolate">+</button></div></div><div class="pk" data-id="van"><img src="img/b_van.webp?v=40" alt="" width="46" height="120" loading="lazy" data-drink="van"><div><b>Vanilla</b><small><button type="button" class="nf-link sm" data-drink="van">Nutrition</button></small></div><span class="pkmix" id="mix-van"></span><div class="qty"><button type="button" data-dec="van" aria-label="Remove one Vanilla">−</button><output id="q-van">0</output><button type="button" data-inc="van" aria-label="Add one Vanilla">+</button></div></div><div class="pk" data-id="cbutter"><img src="img/b_cbutter.webp?v=40" alt="" width="46" height="120" loading="lazy" data-drink="cbutter"><div><b>Cookie Butter</b><small><button type="button" class="nf-link sm" data-drink="cbutter">Nutrition</button></small></div><span class="pkmix" id="mix-cbutter"></span><div class="qty"><button type="button" data-dec="cbutter" aria-label="Remove one Cookie Butter">−</button><output id="q-cbutter">0</output><button type="button" data-inc="cbutter" aria-label="Add one Cookie Butter">+</button></div></div><div class="pk" data-id="matcha"><img src="img/b_matcha.webp?v=40" alt="" width="46" height="120" loading="lazy" data-drink="matcha"><div><b>Matcha</b><small><button type="button" class="nf-link sm" data-drink="matcha">Nutrition</button></small></div><span class="pkmix" id="mix-matcha"></span><div class="qty"><button type="button" data-dec="matcha" aria-label="Remove one Matcha">−</button><output id="q-matcha">0</output><button type="button" data-inc="matcha" aria-label="Add one Matcha">+</button></div></div><div class="pk" data-id="pb"><img src="img/b_pb.webp?v=40" alt="" width="46" height="120" loading="lazy" data-drink="pb"><div><b>Peanut Butter</b><small><button type="button" class="nf-link sm" data-drink="pb">Nutrition</button></small></div><span class="pkmix" id="mix-pb"></span><div class="qty"><button type="button" data-dec="pb" aria-label="Remove one Peanut Butter">−</button><output id="q-pb">0</output><button type="button" data-inc="pb" aria-label="Add one Peanut Butter">+</button></div></div></div></fieldset>
+    <div class="pdp-prog"><div><div class="row"><span id="box-count">0 of 12</span><span class="ok" id="box-save">+ $4.99 shipping</span></div><div class="bar" style="margin-top:8px"><span id="box-bar"></span></div></div><div class="links"><button type="button" id="fill">Fill the rest for me</button><button type="button" id="clear">Clear</button></div></div>
     <label class="subq"><input type="checkbox" id="box-sub" checked><span><b>Subscribe: every <select id="box-every" aria-label="How often"><option value="2">2 weeks</option><option value="4" selected>4 weeks</option></select></b><small>Save 15%. Skip or pause anytime.</small></span></label>
     <button class="btn" type="submit" id="box-submit" disabled>Add 12 more</button> <ul class="ctrust bx-trust"><li>No charge until your box ships</li><li>Skip, swap or pause anytime</li><li>Free shaker with your first box</li></ul>
     <p id="box-msg" class="assure" aria-live="polite"></p>
-  </form>
-</div></section></main>
+    </form>
+  </div>
+</div></section>
+</div>
+</main>
 <footer class="site"><div class="wrap">
   <div class="cols">
     <div><a class="logo" href="index.html"><img src="img/logo.png" alt="Lovely" width="416" height="159" loading="lazy"></a><p class="small" style="margin-top:12px;max-width:22em">Protein shakes that taste like dessert, not drywall. 30g protein, lactose-free. Made in Utah County.</p></div>
@@ -2981,49 +3072,32 @@ html body .pass-sec .psteps li { background: rgba(255,255,255,.14) !important; }
   if (document.getElementById("cartpage") && location.hash === "#checkout") setTimeout(function () { var x = document.getElementById("c-email"); if (x) x.focus(); }, 300);
 })();
 </script>
-<script>/* product page: gallery, options, add to cart */
+<script>/* product page: gallery follows the flavor and bottle you last picked in the box builder */
 (function () {
-  var $ = function (i) { return document.getElementById(i); }; if (!$("pdp-add")) return;
-  var N = { choc: "Chocolate", van: "Vanilla", cbutter: "Cookie Butter", matcha: "Matcha", pb: "Peanut Butter", mix: "Mix flavors" };
+  var $ = function (i) { return document.getElementById(i); }; if (!$("pdp-img") || !$("box-form")) return;
+  var N = { choc: "Chocolate", van: "Vanilla", cbutter: "Cookie Butter", matcha: "Matcha", pb: "Peanut Butter" };
   var ING = { choc: "cocoa (processed with alkali), ", cbutter: "cinnamon, ", matcha: "matcha green tea powder, ", pb: "peanut flour, ", van: "" };
-  var PR = { 30: { sub: 101.99, once: 119.99, per: 4.25, save: 15 }, 50: { sub: 119.76, once: 167.99, per: 4.99, save: 28 } };
-  var q = new URLSearchParams(location.search), st = { f: N[q.get("f")] ? q.get("f") : "choc", p: q.get("p") === "50" ? 50 : 30, plan: "sub", img: 0 };
-  function m(v) { return "$" + v.toFixed(2); }
+  var q = new URLSearchParams(location.search), st = { f: N[q.get("f")] ? q.get("f") : "choc", p: 30, img: 0 };
+  function proteinNow() { var b = document.querySelector('button[data-protein][aria-pressed="true"]'); return b ? +b.dataset.protein : 30; }
   function pics() { var f = st.f, w = st.p === 50;
-    if (f === "mix") return [["img/lineup_mix.webp?v=41", "Protein shakes in every flavor, 30g and 50g bottles", 0], ["img/size_compare_sq.webp?v=45", "30g and 50g bottles side by side", 0], ["img/pack_choc.webp?v=44", "A 12-bottle pack", 0]];
-    return [[w ? "img/pack_swoll_" + f + ".webp?v=44" : "img/pack_" + f + ".webp?v=44", N[f] + " protein shake, " + st.p + "g, with its pack", 0],
-      [w ? "img/sw_" + f + "_lg.webp?v=41" : "img/b_" + f + ".webp?v=41", N[f] + " protein shake bottle, " + st.p + "g protein", 1],
+    return [[w ? "img/pack_swoll_" + f + ".webp?v=50" : "img/pack_" + f + ".webp?v=44", N[f] + " protein shake, " + st.p + "g, with its 12-bottle pack", 0],
+      [w ? "img/sw_" + f + "_lg.webp?v=50" : "img/b_" + f + ".webp?v=41", N[f] + " protein shake bottle, " + st.p + "g protein", 1],
       ["img/size_compare_sq.webp?v=45", "30g and 50g bottles side by side", 0], ["img/lineup_mix.webp?v=41", "Every flavor in 30g and 50g bottles", 0]]; }
   function draw() {
-    var r = PR[st.p], P = pics(), cur = P[Math.min(st.img, P.length - 1)], mix = st.f === "mix", price = st.plan === "sub" ? r.sub : r.once;
-    var im = $("pdp-img"); im.src = cur[0]; im.alt = cur[1]; im.className = cur[2] ? "fit" : "";
+    var P = pics(), cur = P[Math.min(st.img, P.length - 1)], im = $("pdp-img");
+    if (im.getAttribute("src") !== cur[0]) im.src = cur[0]; im.alt = cur[1]; im.className = cur[2] ? "fit" : "";
     $("pdp-thumbs").innerHTML = P.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (x === cur) + '" aria-label="Photo ' + (i + 1) + '"><img src="' + x[0] + '" alt=""' + (x[2] ? ' class="fit"' : "") + "></button>"; }).join("");
-    $("pdp-flv").textContent = N[st.f]; $("pdp-pro").textContent = st.p + "g"; $("pdp-g").textContent = st.p + "g";
-    $("pdp-now").textContent = (mix ? "From " : "") + m(price); $("pdp-save2").textContent = "Save " + r.save + "%";
-    $("pdp-add").textContent = mix ? "Build your mix" : "Add to cart";
-    document.querySelectorAll(".pdp-flavors [data-f]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.f === st.f)); });
-    document.querySelectorAll(".pdp-sizes [data-pp]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.pp === st.p)); });
-    var k = mix ? "choc" : st.f; $("pdp-nf").dataset.drink = k;
-    $("pdp-ing").innerHTML = (mix ? "<b>Chocolate:</b> " : "") + "Ultra-filtered nonfat milk, milk protein concentrate, allulose, cream, " + ING[k] + "hydrolyzed bovine collagen peptides (VERISOL®). Contains 2% or less of: acacia gum (fiber), natural flavors, cellulose gel, cellulose gum, potassium citrate, sea salt, gellan gum, monk fruit extract, stevia leaf extract (Reb M), sucralose, lactase enzyme, ascorbic acid (vitamin C), ferric pyrophosphate (iron), vitamin A palmitate, vitamin D3, vitamin B12." + (st.f === "matcha" ? " <b>Contains about 50mg of naturally occurring caffeine from matcha.</b>" : "");
-    var ss = document.querySelector(".pdp-sticky span"); if (ss) ss.textContent = mix ? "Mixed box" : N[st.f] + " · " + st.p + "g";
-    var sb = document.querySelector(".pdp-sticky .st-btn"); if (sb) sb.textContent = mix ? "Build your mix" : "Add to cart";
+    
+    document.querySelectorAll("#box-form .pk").forEach(function (k) { k.classList.toggle("cur", k.dataset.id === st.f); });
+    if ($("pdp-ing")) $("pdp-ing").innerHTML = "<b>" + N[st.f] + ":</b> Ultra-filtered nonfat milk, milk protein concentrate, allulose, cream, " + ING[st.f] + "hydrolyzed bovine collagen peptides (VERISOL®). Contains 2% or less of: acacia gum (fiber), natural flavors, cellulose gel, cellulose gum, potassium citrate, sea salt, gellan gum, monk fruit extract, stevia leaf extract (Reb M), sucralose, lactase enzyme, ascorbic acid (vitamin C), ferric pyrophosphate (iron), vitamin A palmitate, vitamin D3, vitamin B12." + (st.f === "matcha" ? " <b>Contains about 50mg of naturally occurring caffeine from matcha.</b>" : "");
   }
-  document.querySelector(".pdp-flavors").addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (b) { st.f = b.dataset.f; st.img = 0; draw(); } });
-  document.querySelector(".pdp-sizes").addEventListener("click", function (e) { var b = e.target.closest("[data-pp]"); if (b) { st.p = +b.dataset.pp; draw(); } });
   $("pdp-thumbs").addEventListener("click", function (e) { var b = e.target.closest("[data-i]"); if (b) { st.img = +b.dataset.i; draw(); } });
-  document.querySelectorAll('input[name="pdp-plan"]').forEach(function (r) { r.addEventListener("change", function () { st.plan = r.value; draw(); }); });
-  $("pdp-every").addEventListener("change", function () { document.querySelector('input[name="pdp-plan"][value="sub"]').checked = true; st.plan = "sub"; draw(); });
-  function add(btn) {
-    if (st.f === "mix") { $("build").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-    var it = {}; it[st.f + (st.p === 50 ? "~50" : "")] = 24;
-    var o = { size: 24, sub: st.plan === "sub", every: +$("pdp-every").value, items: it };
-    if (window.SwellCart) window.SwellCart.add(o); else location.href = "cart.html";
-    var t = btn.textContent; btn.textContent = "Added to cart"; setTimeout(function () { draw(); }, 1600); }
-  $("pdp-add").addEventListener("click", function () { add(this); });
-  var bar = document.createElement("div"); bar.className = "pdp-sticky"; bar.innerHTML = '<span></span><button type="button" class="st-btn">Add to cart</button>'; document.body.appendChild(bar);
-  bar.querySelector("button").addEventListener("click", function () { add(this); });
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { var e = es[0]; document.documentElement.classList.toggle("pdp-stuck", !e.isIntersecting && e.boundingClientRect.top < 0); }).observe($("pdp-add"));
-  draw();
+  $("box-form").addEventListener("click", function (e) {
+    var k = e.target.closest("[data-inc],[data-dec],.pk");
+    if (k && !e.target.closest(".nf-link")) { var f = k.dataset.inc || k.dataset.dec || k.dataset.id; if (N[f] && f !== st.f) { st.f = f; st.img = 0; } }
+    setTimeout(function () { var p = proteinNow(); if (p !== st.p) { st.p = p; } draw(); }, 0);
+  });
+  st.p = proteinNow(); draw();
 })();</script>
 
 <script src="search.js?v=10" defer></script>
