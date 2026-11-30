@@ -1549,7 +1549,78 @@ html body .shop-stage section.shelf { padding-block: 8px clamp(20px, 3vw, 40px) 
 html body .pdp-box .slots i.f[data-k] { cursor: pointer; }
 html body .pdp-box .slots i.f[data-k]:hover .b { opacity: .7; }
 html body .pdp-box .pdp-hint { font: 500 13.5px/1.3 var(--body); color: var(--fg); margin: 10px 4px 0; text-align: center; opacity: .85; }
-
+/* shop: product page + box builder in one */
+html body .pdp-info form.summary.pdp-form { position: static !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; gap: 18px !important; margin-top: 18px; color: var(--fg); }
+html body .pdp-form .bprice { padding-bottom: 16px; border-bottom: 1px solid rgba(185,58,88,.18); }
+html body .pdp-form .bprice b { font-size: clamp(30px, 3vw, 38px) !important; }
+html body .pdp-form fieldset.pdp-opt { border: 0; padding: 0; margin: 0; min-width: 0; }
+html body .pdp-form fieldset.pdp-opt legend { font: 600 15px/1 var(--body); color: var(--fg); margin-bottom: 10px; padding: 0; }
+html body .pdp-form .seg { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+html body .pdp-form .picks { display: grid !important; grid-template-columns: 1fr; gap: 8px !important; }
+html body .pdp-form .pk { padding: 8px 10px !important; }
+html body .pdp-form .pk.cur { box-shadow: inset 0 0 0 1.5px rgba(185,58,88,.55) !important; }
+html body .pdp-form .pdp-prog { display: grid; gap: 8px; }
+html body .pdp-form .pdp-prog .links { display: flex; gap: 14px; }
+html body .pdp-box { margin-top: 18px; background: rgba(255,247,251,.88); border: 1px solid rgba(255,255,255,.85); border-radius: 24px; padding: 16px; box-shadow: 0 30px 70px -30px rgba(120,25,56,.4); }
+html body .pdp-box h3#box-title { font: 500 clamp(20px, 2vw, 26px)/1.15 var(--body) !important; color: var(--fg) !important; -webkit-text-fill-color: currentColor !important; margin: 2px 4px 12px !important; text-shadow: none !important; letter-spacing: -.02em; }
+html body .pdp-box .packband img { filter: brightness(0) invert(1) !important; }
+@media (min-width: 861px) { html body .pdp .pdp-gal { position: sticky !important; top: 90px; } }
+@media (max-width: 1100px) { html body .pdp-form .picks { grid-template-columns: 1fr; } }
+html body .pdp-form .seg button { background: rgba(255,255,255,.35) !important; border: 1.5px solid rgba(185,58,88,.2) !important; box-shadow: none !important; }
+html body .pdp-form .seg button[aria-pressed="true"] { background: #fff !important; border-color: #b93a58 !important; box-shadow: 0 8px 20px -14px rgba(120,25,56,.5) !important; }
+html body .pdp-form .seg button.swollbtn[aria-pressed="true"] { border-color: #d93a1f !important; }
+html body .pdp-form .pk { background: rgba(255,255,255,.45) !important; border: 1.5px solid transparent !important; }
+html body .pdp-form .pk.on { background: #fff !important; }
+html body .pdp-form .pk.cur { border-color: rgba(185,58,88,.45) !important; box-shadow: none !important; }
+html body .pdp-box .pdp-carton { margin: 16px 0 0; text-align: center; }
+html body .pdp-box .pdp-carton img { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+html body .pdp-box .pdp-carton figcaption { font: 500 14px/1.3 var(--body); color: var(--fg); margin-top: 4px; }
+@media (max-width: 860px) {
+  html body .pdp .pdp-gal { display: contents !important; }
+  html body .pdp .pdp-main { order: 1; } html body .pdp .pdp-thumbs { order: 2; } html body .pdp .pdp-info { order: 3; } html body .pdp .pdp-box { order: 4; margin-top: 0; }
+}
+html body .shop-stage section.shelf { padding-block: 8px clamp(20px, 3vw, 40px) !important; background: transparent !important; }
+html body .pdp-box .slots i.f[data-k] { cursor: pointer; }
+html body .pdp-box .slots i.f[data-k]:hover .b { opacity: .7; }
+html body .pdp-box .pdp-hint { font: 500 13.5px/1.3 var(--body); color: var(--fg); margin: 10px 4px 0; text-align: center; opacity: .85; }
+html body .pdp .pdp-gal > .pdp-box { margin-top: 0 !important; }
+html body .pdp-form .seg button[data-bcol="red"][aria-pressed="true"] { border-color: #d93a1f !important; }
+/* shop: product page + box builder in one */
+html body .pdp-info form.summary.pdp-form { position: static !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; gap: 18px !important; margin-top: 18px; color: var(--fg); }
+html body .pdp-form .bprice { padding-bottom: 16px; border-bottom: 1px solid rgba(185,58,88,.18); }
+html body .pdp-form .bprice b { font-size: clamp(30px, 3vw, 38px) !important; }
+html body .pdp-form fieldset.pdp-opt { border: 0; padding: 0; margin: 0; min-width: 0; }
+html body .pdp-form fieldset.pdp-opt legend { font: 600 15px/1 var(--body); color: var(--fg); margin-bottom: 10px; padding: 0; }
+html body .pdp-form .seg { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+html body .pdp-form .picks { display: grid !important; grid-template-columns: 1fr; gap: 8px !important; }
+html body .pdp-form .pk { padding: 8px 10px !important; }
+html body .pdp-form .pk.cur { box-shadow: inset 0 0 0 1.5px rgba(185,58,88,.55) !important; }
+html body .pdp-form .pdp-prog { display: grid; gap: 8px; }
+html body .pdp-form .pdp-prog .links { display: flex; gap: 14px; }
+html body .pdp-box { margin-top: 18px; background: rgba(255,247,251,.88); border: 1px solid rgba(255,255,255,.85); border-radius: 24px; padding: 16px; box-shadow: 0 30px 70px -30px rgba(120,25,56,.4); }
+html body .pdp-box h3#box-title { font: 500 clamp(20px, 2vw, 26px)/1.15 var(--body) !important; color: var(--fg) !important; -webkit-text-fill-color: currentColor !important; margin: 2px 4px 12px !important; text-shadow: none !important; letter-spacing: -.02em; }
+html body .pdp-box .packband img { filter: brightness(0) invert(1) !important; }
+@media (min-width: 861px) { html body .pdp .pdp-gal { position: sticky !important; top: 90px; } }
+@media (max-width: 1100px) { html body .pdp-form .picks { grid-template-columns: 1fr; } }
+html body .pdp-form .seg button { background: rgba(255,255,255,.35) !important; border: 1.5px solid rgba(185,58,88,.2) !important; box-shadow: none !important; }
+html body .pdp-form .seg button[aria-pressed="true"] { background: #fff !important; border-color: #b93a58 !important; box-shadow: 0 8px 20px -14px rgba(120,25,56,.5) !important; }
+html body .pdp-form .seg button.swollbtn[aria-pressed="true"] { border-color: #d93a1f !important; }
+html body .pdp-form .pk { background: rgba(255,255,255,.45) !important; border: 1.5px solid transparent !important; }
+html body .pdp-form .pk.on { background: #fff !important; }
+html body .pdp-form .pk.cur { border-color: rgba(185,58,88,.45) !important; box-shadow: none !important; }
+html body .pdp-box .pdp-carton { margin: 16px 0 0; text-align: center; }
+html body .pdp-box .pdp-carton img { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+html body .pdp-box .pdp-carton figcaption { font: 500 14px/1.3 var(--body); color: var(--fg); margin-top: 4px; }
+@media (max-width: 860px) {
+  html body .pdp .pdp-gal { display: contents !important; }
+  html body .pdp .pdp-main { order: 1; } html body .pdp .pdp-thumbs { order: 2; } html body .pdp .pdp-info { order: 3; } html body .pdp .pdp-box { order: 4; margin-top: 0; }
+}
+html body .shop-stage section.shelf { padding-block: 8px clamp(20px, 3vw, 40px) !important; background: transparent !important; }
+html body .pdp-box .slots i.f[data-k] { cursor: pointer; }
+html body .pdp-box .slots i.f[data-k]:hover .b { opacity: .7; }
+html body .pdp-box .pdp-hint { font: 500 13.5px/1.3 var(--body); color: var(--fg); margin: 10px 4px 0; text-align: center; opacity: .85; }
+html body .pdp .pdp-gal > .pdp-box { margin-top: 0 !important; }
+html body .pdp-form .seg button[data-bcol="red"][aria-pressed="true"] { border-color: #d93a1f !important; }
 /* pink + red: start */
 :root { --tomato: #f2462b; --tomato-deep: #d93a1f; --pr-grad: linear-gradient(90deg, #e98aa0 0%, #ee7584 30%, #f05f52 58%, #e04c40 85%, #c83c34 100%); --pr-grad-soft: linear-gradient(90deg, #e98aa0 0%, #ee7584 38%, #f05f52 72%, #dd4a3e 100%); }
 /* pink-to-red gradient on the big filled pieces */
@@ -2384,7 +2455,6 @@ html body .pass-sec .psteps li { background: rgba(255,255,255,.14) !important; }
   html body .pass-sec .psteps li h3 { margin: 0 !important; }
   html body .pass-sec .pass-grid .pass-shot.phone img, html body .pass-sec .pass-grid .pass-shot.wide img { height: clamp(170px, calc(100svh - var(--hh, 66px) - 380px), 500px) !important; }
 }
-/* premium hero + etsy touches: end */
 /* shop: product page + box builder in one */
 html body .pdp-info form.summary.pdp-form { position: static !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; gap: 18px !important; margin-top: 18px; color: var(--fg); }
 html body .pdp-form .bprice { padding-bottom: 16px; border-bottom: 1px solid rgba(185,58,88,.18); }
@@ -2421,6 +2491,12 @@ html body .pdp-box .slots i.f[data-k]:hover .b { opacity: .7; }
 html body .pdp-box .pdp-hint { font: 500 13.5px/1.3 var(--body); color: var(--fg); margin: 10px 4px 0; text-align: center; opacity: .85; }
 html body .pdp .pdp-gal > .pdp-box { margin-top: 0 !important; }
 html body .pdp-form .seg button[data-bcol="red"][aria-pressed="true"] { border-color: #d93a1f !important; }
+/* flavor names: soft white glow so every flavor reads on pink and red */
+html body section.shelf .fl h3, html body section.shelf .fl h3 .nlink { text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 5px #fff, 0 0 10px #fff, 0 0 18px rgba(255,255,255,.95), 0 0 32px rgba(255,255,255,.7) !important; }
+html body section.shelf .fl#flavor-van h3, html body section.shelf .fl#flavor-van h3 .nlink { text-shadow: 0 0 10px rgba(255,255,255,.55), 0 1px 12px rgba(120,20,40,.25) !important; }
+html body section.shelf .fl.fl.fl:is(#flavor-choc,#flavor-van,#flavor-pb,#flavor-cbutter,#flavor-matcha) h3 .nlink { text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 5px #fff, 0 0 10px #fff, 0 0 18px rgba(255,255,255,.95), 0 0 32px rgba(255,255,255,.7) !important; }
+html body section.shelf .fl.fl.fl.fl#flavor-van h3 .nlink { text-shadow: 0 0 10px rgba(255,255,255,.6), 0 1px 12px rgba(120,20,40,.3) !important; }
+/* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
   <button type="button" class="burger press" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
@@ -3475,6 +3551,6 @@ for(var i=0;i<3;i++){w.style.setProperty("width",W+"px","important");var k=ink(w
 var k2=ink(w);if(k2)w.style.setProperty("margin-left",((vw/2)-(k2.l+k2.r)/2)+"px","important")})}
 window.__fitLovely=fit;addEventListener("load",fit);addEventListener("resize",function(){setTimeout(fit,30)});setTimeout(fit,450);setTimeout(fit,1550);setTimeout(fit,3500);if(document.fonts)document.fonts.ready.then(fit);document.querySelectorAll("section.shelf .pic img").forEach(function(i){i.addEventListener("load",function(){setTimeout(fit,30)})})})();</script>
 <script>/* phones: hero bottle matches the shelf bottle size */(function(){var h=document.querySelector(".hstage");if(!h)return;function f(){var i=document.querySelector("section.shelf [data-spin] img")||document.querySelector("[data-spin] img");if(!i)return;var r=i.getBoundingClientRect().height;if(r>100)h.style.setProperty("--shelf-h",Math.round(r)+"px");else h.style.removeProperty("--shelf-h")}f();addEventListener("load",f);addEventListener("resize",f)})();</script>
-<script src="vendor/tint-cycle.js?v=3"></script>
+<script src="vendor/tint-cycle.js?v=4"></script>
 </body>
 </html>

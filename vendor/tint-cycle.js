@@ -32,8 +32,10 @@
     /* pinks and roses only: hue band around magenta-pink, some colour, not near white or black */
     if (C > 0.035 && L > 0.2 && L < 0.975 && (h > 330 || h < 20) && !(h > 15 && h < 45)) {
       var hh = (h > 330 ? h - 360 : h); if (hh > 12) { memo[k] = null; return null; }
-      var L2 = L - 0.11 * Math.exp(-Math.pow((L - 0.68) / 0.2, 2)), C2 = Math.min(C * 1.9 + 0.02, 0.26), c;
-      var H2 = HUE - 12 * Math.max(0, Math.min(1, (L - 0.62) / 0.28));
+      var t = Math.max(0, Math.min(1, (L - 0.6) / 0.25)), c;
+      /* deep pinks become deep coral red; light pinks become a light, clean red (not salmon) */
+      var L2 = L - 0.11 * Math.exp(-Math.pow((L - 0.68) / 0.2, 2)) * (1 - t) + 0.02 * t, C2 = Math.min(C * (1.9 - 0.75 * t) + 0.02 * (1 - t), 0.26);
+      var H2 = HUE - 9 * t;
       while (C2 > 0 && !inGamut(c = fromLch(L2, C2, H2))) C2 -= 0.005;
       c = c || fromLch(L2, 0, H2);
       out = "rgb(" + c.map(function (v) { return Math.max(0, Math.min(255, Math.round(v))); }).join(" ") + ")";
