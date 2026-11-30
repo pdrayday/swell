@@ -61,14 +61,15 @@
     return changed ? nv : null;
   }
   var SATIN = /hero_bd_[wm]_bg\d*\.webp/;
-  var VEIL = "linear-gradient(color-mix(in srgb, transparent, #c4301e calc(var(--lv) * 66%)), color-mix(in srgb, transparent, #c4301e calc(var(--lv) * 66%)))";
+  /* multiply the satin by a coral filter: folds and highlights stay, only the colour turns red (matches the red box) */
+  var TONE = "color-mix(in srgb, #fff, #ff8553 calc(var(--lv) * 100%))", VEIL = "linear-gradient(" + TONE + ", " + TONE + ")";
   function fixStyle(sd) {
     var props = []; for (var i = 0; i < sd.length; i++) props.push(sd[i]);
     props.forEach(function (p) {
       var v = sd.getPropertyValue(p), pr = sd.getPropertyPriority(p), nv = null;
       if (p === "background-image" && SATIN.test(v) && v.indexOf("color-mix") < 0) nv = VEIL + ", " + (convert(v) || v);
       else nv = convert(v);
-      if (nv) { try { sd.setProperty(p, nv, pr); } catch (e) {} }
+      if (nv) { try { sd.setProperty(p, nv, pr); if (nv.indexOf(VEIL) === 0) sd.setProperty("background-blend-mode", "multiply, normal", pr); } catch (e) {} }
     });
   }
   function walk(rules) {

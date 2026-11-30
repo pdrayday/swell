@@ -3215,6 +3215,6 @@ var t;rail.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(upd
 document.querySelectorAll("section.shelf .filters button").forEach(function(b){b.addEventListener("click",function(){setTimeout(function(){rail.scrollLeft=0;build()},60)})});
 addEventListener("resize",upd);build();
 var peeked=false;if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!peeked&&innerWidth<=860){peeked=true;rail.style.scrollSnapType="none";rail.scrollTo({left:70,behavior:"smooth"});setTimeout(function(){rail.scrollTo({left:0,behavior:"smooth"});setTimeout(function(){rail.style.scrollSnapType=""},450)},650)}})},{threshold:.6});o.observe(rail)}})();</script>
-<script src="vendor/tint-cycle.js?v=1"></script>
+<script src="vendor/tint-cycle.js?v=2"></script>
 </body>
 </html>
