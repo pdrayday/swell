@@ -1106,6 +1106,12 @@ footer.site h2, footer.site h3, footer.site b, footer.site h2 .swl span { color:
   html body .hstage .hs-stage { align-self: start !important; min-height: 0 !important; margin-top: 10px !important; }
   html body .hstage .hs-bottles:has(.hbot) { position: relative !important; inset: auto !important; width: 100% !important; height: var(--shelf-h, min(98vw, 440px)) !important; }
 }
+/* phones: hero bottle the same size as the shelf bottle (50g still reads bigger) */
+@media (max-width: 860px) {
+  html body .hstage > .wrap { grid-template-rows: auto auto auto !important; }
+  html body .hstage .hs-stage { align-self: start !important; min-height: 0 !important; margin-top: 10px !important; }
+  html body .hstage .hs-bottles:has(.hbot) { position: relative !important; inset: auto !important; width: 100% !important; height: var(--shelf-h, min(98vw, 440px)) !important; max-height: none !important; }
+}
 
 /* pink + red: start */
 :root { --tomato: #f2462b; --tomato-deep: #d93a1f; --pr-grad: linear-gradient(90deg, #e98aa0 0%, #ee7584 30%, #f05f52 58%, #e04c40 85%, #c83c34 100%); --pr-grad-soft: linear-gradient(90deg, #e98aa0 0%, #ee7584 38%, #f05f52 72%, #dd4a3e 100%); }
@@ -1827,6 +1833,11 @@ html body section.wclass { padding-bottom: 80px !important; }
   html body .hstage .hs-stage { align-self: start !important; min-height: 0 !important; margin-top: 10px !important; }
   html body .hstage .hs-bottles:has(.hbot) { position: relative !important; inset: auto !important; width: 100% !important; height: var(--shelf-h, min(98vw, 440px)) !important; max-height: none !important; }
 }
+/* moving banner: detached from the hero, even space above and below */
+html body { --tick-gap: clamp(40px, 5vw, 64px); }
+html body .tick { margin-top: var(--tick-gap) !important; }
+html body section.cats { padding-top: var(--tick-gap) !important; }
+html body section.cats > .wrap > h2.eyebrow:first-child { margin-top: 0 !important; }
 </style>
 <header class="top over"><div class="wrap">
   <button type="button" class="burger press" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
