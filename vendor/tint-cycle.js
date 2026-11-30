@@ -67,9 +67,8 @@
     var props = []; for (var i = 0; i < sd.length; i++) props.push(sd[i]);
     props.forEach(function (p) {
       var v = sd.getPropertyValue(p), pr = sd.getPropertyPriority(p), nv = null;
-      if (p === "background-image" && SATIN.test(v) && v.indexOf("color-mix") < 0) nv = VEIL + ", " + (convert(v) || v);
-      else nv = convert(v);
-      if (nv) { try { sd.setProperty(p, nv, pr); if (nv.indexOf(VEIL) === 0) sd.setProperty("background-blend-mode", "multiply, normal", pr); } catch (e) {} }
+      nv = convert(v);
+      if (nv) { try { sd.setProperty(p, nv, pr); } catch (e) {} }
     });
   }
   function walk(rules) {
@@ -79,14 +78,36 @@
       if (r.cssRules) walk(r.cssRules);
     }
   }
+
+  /* satin backdrops: fade in a red copy of the same satin (same folds and light streaks) on a layer under the content */
+  var SAT_RX = /url\(["']?([^"')]*hero_bd_([wm])_bg\d*\.webp)[^"')]*["']?\)/;
+  function satin() {
+    [].forEach.call(document.querySelectorAll("body *:not(.lv-red)"), function (el) {
+      var cs = getComputedStyle(el), bi = cs.backgroundImage; if (!bi || bi === "none") { if (el.__lvr) { el.__lvr.remove(); el.__lvr = null; } return; }
+      var layers = bi.split(/,(?![^(]*\))/), idx = -1, m;
+      for (var i = 0; i < layers.length; i++) if ((m = layers[i].match(SAT_RX))) { idx = i; break; }
+      if (idx < 0) { if (el.__lvr) { el.__lvr.remove(); el.__lvr = null; } return; }
+      var pick = function (v) { var a = v.split(/,(?![^(]*\))/); return (a[idx] || a[a.length - 1] || "").trim(); };
+      var d = el.__lvr; if (!d) { d = document.createElement("i"); d.className = "lv-red"; d.setAttribute("aria-hidden", "true"); el.insertBefore(d, el.firstChild); el.__lvr = d; }
+      if (cs.position === "static") el.style.position = "relative";
+      el.style.isolation = "isolate";
+      d.style.backgroundImage = "url(" + m[1].replace(/hero_bd_([wm])_bg\d*\.webp/, "hero_bd_$1_red.webp?v=2") + ")";
+      d.style.backgroundSize = pick(cs.backgroundSize); d.style.backgroundPosition = pick(cs.backgroundPosition); d.style.backgroundRepeat = pick(cs.backgroundRepeat); d.style.backgroundAttachment = pick(cs.backgroundAttachment);
+    });
+  }
+  var st2 = document.createElement("style");
+  st2.textContent = ".lv-red{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--lv);border-radius:inherit;display:block}";
+  document.head.appendChild(st2);
   function run() {
-    [].forEach.call(document.styleSheets, function (s) { if (s.ownerNode === st) return; try { walk(s.cssRules); } catch (e) {} });
+    [].forEach.call(document.styleSheets, function (s) { if (s.ownerNode === st || s.ownerNode === st2) return; try { walk(s.cssRules); } catch (e) {} });
     [].forEach.call(document.querySelectorAll("[style]"), function (el) { fixStyle(el.style); });
     [].forEach.call(document.querySelectorAll("svg [fill], svg [stroke]"), function (el) {
       ["fill", "stroke"].forEach(function (a) { var v = el.getAttribute(a), nv = v && convert(v); if (nv) el.style.setProperty(a, nv); });
     });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+  function go() { run(); satin(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(satin, 200); });
   /* inline styles written later by scripts (cards, sheets, toasts) */
   var mo = new MutationObserver(function (ms) {
     ms.forEach(function (m) {
