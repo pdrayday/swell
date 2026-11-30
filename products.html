@@ -1388,6 +1388,23 @@ html body section.cats { padding-top: var(--tick-gap) !important; }
 html body section.cats > .wrap > h2.eyebrow:first-child { margin-top: 0 !important; }
 /* closing call-to-action: white headline like the hero */
 html body .endcta h2, html body .endcta h2 * { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 0 22px rgba(149,30,71,.45), 0 2px 12px rgba(149,30,71,.3) !important; }
+/* phones: everything fits on one screen; smaller headline + intro, bottle as big as the space allows (up to the shelf bottle size) */
+@media (max-width: 860px) {
+  html body .hstage, html body .hstage > .wrap { height: var(--hero-h, 100svh) !important; min-height: 0 !important; }
+  html body .hstage > .wrap { grid-template-rows: auto minmax(0, 1fr) auto !important; }
+  html body .hstage h1 { font-size: clamp(30px, 8.6vw, 38px) !important; max-width: 9em !important; }
+  html body .hstage h1 em { display: block !important; }
+  html body .hstage .hs-stage { align-self: stretch !important; position: relative; min-height: 0 !important; margin-top: 10px !important; }
+  html body .hstage .hs-bottles:has(.hbot) { position: absolute !important; inset: 0 !important; margin: auto !important; width: 100% !important; height: min(100%, var(--shelf-h, 100%)) !important; max-height: none !important; }
+  html body .hstage .lead { font-size: 15.5px !important; line-height: 1.45 !important; margin: 12px 0 0 !important; }
+}
+/* moving banner: detached from the hero, even space above and below */
+html body { --tick-gap: clamp(40px, 5vw, 64px); }
+html body .tick { margin-top: var(--tick-gap) !important; }
+html body section.cats { padding-top: var(--tick-gap) !important; }
+html body section.cats > .wrap > h2.eyebrow:first-child { margin-top: 0 !important; }
+/* closing call-to-action: white headline like the hero */
+html body .endcta h2, html body .endcta h2 * { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 0 22px rgba(149,30,71,.45), 0 2px 12px rgba(149,30,71,.3) !important; }
 
 /* pink + red: start */
 :root { --tomato: #f2462b; --tomato-deep: #d93a1f; --pr-grad: linear-gradient(90deg, #e98aa0 0%, #ee7584 30%, #f05f52 58%, #e04c40 85%, #c83c34 100%); --pr-grad-soft: linear-gradient(90deg, #e98aa0 0%, #ee7584 38%, #f05f52 72%, #dd4a3e 100%); }
@@ -2120,6 +2137,17 @@ html body section.cats { padding-top: var(--tick-gap) !important; }
 html body section.cats > .wrap > h2.eyebrow:first-child { margin-top: 0 !important; }
 /* closing call-to-action: white headline like the hero */
 html body .endcta h2, html body .endcta h2 * { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 0 22px rgba(149,30,71,.45), 0 2px 12px rgba(149,30,71,.3) !important; }
+/* products: no white boxes, no dark text — blush cards like the recipe cards */
+html body .cr-edu .edu-grid > div { background: #eec0c9 !important; box-shadow: none !important; border: 0 !important; }
+html body .cr-edu p { color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
+html body .cr-edu small { color: #d0587a !important; -webkit-text-fill-color: #d0587a !important; }
+html body .gm-grid figure { background: #eec0c9 !important; box-shadow: none !important; }
+html body .gm-grid figure figcaption { background: transparent !important; }
+html body .cr-types .cr-type { background: transparent !important; border: 1.5px solid rgba(185,58,88,.22) !important; box-shadow: none !important; }
+html body .cr-types .cr-type[aria-pressed="true"] { background: #eec0c9 !important; border-color: #b93a58 !important; }
+html body .cr-types .cr-type b, html body .cr-types .cr-type span { color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
+html body #notify .host { background: #eec0c9 !important; box-shadow: none !important; border: 0 !important; }
+html body #notify .host input[type=email] { background: rgba(255,255,255,.55) !important; }
 </style>
 <header class="top over"><div class="wrap">
   <button type="button" class="burger press" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
@@ -2202,41 +2230,41 @@ html body .endcta h2, html body .endcta h2 * { color: #fff !important; -webkit-t
   </div>
 </article>
 <article class="st-card" data-cat="creatine" data-price="24.99" data-order="6" data-new="0">
-  <a class="st-img photo" href="#creatine-info"><img src="img/creatine/elec_flavorless.webp?v=21" alt="Creatine + Electrolytes stick, Flavorless" width="720" height="953" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
+  <a class="st-img photo" href="#creatine-info"><img src="img/creatine/elec_flavorless.webp?v=22" alt="Creatine + Electrolytes stick, Flavorless" width="720" height="953" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
   <div class="st-body">
     <h3><a href="#creatine-info">Creatine + Electrolytes Sticks</a></h3>
     <p class="st-var"><span data-var>Flavorless</span> · 30 sticks</p>
-    <div class="st-sw" role="group" aria-label="Flavor"><button type="button" data-img="img/creatine/elec_flavorless.webp?v=21" data-v="Flavorless" aria-label="Flavorless" aria-pressed="true" style="--c:#f4d3da"></button><button type="button" data-img="img/creatine/elec_blue.webp?v=21" data-v="Blue Raspberry" aria-label="Blue Raspberry" aria-pressed="false" style="--c:#3869a7"></button><button type="button" data-img="img/creatine/elec_pina.webp?v=21" data-v="Piña Colada" aria-label="Piña Colada" aria-pressed="false" style="--c:#85590a"></button><button type="button" data-img="img/creatine/elec_apple.webp?v=21" data-v="Sour Apple" aria-label="Sour Apple" aria-pressed="false" style="--c:#3f6e1c"></button><button type="button" data-img="img/creatine/elec_melon.webp?v=21" data-v="Watermelon" aria-label="Watermelon" aria-pressed="false" style="--c:#b8323e"></button></div>
+    <div class="st-sw" role="group" aria-label="Flavor"><button type="button" data-img="img/creatine/elec_flavorless.webp?v=22" data-v="Flavorless" aria-label="Flavorless" aria-pressed="true" style="--c:#f4d3da"></button><button type="button" data-img="img/creatine/elec_blue.webp?v=22" data-v="Blue Raspberry" aria-label="Blue Raspberry" aria-pressed="false" style="--c:#3869a7"></button><button type="button" data-img="img/creatine/elec_pina.webp?v=22" data-v="Piña Colada" aria-label="Piña Colada" aria-pressed="false" style="--c:#85590a"></button><button type="button" data-img="img/creatine/elec_apple.webp?v=22" data-v="Sour Apple" aria-label="Sour Apple" aria-pressed="false" style="--c:#3f6e1c"></button><button type="button" data-img="img/creatine/elec_melon.webp?v=22" data-v="Watermelon" aria-label="Watermelon" aria-pressed="false" style="--c:#b8323e"></button></div>
     <p class="st-price"><b>$24.99</b> <span>subscribed</span></p>
     <a class="st-btn ghost" href="#notify" data-notify>Notify me</a>
   </div>
 </article>
 <article class="st-card" data-cat="creatine" data-price="24.99" data-order="7" data-new="0">
-  <a class="st-img stick" href="#creatine-info"><img src="img/creatine/mono_flavorless.webp?v=21" alt="Creatine Monohydrate stick, Flavorless" width="720" height="953" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
+  <a class="st-img stick" href="#creatine-info"><img src="img/creatine/mono_flavorless.webp?v=22" alt="Creatine Monohydrate stick, Flavorless" width="720" height="953" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
   <div class="st-body">
     <h3><a href="#creatine-info">Creatine Monohydrate Sticks</a></h3>
     <p class="st-var"><span data-var>Flavorless</span> · 30 sticks</p>
-    <div class="st-sw" role="group" aria-label="Flavor"><button type="button" data-img="img/creatine/mono_flavorless.webp?v=21" data-v="Flavorless" aria-label="Flavorless" aria-pressed="true" style="--c:#f4d3da"></button><button type="button" data-img="img/creatine/mono_blue.webp?v=21" data-v="Blue Raspberry" aria-label="Blue Raspberry" aria-pressed="false" style="--c:#3869a7"></button><button type="button" data-img="img/creatine/mono_pina.webp?v=21" data-v="Piña Colada" aria-label="Piña Colada" aria-pressed="false" style="--c:#85590a"></button><button type="button" data-img="img/creatine/mono_apple.webp?v=21" data-v="Sour Apple" aria-label="Sour Apple" aria-pressed="false" style="--c:#3f6e1c"></button><button type="button" data-img="img/creatine/mono_melon.webp?v=21" data-v="Watermelon" aria-label="Watermelon" aria-pressed="false" style="--c:#b8323e"></button></div>
+    <div class="st-sw" role="group" aria-label="Flavor"><button type="button" data-img="img/creatine/mono_flavorless.webp?v=22" data-v="Flavorless" aria-label="Flavorless" aria-pressed="true" style="--c:#f4d3da"></button><button type="button" data-img="img/creatine/mono_blue.webp?v=22" data-v="Blue Raspberry" aria-label="Blue Raspberry" aria-pressed="false" style="--c:#3869a7"></button><button type="button" data-img="img/creatine/mono_pina.webp?v=22" data-v="Piña Colada" aria-label="Piña Colada" aria-pressed="false" style="--c:#85590a"></button><button type="button" data-img="img/creatine/mono_apple.webp?v=22" data-v="Sour Apple" aria-label="Sour Apple" aria-pressed="false" style="--c:#3f6e1c"></button><button type="button" data-img="img/creatine/mono_melon.webp?v=22" data-v="Watermelon" aria-label="Watermelon" aria-pressed="false" style="--c:#b8323e"></button></div>
     <p class="st-price"><b>$24.99</b> <span>subscribed</span></p>
     <a class="st-btn ghost" href="#notify" data-notify>Notify me</a>
   </div>
 </article>
 <article class="st-card" data-cat="creatine" data-price="29.99" data-order="8" data-new="0">
-  <a class="st-img photo" href="#gummies-info"><img src="img/gummies/strawberry.webp?v=3" alt="Creatine Gummies, Strawberry" width="560" height="700" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
+  <a class="st-img photo" href="#gummies-info"><img src="img/gummies/strawberry.webp?v=22" alt="Creatine Gummies, Strawberry" width="560" height="700" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
   <div class="st-body">
     <h3><a href="#gummies-info">Creatine Gummies</a></h3>
     <p class="st-var"><span data-var>Strawberry</span> · 60 gummies</p>
-    <div class="st-sw" role="group" aria-label="Flavor"><button type="button" data-img="img/gummies/strawberry.webp?v=3" data-v="Strawberry" aria-label="Strawberry" aria-pressed="true" style="--c:#b3123f"></button><button type="button" data-img="img/gummies/blue.webp?v=3" data-v="Blue Raspberry" aria-label="Blue Raspberry" aria-pressed="false" style="--c:#880095"></button><button type="button" data-img="img/gummies/watermelon.webp?v=3" data-v="Watermelon" aria-label="Watermelon" aria-pressed="false" style="--c:#d81f2a"></button><button type="button" data-img="img/gummies/pina.webp?v=3" data-v="Piña Colada" aria-label="Piña Colada" aria-pressed="false" style="--c:#85590a"></button><button type="button" data-img="img/gummies/apple.webp?v=3" data-v="Sour Apple" aria-label="Sour Apple" aria-pressed="false" style="--c:#3f7a1f"></button></div>
+    <div class="st-sw" role="group" aria-label="Flavor"><button type="button" data-img="img/gummies/strawberry.webp?v=22" data-v="Strawberry" aria-label="Strawberry" aria-pressed="true" style="--c:#b3123f"></button><button type="button" data-img="img/gummies/blue.webp?v=22" data-v="Blue Raspberry" aria-label="Blue Raspberry" aria-pressed="false" style="--c:#880095"></button><button type="button" data-img="img/gummies/watermelon.webp?v=22" data-v="Watermelon" aria-label="Watermelon" aria-pressed="false" style="--c:#d81f2a"></button><button type="button" data-img="img/gummies/pina.webp?v=22" data-v="Piña Colada" aria-label="Piña Colada" aria-pressed="false" style="--c:#85590a"></button><button type="button" data-img="img/gummies/apple.webp?v=22" data-v="Sour Apple" aria-label="Sour Apple" aria-pressed="false" style="--c:#3f7a1f"></button></div>
     <p class="st-price"><b>$29.99</b> <span>subscribed</span></p>
     <a class="st-btn ghost" href="#notify" data-notify>Notify me</a>
   </div>
 </article>
 <article class="st-card" data-cat="icecream" data-price="999" data-order="9" data-new="0">
-  <a class="st-img photo" href="#icecream-info"><img src="img/ic/pint2_choc.webp?v=21" alt="Protein ice cream pint, Chocolate" width="640" height="800" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
+  <a class="st-img photo" href="#icecream-info"><img src="img/ic/pint2_choc.webp?v=22" alt="Protein ice cream pint, Chocolate" width="640" height="800" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
   <div class="st-body">
     <h3><a href="#icecream-info">Protein Ice Cream</a></h3>
     <p class="st-var"><span data-var>Chocolate</span> · 1 pint · 30g protein</p>
-    <div class="st-sw" role="group" aria-label="Flavor"><button type="button" data-img="img/ic/pint2_choc.webp?v=21" data-v="Chocolate" aria-label="Chocolate" aria-pressed="true" style="--c:#5a2c22"></button><button type="button" data-img="img/ic/pint2_van.webp?v=21" data-v="Vanilla" aria-label="Vanilla" aria-pressed="false" style="--c:#efe2c8"></button><button type="button" data-img="img/ic/pint2_cbutter.webp?v=21" data-v="Cookie Butter" aria-label="Cookie Butter" aria-pressed="false" style="--c:#c98a55"></button><button type="button" data-img="img/ic/pint2_matcha.webp?v=21" data-v="Matcha" aria-label="Matcha" aria-pressed="false" style="--c:#8db04a"></button></div>
+    <div class="st-sw" role="group" aria-label="Flavor"><button type="button" data-img="img/ic/pint2_choc.webp?v=22" data-v="Chocolate" aria-label="Chocolate" aria-pressed="true" style="--c:#5a2c22"></button><button type="button" data-img="img/ic/pint2_van.webp?v=22" data-v="Vanilla" aria-label="Vanilla" aria-pressed="false" style="--c:#efe2c8"></button><button type="button" data-img="img/ic/pint2_cbutter.webp?v=22" data-v="Cookie Butter" aria-label="Cookie Butter" aria-pressed="false" style="--c:#c98a55"></button><button type="button" data-img="img/ic/pint2_matcha.webp?v=22" data-v="Matcha" aria-label="Matcha" aria-pressed="false" style="--c:#8db04a"></button></div>
     <p class="st-price"><span>Price coming soon</span></p>
     <a class="st-btn ghost" href="#notify" data-notify>Notify me</a>
   </div>
@@ -2256,13 +2284,13 @@ html body .endcta h2, html body .endcta h2 * { color: #fff !important; -webkit-t
 <section class="cr-all" id="creatine-info" aria-labelledby="h-crall"><div class="wrap">
   <div class="cr-top"><span class="soon">Coming soon</span><h2 id="h-crall">Lovely Creatine. <em>Chew it or stir it.</em></h2><p class="lead">Daily creatine, two ways.</p></div>
   <div class="cr-part" id="gummies-info"><div class="cr-ph"><h3>Gummies</h3><p>2 hearts = 3g creatine. 60 to a jar. No shaker.</p></div>
-  <div class="gm-grid"><figure><img src="img/gummies/strawberry.webp?v=3" alt="Lovely Creatine Gummies, Strawberry: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#b3123f"><b>Strawberry</b></figcaption></figure><figure><img src="img/gummies/blue.webp?v=3" alt="Lovely Creatine Gummies, Blue Raspberry: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#880095"><b>Blue Raspberry</b></figcaption></figure><figure><img src="img/gummies/watermelon.webp?v=3" alt="Lovely Creatine Gummies, Watermelon: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#d81f2a"><b>Watermelon</b></figcaption></figure><figure><img src="img/gummies/pina.webp?v=3" alt="Lovely Creatine Gummies, Piña Colada: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#85590a"><b>Piña Colada</b></figcaption></figure><figure><img src="img/gummies/apple.webp?v=3" alt="Lovely Creatine Gummies, Sour Apple: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#3f7a1f"><b>Sour Apple</b></figcaption></figure></div></div>
+  <div class="gm-grid"><figure><img src="img/gummies/strawberry.webp?v=22" alt="Lovely Creatine Gummies, Strawberry: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#b3123f"><b>Strawberry</b></figcaption></figure><figure><img src="img/gummies/blue.webp?v=22" alt="Lovely Creatine Gummies, Blue Raspberry: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#880095"><b>Blue Raspberry</b></figcaption></figure><figure><img src="img/gummies/watermelon.webp?v=22" alt="Lovely Creatine Gummies, Watermelon: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#d81f2a"><b>Watermelon</b></figcaption></figure><figure><img src="img/gummies/pina.webp?v=22" alt="Lovely Creatine Gummies, Piña Colada: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#85590a"><b>Piña Colada</b></figcaption></figure><figure><img src="img/gummies/apple.webp?v=22" alt="Lovely Creatine Gummies, Sour Apple: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#3f7a1f"><b>Sour Apple</b></figcaption></figure></div></div>
   <div class="cr-part" id="sticks-info"><div class="cr-ph"><h3>Sticks</h3><p>Flavorless goes in your shake. Flavors go in water.</p></div>
   <div class="cr-types" role="group" aria-label="Choose a creatine">
     <button type="button" class="cr-type" data-t="mono" aria-pressed="false"><b>Creatine Monohydrate</b><span>5g creatine. That's it.</span></button>
     <button type="button" class="cr-type" data-t="elec" aria-pressed="true"><b>Creatine + Electrolytes</b><span>5g creatine + magnesium + potassium.</span></button>
   </div>
-  <div class="cr-sticks" data-t="elec"><figure class="stick on" data-f="flavorless"><img src="img/creatine/elec_flavorless.webp?v=21" data-mono="img/creatine/mono_flavorless.webp?v=21" data-elec="img/creatine/elec_flavorless.webp?v=21" alt="Lovely Creatine + Electrolytes stick, Flavorless" loading="lazy"><figcaption style="--fc:#904a60">Flavorless</figcaption></figure><figure class="stick" data-f="blue"><img src="img/creatine/elec_blue.webp?v=21" data-mono="img/creatine/mono_blue.webp?v=21" data-elec="img/creatine/elec_blue.webp?v=21" alt="Lovely Creatine + Electrolytes stick, Blue Raspberry" loading="lazy"><figcaption style="--fc:#3869a7">Blue Raspberry</figcaption></figure><figure class="stick" data-f="pina"><img src="img/creatine/elec_pina.webp?v=21" data-mono="img/creatine/mono_pina.webp?v=21" data-elec="img/creatine/elec_pina.webp?v=21" alt="Lovely Creatine + Electrolytes stick, Piña Colada" loading="lazy"><figcaption style="--fc:#85590a">Piña Colada</figcaption></figure><figure class="stick" data-f="apple"><img src="img/creatine/elec_apple.webp?v=21" data-mono="img/creatine/mono_apple.webp?v=21" data-elec="img/creatine/elec_apple.webp?v=21" alt="Lovely Creatine + Electrolytes stick, Sour Apple" loading="lazy"><figcaption style="--fc:#3f6e1c">Sour Apple</figcaption></figure><figure class="stick" data-f="melon"><img src="img/creatine/elec_melon.webp?v=21" data-mono="img/creatine/mono_melon.webp?v=21" data-elec="img/creatine/elec_melon.webp?v=21" alt="Lovely Creatine + Electrolytes stick, Watermelon" loading="lazy"><figcaption style="--fc:#b8323e">Watermelon</figcaption></figure></div></div>
+  <div class="cr-sticks" data-t="elec"><figure class="stick on" data-f="flavorless"><img src="img/creatine/elec_flavorless.webp?v=22" data-mono="img/creatine/mono_flavorless.webp?v=22" data-elec="img/creatine/elec_flavorless.webp?v=22" alt="Lovely Creatine + Electrolytes stick, Flavorless" loading="lazy"><figcaption style="--fc:#904a60">Flavorless</figcaption></figure><figure class="stick" data-f="blue"><img src="img/creatine/elec_blue.webp?v=22" data-mono="img/creatine/mono_blue.webp?v=22" data-elec="img/creatine/elec_blue.webp?v=22" alt="Lovely Creatine + Electrolytes stick, Blue Raspberry" loading="lazy"><figcaption style="--fc:#3869a7">Blue Raspberry</figcaption></figure><figure class="stick" data-f="pina"><img src="img/creatine/elec_pina.webp?v=22" data-mono="img/creatine/mono_pina.webp?v=22" data-elec="img/creatine/elec_pina.webp?v=22" alt="Lovely Creatine + Electrolytes stick, Piña Colada" loading="lazy"><figcaption style="--fc:#85590a">Piña Colada</figcaption></figure><figure class="stick" data-f="apple"><img src="img/creatine/elec_apple.webp?v=22" data-mono="img/creatine/mono_apple.webp?v=22" data-elec="img/creatine/elec_apple.webp?v=22" alt="Lovely Creatine + Electrolytes stick, Sour Apple" loading="lazy"><figcaption style="--fc:#3f6e1c">Sour Apple</figcaption></figure><figure class="stick" data-f="melon"><img src="img/creatine/elec_melon.webp?v=22" data-mono="img/creatine/mono_melon.webp?v=22" data-elec="img/creatine/elec_melon.webp?v=22" alt="Lovely Creatine + Electrolytes stick, Watermelon" loading="lazy"><figcaption style="--fc:#b8323e">Watermelon</figcaption></figure></div></div>
   <div class="cr-edu" aria-labelledby="h-edu"><h3 id="h-edu">What's in it. Why it matters.</h3><div class="edu-grid">
 <div><b>Creatine</b><small>5g a stick · 3g in 2 gummies</small><p>The most-studied supplement in strength training. Helps muscles make quick energy for lifts and sprints.*</p></div>
 <div><b>Magnesium</b><small>About 100mg · Electrolytes sticks</small><p>Helps muscles and nerves work normally.* Most of us don't get enough.</p></div>
@@ -3165,7 +3193,7 @@ document.querySelectorAll(".cr-type").forEach(function (b) { b.addEventListener(
   document.querySelectorAll(".cr-type").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
   var t = b.dataset.t, name = t === "mono" ? "Creatine Monohydrate" : "Creatine + Electrolytes";
   document.querySelectorAll(".stick img").forEach(function (i) { i.src = i.dataset[t]; i.alt = i.alt.replace(/Creatine (Monohydrate|\+ Electrolytes)/, name); });
-  var cs = document.querySelector(".cr-sticks"); if (cs) cs.dataset.t = t; var l = document.querySelector(".cr-lineup img"); if (l) { l.src = "img/creatine/" + t + "_lineup.webp"; l.srcset = t === "elec" ? "img/creatine/elec_lineup_sm.webp?v=20 560w, img/creatine/elec_lineup.webp?v=20 1100w" : ""; }
+  var cs = document.querySelector(".cr-sticks"); if (cs) cs.dataset.t = t; var l = document.querySelector(".cr-lineup img"); if (l) { l.src = "img/creatine/" + t + "_lineup.webp"; l.srcset = t === "elec" ? "img/creatine/elec_lineup_sm.webp?v=22 560w, img/creatine/elec_lineup.webp?v=22 1100w" : ""; }
 }); });</script>
 <script>/* creatine gummies flavor switch */
 document.querySelectorAll(".gm-flv").forEach(function (g) {
