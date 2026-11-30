@@ -1098,7 +1098,13 @@ header.top { background: var(--bg) !important; backdrop-filter: none !important;
 /* legible v2 */
 footer.site h2, footer.site h3, footer.site b, footer.site h2 .swl span { color: #b93a58 !important; text-shadow: none !important; }
 .cmp thead th, .cmp thead th b, .cmp thead th b .swl span { color: #b93a58 !important; text-shadow: none !important; }
-.backlink { color: #b93a58; }
+.backlink { color: #b93a58; }/* phones: hero bottle the same size as the shelf bottle (50g still reads bigger) */
+@media (max-width: 860px) {
+  html body .hstage > .wrap { grid-template-rows: auto auto auto !important; }
+  html body .hstage .hs-stage { align-self: start !important; min-height: 0 !important; margin-top: 10px !important; }
+  html body .hstage .hs-bottles:has(.hbot) { position: relative !important; inset: auto !important; width: 100% !important; height: var(--shelf-h, min(98vw, 440px)) !important; }
+}
+
 /* pink + red: start */
 :root { --tomato: #f2462b; --tomato-deep: #d93a1f; --pr-grad: linear-gradient(90deg, #e98aa0 0%, #ee7584 30%, #f05f52 58%, #e04c40 85%, #c83c34 100%); --pr-grad-soft: linear-gradient(90deg, #e98aa0 0%, #ee7584 38%, #f05f52 72%, #dd4a3e 100%); }
 /* pink-to-red gradient on the big filled pieces */
@@ -1813,6 +1819,12 @@ html body .every-sec .never.lbl.mw2 .lb-f { margin: 14px 0 0 !important; padding
 html body section.wclass { padding-bottom: 80px !important; }
 @media (max-width: 860px) { html body section.wclass { padding-bottom: 42px !important; } }
 /* premium hero + etsy touches: end */
+/* phones: hero bottle the same size as the shelf bottle (50g still reads bigger) */
+@media (max-width: 860px) {
+  html body .hstage > .wrap { grid-template-rows: auto auto auto !important; }
+  html body .hstage .hs-stage { align-self: start !important; min-height: 0 !important; margin-top: 10px !important; }
+  html body .hstage .hs-bottles:has(.hbot) { position: relative !important; inset: auto !important; width: 100% !important; height: var(--shelf-h, min(98vw, 440px)) !important; max-height: none !important; }
+}
 </style>
 <header class="top over"><div class="wrap">
   <button type="button" class="burger press" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
