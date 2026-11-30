@@ -2643,7 +2643,7 @@ html body .pdp-form .seg button[data-bcol="red"][aria-pressed="true"] { border-c
   });
 
   // ---------- box (shared across pages): keys "choc" = Lovely 30g, "choc~50" = Lovely 50g ----------
-  var box = store("swell-box") || { size: 12, protein: 30, items: {} };
+  var box = store("swell-box") || { size: 24, protein: 30, sub: true, every: 4, items: {} };
   for (var bk in box.items) if (!NAMES[bk.replace(/~50$/, "")]) delete box.items[bk];
   if (box.sub === undefined) box.sub = true;
   function total() { var n = 0; for (var k in box.items) n += box.items[k]; return n; }
