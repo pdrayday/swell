@@ -1,0 +1,97 @@
+/* Lovely color cycle: every pink in the site's own styling slowly shifts to the 50g coral red and back.
+   Product photos and bottles are images, so they keep their real colors. Respects reduced motion. */
+(function () {
+  if (!(window.CSS && CSS.supports && CSS.supports("color", "color-mix(in srgb, red, blue 50%)") && CSS.registerProperty)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try { CSS.registerProperty({ name: "--lv", syntax: "<number>", inherits: true, initialValue: "0" }); } catch (e) {}
+  var st = document.createElement("style");
+  st.textContent = "@keyframes lovely-lv{0%,12%{--lv:0}50%,62%{--lv:1}100%{--lv:0}}html{animation:lovely-lv 18s ease-in-out infinite}";
+  document.head.appendChild(st);
+
+  /* --- color math (sRGB <-> OKLCH) --- */
+  function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function gam(c) { c = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; return c * 255; }
+  function toLch(r, g, b) {
+    r = lin(r); g = lin(g); b = lin(b);
+    var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    var L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+    return [L, Math.hypot(A, B), Math.atan2(B, A) * 180 / Math.PI];
+  }
+  function fromLch(L, C, h) {
+    var A = C * Math.cos(h * Math.PI / 180), B = C * Math.sin(h * Math.PI / 180);
+    var l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3), m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3), s = Math.pow(L - 0.0894841775 * A - 1.291485548 * B, 3);
+    return [gam(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s), gam(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s), gam(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s)];
+  }
+  function inGamut(c) { return c.every(function (v) { return v >= -0.5 && v <= 255.5; }); }
+  var HUE = toLch(234, 76, 60)[2]; /* the 50g coral */
+  var memo = {};
+  function redOf(r, g, b) {
+    var k = r + "," + g + "," + b; if (memo[k] !== undefined) return memo[k];
+    var p = toLch(r, g, b), L = p[0], C = p[1], h = p[2]; if (h < 0) h += 360;
+    var out = null;
+    /* pinks and roses only: hue band around magenta-pink, some colour, not near white or black */
+    if (C > 0.035 && L > 0.2 && L < 0.975 && (h > 330 || h < 20) && !(h > 15 && h < 45)) {
+      var hh = (h > 330 ? h - 360 : h); if (hh > 12) { memo[k] = null; return null; }
+      var L2 = L - 0.11 * Math.exp(-Math.pow((L - 0.68) / 0.2, 2)), C2 = Math.min(C * 1.9 + 0.02, 0.26), c;
+      var H2 = HUE - 12 * Math.max(0, Math.min(1, (L - 0.62) / 0.28));
+      while (C2 > 0 && !inGamut(c = fromLch(L2, C2, H2))) C2 -= 0.005;
+      c = c || fromLch(L2, 0, H2);
+      out = "rgb(" + c.map(function (v) { return Math.max(0, Math.min(255, Math.round(v))); }).join(" ") + ")";
+    }
+    memo[k] = out; return out;
+  }
+  function mix(orig, r, g, b, a) {
+    var red = redOf(r, g, b); if (!red) return orig;
+    if (a < 1) red = red.replace(")", " / " + a + ")");
+    return "color-mix(in srgb, " + orig + ", " + red + " calc(var(--lv) * 100%))";
+  }
+  var RX = /#([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b|rgba?\(\s*(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)(?:\s*[,/]\s*([\d.]+%?))?\s*\)/gi;
+  function convert(v) {
+    if (!v || v.indexOf("color-mix") >= 0 || v.indexOf("--lv") >= 0) return null;
+    var changed = false;
+    var nv = v.replace(RX, function (m, hex, r, g, b, a) {
+      var R, G, B, A = 1;
+      if (hex) {
+        if (hex.length <= 4) hex = hex.split("").map(function (x) { return x + x; }).join("");
+        R = parseInt(hex.slice(0, 2), 16); G = parseInt(hex.slice(2, 4), 16); B = parseInt(hex.slice(4, 6), 16); if (hex.length === 8) A = parseInt(hex.slice(6, 8), 16) / 255;
+      } else { R = +r; G = +g; B = +b; if (a != null) A = a.slice(-1) === "%" ? parseFloat(a) / 100 : +a; }
+      var out = mix(m, Math.round(R), Math.round(G), Math.round(B), Math.round(A * 1000) / 1000);
+      if (out !== m) changed = true; return out;
+    });
+    return changed ? nv : null;
+  }
+  var SATIN = /hero_bd_[wm]_bg\d*\.webp/;
+  var VEIL = "linear-gradient(color-mix(in srgb, transparent, #c4301e calc(var(--lv) * 66%)), color-mix(in srgb, transparent, #c4301e calc(var(--lv) * 66%)))";
+  function fixStyle(sd) {
+    var props = []; for (var i = 0; i < sd.length; i++) props.push(sd[i]);
+    props.forEach(function (p) {
+      var v = sd.getPropertyValue(p), pr = sd.getPropertyPriority(p), nv = null;
+      if (p === "background-image" && SATIN.test(v) && v.indexOf("color-mix") < 0) nv = VEIL + ", " + (convert(v) || v);
+      else nv = convert(v);
+      if (nv) { try { sd.setProperty(p, nv, pr); } catch (e) {} }
+    });
+  }
+  function walk(rules) {
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i];
+      if (r.style) fixStyle(r.style);
+      if (r.cssRules) walk(r.cssRules);
+    }
+  }
+  function run() {
+    [].forEach.call(document.styleSheets, function (s) { if (s.ownerNode === st) return; try { walk(s.cssRules); } catch (e) {} });
+    [].forEach.call(document.querySelectorAll("[style]"), function (el) { fixStyle(el.style); });
+    [].forEach.call(document.querySelectorAll("svg [fill], svg [stroke]"), function (el) {
+      ["fill", "stroke"].forEach(function (a) { var v = el.getAttribute(a), nv = v && convert(v); if (nv) el.style.setProperty(a, nv); });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+  /* inline styles written later by scripts (cards, sheets, toasts) */
+  var mo = new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      if (m.type === "attributes") { if (m.target.style) fixStyle(m.target.style); return; }
+      m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.style) fixStyle(n.style); if (n.querySelectorAll) [].forEach.call(n.querySelectorAll("[style]"), function (el) { fixStyle(el.style); }); });
+    });
+  });
+  addEventListener("load", function () { mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["style"] }); });
+})();

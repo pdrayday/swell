@@ -3475,5 +3475,6 @@ for(var i=0;i<3;i++){w.style.setProperty("width",W+"px","important");var k=ink(w
 var k2=ink(w);if(k2)w.style.setProperty("margin-left",((vw/2)-(k2.l+k2.r)/2)+"px","important")})}
 window.__fitLovely=fit;addEventListener("load",fit);addEventListener("resize",function(){setTimeout(fit,30)});setTimeout(fit,450);setTimeout(fit,1550);setTimeout(fit,3500);if(document.fonts)document.fonts.ready.then(fit);document.querySelectorAll("section.shelf .pic img").forEach(function(i){i.addEventListener("load",function(){setTimeout(fit,30)})})})();</script>
 <script>/* phones: hero bottle matches the shelf bottle size */(function(){var h=document.querySelector(".hstage");if(!h)return;function f(){var i=document.querySelector("section.shelf [data-spin] img")||document.querySelector("[data-spin] img");if(!i)return;var r=i.getBoundingClientRect().height;if(r>100)h.style.setProperty("--shelf-h",Math.round(r)+"px");else h.style.removeProperty("--shelf-h")}f();addEventListener("load",f);addEventListener("resize",f)})();</script>
+<script src="vendor/tint-cycle.js?v=1"></script>
 </body>
 </html>
