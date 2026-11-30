@@ -2247,6 +2247,13 @@ html body .st-top .st-hash { font-size: clamp(22px, 2.4vw, 30px); color: #fff; m
 /* typed #lifeislovely (home) uses the deck hashtag style */
 html body .ds-sec h2 .hash, html body .ds-sec h2 .hash * { font-family: var(--body) !important; font-style: italic !important; font-weight: 500 !important; letter-spacing: -.03em !important; }
 html body .ds-sec h2 .hash { color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; text-shadow: none !important; padding-right: .08em; }
+/* blog: typed #lovelylifestyle title above #lifeislovely */
+html body .blog-title { margin: 0 0 4px; font-size: clamp(40px, 6vw, 84px); line-height: 1.05; }
+html body .blog-title .hash { display: inline-grid !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; text-shadow: none !important; white-space: nowrap; padding-right: .08em; }
+html body .blog-title .hash > .tw-g, html body .blog-title .hash > .tw-l { grid-area: 1 / 1; }
+html body .blog-title .hash > .tw-g { visibility: hidden; }
+html body .blog-title .hash > .tw-l { display: inline-flex; align-items: center; justify-self: start; }
+html body .blog-title .caret { display: inline-block; width: .06em; min-width: 2px; height: .9em; margin-left: .06em; background: currentColor; animation: caret-blink 1s steps(1) infinite; }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
@@ -2264,7 +2271,8 @@ html body .ds-sec h2 .hash { color: #b93a58 !important; -webkit-text-fill-color:
 </aside><main id="main">
 <section class="page-h phx blog-top"><div class="wrap btop">
   <div>
-    <h1 class="tagline"><span>#lifeislovely</span></h1>
+    <h1 class="blog-title" aria-label="#lovelylifestyle"><span class="hash type-on" aria-hidden="true"><span class="tw-g">#lovelylifestyle</span><span class="tw-l"><span class="tw"></span><span class="caret"></span></span></span></h1>
+    <p class="tagline"><span>#lifeislovely</span></p>
     <p class="lead">Post your <span class="swl"><span>Lovely</span></span>. Tag <b>@drinklovely</b> and use <b>#lifeislovely</b>, and your post could show up right here and on our feed. Good lighting encouraged, not required.</p>
     <div class="ctas"><button type="button" class="btn" id="copytag" data-copy="#lifeislovely">Copy #lifeislovely</button>
       <a class="btn alt" href="https://www.instagram.com/drinklovely" target="_blank" rel="noopener">Open Instagram</a><a class="btn alt" href="https://www.tiktok.com/@drinklovely" target="_blank" rel="noopener">Open TikTok</a></div>
@@ -3156,5 +3164,6 @@ document.addEventListener("click",function(e){var p=e.target.closest(".post");if
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("post")){e.preventDefault();open(document.activeElement)}});
 function tab(){document.querySelectorAll(".post:not([tabindex])").forEach(function(p){if(!p.closest(".pzoom")){p.tabIndex=0;p.setAttribute("aria-label","Open post")}})}tab();addEventListener("load",tab);setTimeout(tab,1500)})();</script>
 <script src="vendor/tint-cycle.js?v=8"></script>
+<script>/* #lovelylifestyle title types itself out, pauses, deletes, repeats (starts when on screen) */(function(){var h=document.querySelector(".blog-title .type-on"),t=h&&h.querySelector(".tw");if(!t)return;var s="#lovelylifestyle",i=0,dir=1,run=false,tm;function step(){t.textContent=s.slice(0,i);var d=90+Math.random()*70;if(dir>0){if(i<s.length){i++}else{dir=-1;d=2600}}else{if(i>0){i--;d=45}else{dir=1;d=700}}tm=setTimeout(step,d)}if(matchMedia("(prefers-reduced-motion: reduce)").matches){t.textContent=s;return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!run){run=true;step()}else if(!e.isIntersecting&&run){run=false;clearTimeout(tm)}})},{threshold:.4});o.observe(h)})();</script>
 </body>
 </html>
