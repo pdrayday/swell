@@ -2415,6 +2415,17 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
 @media (max-width: 600px) {
   html body .ds-sec { min-height: calc(100lvh - var(--hh, 66px)) !important; box-sizing: border-box; --pw: max(120px, min(84vw, calc(100svh - var(--hh, 66px) - 385px))); }
 }
+/* phones: posts are tall and slim (4:5) and run down to just above the Build a box bar (uses the live screen height) */
+@media (max-width: 600px) {
+  html body .ds-sec { --pw: max(92px, min(70vw, calc((100svh - var(--hh, 66px) - 385px) * .8))); }
+  @supports (height: 100dvh) { html body .ds-sec { --pw: max(92px, min(70vw, calc((100dvh - var(--hh, 66px) - 385px) * .8))); } }
+  html body .ds-sec .mq-track .pimg { aspect-ratio: 4 / 5 !important; }
+}
+/* phones: Bottle + Flavor controls sit centered on the bottle's vertical middle */
+@media (max-width: 600px) {
+  html body .every-pic.nf-pic[data-nfspin] { grid-template-rows: 1fr auto auto auto 1fr !important; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size, html body .every-pic.nf-pic[data-nfspin] .nfs-flav, html body .every-pic.nf-pic[data-nfspin] .nfs-hint { align-self: center !important; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
