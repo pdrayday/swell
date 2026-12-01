@@ -2259,9 +2259,9 @@ html body .eben > div.eb-pop { animation: eb-pop .35s ease-out; }
 html body .ll { color: #b93a58; display: flex; align-items: center; flex-wrap: wrap; column-gap: .22em; line-height: 1; }
 html body .ll .swl, html body .tk-ll .swl { height: 1.5em; vertical-align: -.5em; background-color: currentColor !important; }
 html body .ll .ll-w, html body .tk-ll .ll-w { font-family: var(--body) !important; font-style: italic !important; font-weight: 500 !important; letter-spacing: -.03em !important; color: inherit; -webkit-text-fill-color: currentColor; text-shadow: none; }
-html body .blog-title.ll { margin: 0 0 2px; font-size: clamp(40px, 5.6vw, 80px); }
-html body .ds-ll.ll { margin: 0 0 2px; font-size: clamp(22px, 2.4vw, 32px); }
-html body footer.site .f-ll.ll { justify-content: center; margin: 30px 0 -14px; font-size: clamp(24px, 2.8vw, 36px); }
+html body .blog-title.ll { margin: 0 0 22px; font-size: clamp(54px, 7.6vw, 112px); }
+html body .ds-ll.ll { margin: 0 0 16px; font-size: clamp(38px, 4.6vw, 66px); }
+html body footer.site .f-ll.ll { justify-content: center; margin: 34px 0 14px; font-size: clamp(42px, 5vw, 72px); }
 html body .tk-ll { display: inline-flex; align-items: center; column-gap: .22em; text-transform: none !important; letter-spacing: 0 !important; font-size: 1.15em; }
 html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: -.02em !important; font-size: 1.1em; }
 /* Pick your bottle on phones: stacked (30g on top), packs full width */
@@ -2291,6 +2291,19 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
   html body .pass-sec .pass-grid .pass-shot.phone img, html body .pass-sec .pass-grid .pass-shot.wide img { max-height: calc(100svh - var(--hh, 66px) - 408px) !important; }
 }
 @media (min-width: 861px) { html body .pass-sec .pass-grid .pass-shot.phone:first-child img { object-position: 50% 15% !important; } }
+/* phones: whole bottle fits one screen, buttons in a column beside it */
+@media (max-width: 600px) {
+  html body .every-pic.nf-pic[data-nfspin] { display: grid !important; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; grid-template-areas: "st ." "st sz" "st fl" "st hi" "st ."; column-gap: 14px; row-gap: 12px; align-items: center; justify-items: stretch; width: 100%; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-stage { grid-area: st; width: min(62vw, calc((100svh - var(--hh, 66px) - 28px) / 3.12)) !important; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size { grid-area: sz; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-flav { grid-area: fl; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-hint { grid-area: hi; justify-self: center; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-tabs { flex-direction: column; flex-wrap: nowrap; align-items: stretch; max-width: none; gap: 7px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-tabs button { width: 100%; justify-content: center; text-align: center; white-space: nowrap; font-size: 13px; padding: 10px 10px; min-height: 38px; }
+  html body .every-pic.nf-pic[data-nfspin] { position: relative !important; top: auto !important; scroll-margin-top: calc(var(--hh, 66px) + 10px); }
+  /* the Build a box bar steps aside while the bottle is on screen */
+  html.nf-in body nav.mbar-nav a#mbar.mbar.mbar { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transform: translateY(24px) !important; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
