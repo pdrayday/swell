@@ -2361,7 +2361,7 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
 }
 /* phones v3b: smaller controls with breathing room from the bottle and the screen edge; heading off the edge */
 @media (max-width: 600px) {
-  html body .every-pic.nf-pic[data-nfspin] .nfs-size, html body .every-pic.nf-pic[data-nfspin] .nfs-flav { margin-left: 14px !important; margin-right: 14px !important; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size, html body .every-pic.nf-pic[data-nfspin] .nfs-flav { margin-left: 18px !important; margin-right: 10px !important; }
   html body .every-pic.nf-pic[data-nfspin] .nfs-size { padding: 7px 5px !important; border-radius: 18px !important; gap: 6px !important; }
   html body .every-pic.nf-pic[data-nfspin] .nfs-size button { font-size: 11px !important; min-height: 34px !important; padding: 6px 3px !important; }
   html body .every-pic.nf-pic[data-nfspin] .nfs-flav { gap: 6px !important; }
@@ -2369,6 +2369,10 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
   html body .every-pic.nf-pic[data-nfspin] .nfs-tabs::before { font-size: 10px !important; margin-left: 2px !important; }
   html body .every-pic.nf-pic[data-nfspin] .nfs-hint { justify-self: center; margin-left: 4px; font-size: 9px !important; }
   html body .every-sec .every-in #h-every { right: 14px !important; width: calc(var(--ctl) - 4px) !important; padding-left: 6px !important; padding-right: 0 !important; font-size: calc(var(--ctl) * .232) !important; }
+}
+/* phones: the 50g bottle is a bigger bottle; scale it so its label prints at the same size as the 30g and still fits one screen */
+@media (max-width: 600px) {
+  html body .every-pic.nf-pic[data-nfspin][data-size="50"] .nfs-stage { width: calc(var(--nfw) * 340 / 370) !important; margin-left: calc(-8px - var(--nfw) * 340 / 370 * .018) !important; }
 }
 /* premium hero + etsy touches: end */
 </style>
