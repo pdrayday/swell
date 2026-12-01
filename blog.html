@@ -2290,7 +2290,7 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
 /* phones: whole bottle fits one screen, buttons in a column beside it */
 @media (max-width: 600px) {
   html body .every-pic.nf-pic[data-nfspin] { display: grid !important; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; grid-template-areas: "st ." "st sz" "st fl" "st hi" "st ."; column-gap: 14px; row-gap: 12px; align-items: center; justify-items: stretch; width: 100%; }
-  html body .every-pic.nf-pic[data-nfspin] .nfs-stage { grid-area: st; width: min(62vw, calc((100svh - var(--hh, 66px) - 28px) / 3.12)) !important; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-stage { grid-area: st; width: min(64vw, calc((100svh - var(--hh, 66px) - 4px) / 3.12)) !important; }
   html body .every-pic.nf-pic[data-nfspin] .nfs-size { grid-area: sz; }
   html body .every-pic.nf-pic[data-nfspin] .nfs-flav { grid-area: fl; }
   html body .every-pic.nf-pic[data-nfspin] .nfs-hint { grid-area: hi; justify-self: center; }
@@ -2300,6 +2300,27 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
   /* the Build a box bar steps aside while the bottle is on screen */
   html.nf-in body nav.mbar-nav a#mbar.mbar.mbar { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transform: translateY(24px) !important; }
 }
+/* phones: bottle size and flavor read as two separate choices */
+@media (max-width: 600px) {
+  html body .every-pic.nf-pic[data-nfspin] { row-gap: 0; column-gap: 12px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-tabs::before { display: block; margin: 0 0 2px 4px; font: 700 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: #fff; opacity: .92; text-shadow: 0 1px 6px rgba(120,20,50,.35); }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size::before { content: "Bottle"; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-flav::before { content: "Flavor"; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size { padding: 12px 10px; border-radius: 22px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45); margin-bottom: 14px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size button { min-height: 44px; font-size: 14px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size button[data-nfp="30"]:not([aria-pressed="true"]) { background: rgba(244,172,190,.55); }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size button[data-nfp="50"]:not([aria-pressed="true"]) { background: rgba(217,80,63,.55); border-color: rgba(255,255,255,.6); }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size button[data-nfp="50"][aria-pressed="true"] { background: #d9503f; color: #fff; -webkit-text-fill-color: #fff; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size button[data-nfp="50"][aria-pressed="true"] .swl, html body .every-pic.nf-pic[data-nfspin] .nfs-size button[data-nfp="50"][aria-pressed="true"] .swl > span { background-color: #fff !important; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-flav { padding: 0 4px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-flav button { min-height: 34px; padding: 8px 8px; font-size: 12.5px; border-radius: 12px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-hint { margin-top: 12px; }
+}
+@media (max-width: 600px) {
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size { padding: 10px 8px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size button { padding: 8px 6px; font-size: clamp(12px, 3.4vw, 14px); }
+}
+@media (max-width: 380px) { html body .every-pic.nf-pic[data-nfspin] .nfs-hint { display: none !important; } }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
