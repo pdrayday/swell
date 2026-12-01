@@ -2463,8 +2463,23 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
 @media (max-width: 600px) {
   html body .every-pic.nf-pic[data-nfspin] .nfs-stage { height: auto !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
   html body .every-pic.nf-pic[data-nfspin] .nfs-stage .nfs-cv, html body .every-pic.nf-pic[data-nfspin] .nfs-stage img.nfs-fallback { margin-top: 0 !important; }
-  html body .every-sec .every-in #h-every { position: relative; z-index: 3; align-self: flex-end; box-sizing: border-box; width: calc(100% - var(--nfw) - 10px); text-align: left; padding-left: 4px; font-size: calc((100vw - var(--nfw) - 46px) * .158) !important; line-height: 1.05 !important; margin: calc(var(--nfw) * 3.116 * .03) 0 calc(-2.1em - 20px - var(--nfw) * 3.116 * .03) !important; text-shadow: none; }
+  html body .every-sec .every-in { position: relative; }
+  html body .every-sec .every-in #h-every { position: absolute; z-index: 3; right: 0; top: calc(var(--nfw) * 3.116 * .025); box-sizing: border-box; width: calc(100% - var(--nfw) - 10px); text-align: left; padding-left: 6px; font-size: calc((100vw - var(--nfw) - 46px) * .27) !important; line-height: .98 !important; letter-spacing: -.02em; margin: 0 !important; text-shadow: none; }
+  html body .every-sec .every-in #h-every em { margin-top: .12em; }
   html body .every-sec .every-in #h-every em { display: block; }
+}
+/* phones v3: bigger bottle (its empty canvas edges bleed past the column), slim control column, controls start level with the Nutrition Facts */
+@media (max-width: 600px) {
+  html body .every-sec .every-in { --ctl: 112px; --nfw: calc((100vw - 144px) / .88); }
+  html body .every-pic.nf-pic[data-nfspin] { grid-template-columns: minmax(0, 1fr) var(--ctl) !important; grid-template-rows: calc(var(--nfw) * 3.116 * .245) auto auto auto 1fr !important; column-gap: 6px !important; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-stage { width: var(--nfw) !important; margin-left: calc(-8px - var(--nfw) * .057); justify-self: start; align-self: start; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size, html body .every-pic.nf-pic[data-nfspin] .nfs-flav, html body .every-pic.nf-pic[data-nfspin] .nfs-hint { position: relative; z-index: 2; align-self: start; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size { padding: 8px 5px !important; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size button { font-size: 12px !important; padding: 8px 4px !important; min-height: 40px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-flav { padding: 0 !important; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-flav button { font-size: 12px !important; padding: 8px 4px !important; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-hint { font-size: 9.5px !important; letter-spacing: .04em !important; }
+  html body .every-sec .every-in #h-every { width: calc(var(--ctl) + 6px) !important; top: calc(var(--nfw) * 3.116 * .03) !important; font-size: calc(var(--ctl) * .29) !important; padding-left: 4px !important; }
 }
 /* premium hero + etsy touches: end */
 </style>

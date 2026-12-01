@@ -2610,8 +2610,23 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
 @media (max-width: 600px) {
   html body .every-pic.nf-pic[data-nfspin] .nfs-stage { height: auto !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
   html body .every-pic.nf-pic[data-nfspin] .nfs-stage .nfs-cv, html body .every-pic.nf-pic[data-nfspin] .nfs-stage img.nfs-fallback { margin-top: 0 !important; }
-  html body .every-sec .every-in #h-every { position: relative; z-index: 3; align-self: flex-end; box-sizing: border-box; width: calc(100% - var(--nfw) - 10px); text-align: left; padding-left: 4px; font-size: calc((100vw - var(--nfw) - 46px) * .158) !important; line-height: 1.05 !important; margin: calc(var(--nfw) * 3.116 * .03) 0 calc(-2.1em - 20px - var(--nfw) * 3.116 * .03) !important; text-shadow: none; }
+  html body .every-sec .every-in { position: relative; }
+  html body .every-sec .every-in #h-every { position: absolute; z-index: 3; right: 0; top: calc(var(--nfw) * 3.116 * .025); box-sizing: border-box; width: calc(100% - var(--nfw) - 10px); text-align: left; padding-left: 6px; font-size: calc((100vw - var(--nfw) - 46px) * .27) !important; line-height: .98 !important; letter-spacing: -.02em; margin: 0 !important; text-shadow: none; }
+  html body .every-sec .every-in #h-every em { margin-top: .12em; }
   html body .every-sec .every-in #h-every em { display: block; }
+}
+/* phones v3: bigger bottle (its empty canvas edges bleed past the column), slim control column, controls start level with the Nutrition Facts */
+@media (max-width: 600px) {
+  html body .every-sec .every-in { --ctl: 112px; --nfw: calc((100vw - 144px) / .88); }
+  html body .every-pic.nf-pic[data-nfspin] { grid-template-columns: minmax(0, 1fr) var(--ctl) !important; grid-template-rows: calc(var(--nfw) * 3.116 * .245) auto auto auto 1fr !important; column-gap: 6px !important; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-stage { width: var(--nfw) !important; margin-left: calc(-8px - var(--nfw) * .057); justify-self: start; align-self: start; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size, html body .every-pic.nf-pic[data-nfspin] .nfs-flav, html body .every-pic.nf-pic[data-nfspin] .nfs-hint { position: relative; z-index: 2; align-self: start; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size { padding: 8px 5px !important; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size button { font-size: 12px !important; padding: 8px 4px !important; min-height: 40px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-flav { padding: 0 !important; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-flav button { font-size: 12px !important; padding: 8px 4px !important; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-hint { font-size: 9.5px !important; letter-spacing: .04em !important; }
+  html body .every-sec .every-in #h-every { width: calc(var(--ctl) + 6px) !important; top: calc(var(--nfw) * 3.116 * .03) !important; font-size: calc(var(--ctl) * .29) !important; padding-left: 4px !important; }
 }
 /* premium hero + etsy touches: end */
 </style>
@@ -3672,6 +3687,6 @@ window.__fitLovely=fit;addEventListener("load",fit);addEventListener("resize",fu
 if("IntersectionObserver"in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;go()}else if(!e.isIntersecting)seen=false})},{threshold:.15}).observe(w.closest("section"))}
 addEventListener("pageshow",function(e){if(e.persisted)go()});document.addEventListener("visibilitychange",function(){if(!document.hidden)go()})})();</script>
 <script>/* nutrition cards follow the bottle picked above the spinning label (30g pink / 50g red) */(function(){var box=document.getElementById("eben");if(!box)return;function set(p){box.dataset.p=p;box.querySelectorAll("[data-v30]").forEach(function(e){var v=e.getAttribute("data-v"+p);if(v!=null&&e.textContent!==v){e.textContent=v;var c=e.closest("div");c.classList.remove("eb-pop");void c.offsetWidth;c.classList.add("eb-pop")}})}document.addEventListener("click",function(e){var b=e.target.closest("[data-nfp]");if(b)set(b.getAttribute("data-nfp")==="50"?"50":"30")});var on=document.querySelector('[data-nfp][aria-pressed="true"]');if(on&&on.getAttribute("data-nfp")==="50")set("50")})();</script>
-<script>/* phones: the Build a box bar hides only while it would sit over the Nutrition Facts panel (from just past the cap down to where the ingredient list starts) */(function(){var e=document.querySelector(".nf-pic[data-nfspin] .nfs-stage");if(!e)return;var h=document.documentElement,q=0,NF=.615;function chk(){q=0;var r=e.getBoundingClientRect(),vh=innerHeight,bt=vh-110,bb=vh-8,on=innerWidth<=600&&bt<r.top+r.height*NF&&bt>r.top+r.height*.115;if(on!==h.classList.contains("nf-in"))h.classList.toggle("nf-in",on)}function req(){if(!q)q=requestAnimationFrame(chk)}addEventListener("scroll",req,{passive:true});addEventListener("resize",req);addEventListener("load",req);chk()})();</script>
+<script>/* phones: the Build a box bar slides away whenever it would sit over any part of the spinning bottle (uses the bar's real position) */(function(){var e=document.querySelector(".nf-pic[data-nfspin] .nfs-stage"),m=document.getElementById("mbar");if(!e)return;var h=document.documentElement,q=0,bt=0,bb=0;function chk(){q=0;var vh=innerHeight;if(m&&!h.classList.contains("nf-in")){var mr=m.getBoundingClientRect(),ty=0;try{var tf=getComputedStyle(m).transform;if(tf&&tf!=="none")ty=new DOMMatrixReadOnly(tf).m42||0}catch(x){}if(mr.height){bt=mr.top-ty;bb=mr.bottom-ty}}if(!bb){bt=vh-110;bb=vh-8}var r=e.getBoundingClientRect(),on=innerWidth<=600&&bt<r.bottom&&bb>r.top;if(on!==h.classList.contains("nf-in"))h.classList.toggle("nf-in",on)}function req(){if(!q)q=requestAnimationFrame(chk)}addEventListener("scroll",req,{passive:true});addEventListener("resize",req);addEventListener("load",req);chk()})();</script>
 </body>
 </html>
