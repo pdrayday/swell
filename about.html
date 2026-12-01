@@ -2392,6 +2392,21 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
   html body .wclass .wc .wc-go { grid-row: 1 / 3; }
   html body .wclass .wc .wc-packs { margin: -2px auto 0 !important; }
 }
+/* phones: posts section (title + a full post) fits one screen above the Build a box bar */
+@media (max-width: 600px) {
+  html body .ds-sec { padding-top: 14px !important; padding-bottom: 18px !important; --pw: max(120px, min(72vw, 300px, calc(100svh - var(--hh, 66px) - 385px))); }
+  html body .ds-sec .ds-head { margin-bottom: 12px !important; gap: 10px 14px !important; }
+  html body .ds-sec .ds-ll.ll { font-size: 30px !important; margin: 0 0 4px !important; }
+  html body .ds-sec .ds-head h2#h-ds { font-size: 38px !important; line-height: 1.05 !important; }
+  html body .ds-sec .ds-head p { font-size: 14px !important; margin-top: 4px !important; line-height: 1.35 !important; }
+  html body .ds-sec .ds-head .ctas { gap: 8px !important; }
+  html body .ds-sec .ds-head .ctas .btn { padding: 9px 16px !important; font-size: 14px !important; min-height: 0 !important; }
+  html body .ds-sec .mq-track .post { flex-basis: var(--pw) !important; width: var(--pw) !important; }
+  html body .ds-sec .mq-track .pimg { aspect-ratio: 1 / 1 !important; }
+  html body .ds-sec .mq-track .pact { display: none !important; }
+  html body .ds-sec .mq-track .ph-h { padding: 7px 10px !important; }
+  html body .ds-sec .mq-track .pcap { padding: 8px 10px 10px !important; font-size: 12.5px !important; line-height: 1.35 !important; display: -webkit-box !important; -webkit-line-clamp: 2 !important; line-clamp: 2; -webkit-box-orient: vertical !important; overflow: hidden !important; max-height: calc(2.7em + 18px); }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
