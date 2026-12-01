@@ -2568,7 +2568,7 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
   html body .every-pic.nf-pic[data-nfspin] .nfs-tabs button { width: 100%; justify-content: center; text-align: center; white-space: nowrap; font-size: 13px; padding: 10px 10px; min-height: 38px; }
   html body .every-pic.nf-pic[data-nfspin] { position: relative !important; top: auto !important; scroll-margin-top: calc(var(--hh, 66px) + 10px); }
   /* the Build a box bar steps aside while the bottle is on screen */
-  html.nf-in body nav.mbar-nav a#mbar.mbar.mbar { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transform: translateY(24px) !important; }
+  html.nf-in body nav.mbar-nav a#mbar.mbar.mbar { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transform: translateY(24px) !important; transition: opacity .15s ease, transform .15s ease, visibility 0s linear .15s !important; }
 }
 /* phones: bottle size and flavor read as two separate choices */
 @media (max-width: 600px) {
@@ -3650,6 +3650,6 @@ window.__fitLovely=fit;addEventListener("load",fit);addEventListener("resize",fu
 if("IntersectionObserver"in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;go()}else if(!e.isIntersecting)seen=false})},{threshold:.15}).observe(w.closest("section"))}
 addEventListener("pageshow",function(e){if(e.persisted)go()});document.addEventListener("visibilitychange",function(){if(!document.hidden)go()})})();</script>
 <script>/* nutrition cards follow the bottle picked above the spinning label (30g pink / 50g red) */(function(){var box=document.getElementById("eben");if(!box)return;function set(p){box.dataset.p=p;box.querySelectorAll("[data-v30]").forEach(function(e){var v=e.getAttribute("data-v"+p);if(v!=null&&e.textContent!==v){e.textContent=v;var c=e.closest("div");c.classList.remove("eb-pop");void c.offsetWidth;c.classList.add("eb-pop")}})}document.addEventListener("click",function(e){var b=e.target.closest("[data-nfp]");if(b)set(b.getAttribute("data-nfp")==="50"?"50":"30")});var on=document.querySelector('[data-nfp][aria-pressed="true"]');if(on&&on.getAttribute("data-nfp")==="50")set("50")})();</script>
-<script>/* phones: hide the Build a box bar while the spinning bottle is on screen */(function(){var e=document.querySelector(".nf-pic[data-nfspin]");if(!e||!("IntersectionObserver" in window))return;new IntersectionObserver(function(es){es.forEach(function(x){document.documentElement.classList.toggle("nf-in",x.isIntersecting)})},{threshold:.35}).observe(e)})();</script>
+<script>/* phones: hide the Build a box bar exactly while the spinning bottle is behind it (checked every scroll frame) */(function(){var e=document.querySelector(".nf-pic[data-nfspin]");if(!e)return;var h=document.documentElement,q=0;function chk(){q=0;var r=e.getBoundingClientRect(),vh=innerHeight,on=r.top<vh-8&&r.bottom>vh-110;if(on!==h.classList.contains("nf-in"))h.classList.toggle("nf-in",on)}function req(){if(!q)q=requestAnimationFrame(chk)}addEventListener("scroll",req,{passive:true});addEventListener("resize",req);addEventListener("load",req);chk()})();</script>
 </body>
 </html>

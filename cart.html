@@ -2302,7 +2302,7 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
   html body .every-pic.nf-pic[data-nfspin] .nfs-tabs button { width: 100%; justify-content: center; text-align: center; white-space: nowrap; font-size: 13px; padding: 10px 10px; min-height: 38px; }
   html body .every-pic.nf-pic[data-nfspin] { position: relative !important; top: auto !important; scroll-margin-top: calc(var(--hh, 66px) + 10px); }
   /* the Build a box bar steps aside while the bottle is on screen */
-  html.nf-in body nav.mbar-nav a#mbar.mbar.mbar { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transform: translateY(24px) !important; }
+  html.nf-in body nav.mbar-nav a#mbar.mbar.mbar { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transform: translateY(24px) !important; transition: opacity .15s ease, transform .15s ease, visibility 0s linear .15s !important; }
 }
 /* phones: bottle size and flavor read as two separate choices */
 @media (max-width: 600px) {
