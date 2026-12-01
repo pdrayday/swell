@@ -2321,6 +2321,20 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
   html body .every-pic.nf-pic[data-nfspin] .nfs-size button { padding: 8px 6px; font-size: clamp(12px, 3.4vw, 14px); }
 }
 @media (max-width: 380px) { html body .every-pic.nf-pic[data-nfspin] .nfs-hint { display: none !important; } }
+/* phones: bottle as big as fits; cap cropped off the top so the back label gets the room */
+@media (max-width: 600px) {
+  html body .every-pic.nf-pic[data-nfspin] { --nfw: min(calc(100vw - 160px), calc((100svh - var(--hh, 66px) - 6px) / 2.555)); column-gap: 10px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-stage { width: var(--nfw) !important; height: calc(var(--nfw) * 3.116 * .82); overflow: hidden; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-stage .nfs-cv { margin-top: calc(var(--nfw) * -3.116 * .18); filter: none; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-stage img.nfs-fallback { margin-top: calc(var(--nfw) * -3.116 * .18); }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-tabs button { font-size: 12.5px; padding-left: 6px; padding-right: 6px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size { padding: 9px 7px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size button { font-size: 13px; }
+}
+@media (max-width: 600px) {
+  html body .every-pic.nf-pic[data-nfspin] .nfs-stage { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px); mask-image: linear-gradient(to bottom, transparent 0, #000 22px); }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-hint { white-space: nowrap; font-size: 10.5px; letter-spacing: .06em; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">

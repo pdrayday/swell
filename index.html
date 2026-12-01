@@ -2591,6 +2591,20 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
   html body .every-pic.nf-pic[data-nfspin] .nfs-size button { padding: 8px 6px; font-size: clamp(12px, 3.4vw, 14px); }
 }
 @media (max-width: 380px) { html body .every-pic.nf-pic[data-nfspin] .nfs-hint { display: none !important; } }
+/* phones: bottle as big as fits; cap cropped off the top so the back label gets the room */
+@media (max-width: 600px) {
+  html body .every-pic.nf-pic[data-nfspin] { --nfw: min(calc(100vw - 160px), calc((100svh - var(--hh, 66px) - 6px) / 2.555)); column-gap: 10px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-stage { width: var(--nfw) !important; height: calc(var(--nfw) * 3.116 * .82); overflow: hidden; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-stage .nfs-cv { margin-top: calc(var(--nfw) * -3.116 * .18); filter: none; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-stage img.nfs-fallback { margin-top: calc(var(--nfw) * -3.116 * .18); }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-tabs button { font-size: 12.5px; padding-left: 6px; padding-right: 6px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size { padding: 9px 7px; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-size button { font-size: 13px; }
+}
+@media (max-width: 600px) {
+  html body .every-pic.nf-pic[data-nfspin] .nfs-stage { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px); mask-image: linear-gradient(to bottom, transparent 0, #000 22px); }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-hint { white-space: nowrap; font-size: 10.5px; letter-spacing: .06em; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
@@ -3650,6 +3664,6 @@ window.__fitLovely=fit;addEventListener("load",fit);addEventListener("resize",fu
 if("IntersectionObserver"in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;go()}else if(!e.isIntersecting)seen=false})},{threshold:.15}).observe(w.closest("section"))}
 addEventListener("pageshow",function(e){if(e.persisted)go()});document.addEventListener("visibilitychange",function(){if(!document.hidden)go()})})();</script>
 <script>/* nutrition cards follow the bottle picked above the spinning label (30g pink / 50g red) */(function(){var box=document.getElementById("eben");if(!box)return;function set(p){box.dataset.p=p;box.querySelectorAll("[data-v30]").forEach(function(e){var v=e.getAttribute("data-v"+p);if(v!=null&&e.textContent!==v){e.textContent=v;var c=e.closest("div");c.classList.remove("eb-pop");void c.offsetWidth;c.classList.add("eb-pop")}})}document.addEventListener("click",function(e){var b=e.target.closest("[data-nfp]");if(b)set(b.getAttribute("data-nfp")==="50"?"50":"30")});var on=document.querySelector('[data-nfp][aria-pressed="true"]');if(on&&on.getAttribute("data-nfp")==="50")set("50")})();</script>
-<script>/* phones: hide the Build a box bar exactly while the spinning bottle is behind it (checked every scroll frame) */(function(){var e=document.querySelector(".nf-pic[data-nfspin]");if(!e)return;var h=document.documentElement,q=0;function chk(){q=0;var r=e.getBoundingClientRect(),vh=innerHeight,on=r.top<vh-8&&r.bottom>vh-110;if(on!==h.classList.contains("nf-in"))h.classList.toggle("nf-in",on)}function req(){if(!q)q=requestAnimationFrame(chk)}addEventListener("scroll",req,{passive:true});addEventListener("resize",req);addEventListener("load",req);chk()})();</script>
+<script>/* phones: the Build a box bar hides only while it would sit over the Nutrition Facts panel (from just past the top of the bottle down to where the ingredient list starts) */(function(){var e=document.querySelector(".nf-pic[data-nfspin] .nfs-stage");if(!e)return;var h=document.documentElement,q=0,NF=.53;function chk(){q=0;var r=e.getBoundingClientRect(),vh=innerHeight,bt=vh-110,bb=vh-8,on=innerWidth<=600&&bt<r.top+r.height*NF&&bt>r.top+14;if(on!==h.classList.contains("nf-in"))h.classList.toggle("nf-in",on)}function req(){if(!q)q=requestAnimationFrame(chk)}addEventListener("scroll",req,{passive:true});addEventListener("resize",req);addEventListener("load",req);chk()})();</script>
 </body>
 </html>
