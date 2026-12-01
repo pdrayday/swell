@@ -2337,11 +2337,11 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
   html body .every-pic.nf-pic[data-nfspin] .nfs-stage { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px); mask-image: linear-gradient(to bottom, transparent 0, #000 22px); }
   html body .every-pic.nf-pic[data-nfspin] .nfs-hint { white-space: nowrap; font-size: 10.5px; letter-spacing: .06em; }
 }
-/* phones: full bottle again (cap shows, a little see-through) with "What's in it. What never is." sitting on the cap */
+/* phones: full bottle with its cap; "What's in it. What never is." in the open space to the right of the cap */
 @media (max-width: 600px) {
-  html body .every-pic.nf-pic[data-nfspin] .nfs-stage { height: auto !important; overflow: visible !important; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.42) 0, rgba(0,0,0,.42) 11.4%, #000 13.4%) !important; mask-image: linear-gradient(to bottom, rgba(0,0,0,.42) 0, rgba(0,0,0,.42) 11.4%, #000 13.4%) !important; }
+  html body .every-pic.nf-pic[data-nfspin] .nfs-stage { height: auto !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
   html body .every-pic.nf-pic[data-nfspin] .nfs-stage .nfs-cv, html body .every-pic.nf-pic[data-nfspin] .nfs-stage img.nfs-fallback { margin-top: 0 !important; }
-  html body .every-sec .every-in #h-every { position: relative; z-index: 3; pointer-events: none; align-self: flex-start; width: var(--nfw); text-align: center; font-size: calc(var(--nfw) * .108) !important; line-height: 1.05 !important; margin: 0 0 calc(-1.05em - var(--nfw) * 3.116 * .0675 - 20px) !important; text-shadow: 0 0 10px rgba(255,236,240,.9), 0 0 2px rgba(255,236,240,.9); }
+  html body .every-sec .every-in #h-every { position: relative; z-index: 3; align-self: flex-end; box-sizing: border-box; width: calc(100% - var(--nfw) - 10px); text-align: left; padding-left: 4px; font-size: calc((100vw - var(--nfw) - 46px) * .158) !important; line-height: 1.05 !important; margin: calc(var(--nfw) * 3.116 * .03) 0 calc(-2.1em - 20px - var(--nfw) * 3.116 * .03) !important; text-shadow: none; }
   html body .every-sec .every-in #h-every em { display: block; }
 }
 /* premium hero + etsy touches: end */
