@@ -2647,6 +2647,24 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
   html body .every-pic.nf-pic[data-nfspin] { grid-template-rows: 1fr auto auto auto 1fr !important; }
   html body .every-pic.nf-pic[data-nfspin] .nfs-size, html body .every-pic.nf-pic[data-nfspin] .nfs-flav, html body .every-pic.nf-pic[data-nfspin] .nfs-hint { align-self: center !important; }
 }
+/* pass sheet: the body scrolls inside a still frame, so the satin, its red copy and the shade always cover the whole sheet */
+html body .sheet.passsheet:not([hidden]) { overflow: hidden !important; display: flex !important; flex-direction: column; }
+html body .sheet.passsheet > .sh-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; position: relative; z-index: 1; }
+html body .sheet.passsheet > .sh-grab, html body .sheet.passsheet > .sh-x { flex: none; }
+/* home: the typed #lifeislovely is a small line under the Lovely lifestyle title */
+html body .ds-sec .ds-head h2#h-ds, html body .ds-sec .ds-head h2#h-ds .hash { font-size: clamp(22px, 2.3vw, 32px) !important; line-height: 1.1 !important; }
+@media (max-width: 600px) { html body .ds-sec .ds-head h2#h-ds, html body .ds-sec .ds-head h2#h-ds .hash { font-size: 22px !important; } }
+/* every Copy #lifeislovely button looks like the top one: white pill, rose text */
+html body .btn[data-copy="#lifeislovely"] { background: #fff !important; background-image: none !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; border: 1px solid #fff !important; box-shadow: 0 10px 26px -14px rgba(150,40,70,.45) !important; }
+html body .btn[data-copy="#lifeislovely"] .lvh, html body .btn[data-copy="#lifeislovely"] .hash { color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
+/* "N in box" buttons: − on the far left, + on the far right */
+html body [data-add].in, html body .sh-add:has(.qb) { position: relative; display: flex !important; align-items: center; justify-content: center; padding-left: 52px !important; padding-right: 52px !important; }
+html body [data-add] .qb, html body .sh-add .qb { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font: 600 22px/1 var(--body) !important; color: #b93a58; -webkit-text-fill-color: #b93a58; background: rgba(185,58,88,.1); cursor: pointer; transition: background .15s; }
+html body [data-add] .qb.qm, html body .sh-add .qb.qm { left: 8px; }
+html body [data-add] .qb.qp, html body .sh-add .qb.qp { right: 8px; }
+html body [data-add] .qt, html body .sh-add .qt { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+@media (hover: hover) { html body [data-add] .qb:hover, html body .sh-add .qb:hover { background: rgba(185,58,88,.2); } }
+html body .sh-add:has(.qb) .qb { color: currentColor; -webkit-text-fill-color: currentColor; background: rgba(255,255,255,.22); }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
@@ -2941,7 +2959,7 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
     document.querySelectorAll("img[data-p30]").forEach(function (im) { var b = P + "img/" + (box.protein === 50 ? im.dataset.p50 : im.dataset.p30); if (im.getAttribute("src") !== b + ".webp") { im.setAttribute("src", b + ".webp"); im.setAttribute("srcset", b + "_sm.webp 768w, " + b + ".webp 1536w"); } });
     document.querySelectorAll(".fl[id^='flavor-'] .pic img").forEach(function (im) { var id = im.closest(".fl").id.slice(7), w = P + "img/" + (box.protein === 50 ? "sw_" : "b_") + id + ".webp?v=41"; if (im.getAttribute("src") !== w) im.setAttribute("src", w); });
     document.querySelectorAll("[data-add]").forEach(function (b) { var q = count(b.dataset.add); b.classList.toggle("in", q > 0);
-      if (!b.dataset.busy) b.innerHTML = q ? CHECK + " " + q + " in box" : (b.dataset.label || "Add to box"); });
+      if (!b.dataset.busy) b.innerHTML = q ? '<span class="qb qm" data-q="-1" role="button" aria-label="Remove one">\u2212</span><span class="qt">' + CHECK + " " + q + " in box</span>" + '<span class="qb qp" data-q="1" role="button" aria-label="Add one">+</span>' : (b.dataset.label || "Add to box"); });
     if (!$("box-form")) { store("swell-box", box); return; }
     document.querySelectorAll("[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.size === s)); });
     document.querySelectorAll("button[data-protein]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.protein === box.protein)); });
@@ -2990,10 +3008,13 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
   }
   document.querySelectorAll("[data-add]").forEach(function (b) {
     b.dataset.label = b.innerHTML;
-    b.addEventListener("click", function () {
+    b.addEventListener("click", function (e) {
+      var qb = e.target.closest && e.target.closest("[data-q]");
+      if (qb && +qb.dataset.q < 0) { e.preventDefault(); takeOne(b.dataset.add, box.protein); return; }
       if (add(keyFor(b.dataset.add), 1, b)) { b.dataset.busy = 1; b.innerHTML = CHECK + " Added"; setTimeout(function () { delete b.dataset.busy; render(); }, 900); }
     });
   });
+  function takeOne(k, p) { var a = keyFor(k, p), o = a === baseK(k) ? baseK(k) + "~50" : baseK(k); if (box.items[a]) add(a, -1); else if (box.items[o]) add(o, -1); }
   document.querySelectorAll("[data-inc]").forEach(function (b) { b.addEventListener("click", function () { add(keyFor(b.dataset.inc), 1, b); }); });
   document.querySelectorAll("[data-dec]").forEach(function (b) { b.addEventListener("click", function () { add(keyFor(b.dataset.dec), -1); }); });
   document.querySelectorAll("[data-size]").forEach(function (b) { b.addEventListener("click", function () {
@@ -3235,14 +3256,14 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
       '<div><h2 id="sh-name">' + d.n + '</h2><p class="kind">' + (sw ? "Lovely 50g" : "Lovely") + " " + kind + " · " + (sw ? "50g" : "30g") + " protein</p>" + '<p class="d">' + d.d + "</p></div></div>" +
       '<div class="sh-size" role="group" aria-label="Bottle"><button type="button" data-shp="30" aria-pressed="' + !sw + '"><b>Lovely · 30g</b><span>Pink bottle</span></button>' +
       (ONLY30[shK] ? '</div>' : '<button type="button" class="w" data-shp="50" aria-pressed="' + sw + '"><b>Lovely · 50g</b><span>Red bottle</span></button></div>') +
-      '<button type="button" class="btn sh-add" id="sh-add">' + (q ? CHECK + " " + q + " in box · add another" : "Add " + (sw ? "Lovely 50g " : "Lovely ") + d.n + " to box") + "</button>" +
+      '<button type="button" class="btn sh-add" id="sh-add">' + (q ? '<span class="qb qm" data-q="-1" role="button" aria-label="Remove one">\u2212</span><span class="qt">' + CHECK + " " + q + " in box</span>" + '<span class="qb qp" data-q="1" role="button" aria-label="Add one">+</span>' : "Add " + (sw ? "Lovely 50g " : "Lovely ") + d.n + " to box") + "</button>" +
       '<div class="sh-ben"><b>In every bottle</b><ul><li><i>' + (sw ? "50g" : "30g") + '</i>protein</li><li><i>25%</i>iron + vitamin C</li><li><i>2.5g</i>collagen</li><li><i>0g</i>added sugar</li><li><i>0</i>lactose</li></ul><a href="' + P + 'index.html#every">Why it matters →</a></div>' +
       nfHtml(NUT[shP], sw) +
       '<div class="sh-extra"><p><b>Ingredients:</b> ' + ingText(shK) + '</p><p><b>Contains:</b> milk.</p>' +
       '<p>Total carbohydrate includes 10g allulose (0.4 calories per gram; not counted as sugar). Lactose-free. 2.5g collagen peptides per bottle. Shelf stable. Refrigerate after opening. Shake well, serve cold.</p>' +
       (CAF[shK] ? "<p><b>" + CAF[shK] + "</b></p>" : "") + '</div>';
     shBody.querySelectorAll("[data-shp]").forEach(function (b) { b.addEventListener("click", function () { shP = +b.dataset.shp; drawSheet(); }); });
-    $("sh-add").addEventListener("click", function (e) { if (add(key, 1, e.currentTarget)) drawSheet(); });
+    $("sh-add").addEventListener("click", function (e) { var qb = e.target.closest && e.target.closest("[data-q]"); if (qb && +qb.dataset.q < 0) { takeOne(key, shP); drawSheet(); return; } if (add(key, 1, e.currentTarget)) drawSheet(); });
   }
   function openSheet(k) {
     shK = k; shP = box.protein === 50 && !ONLY30[k] ? 50 : 30; lastFocus = document.activeElement; drawSheet();
