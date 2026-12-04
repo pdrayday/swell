@@ -2864,11 +2864,11 @@ html.lv-sync { animation: none !important; transition: --lv 1.4s cubic-bezier(.4
   // ---------- drink detail sheet (nutrition facts) ----------
   var sheet = $("sheet"), shScrim = $("sheet-scrim"), shBody = $("sh-body"), shK = null, shP = 30, lastFocus = null;
   var NUT = { // target formula from the pitch deck (Lovely 30g Chocolate panel; Lovely 50g is a target until its label is set). Protein %DV is PDCAAS-corrected for collagen
-    30: [160, "2.5g", 3, "1.5g", 8, "25mg", 8, "230mg", 10, "9g", 3, "4g", 14, "4g", "0g", 0, "30g", 55, ["5mcg", 25], ["650mg", 50], ["4.5mg", 25], ["470mg", 10], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]],
-    50: [240, "3g", 4, "2g", 10, "40mg", 13, "320mg", 14, "10g", 4, "4g", 14, "5g", "0g", 0, "50g", 95, ["5mcg", 25], ["1000mg", 77], ["4.5mg", 25], ["650mg", 14], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]] };
+    30: [170, "2.5g", 3, "1.5g", 8, "25mg", 8, "230mg", 10, "15g", 5, "6g", 21, "4g", "0g", 0, "30g", 55, ["5mcg", 25], ["650mg", 50], ["4.5mg", 25], ["470mg", 10], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]],
+    50: [250, "3g", 4, "2g", 10, "40mg", 13, "320mg", 14, "16g", 6, "6g", 21, "5g", "0g", 0, "50g", 95, ["5mcg", 25], ["1000mg", 77], ["4.5mg", 25], ["650mg", 14], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]] };
   var ING = { choc: "cocoa (processed with alkali)", cbutter: "cinnamon", matcha: "matcha green tea powder", pb: "peanut flour", van: "" };
   var CAF = { matcha: "Contains about 50mg of naturally occurring caffeine from matcha. Best as a morning or afternoon drink.", choc: "Contains a small amount of naturally occurring caffeine from cocoa." };
-  function ingText(k) { return "Ultra-filtered nonfat milk, milk protein concentrate, cream, " + (ING[k] ? ING[k] + ", " : "") + "hydrolyzed bovine collagen peptides (VERISOL®). Contains 2% or less of: sucralose, acacia gum (fiber), natural flavors, potassium citrate, sea salt, gellan gum, monk fruit extract, stevia leaf extract (Reb M), lactase enzyme, ascorbic acid (vitamin C), ferric pyrophosphate (iron), vitamin A palmitate, vitamin D3, vitamin B12."; }
+  function ingText(k) { return "Ultra-filtered nonfat milk, milk protein concentrate, cream, " + (ING[k] ? ING[k] + ", " : "") + "hydrolyzed bovine collagen peptides (VERISOL®). Contains 2% or less of: sucralose, acacia gum (fiber), allulose, natural flavors, potassium citrate, sea salt, gellan gum, monk fruit extract, stevia leaf extract (Reb M), lactase enzyme, ascorbic acid (vitamin C), ferric pyrophosphate (iron), vitamin A palmitate, vitamin D3, vitamin B12."; }
   function nfHtml(v, sw) {
     function r(lbl, amt, dv, cls) { return '<div class="r ' + (cls || "") + '"><span>' + lbl + " " + amt + "</span><b>" + (dv === null ? "" : dv + "%") + "</b></div>"; }
     return '<section class="nf" aria-label="Nutrition Facts"><h3>Nutrition Facts</h3><div class="srv">1 serving per container<br><b>Serving size</b> <b style="float:right">1 bottle (' + (sw ? "473" : "414") + ' mL)</b></div>' +
@@ -2890,7 +2890,7 @@ html.lv-sync { animation: none !important; transition: --lv 1.4s cubic-bezier(.4
       '<div class="sh-ben"><b>In every bottle</b><ul><li><i>' + (sw ? "50g" : "30g") + '</i>protein</li><li><i>25%</i>iron + vitamin C</li><li><i>2.5g</i>collagen</li><li><i>0g</i>added sugar</li><li><i>0</i>lactose</li></ul><a href="' + P + 'index.html#every">Why it matters →</a></div>' +
       nfHtml(NUT[shP], sw) +
       '<div class="sh-extra"><p><b>Ingredients:</b> ' + ingText(shK) + '</p><p><b>Contains:</b> milk.</p>' +
-      '<p>Sweetened with sucralose, monk fruit and stevia. Lactose-free. 2.5g collagen peptides per bottle. Shelf stable. Refrigerate after opening. Shake well, serve cold.</p>' +
+      '<p>Total carbohydrate includes 5g allulose (not counted as sugar). Sweetened with sucralose, a little allulose, monk fruit and stevia. Lactose-free. 2.5g collagen peptides per bottle. Shelf stable. Refrigerate after opening. Shake well, serve cold.</p>' +
       (CAF[shK] ? "<p><b>" + CAF[shK] + "</b></p>" : "") + '</div>';
     shBody.querySelectorAll("[data-shp]").forEach(function (b) { b.addEventListener("click", function () { shP = +b.dataset.shp; drawSheet(); }); });
     $("sh-add").addEventListener("click", function (e) { var qb = e.target.closest && e.target.closest("[data-q]"); if (qb && +qb.dataset.q < 0) { takeOne(key, shP); drawSheet(); return; } if (add(key, 1, e.currentTarget)) drawSheet(); });
