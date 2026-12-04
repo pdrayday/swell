@@ -114,8 +114,36 @@
       d.style.backgroundSize = pick(cs.backgroundSize); d.style.backgroundPosition = pick(cs.backgroundPosition); d.style.backgroundRepeat = pick(cs.backgroundRepeat); d.style.backgroundAttachment = pick(cs.backgroundAttachment);
     });
   }
+  /* pink-scheme pictures (app screenshots, the Lovely fridge photos): a red copy of each fades in on top, in step with the cycle.
+     Product bottles and packs are left alone on purpose: pink means 30g, red means 50g. */
+  var IMG_RX = /img\/((?:ic\/)?(?:shot_pass|pass_tile|shot_map|fridge_studio|loc_fridge|ic2_fridge))\.webp/;
+  function syncImg(im) {
+    var o = im.__lvi; if (!o) return;
+    if (!im.offsetWidth || !im.isConnected) { o.style.display = "none"; return; }
+    var cs = getComputedStyle(im);
+    o.style.display = "block";
+    o.style.left = im.offsetLeft + "px"; o.style.top = im.offsetTop + "px";
+    o.style.width = im.offsetWidth + "px"; o.style.height = im.offsetHeight + "px";
+    o.style.objectFit = cs.objectFit; o.style.objectPosition = cs.objectPosition;
+    o.style.borderRadius = cs.borderRadius; o.style.transform = cs.transform === "none" ? "" : cs.transform; o.style.transformOrigin = cs.transformOrigin;
+    o.style.filter = cs.filter === "none" ? "" : cs.filter; o.style.clipPath = cs.clipPath === "none" ? "" : cs.clipPath;
+  }
+  var ro = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { syncImg(e.target); }); }) : null;
+  function pics() {
+    [].forEach.call(document.querySelectorAll("img:not(.lv-red-img)"), function (im) {
+      var src = im.getAttribute("src") || "", m = src.match(IMG_RX); if (!m || im.__lvi) return;
+      var par = im.parentNode; if (!par || par.nodeType !== 1) return;
+      if (getComputedStyle(par).position === "static") par.style.position = "relative";
+      var o = document.createElement("img"); o.className = "lv-red-img"; o.alt = ""; o.setAttribute("aria-hidden", "true"); o.decoding = "async";
+      if (im.loading) o.loading = im.loading;
+      o.src = src.replace(IMG_RX, "img/$1_red.webp").replace(/\?v=\d+/, "") + "?v=1";
+      im.insertAdjacentElement("afterend", o); im.__lvi = o;
+      syncImg(im); if (ro) ro.observe(im); im.addEventListener("load", function () { syncImg(im); });
+    });
+  }
+  addEventListener("resize", function () { [].forEach.call(document.querySelectorAll("img"), function (im) { if (im.__lvi) syncImg(im); }); });
   var st2 = document.createElement("style");
-  st2.textContent = "html{background-color:color-mix(in srgb,#f4cfd6,#d9503f calc(var(--lv) * 100%)) !important}html body::before{background:color-mix(in srgb,#f4cfd6,#d9503f calc(var(--lv) * 100%)) !important}.lv-red{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--lv);border-radius:inherit;display:block}";
+  st2.textContent = ".lv-red-img{position:absolute;margin:0 !important;max-width:none !important;pointer-events:none;opacity:var(--lv);z-index:1;user-select:none}html{background-color:color-mix(in srgb,#f4cfd6,#d9503f calc(var(--lv) * 100%)) !important}html body::before{background:color-mix(in srgb,#f4cfd6,#d9503f calc(var(--lv) * 100%)) !important}.lv-red{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--lv);border-radius:inherit;display:block}";
   document.head.appendChild(st2);
   function run() {
     [].forEach.call(document.styleSheets, function (s) { if (s.ownerNode === st || s.ownerNode === st2) return; try { walk(s.cssRules); } catch (e) {} });
@@ -133,14 +161,17 @@
     if (meta && meta.content !== hex) meta.content = hex;
   }
   setInterval(tick, 150);
-  function go() { run(); satin(); tick(); }
+  var lvImgs = function () { return document.querySelectorAll(".lv-red-img"); };
+  setInterval(function () { [].forEach.call(lvImgs(), function (o) { var im = o.previousElementSibling; if (im && im.__lvi === o) syncImg(im); }); }, 400);
+  function go() { run(); satin(); pics(); tick(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(satin, 200); });
   /* inline styles written later by scripts (cards, sheets, toasts) */
+  var pt; addEventListener("load", pics);
   var mo = new MutationObserver(function (ms) {
     ms.forEach(function (m) {
       if (m.type === "attributes") { if (m.target.style) fixStyle(m.target.style); return; }
-      m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.style) fixStyle(n.style); if (n.querySelectorAll) [].forEach.call(n.querySelectorAll("[style]"), function (el) { fixStyle(el.style); }); });
+      m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.tagName === "IMG" || (n.querySelector && n.querySelector("img"))) { clearTimeout(pt); pt = setTimeout(pics, 60); } if (n.style) fixStyle(n.style); if (n.querySelectorAll) [].forEach.call(n.querySelectorAll("[style]"), function (el) { fixStyle(el.style); }); });
     });
   });
   addEventListener("load", function () { mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["style"] }); });
