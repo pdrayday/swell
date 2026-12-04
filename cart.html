@@ -2868,7 +2868,7 @@ html.lv-sync { animation: none !important; transition: --lv 1.4s cubic-bezier(.4
   }
   function drawSheet() {
     var d = DRINKS[shK], sw = shP === 50, kind = "protein shake", key = sw ? shK + "~50" : shK, q = box.items[key] || 0;
-    shBody.innerHTML = '<div class="sh-top"><div class="bimg' + (sw ? " w" : "") + '"><img src="' + P + "img/" + (sw ? "sw_" + shK + "_lg" : "b_" + shK) + '.webp?v=61" alt="' + (sw ? "Lovely 50g " : "Lovely ") + d.n + '"></div>' +
+    shBody.innerHTML = '<div class="sh-top"><div class="bimg' + (sw ? " w" : "") + '"><img src="' + P + "img/" + (sw ? "sw_" + shK + "_lg" : "b_" + shK) + '.webp?v=62" alt="' + (sw ? "Lovely 50g " : "Lovely ") + d.n + '"></div>' +
       '<div><h2 id="sh-name">' + d.n + '</h2><p class="kind">' + (sw ? "Lovely 50g" : "Lovely") + " " + kind + " · " + (sw ? "50g" : "30g") + " protein</p>" + '<p class="d">' + d.d + "</p></div></div>" +
       '<div class="sh-size" role="group" aria-label="Bottle"><button type="button" data-shp="30" aria-pressed="' + !sw + '"><b>Lovely · 30g</b><span>Pink bottle</span></button>' +
       (ONLY30[shK] ? '</div>' : '<button type="button" class="w" data-shp="50" aria-pressed="' + sw + '"><b>Lovely · 50g</b><span>Red bottle</span></button></div>') +
@@ -3283,7 +3283,7 @@ html.lv-sync { animation: none !important; transition: --lv 1.4s cubic-bezier(.4
     { k: "van", t: "All five flavors", s: "24 bottles · free shipping", items: { choc: 5, van: 5, pb: 5, matcha: 5, cbutter: 4 }, size: 24 },
     { k: "matcha", t: "Matcha", s: "12 bottles · new", items: { matcha: 12 }, size: 12 } ];
   function empty() { return '<div class="cempty"><p class="cempty-h">Your cart is empty.</p><p>Start with a favorite, or build your own.</p><ul class="cstart">' +
-    STARTERS.map(function (s, i) { return '<li><img src="' + P + "img/b_" + s.k + '.webp?v=61" alt=""><div><b>' + s.t + "</b><small>" + s.s + '</small></div><button type="button" class="btn sm" data-cstart="' + i + '">Add</button></li>'; }).join("") +
+    STARTERS.map(function (s, i) { return '<li><img src="' + P + "img/b_" + s.k + '.webp?v=62" alt=""><div><b>' + s.t + "</b><small>" + s.s + '</small></div><button type="button" class="btn sm" data-cstart="' + i + '">Add</button></li>'; }).join("") +
     '</ul><a class="btn alt" href="' + P + 'shop.html#build">Build your own box</a></div>'; }
   var sc = document.createElement("div"), dr = document.createElement("aside");
   sc.className = "cscrim"; dr.className = "cdrawer"; dr.id = "cdrawer"; dr.setAttribute("aria-label", "Your cart"); dr.setAttribute("aria-hidden", "true"); dr.setAttribute("inert", "");
