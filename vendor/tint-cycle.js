@@ -114,9 +114,9 @@
       d.style.backgroundSize = pick(cs.backgroundSize); d.style.backgroundPosition = pick(cs.backgroundPosition); d.style.backgroundRepeat = pick(cs.backgroundRepeat); d.style.backgroundAttachment = pick(cs.backgroundAttachment);
     });
   }
-  /* pink-scheme pictures (app screenshots, the Lovely fridge photos): a red copy of each fades in on top, in step with the cycle.
+  /* pink-scheme pictures (the app screenshots; the fridge photos keep their real colors): a red copy of each fades in on top, in step with the cycle.
      Product bottles and packs are left alone on purpose: pink means 30g, red means 50g. */
-  var IMG_RX = /img\/((?:ic\/)?(?:shot_pass|pass_tile|shot_map|fridge_studio|loc_fridge|ic2_fridge))\.webp/;
+  var IMG_RX = /img\/((?:ic\/)?(?:shot_pass|pass_tile|shot_map))\.webp/;
   function syncImg(im) {
     var o = im.__lvi; if (!o) return;
     if (!im.offsetWidth || !im.isConnected) { o.style.display = "none"; return; }
@@ -159,6 +159,12 @@
     var a = [244, 207, 214], b = [217, 80, 63], c = a.map(function (v, i) { return Math.round(v + (b[i] - v) * lv); });
     var hex = "#" + c.map(function (v) { return ("0" + v.toString(16)).slice(-2); }).join("");
     if (meta && meta.content !== hex) meta.content = hex;
+    /* real elements with plain colors, so phone browsers that tint their top bar from the page see the change */
+    var R = document.documentElement;
+    if (R.__lvHex !== hex) { R.__lvHex = hex; R.style.setProperty("background-color", hex, "important");
+      var top = document.getElementById("lv-top");
+      if (!top && document.body) { top = document.createElement("div"); top.id = "lv-top"; top.setAttribute("aria-hidden", "true"); top.style.cssText = "position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);z-index:101;pointer-events:none"; document.body.insertBefore(top, document.body.firstChild); }
+      if (top) top.style.backgroundColor = hex; }
   }
   setInterval(tick, 150);
   var lvImgs = function () { return document.querySelectorAll(".lv-red-img"); };
