@@ -2710,6 +2710,9 @@ html body [data-add] .qb.qp, html body .sh-add .qb.qp { right: 8px; }
 html body [data-add] .qt, html body .sh-add .qt { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 @media (hover: hover) { html body [data-add] .qb:hover, html body .sh-add .qb:hover { background: rgba(185,58,88,.2); } }
 html body .sh-add:has(.qb) .qb { color: currentColor; -webkit-text-fill-color: currentColor; background: rgba(255,255,255,.22); }
+/* home: the site color follows the hero bottle (set by the hero script) instead of running on its own clock */
+html.lv-sync { animation: none !important; transition: --lv 1.4s cubic-bezier(.45,0,.25,1); }
+@media (prefers-reduced-motion: reduce) { html.lv-sync { transition: none; } }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
@@ -3706,14 +3709,15 @@ document.querySelectorAll(".gm-flv").forEach(function (g) {
 });
 </script>
 <script src="search.js?v=10" defer></script>
-<script>/* hero flavor stage: pink then red of each flavor, starting with Vanilla */(function(){var h=document.querySelector(".hstage");if(!h)return;var orig=[].slice.call(h.querySelectorAll(".hs-b")),cs=[].slice.call(h.querySelectorAll(".hs-chip")),nm=h.querySelector(".hs-name"),G={choc:"#5a2c22",van:"#b98a3c",cbutter:"#9c502d",matcha:"#3f6e1c",pb:"#a8612e"},N={choc:"Chocolate",van:"Vanilla",cbutter:"Cookie Butter",matcha:"Matcha",pb:"Peanut Butter"},S=[],cur=-1,t;
+<script>/* hero flavor stage: pink then red of each flavor, starting with Vanilla; the whole site turns pink or red with the bottle on show */(function(){var h=document.querySelector(".hstage");if(!h)return;var orig=[].slice.call(h.querySelectorAll(".hs-b")),cs=[].slice.call(h.querySelectorAll(".hs-chip")),nm=h.querySelector(".hs-name"),G={choc:"#5a2c22",van:"#b98a3c",cbutter:"#9c502d",matcha:"#3f6e1c",pb:"#a8612e"},N={choc:"Chocolate",van:"Vanilla",cbutter:"Cookie Butter",matcha:"Matcha",pb:"Peanut Butter"},S=[],cur=-1,t;
 orig.forEach(function(im){im.loading="eager";im.src=im.dataset["30"];im.dataset.p="30";var c=im.cloneNode(false);c.removeAttribute("fetchpriority");c.src=im.dataset["50"];c.dataset.p="50";c.alt=im.alt.replace("bottle","50g bottle");im.parentNode.insertBefore(c,im.nextSibling);});
 var all=[].slice.call(h.querySelectorAll(".hs-b")),ks=orig.map(function(i){return i.dataset.k}),st=Math.max(0,ks.indexOf("van"));ks=ks.slice(st).concat(ks.slice(0,st));
 ks.forEach(function(k){["30","50"].forEach(function(pp){all.forEach(function(im){if(im.dataset.k===k&&im.dataset.p===pp)S.push(im)})})});
 function sizeUI(pp){h.querySelectorAll(".hs-size button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.p===pp?"true":"false")})}
-function show(i,user){var prev=S[cur];cur=(i+S.length)%S.length;var im=S[cur],k=im.dataset.k;S.forEach(function(b){b.classList.toggle("on",b===im);b.classList.toggle("out",b===prev&&b!==im);if(b!==im&&b!==prev)b.classList.remove("out")});cs.forEach(function(c){c.setAttribute("aria-pressed",c.dataset.k===k?"true":"false")});if(nm)nm.textContent=N[k];h.style.setProperty("--fc",G[k]);sizeUI(im.dataset.p);if(user)restart();}
+var R=document.documentElement;R.classList.add("lv-sync");
+function show(i,user){var prev=S[cur];cur=(i+S.length)%S.length;var im=S[cur],k=im.dataset.k;R.style.setProperty("--lv",im.dataset.p==="50"?"1":"0");S.forEach(function(b){b.classList.toggle("on",b===im);b.classList.toggle("out",b===prev&&b!==im);if(b!==im&&b!==prev)b.classList.remove("out")});cs.forEach(function(c){c.setAttribute("aria-pressed",c.dataset.k===k?"true":"false")});if(nm)nm.textContent=N[k];h.style.setProperty("--fc",G[k]);sizeUI(im.dataset.p);if(user)restart();}
 function find(k,pp){for(var i=0;i<S.length;i++)if(S[i].dataset.k===k&&S[i].dataset.p===pp)return i;return 0}
-function restart(){clearInterval(t);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)t=setInterval(function(){show(cur+1)},3000);}
+function restart(){clearInterval(t);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)t=setInterval(function(){show(cur+1)},4000);}
 cs.forEach(function(c){c.addEventListener("click",function(){show(find(c.dataset.k,S[cur].dataset.p),true)})});
 h.querySelectorAll(".hs-size button").forEach(function(b){b.addEventListener("click",function(){show(find(S[cur].dataset.k,String(b.dataset.p)),true)})});
 show(0);restart();})();</script>
