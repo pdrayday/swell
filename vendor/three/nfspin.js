@@ -42,7 +42,7 @@ if (root) {
     function load(u, color, off) {
       return cache[u] || (cache[u] = L.loadAsync(base + u).then(t => { if (color) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; if (off) t.offset.x = 0.5; t.anisotropy = maxA; return t; }));
     }
-    function frame(p) { CT = CTS[p]; cam.top = -CT * K; cam.updateProjectionMatrix(); fit(); const f = FRAME[p], sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30]; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
+    function frame(p) { CT = CTS[30]; cam.top = -CT * K; cam.updateProjectionMatrix(); fit(); const f = FRAME[30], k = (FRAME[30][1] + 1 - FRAME[30][0]) / (FRAME[p][1] + 1 - FRAME[p][0]), sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30] * k; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
     let token = 0;
     async function show() {
       const my = ++token, f = state.f, p = state.p;
