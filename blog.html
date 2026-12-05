@@ -2645,7 +2645,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   function isW(k) { return /~50$/.test(k); }
   function baseK(k) { return k.replace(/~50$/, ""); }
   function keyFor(k, p) { return (p || box.protein) === 50 && !ONLY30[baseK(k)] ? baseK(k) + "~50" : baseK(k); }
-  function imgFor(k) { return P + "img/" + (isW(k) ? "sw_" : "b_") + baseK(k) + ".webp?v=41"; }
+  function imgFor(k) { return P + "img/" + (isW(k) ? "sw_" : "b_") + baseK(k) + ".webp?v=42"; }
   function nameFor(k) { return NAMES[baseK(k)]; }
   function count(k) { return (box.items[baseK(k)] || 0) + (box.items[baseK(k) + "~50"] || 0); }
   // Lovely 30g / 50g: $4.25 / $4.99 a bottle on subscription, $5 / $7 one time; unfilled slots count as the size being added
@@ -2660,7 +2660,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     document.querySelectorAll(".boxcount").forEach(function (c) { c.hidden = !n; c.textContent = n; });
     document.querySelectorAll("button[data-protein]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.protein === box.protein)); });
     document.querySelectorAll("img[data-p30]").forEach(function (im) { var b = P + "img/" + (box.protein === 50 ? im.dataset.p50 : im.dataset.p30); if (im.getAttribute("src") !== b + ".webp") { im.setAttribute("src", b + ".webp"); im.setAttribute("srcset", b + "_sm.webp 768w, " + b + ".webp 1536w"); } });
-    document.querySelectorAll(".fl[id^='flavor-'] .pic img").forEach(function (im) { var id = im.closest(".fl").id.slice(7), w = P + "img/" + (box.protein === 50 ? "sw_" : "b_") + id + ".webp?v=41"; if (im.getAttribute("src") !== w) im.setAttribute("src", w); });
+    document.querySelectorAll(".fl[id^='flavor-'] .pic img").forEach(function (im) { var id = im.closest(".fl").id.slice(7), w = P + "img/" + (box.protein === 50 ? "sw_" : "b_") + id + ".webp?v=42"; if (im.getAttribute("src") !== w) im.setAttribute("src", w); });
     document.querySelectorAll("[data-add]").forEach(function (b) { var q = count(b.dataset.add); b.classList.toggle("in", q > 0);
       if (!b.dataset.busy) b.innerHTML = q ? '<span class="qb qm" data-q="-1" role="button" aria-label="Remove one">\u2212</span><span class="qt">' + CHECK + " " + q + " in box</span>" + '<span class="qb qp" data-q="1" role="button" aria-label="Add one">+</span>' : (b.dataset.label || "Add to box"); });
     if (!$("box-form")) { store("swell-box", box); return; }
@@ -2690,7 +2690,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     document.querySelectorAll(".pk").forEach(function (r) {
       var id = r.dataset.id, a = box.items[id] || 0, b = box.items[id + "~50"] || 0;
       r.classList.toggle("on", a + b > 0); $("q-" + id).textContent = box.protein === 50 && !ONLY30[id] ? b : a;
-      var im = r.querySelector("img"), want = P + "img/" + (box.protein === 50 && !ONLY30[id] ? "sw_" : "b_") + id + ".webp?v=41"; if (im.getAttribute("src") !== want) im.setAttribute("src", want);
+      var im = r.querySelector("img"), want = P + "img/" + (box.protein === 50 && !ONLY30[id] ? "sw_" : "b_") + id + ".webp?v=42"; if (im.getAttribute("src") !== want) im.setAttribute("src", want);
       $("mix-" + id).innerHTML = (a ? "<i>" + a + " × 30g</i>" : "") + (b ? '<i class="w">' + b + " × 50g</i>" : "");
     });
     store("swell-box", box);
@@ -2955,7 +2955,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   }
   function drawSheet() {
     var d = DRINKS[shK], sw = shP === 50, kind = "protein shake", key = sw ? shK + "~50" : shK, q = box.items[key] || 0;
-    shBody.innerHTML = '<div class="sh-top"><div class="bimg' + (sw ? " w" : "") + '"><img src="' + P + "img/" + (sw ? "sw_" + shK + "_lg" : "b_" + shK) + '.webp?v=62" alt="' + (sw ? "Lovely 50g " : "Lovely ") + d.n + '"></div>' +
+    shBody.innerHTML = '<div class="sh-top"><div class="bimg' + (sw ? " w" : "") + '"><img src="' + P + "img/" + (sw ? "sw_" + shK + "_lg" : "b_" + shK) + '.webp?v=63" alt="' + (sw ? "Lovely 50g " : "Lovely ") + d.n + '"></div>' +
       '<div><h2 id="sh-name">' + d.n + '</h2><p class="kind">' + (sw ? "Lovely 50g" : "Lovely") + " " + kind + " · " + (sw ? "50g" : "30g") + " protein</p>" + '<p class="d">' + d.d + "</p></div></div>" +
       '<div class="sh-size" role="group" aria-label="Bottle"><button type="button" data-shp="30" aria-pressed="' + !sw + '"><b>Lovely · 30g</b><span>Pink bottle</span></button>' +
       (ONLY30[shK] ? '</div>' : '<button type="button" class="w" data-shp="50" aria-pressed="' + sw + '"><b>Lovely · 50g</b><span>Red bottle</span></button></div>') +
@@ -3212,7 +3212,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     try { var o = JSON.parse(localStorage.getItem("swell-orders")) || []; for (var i = o.length - 1; i >= 0 && !items; i--) (o[i].cart || []).forEach(function (b) { if (!items && b.sub) { items = b.items; } }); } catch (e) {}
     if (!items) items = bs.size === 24 ? { choc: 5, van: 5, pb: 5, matcha: 5, cbutter: 4 } : { choc: 3, van: 3, pb: 2, matcha: 2, cbutter: 2 };
     var ks = Object.keys(items).filter(function (k) { return items[k]; });
-    var pics = ks.slice(0, 5).map(function (k) { var b = k.replace(/~50$/, ""); return '<img src="' + P + "img/" + (/~50$/.test(k) ? "sw_" : "b_") + b + '.webp?v=41" alt="">'; }).join("");
+    var pics = ks.slice(0, 5).map(function (k) { var b = k.replace(/~50$/, ""); return '<img src="' + P + "img/" + (/~50$/.test(k) ? "sw_" : "b_") + b + '.webp?v=42" alt="">'; }).join("");
     var list = ks.map(function (k) { return NMx[k.replace(/~50$/, "")] + (/~50$/.test(k) ? " 50g" : "") + " × " + items[k]; }).join(" · ");
     var days = Math.max(0, Math.round((new Date(bs.next + "T12:00") - new Date()) / 864e5));
     return '<div class="acard nextbox"><div class="nb-top"><div><span class="tagp">Next box</span><h2>' + nice(bs.next) + '</h2><small>' + (days === 0 ? "Ships today" : "Ships in " + days + " day" + (days === 1 ? "" : "s")) + " · " + (bs.size || 12) + ' bottles · double points</small></div><div class="nb-pics">' + pics + '</div></div>' +
@@ -3231,7 +3231,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   function paintAccount() {
     var host = $("acct"); if (!host) return; var m = me();
     if (!m) { host.innerHTML = '<div class="acard">' + signinHtml("acct") + "</div>"; wireSignin(host); return; }
-    var pulls = (m.pulls || []).map(function (x) { var d = DRINKS[x.k] || { n: x.k }; return '<li><img src="' + P + "img/" + (x.p === 50 ? "sw_" : "b_") + x.k + '.webp?v=41" alt=""><div><b>' + (x.p === 50 ? "Lovely 50g " : "Lovely ") + d.n + "</b><small>" + x.where + " · " + new Date(x.at).toLocaleString() + "</small></div><b>" + (x.inc ? "Included" : "$" + (x.amt === undefined ? PRICE[x.p] : x.amt).toFixed(2)) + "</b></li>"; }).join("");
+    var pulls = (m.pulls || []).map(function (x) { var d = DRINKS[x.k] || { n: x.k }; return '<li><img src="' + P + "img/" + (x.p === 50 ? "sw_" : "b_") + x.k + '.webp?v=42" alt=""><div><b>' + (x.p === 50 ? "Lovely 50g " : "Lovely ") + d.n + "</b><small>" + x.where + " · " + new Date(x.at).toLocaleString() + "</small></div><b>" + (x.inc ? "Included" : "$" + (x.amt === undefined ? PRICE[x.p] : x.amt).toFixed(2)) + "</b></li>"; }).join("");
     var spent = (m.pulls || []).reduce(function (a, x) { return a + (x.amt === undefined ? PRICE[x.p] : x.amt); }, 0);
     var pk = planOf(m), pl = PLANS[pk], mp = monthPulls(m), incN = mp.filter(function (x) { return x.inc; }).length,
         value = mp.filter(function (x) { return x.inc; }).reduce(function (a, x) { return a + PRICE[x.p]; }, 0), start = m.planStart || m.since, renew = start;
@@ -3342,7 +3342,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
   function title(b) { var c = counts(b); return b.size + " bottles · " + (c[0] && c[1] ? "30g + 50g mix" : c[1] ? "50g protein" : "30g protein"); }
   function mix(b) { return Object.keys(b.items).filter(function (k) { return b.items[k]; }).map(function (k) { return NM[bk(k)] + (w(k) ? " 50g" : "") + " × " + b.items[k]; }).join(", "); }
-  function pics(b) { return Object.keys(b.items).filter(function (k) { return b.items[k]; }).slice(0, 3).map(function (k) { return '<img src="' + P + "img/" + (w(k) ? "sw_" : "b_") + bk(k) + '.webp?v=41" alt="">'; }).join(""); }
+  function pics(b) { return Object.keys(b.items).filter(function (k) { return b.items[k]; }).slice(0, 3).map(function (k) { return '<img src="' + P + "img/" + (w(k) ? "sw_" : "b_") + bk(k) + '.webp?v=42" alt="">'; }).join(""); }
   function totals(c) { var s = 0, h = 0, n = 0, save = 0; c.forEach(function (b) { s += price(b) * b.qty; h += ship(b) * b.qty; n += b.qty; if (b.sub) save += (priceAs(b, false) - price(b) + shipAs(b, b.size, false) - ship(b)) * b.qty; }); return { sub: s, ship: h, total: s + h, n: n, save: save }; }
   function planCtl(b, i) {
     var one = priceAs(b, false), sub = priceAs(b, true), pct = Math.round((1 - sub / one) * 100);
@@ -3370,7 +3370,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     { k: "van", t: "All five flavors", s: "24 bottles · free shipping", items: { choc: 5, van: 5, pb: 5, matcha: 5, cbutter: 4 }, size: 24 },
     { k: "matcha", t: "Matcha", s: "12 bottles · new", items: { matcha: 12 }, size: 12 } ];
   function empty() { return '<div class="cempty"><p class="cempty-h">Your cart is empty.</p><p>Start with a favorite, or build your own.</p><ul class="cstart">' +
-    STARTERS.map(function (s, i) { return '<li><img src="' + P + "img/b_" + s.k + '.webp?v=62" alt=""><div><b>' + s.t + "</b><small>" + s.s + '</small></div><button type="button" class="btn sm" data-cstart="' + i + '">Add</button></li>'; }).join("") +
+    STARTERS.map(function (s, i) { return '<li><img src="' + P + "img/b_" + s.k + '.webp?v=63" alt=""><div><b>' + s.t + "</b><small>" + s.s + '</small></div><button type="button" class="btn sm" data-cstart="' + i + '">Add</button></li>'; }).join("") +
     '</ul><a class="btn alt" href="' + P + 'shop.html#build">Build your own box</a></div>'; }
   var sc = document.createElement("div"), dr = document.createElement("aside");
   sc.className = "cscrim"; dr.className = "cdrawer"; dr.id = "cdrawer"; dr.setAttribute("aria-label", "Your cart"); dr.setAttribute("aria-hidden", "true"); dr.setAttribute("inert", "");
