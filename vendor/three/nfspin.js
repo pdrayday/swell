@@ -33,8 +33,8 @@ if (root) {
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.setClearColor(0, 0);
     const cv = r.domElement; cv.className = 'nfs-cv'; cv.setAttribute('role', 'img');
     const scene = new THREE.Scene();
-    const LT = B.bottleLights(THREE, scene, r, RoomEnvironment, [0.95, 0.9, 0.5, 0.85]);
-    const mat = new THREE.MeshStandardMaterial({ roughness: 0.66, metalness: 0.5 });
+    const LT = B.bottleLights(THREE, scene, r, RoomEnvironment, [1.35, 0.75, 0.25, 0.7]);
+    const mat = new THREE.MeshStandardMaterial({ roughness: 0.75, metalness: 0.15 });
     const mesh = new THREE.Mesh(B.bottleGeometry(THREE, P, { K }), mat); scene.add(mesh);
     const cam = new THREE.OrthographicCamera(-CX * K, CX * K, -CT * K, -CB * K, -5, 5); cam.position.set(0, 0, 2);
     const y0 = P.y0, y1 = P.y0 + P.r.length - 1, L = new THREE.TextureLoader(), cache = {};
@@ -47,7 +47,7 @@ if (root) {
     async function show() {
       const my = ++token, f = state.f, p = state.p;
       stage.classList.add('nfs-loading');
-      const [map, mm, rm] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=11', true, true), load('img/spin/mm_' + f + p + '.webp?v=11', false, true), load('img/spin/flake.webp?v=3')]);
+      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=12', true, true)]), mm = null, rm = null;
       if (my !== token) return;
       mat.map = map; mat.metalnessMap = mm; mat.roughnessMap = rm; mat.needsUpdate = true; frame(p);
       cv.setAttribute('aria-label', 'Lovely ' + p + 'g ' + NAMES[f] + ' bottle. Drag to turn it and read the Nutrition Facts.');

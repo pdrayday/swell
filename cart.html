@@ -1811,7 +1811,7 @@ html body .every-sec .never.lbl .lb-f { font-size: 12.5px !important; }
 }
 /* flavor shelf in the hero look: soft-focus backdrop, handwritten Lovely behind, frosted flavor cards */
 html body section.shelf { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(48px, 6vw, 84px) clamp(48px, 6vw, 80px) !important; background: #e8afb9 url(img/hero_bd_w_bg2.webp) center 55% / cover no-repeat !important; }
-html body section.shelf::after { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgba(168,59,91,.10), rgba(168,59,91,.42)); pointer-events: none; }
+html body section.shelf::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, rgba(168,59,91,.10), rgba(205,40,30,.26) calc(var(--lv, 0) * 100%)), color-mix(in srgb, rgba(168,59,91,.42), rgba(185,28,22,.46) calc(var(--lv, 0) * 100%))); pointer-events: none; }
 html body section.shelf > .wrap { position: relative; z-index: 1; }
 html body .shelf-word { position: absolute; z-index: -1; left: 50%; top: 52%; width: min(104vw, 1500px); transform: translate(-50%, -50%); opacity: .42; pointer-events: none; }
 html body .shelf-word svg { display: block; width: 100%; height: auto; overflow: visible; }
