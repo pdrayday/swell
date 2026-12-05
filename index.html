@@ -2365,6 +2365,10 @@ html body section.cats > .wrap > h2.eyebrow:first-child { margin-top: 0 !importa
   html body .cats .cat-name { font-size: clamp(46px, 4.4vw, 76px) !important; margin-top: 26px; }
   html body .cats .cat-sub { font-size: 13px; margin-top: 12px; }
 }
+/* category names and labels in white (a plain color, so it never flashes black while the page color shifts) */
+html body .cats .cat-draw path { fill: #fff !important; stroke: #fff !important; }
+html body .cats .cat-draw { filter: drop-shadow(0 1px 2px rgba(120,20,50,.38)) drop-shadow(0 0 14px rgba(120,20,50,.28)) !important; }
+html body .cats .cat-sub, html body .cats .eyebrow { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 1px 2px rgba(120,20,50,.45), 0 0 10px rgba(120,20,50,.3) !important; }
 /* closing call-to-action: white headline like the hero */
 html body .endcta h2, html body .endcta h2 * { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 0 22px rgba(149,30,71,.45), 0 2px 12px rgba(149,30,71,.3) !important; }
 /* products: no white boxes, no dark text — blush cards like the recipe cards */
