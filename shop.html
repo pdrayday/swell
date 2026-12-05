@@ -187,7 +187,7 @@ body { padding-bottom: env(safe-area-inset-bottom, 0px) !important; }
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600..800;1,8..60,500..700&family=Instrument+Sans:wght@400;500;600;700&display=swap"><script>try{localStorage.removeItem('swell-line');}catch(e){}</script>
 <style>/* on the Build a box page itself, no floating Build a box bar */html body nav.mbar-nav a#mbar.mbar.mbar{display:none !important}</style>
 </head>
-<body>
+<body><script>/* embed: the builder shown inside the desktop right column */if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add("embed");var _b=document.createElement("base");_b.target="_top";document.head.appendChild(_b);addEventListener("storage",function(e){if(e.key==="swell-box")location.reload();});}</script>
 <style>
 /* Lovely: light pink on every page and device. */
 :root {
@@ -2597,23 +2597,27 @@ html body .tick { background: linear-gradient(90deg, color-mix(in srgb, #ec8fa4,
   html body nav.mbar-nav a#mbar.mbar .p b { font: 700 11px/1.1 var(--body) !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; white-space: nowrap; }
   html body nav.mbar-nav a#mbar.mbar .p span, html body nav.mbar-nav a#mbar.mbar .go { display: none !important; }
   html body:has(.shop-stage) nav.mbar-nav { display: none !important; }
-  /* flavor shelf: same big bottles on the landing page and the Build a box page */
-  html body section.shelf .rail .fl .pic { height: min(420px, calc(100svh - 300px)) !important; }
-  html body section.shelf .rail .fl .pic img { height: min(316px, calc(100svh - 400px)) !important; }
 }
-/* desktop: cart pinned down the right side on every page but the landing page; on pages that open with the
-   flavor row, the row stays full width and the cart slides in once you scroll past it */
+/* desktop: right column with the box builder and the cart under it (every page but Build a box; landing page once past the top) */
+#sidebox { display: none; }
 @media (min-width: 1180px) {
-  html.cart-wide body main#main > :not(.shop-stage):not(section.shelf),
-  html.cart-wide body main#main > .shop-stage > :not(section.shelf):not(.page-h),
-  html.cart-wide body > footer.site { padding-right: 360px !important; }
-  html.cart-wide .cdrawer { transition: transform .32s ease !important; }
-  html.cart-pinned .cdrawer { top: var(--hh, 66px) !important; width: 360px !important; transform: none !important; visibility: visible !important; z-index: 40 !important; border-left: 1px solid rgba(185,58,88,.14); box-shadow: -18px 0 40px -30px rgba(120,20,50,.35) !important; }
-  html.cart-pinned .cdrawer .cx { display: none !important; }
-  html.cart-pinned .cscrim { display: none !important; }
-  html.cart-pinned.cart-open, html.cart-pinned.cart-open body { overflow: visible !important; }
-  html.cart-pinned body nav.mbar-nav { display: none !important; }
+  html.side-wide body main#main > :not(.hstage):not(.hero),
+  html.side-wide body > footer.site { padding-right: 380px !important; }
+  html.side-wide #sidebox { display: block; position: fixed; z-index: 40; top: var(--hh, 66px); right: 0; bottom: 0; width: 380px; overflow-y: auto; overscroll-behavior: contain; background: #fbeff2; border-left: 1px solid rgba(185,58,88,.14); box-shadow: -18px 0 40px -30px rgba(120,20,50,.35); transform: translateX(105%); transition: transform .32s ease; }
+  html.side-on #sidebox { transform: none; }
+  #sidebox iframe { display: block; width: 100%; height: 900px; border: 0; background: transparent; }
+  #sidebox .cdrawer { position: static !important; transform: none !important; visibility: visible !important; width: auto !important; height: auto !important; box-shadow: none !important; z-index: auto !important; border-top: 1px solid rgba(185,58,88,.14); }
+  #sidebox .cdrawer .cx { display: none !important; }
+  #sidebox .cdrawer .cscroll { overflow: visible !important; }
+  html.side-wide .cscrim { display: none !important; }
+  html.side-wide.cart-open, html.side-wide.cart-open body { overflow: visible !important; }
+  html.side-on body nav.mbar-nav { display: none !important; }
 }
+/* the builder page shown inside the right column */
+html.embed body > header.top, html.embed body > footer.site, html.embed .shop-stage > .page-h, html.embed .shop-stage > section.shelf, html.embed nav.mbar-nav, html.embed #scanfab, html.embed .cdrawer, html.embed .cscrim, html.embed #lv-top, html.embed .pdp .crumbs, html.embed .pdp nav[aria-label="Breadcrumb"] { display: none !important; }
+html.embed body { background: #fbeff2 !important; padding: 0 !important; }
+html.embed section.pdp { padding: 12px 0 8px !important; background: none !important; }
+html.embed section.pdp .wrap { padding-inline: 12px !important; }
 /* flavor row reads the same on every page (Build a box and Products match the landing page) */
 html body section.shelf .fl h3 { font-size: clamp(18px, 1.7vw, 24px) !important; min-height: 0 !important; }
 html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shadow: 0 1px 2px rgba(185,58,88,.35); }
@@ -3567,6 +3571,5 @@ var peeked=false;if("IntersectionObserver" in window&&!matchMedia("(prefers-redu
 <script>/* flavor-row Lovely: restart the hand-writing whenever the row comes into view, and after back/forward or returning to the tab (iOS can freeze it) */(function(){var w=document.querySelector("section.shelf .shelf-word");if(!w)return;var ps=w.querySelectorAll("path"),seen=false;function go(){ps.forEach(function(p){p.style.animation="none"});void w.offsetWidth;ps.forEach(function(p){p.style.animation=""})}
 if("IntersectionObserver"in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;go()}else if(!e.isIntersecting)seen=false})},{threshold:.15}).observe(w.closest("section"))}
 addEventListener("pageshow",function(e){if(e.persisted)go()});document.addEventListener("visibilitychange",function(){if(!document.hidden)go()})})();</script>
-<script>/* cart-pin: desktop cart pinned on the right (not the landing page or the cart page); with a flavor row on top, it slides in once you scroll past the row */(function(){if(document.querySelector(".hstage")||document.getElementById("cartpage"))return;var mq=matchMedia("(min-width: 1180px)"),h=document.documentElement,shelf=document.querySelector("main section.shelf");function hh(){var t=document.querySelector("header.top");return t?t.getBoundingClientRect().bottom:66;}function s(){var d=document.getElementById("cdrawer");var wide=mq.matches&&!!d;h.classList.toggle("cart-wide",wide);var on=wide&&(!shelf||shelf.getBoundingClientRect().bottom<=hh()+8);h.style.setProperty("--hh",Math.round(hh())+"px");h.classList.toggle("cart-pinned",on);if(!d)return;if(on){d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}else if(!d.classList.contains("on")){d.setAttribute("inert","");d.setAttribute("aria-hidden","true");}}s();mq.addEventListener("change",s);addEventListener("scroll",s,{passive:true});addEventListener("resize",s);var d=document.getElementById("cdrawer");if(d)new MutationObserver(function(){if(h.classList.contains("cart-pinned")&&d.hasAttribute("inert")){d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}}).observe(d,{attributes:true,attributeFilter:["inert"]});})();</script>
 </body>
 </html>

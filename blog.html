@@ -2474,23 +2474,27 @@ html body .tick { background: linear-gradient(90deg, color-mix(in srgb, #ec8fa4,
   html body nav.mbar-nav a#mbar.mbar .p b { font: 700 11px/1.1 var(--body) !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; white-space: nowrap; }
   html body nav.mbar-nav a#mbar.mbar .p span, html body nav.mbar-nav a#mbar.mbar .go { display: none !important; }
   html body:has(.shop-stage) nav.mbar-nav { display: none !important; }
-  /* flavor shelf: same big bottles on the landing page and the Build a box page */
-  html body section.shelf .rail .fl .pic { height: min(420px, calc(100svh - 300px)) !important; }
-  html body section.shelf .rail .fl .pic img { height: min(316px, calc(100svh - 400px)) !important; }
 }
-/* desktop: cart pinned down the right side on every page but the landing page; on pages that open with the
-   flavor row, the row stays full width and the cart slides in once you scroll past it */
+/* desktop: right column with the box builder and the cart under it (every page but Build a box; landing page once past the top) */
+#sidebox { display: none; }
 @media (min-width: 1180px) {
-  html.cart-wide body main#main > :not(.shop-stage):not(section.shelf),
-  html.cart-wide body main#main > .shop-stage > :not(section.shelf):not(.page-h),
-  html.cart-wide body > footer.site { padding-right: 360px !important; }
-  html.cart-wide .cdrawer { transition: transform .32s ease !important; }
-  html.cart-pinned .cdrawer { top: var(--hh, 66px) !important; width: 360px !important; transform: none !important; visibility: visible !important; z-index: 40 !important; border-left: 1px solid rgba(185,58,88,.14); box-shadow: -18px 0 40px -30px rgba(120,20,50,.35) !important; }
-  html.cart-pinned .cdrawer .cx { display: none !important; }
-  html.cart-pinned .cscrim { display: none !important; }
-  html.cart-pinned.cart-open, html.cart-pinned.cart-open body { overflow: visible !important; }
-  html.cart-pinned body nav.mbar-nav { display: none !important; }
+  html.side-wide body main#main > :not(.hstage):not(.hero),
+  html.side-wide body > footer.site { padding-right: 380px !important; }
+  html.side-wide #sidebox { display: block; position: fixed; z-index: 40; top: var(--hh, 66px); right: 0; bottom: 0; width: 380px; overflow-y: auto; overscroll-behavior: contain; background: #fbeff2; border-left: 1px solid rgba(185,58,88,.14); box-shadow: -18px 0 40px -30px rgba(120,20,50,.35); transform: translateX(105%); transition: transform .32s ease; }
+  html.side-on #sidebox { transform: none; }
+  #sidebox iframe { display: block; width: 100%; height: 900px; border: 0; background: transparent; }
+  #sidebox .cdrawer { position: static !important; transform: none !important; visibility: visible !important; width: auto !important; height: auto !important; box-shadow: none !important; z-index: auto !important; border-top: 1px solid rgba(185,58,88,.14); }
+  #sidebox .cdrawer .cx { display: none !important; }
+  #sidebox .cdrawer .cscroll { overflow: visible !important; }
+  html.side-wide .cscrim { display: none !important; }
+  html.side-wide.cart-open, html.side-wide.cart-open body { overflow: visible !important; }
+  html.side-on body nav.mbar-nav { display: none !important; }
 }
+/* the builder page shown inside the right column */
+html.embed body > header.top, html.embed body > footer.site, html.embed .shop-stage > .page-h, html.embed .shop-stage > section.shelf, html.embed nav.mbar-nav, html.embed #scanfab, html.embed .cdrawer, html.embed .cscrim, html.embed #lv-top, html.embed .pdp .crumbs, html.embed .pdp nav[aria-label="Breadcrumb"] { display: none !important; }
+html.embed body { background: #fbeff2 !important; padding: 0 !important; }
+html.embed section.pdp { padding: 12px 0 8px !important; background: none !important; }
+html.embed section.pdp .wrap { padding-inline: 12px !important; }
 /* flavor row reads the same on every page (Build a box and Products match the landing page) */
 html body section.shelf .fl h3 { font-size: clamp(18px, 1.7vw, 24px) !important; min-height: 0 !important; }
 html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shadow: 0 1px 2px rgba(185,58,88,.35); }
@@ -3406,6 +3410,6 @@ document.addEventListener("click",function(e){var p=e.target.closest(".post");if
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("post")){e.preventDefault();open(document.activeElement)}});
 function tab(){document.querySelectorAll(".post:not([tabindex])").forEach(function(p){if(!p.closest(".pzoom")){p.tabIndex=0;p.setAttribute("aria-label","Open post")}})}tab();addEventListener("load",tab);setTimeout(tab,1500)})();</script>
 <script src="vendor/tint-cycle.js?v=11"></script>
-<script>/* cart-pin: desktop cart pinned on the right (not the landing page or the cart page); with a flavor row on top, it slides in once you scroll past the row */(function(){if(document.querySelector(".hstage")||document.getElementById("cartpage"))return;var mq=matchMedia("(min-width: 1180px)"),h=document.documentElement,shelf=document.querySelector("main section.shelf");function hh(){var t=document.querySelector("header.top");return t?t.getBoundingClientRect().bottom:66;}function s(){var d=document.getElementById("cdrawer");var wide=mq.matches&&!!d;h.classList.toggle("cart-wide",wide);var on=wide&&(!shelf||shelf.getBoundingClientRect().bottom<=hh()+8);h.style.setProperty("--hh",Math.round(hh())+"px");h.classList.toggle("cart-pinned",on);if(!d)return;if(on){d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}else if(!d.classList.contains("on")){d.setAttribute("inert","");d.setAttribute("aria-hidden","true");}}s();mq.addEventListener("change",s);addEventListener("scroll",s,{passive:true});addEventListener("resize",s);var d=document.getElementById("cdrawer");if(d)new MutationObserver(function(){if(h.classList.contains("cart-pinned")&&d.hasAttribute("inert")){d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}}).observe(d,{attributes:true,attributeFilter:["inert"]});})();</script>
+<script>/* sidebox: desktop right column = box builder + cart (not on Build a box or the cart page; landing page once past the top) */(function(){var h=document.documentElement;if(h.classList.contains("embed")||document.querySelector(".shop-stage")||document.getElementById("cartpage"))return;var P=/\/creami\//.test(location.pathname)?"../":"";var mq=matchMedia("(min-width: 1180px)"),hero=document.querySelector("main .hstage"),side=null,fr=null;function hh(){var t=document.querySelector("header.top");return t?t.getBoundingClientRect().bottom:66;}function drawer(){return document.getElementById("cdrawer");}function fit(){try{var doc=fr.contentDocument;if(!doc||!doc.body)return;fr.style.height=doc.documentElement.scrollHeight+"px";if(!fr._ro&&window.ResizeObserver){fr._ro=new ResizeObserver(function(){fr.style.height=doc.documentElement.scrollHeight+"px";});fr._ro.observe(doc.body);}}catch(e){}}function build(){if(side)return;side=document.createElement("aside");side.id="sidebox";side.setAttribute("aria-label","Build a box and your cart");fr=document.createElement("iframe");fr.title="Build a box";fr.src=P+"shop.html?embed=1#build";fr.addEventListener("load",function(){fr._ro=null;fit();setTimeout(fit,600);setTimeout(fit,2000);});side.appendChild(fr);document.body.appendChild(side);}function place(wide){var d=drawer();if(!d)return;if(wide){if(d.parentNode!==side)side.appendChild(d);d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}else if(side&&d.parentNode===side){document.body.appendChild(d);d.classList.remove("on");d.setAttribute("inert","");d.setAttribute("aria-hidden","true");}}function s(){var wide=mq.matches;h.classList.toggle("side-wide",wide);if(wide)build();place(wide);h.style.setProperty("--hh",Math.round(hh())+"px");h.classList.toggle("side-on",wide&&(!hero||hero.getBoundingClientRect().bottom<=hh()+8));}s();mq.addEventListener("change",s);addEventListener("scroll",function(){if(mq.matches)h.classList.toggle("side-on",!hero||hero.getBoundingClientRect().bottom<=hh()+8);},{passive:true});addEventListener("resize",s);var d=drawer();if(d)new MutationObserver(function(){if(mq.matches&&d.hasAttribute("inert")){d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}}).observe(d,{attributes:true,attributeFilter:["inert"]});})();</script>
 </body>
 </html>
