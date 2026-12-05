@@ -1053,7 +1053,7 @@ header.top .logo, header.top .logo * { color: #fff; }
 .summary { background: #fff; color: #b93a58; }
 .summary .btn { background: #d26e85; color: #fff; }
 .bar span { background: var(--pink); }
-.packband { background: #d26e85 !important; }
+.packband { background: #c95f80 url(img/hero_bd_w_bg2.webp) center 40% / cover no-repeat !important; }
 .packband span, .packband b { color: #fff !important; }
 .post { background: #fff; color: #b93a58; }
 .bprice span, .subq small { color: #b93a58; }
@@ -2632,6 +2632,9 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   html.side-wide body .shop-stage > section.pdp { display: none !important; }
   html body section.shelf { padding-block: 16px 24px !important; }
 }
+
+/* plan: only the two choice cards; the frequency box is not shown */
+.subq, html body .subq { display: none !important; }
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
@@ -2656,7 +2659,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   <div class="pdp-info">
     <nav class="st-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="products.html">Shop all</a><span aria-hidden="true">/</span><span aria-current="page">Protein shake</span></nav>
     <h1 id="pdp-h">Premium Protein Shake</h1>
-    <p class="pdp-sum">Tastes like a milkshake. Lactose-free. Add any flavors above, pink or red bottle.</p>
+    
     <form class="summary pdp-form" id="box-form" novalidate>
     <div class="bprice"><div><b id="bp-total">$50.99</b><span id="bp-per">$4.25 a 30g</span></div><span id="bp-ship">+ $4.99 shipping</span></div>
     <fieldset class="pdp-opt"><legend>Box color</legend><div class="seg" role="group" aria-label="Box color"><button type="button" data-bcol="pink" aria-pressed="true"><b>Pink box</b></button><button type="button" data-bcol="red" aria-pressed="false" class="swollbtn"><b>Red box</b></button></div></fieldset>
@@ -3542,7 +3545,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
 
 <script src="search.js?v=10" defer></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
-<script>/* builder: clear Subscribe vs One-time choice, like the big DTC shops */(function(){var cb=document.getElementById("box-sub");if(!cb)return;var lab=cb.closest("label");var g=document.createElement("div");g.className="bx-plan";g.setAttribute("role","group");g.setAttribute("aria-label","Purchase type");g.innerHTML='<button type="button" data-bx="sub"><b>Subscribe &amp; save 15%</b><small>Delivered on your schedule</small></button><button type="button" data-bx="one"><b>One-time purchase</b><small>Full price, no plan</small></button>';lab.parentNode.insertBefore(g,lab);function sync(){g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.bx==="sub")===cb.checked?"true":"false")});lab.classList.toggle("bx-off",!cb.checked)}g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var want=b.dataset.bx==="sub";if(cb.checked!==want){cb.checked=want;cb.dispatchEvent(new Event("change",{bubbles:true}));cb.dispatchEvent(new Event("input",{bubbles:true}))}sync()});cb.addEventListener("change",sync);sync()})();</script>
+<script>/* builder: clear Subscribe vs One-time choice, like the big DTC shops */(function(){var cb=document.getElementById("box-sub");if(!cb)return;var lab=cb.closest("label");var g=document.createElement("div");g.className="bx-plan";g.setAttribute("role","group");g.setAttribute("aria-label","Purchase type");g.innerHTML='<button type="button" data-bx="sub"><b>Subscribe &amp; save 15%</b><small>Every 4 weeks. Pause anytime.</small></button><button type="button" data-bx="one"><b>One-time purchase</b><small>Full price, no plan</small></button>';lab.parentNode.insertBefore(g,lab);function sync(){g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.bx==="sub")===cb.checked?"true":"false")});lab.classList.toggle("bx-off",!cb.checked)}g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var want=b.dataset.bx==="sub";if(cb.checked!==want){cb.checked=want;cb.dispatchEvent(new Event("change",{bubbles:true}));cb.dispatchEvent(new Event("input",{bubbles:true}))}sync()});cb.addEventListener("change",sync);sync()})();</script>
 <script>/* per-flavor 30g / 50g tabs on each shelf card */(function(){var cards=document.querySelectorAll("section.shelf .fl[id^='flavor-']");if(!cards.length)return;var L='<span class="swl"><span>Lovely</span></span>';
 cards.forEach(function(fl){fl.dataset.p=fl.dataset.p||"30";var t=document.createElement("div");t.className="fl-size";t.setAttribute("role","tablist");t.setAttribute("aria-label","Bottle size");t.innerHTML='<button type="button" role="tab" data-fp="30">'+L+' · 30g</button><button type="button" role="tab" data-fp="50">'+L+' · 50g</button>';var h=fl.querySelector("h3");fl.insertBefore(t,h);
 function sync(){t.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.fp===fl.dataset.p?"true":"false")});var id=fl.id.slice(7),im=fl.querySelector(".pic img");if(im){var w="img/"+(fl.dataset.p==="50"?"sw_":"b_")+id+".webp?v=44";if(im.getAttribute("src")!==w){im.setAttribute("src",w);im.alt="Lovely "+(fl.dataset.p==="50"?"50g ":"")+(h?h.textContent.trim():"")+" protein shake"}}fl.classList.toggle("is50",fl.dataset.p==="50")}
