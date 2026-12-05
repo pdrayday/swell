@@ -2669,6 +2669,15 @@ html.lv-sync { animation: none !important; transition: --lv 1.4s cubic-bezier(.4
 @media (prefers-reduced-motion: reduce) { html.lv-sync { transition: none; } }
 /* label bottle a little smaller on desktop (pink 30g and red 50g the same size) */
 @media (min-width: 861px) { html body .every-pic.nf-pic[data-nfspin] .nfs-stage { width: 360px !important; } }
+/* Pick your bottle: packs way bigger, 30g / 50g way smaller */
+@media (min-width: 861px) {
+  html body .wclass .wc .wc-t { max-width: 30% !important; }
+  html body .wclass .wc .wc-g { font-size: clamp(40px, 3.6vw, 54px) !important; margin-top: 4px !important; }
+  html body .wclass .wc .wc-packs { width: 70% !important; right: 6px !important; }
+}
+@media (max-width: 860px) {
+  html body .wclass .wc .wc-g { font-size: 28px !important; }
+}
 /* premium hero + etsy touches: end */
 </style>
 <header class="top over"><div class="wrap">
