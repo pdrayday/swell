@@ -206,6 +206,8 @@ html body button[data-size] .szu, html body button[data-size] .szs { font: 500 1
 /* the add button only shows once the box is full */
 html body #box-submit:disabled { display: none !important; }
 html body .packband #packtxt { display: none !important; }
+/* red phase: the Build a box backdrop goes as deep a red as the landing hero */
+html body .shop-stage::after { background: linear-gradient(rgb(160 30 34 / calc(.40 * var(--lv, 0))), rgb(160 30 34 / calc(.52 * var(--lv, 0)))) !important; }
 </style></head>
 <body><script>/* embed: the builder shown inside the desktop right column */if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add("embed");var _b=document.createElement("base");_b.target="_top";document.head.appendChild(_b);addEventListener("storage",function(e){if(e.key==="swell-box")location.reload();});}</script>
 <style>
