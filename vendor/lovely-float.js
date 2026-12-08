@@ -53,7 +53,7 @@
     /* travellers: logos that sail across the whole section — sideways, up, down and diagonally */
     var n = mob ? 12 : Math.max(16, Math.round(right * H / 34000));
     for (var k = 0; k < n; k++) {
-      var w = mob ? 92 : 140, _r = R(), h = w * 456 / 1110, dir = Math.floor(R() * 6), sx, sy, ex, ey;
+      var w = mob ? 80 : 120, _r = R(), h = w * 456 / 1110, dir = Math.floor(R() * 6), sx, sy, ex, ey;
       var rx = function () { return R() * (right - w); }, ry = function () { return R() * (H - h); };
       if (dir === 0) { sx = -w - 20; sy = ry(); ex = right + 20; ey = ry(); }            /* left to right */
       else if (dir === 1) { sx = right + 20; sy = ry(); ex = -w - 20; ey = ry(); }        /* right to left */
