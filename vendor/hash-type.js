@@ -8,6 +8,9 @@
   function ok(el) {
     if ((el.textContent || "").trim().toLowerCase() !== S) return false;
     if (el.closest(".type-on,.ht-type,.marquee,.tick-run,.ticker,.post,.ht,button,[data-copy],script,style,title,svg")) return false;
+    /* only standalone hashtags type themselves; inside a sentence it stays still */
+    var blk = el.closest("p,li,h1,h2,h3,span.cat-sub") || el.parentElement;
+    if (blk && (blk.textContent || "").trim().length > S.length + 2) return false;
     return !el.querySelector(".ht-type");
   }
   function make(el) {
