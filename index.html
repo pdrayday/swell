@@ -363,6 +363,15 @@ html body .cats a.cat span.cat-sub, html body .cats a.cat .cat-sub { color: #a72
   html body main section#every .every-in > div:not(.every-pic) { top: calc(var(--hh, 67px) + 6px) !important; }
 }
 </style>
+<style id="ec-mail">html body .endcta .ec-mail { margin-top: clamp(18px, 2.4vw, 28px); padding-top: clamp(16px, 2vw, 22px); border-top: 1px solid rgba(255,255,255,.35); display: grid; grid-template-columns: auto minmax(0, 520px); align-items: center; gap: 10px 22px; }
+html body .endcta .ec-mail .ec-mk { margin: 0; font: 500 15px/1.35 var(--body); color: #fff; -webkit-text-fill-color: #fff; }
+html body .endcta .ec-mail form { display: flex; gap: 8px; margin: 0; }
+html body .endcta .ec-mail input { flex: 1; min-width: 0; padding: 13px 18px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.7); background: rgba(255,255,255,.16); color: #fff; -webkit-text-fill-color: #fff; font: 500 15px var(--body); outline: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html body .endcta .ec-mail input::placeholder { color: rgba(255,255,255,.8); -webkit-text-fill-color: rgba(255,255,255,.8); }
+html body .endcta .ec-mail input:focus { border-color: #fff; background: rgba(255,255,255,.24); }
+html body .endcta .ec-mail .btn { flex: none; background: #fff !important; border-color: #fff !important; color: hsl(343 62% 42%) !important; -webkit-text-fill-color: hsl(343 62% 42%) !important; white-space: nowrap; }
+html body .endcta .ec-mail .fmsg { grid-column: 2; margin: 0; min-height: 0; font-size: 13px; color: #fff; -webkit-text-fill-color: #fff; opacity: .9; }
+@media (max-width: 760px) { html body .endcta .ec-mail { grid-template-columns: 1fr; } html body .endcta .ec-mail .fmsg { grid-column: 1; } html body .endcta .ec-mail form { flex-direction: column; } html body .endcta .ec-mail .btn { width: 100%; justify-content: center; } }</style>
 </head>
 <body>
 <style>
@@ -2996,7 +3005,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   <div><h2>Own a studio? Stock <span class="swl"><span>Lovely</span></span>.</h2><p>Wholesale for studios and gyms, plus a member code that pays you back.</p></div>
   <div><form data-simple="Thanks. We'll reach out within two business days." novalidate><label class="sr" for="host-type">Type of location</label><select id="host-type" class="hsel"><option>Pilates studio</option><option>Barre studio</option><option>Yoga studio</option><option>Boutique gym</option><option>Gym</option><option>Hotel</option><option>College rec center</option><option>Other</option></select><label class="sr" for="host-email">Email</label><input type="email" id="host-email" placeholder="you@yourstudio.com" autocomplete="email"><button class="btn" type="submit">Ask about wholesale</button></form><p class="fmsg small" style="color:inherit;opacity:.8;margin-top:10px" aria-live="polite"></p></div>
 </div></div></section>
-<section class="endcta" data-lfloat aria-labelledby="h-end"><div class="wrap"><h2 id="h-end">Your first box is <em>one tap away.</em></h2><div class="ec-row"><p>12 or 24 bottles. Any flavors, 30g or 50g. Skip or pause anytime.</p><div class="ec-ctas"><a class="btn" href="shop.html">Build a box</a><a class="btn alt" href="#find">Find a fridge</a></div></div></div></section>
+<section class="endcta" data-lfloat aria-labelledby="h-end"><div class="wrap"><h2 id="h-end">Your first box is <em>one tap away.</em></h2><div class="ec-row"><p>12 or 24 bottles. Any flavors, 30g or 50g. Skip or pause anytime.</p><div class="ec-ctas"><a class="btn" href="shop.html">Build a box</a><a class="btn alt" href="#find">Find a fridge</a></div></div><div class="ec-mail" id="notify"><p class="ec-mk">Be first in line for new flavors and creatine.</p><form data-simple="You're on the list. We'll email you when new things drop." novalidate><label class="sr" for="ec-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email</label><input type="email" id="ec-email" placeholder="you@email.com" autocomplete="email"><button class="btn" type="submit">Be first in line</button></form><p class="fmsg small" aria-live="polite"></p></div></div></section>
 </main>
 <footer class="site"><div class="wrap">
   <div class="cols">
