@@ -203,14 +203,11 @@ html body main section#faq .faq-k { grid-column: 1 / -1; margin: 0 0 6px; font: 
 html body main section#faq .faq-h { margin: 0 !important; font: 500 clamp(32px, 3.2vw, 52px)/1.02 var(--body) !important; letter-spacing: -.025em; color: #b93a58 !important; }
 html body main section#faq .faq-h em { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400; color: #d93a1f !important; }
 html body main section#faq .faq-sub { margin: 0 0 6px; justify-self: end; font: 500 15px/1.4 var(--body); color: #b93a58; opacity: .85; }
-html body main section#faq .acc { max-width: none !important; border: 0 !important; columns: 2; column-gap: 14px; }
-html body main section#faq .acc details { break-inside: avoid; margin: 0 0 10px; border: 1px solid rgba(255,255,255,.9) !important; border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,248,250,.62)); box-shadow: 0 14px 30px -22px rgba(125,41,66,.45); padding: 0 18px; transition: box-shadow .25s, transform .25s; }
-html body main section#faq .acc details:hover { box-shadow: 0 18px 36px -20px rgba(125,41,66,.5); }
-html body main section#faq .acc details[open] { background: #fff; }
-html body main section#faq .acc summary { padding: 14px 0 !important; gap: 12px; align-items: center; }
-html body main section#faq .acc summary h2 { font: 600 clamp(15px, 1.05vw, 17px)/1.3 var(--body) !important; color: #8f1f3f; letter-spacing: -.005em; }
-html body main section#faq .acc summary::after { content: ""; width: 26px; height: 26px; flex: none; border-radius: 50%; background: rgba(185,58,88,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v12M6 12h12' stroke='%23b93a58' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 14px no-repeat; font-size: 0; }
-html body main section#faq .acc .ans { padding: 0 0 16px !important; color: #7a3a4c; font-size: 14.5px; line-height: 1.55; max-width: none; }
+html body main section#faq .acc { max-width: 980px !important; border-top: 1px solid rgba(185,58,88,.22) !important; columns: auto; }
+html body main section#faq .acc details { border-bottom: 1px solid rgba(185,58,88,.22) !important; }
+html body main section#faq .acc summary { padding: 13px 0 !important; gap: 14px; align-items: center; }
+html body main section#faq .acc summary h2 { font: 500 clamp(16px, 1.25vw, 20px)/1.3 var(--body) !important; color: #b93a58; }
+html body main section#faq .acc .ans { padding: 0 0 14px !important; font-size: 15px; line-height: 1.55; max-width: 46em; }
 html body main section#faq .acc .ans p { margin: 0 !important; }
 html body main section#compare { padding-top: 6px !important; padding-bottom: 34px !important; }
 html body main section#compare > .wrap { padding-top: 0 !important; padding-bottom: 0 !important; }
@@ -225,10 +222,7 @@ html body main section#compare .cmp-note { margin-top: 10px !important; font-siz
   html body main#main > section#faq:first-child { padding-top: calc(var(--hh, 61px) + 16px) !important; padding-bottom: 18px !important; }
   html body main section#faq .faq-top { grid-template-columns: 1fr; margin-bottom: 12px; }
   html body main section#faq .faq-sub { justify-self: start; margin-top: 6px; font-size: 13.5px; }
-  html body main section#faq .acc { columns: 1; }
-  html body main section#faq .acc details { margin-bottom: 8px; padding: 0 14px; border-radius: 16px; }
-  html body main section#faq .acc summary { padding: 12px 0 !important; }
-  html body main section#faq .acc summary h2 { font-size: 14.5px !important; }
+  html body main section#faq .acc summary h2 { font-size: 15px !important; }
   html body main section#faq .acc .ans { font-size: 13.5px; }
   html body main section#compare .sec-h p { font-size: 13px; }
 }
