@@ -2890,7 +2890,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   <div><h2 id="h-machines" class="h1"><span class="swl"><span>Lovely</span></span> fridges</h2><p class="lead">Smart fridges in studios, gyms and campus rec centers. Tap your <a href="#lovelypass"><span class="swl"><span>Lovely</span></span> Pass</a>, grab a cold shake.</p></div>
   <img class="mach-photo" src="img/fridge_studio.webp?v=22" alt="A pink and white Lovely Premium Protein fridge in a Pilates studio, with members lined up to tap and grab a shake" width="1199" height="1312" loading="lazy">
 </div></section>
-<section style="padding-top:10px" id="find" class="find-sec"><div class="wrap">
+<section style="padding-top:10px" id="find" class="find-sec" data-lfloat><div class="wrap">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <div class="finder2">
   <div class="fside">
@@ -2916,7 +2916,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   <div><h2>Own a studio? Stock <span class="swl"><span>Lovely</span></span>.</h2><p>Wholesale for studios and gyms, plus a member code that pays you back.</p></div>
   <div><form data-simple="Thanks. We'll reach out within two business days." novalidate><label class="sr" for="host-type">Type of location</label><select id="host-type" class="hsel"><option>Pilates studio</option><option>Barre studio</option><option>Yoga studio</option><option>Boutique gym</option><option>Gym</option><option>Hotel</option><option>College rec center</option><option>Other</option></select><label class="sr" for="host-email">Email</label><input type="email" id="host-email" placeholder="you@yourstudio.com" autocomplete="email"><button class="btn" type="submit">Ask about wholesale</button></form><p class="fmsg small" style="color:inherit;opacity:.8;margin-top:10px" aria-live="polite"></p></div>
 </div></div></section>
-<section class="endcta" aria-labelledby="h-end"><div class="wrap"><p class="ec-k"><span class="lvh">#lifeislovely</span></p><h2 id="h-end">Your first box is <em>one tap away.</em></h2><div class="ec-row"><p>12 or 24 bottles. Any flavors, 30g or 50g. Skip or pause anytime.</p><div class="ec-ctas"><a class="btn" href="shop.html">Build a box</a><a class="btn alt" href="#find">Find a fridge</a></div></div></div></section>
+<section class="endcta" data-lfloat aria-labelledby="h-end"><div class="wrap"><p class="ec-k"><span class="lvh">#lifeislovely</span></p><h2 id="h-end">Your first box is <em>one tap away.</em></h2><div class="ec-row"><p>12 or 24 bottles. Any flavors, 30g or 50g. Skip or pause anytime.</p><div class="ec-ctas"><a class="btn" href="shop.html">Build a box</a><a class="btn alt" href="#find">Find a fridge</a></div></div></div></section>
 </main>
 <footer class="site"><div class="wrap">
   <div class="cols">
@@ -3856,7 +3856,7 @@ for(var i=0;i<3;i++){w.style.setProperty("width",W+"px","important");var k=ink(w
 var k2=ink(w);if(k2)w.style.setProperty("margin-left",((av/2)-(k2.l+k2.r)/2)+"px","important")})}
 window.__fitLovely=fit;addEventListener("load",fit);addEventListener("resize",function(){setTimeout(fit,30)});setTimeout(fit,450);setTimeout(fit,1550);setTimeout(fit,3500);if(document.fonts)document.fonts.ready.then(fit);document.querySelectorAll("section.shelf .pic img").forEach(function(i){i.addEventListener("load",function(){setTimeout(fit,30)})})})();</script>
 <script>/* phones: hero bottle matches the shelf bottle size */(function(){var h=document.querySelector(".hstage");if(!h)return;function f(){var i=document.querySelector("section.shelf [data-spin] img")||document.querySelector("[data-spin] img");if(!i)return;var r=i.getBoundingClientRect().height;if(r>100)h.style.setProperty("--shelf-h",Math.round(r)+"px");else h.style.removeProperty("--shelf-h")}f();addEventListener("load",f);addEventListener("resize",f)})();</script>
-<script src="vendor/tint-cycle.js?v=11"></script><script src="vendor/hashfix.js?v=4"></script>
+<script src="vendor/tint-cycle.js?v=11"></script><script src="vendor/hashfix.js?v=4"></script><script src="vendor/lovely-float.js?v=1"></script>
 <script>/* flavor-row Lovely: restart the hand-writing whenever the row comes into view, and after back/forward or returning to the tab (iOS can freeze it) */(function(){var w=document.querySelector("section.shelf .shelf-word");if(!w)return;var ps=w.querySelectorAll("path"),seen=false;function go(){ps.forEach(function(p){p.style.animation="none"});void w.offsetWidth;ps.forEach(function(p){p.style.animation=""})}
 if("IntersectionObserver"in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;go()}else if(!e.isIntersecting)seen=false})},{threshold:.15}).observe(w.closest("section"))}
 addEventListener("pageshow",function(e){if(e.persisted)go()});document.addEventListener("visibilitychange",function(){if(!document.hidden)go()})})();</script>
