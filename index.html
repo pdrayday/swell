@@ -423,6 +423,18 @@ html body .endcta .ec-mail .fmsg { grid-column: 2; margin: 0; min-height: 0; fon
   html body main section#every .eben > div { padding: 8px 12px 9px !important; }
 }
 </style>
+<style id="every-phone-tidy">
+/* phone: heading, bottle switch and flavors as one tidy column beside the (unchanged) bottle */
+@media (max-width: 860px) {
+  html body main section#every.every-sec .every-in .every-pic.nf-pic[data-nfspin] { grid-template-rows: calc(var(--nfw) * 3.116 * .03 + var(--ctl) * .232 * 4.6 + 22px) auto auto auto 1fr !important; row-gap: 0 !important; }
+  html body main section#every.every-sec .every-in .every-pic.nf-pic[data-nfspin] .nfs-size, html body main section#every.every-sec .every-in .every-pic.nf-pic[data-nfspin] .nfs-flav { margin: 0 10px 10px 14px !important; padding: 26px 6px 6px !important; gap: 5px !important; border-radius: 18px !important; background: rgba(255,255,255,.26) !important; border: 1px solid rgba(255,255,255,.6) !important; box-shadow: none !important; position: relative; }
+  html body main section#every.every-sec .every-in .every-pic.nf-pic[data-nfspin] .nfs-tabs::before { position: absolute; top: 9px; left: 12px; margin: 0 !important; font: 700 9.5px/1 var(--body) !important; letter-spacing: .14em; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; opacity: .85; }
+  html body main section#every.every-sec .every-in .every-pic.nf-pic[data-nfspin] .nfs-tabs button { min-height: 34px !important; height: 34px; width: 100% !important; padding: 0 4px !important; border-radius: 999px !important; font: 600 12px/1 var(--body) !important; text-shadow: none !important; background: transparent !important; border: 0 !important; box-shadow: none !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
+  html body main section#every.every-sec .every-in .every-pic.nf-pic[data-nfspin] .nfs-tabs button * { color: inherit !important; -webkit-text-fill-color: inherit !important; }
+  html body main section#every.every-sec .every-in .every-pic.nf-pic[data-nfspin] .nfs-tabs button[aria-pressed="true"] { background: #fff !important; box-shadow: 0 4px 12px -6px rgba(125,41,66,.45) !important; }
+  html body main section#every.every-sec .every-in .every-pic.nf-pic[data-nfspin] .nfs-hint { margin: 2px 0 0 14px !important; justify-self: start !important; font-size: 9.5px !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; opacity: .75; }
+}
+</style>
 </head>
 <body>
 <style>
@@ -3996,7 +4008,7 @@ for(var i=0;i<3;i++){w.style.setProperty("width",W+"px","important");var k=ink(w
 var k2=ink(w);if(k2)w.style.setProperty("margin-left",((av/2)-(k2.l+k2.r)/2)+"px","important")})}
 window.__fitLovely=fit;addEventListener("load",fit);addEventListener("resize",function(){setTimeout(fit,30)});setTimeout(fit,450);setTimeout(fit,1550);setTimeout(fit,3500);if(document.fonts)document.fonts.ready.then(fit);document.querySelectorAll("section.shelf .pic img").forEach(function(i){i.addEventListener("load",function(){setTimeout(fit,30)})})})();</script>
 <script>/* phones: hero bottle matches the shelf bottle size */(function(){var h=document.querySelector(".hstage");if(!h)return;function f(){var i=document.querySelector("section.shelf [data-spin] img")||document.querySelector("[data-spin] img");if(!i)return;var r=i.getBoundingClientRect().height;if(r>100)h.style.setProperty("--shelf-h",Math.round(r)+"px");else h.style.removeProperty("--shelf-h")}f();addEventListener("load",f);addEventListener("resize",f)})();</script>
-<script src="vendor/tint-cycle.js?v=12"></script><script src="vendor/hashfix.js?v=4"></script><script src="vendor/lovely-float.js?v=10"></script>
+<script src="vendor/tint-cycle.js?v=12"></script><script src="vendor/hashfix.js?v=4"></script><script src="vendor/lovely-float.js?v=11"></script>
 <script>/* flavor-row Lovely: restart the hand-writing whenever the row comes into view, and after back/forward or returning to the tab (iOS can freeze it) */(function(){var w=document.querySelector("section.shelf .shelf-word");if(!w)return;var ps=w.querySelectorAll("path"),seen=false;function go(){ps.forEach(function(p){p.style.animation="none"});void w.offsetWidth;ps.forEach(function(p){p.style.animation=""})}
 if("IntersectionObserver"in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;go()}else if(!e.isIntersecting)seen=false})},{threshold:.15}).observe(w.closest("section"))}
 addEventListener("pageshow",function(e){if(e.persisted)go()});document.addEventListener("visibilitychange",function(){if(!document.hidden)go()})})();</script>
