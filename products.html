@@ -378,15 +378,15 @@ html body section#creatine-info .ctas .btn { background: #fff !important; color:
 <style id="shop-fold">
 /* Desktop: all six shake boxes on the first screen, images as big as they fit */
 @media (min-width: 861px) {
-  html body .st-top.phx, html body main#main > section.st-top.phx { padding-top: calc(var(--hh, 67px) + 12px) !important; padding-bottom: 28px !important; }
-  html body .st-top.phx > .wrap { max-width: none !important; padding-left: clamp(18px, 2vw, 32px) !important; padding-right: clamp(18px, 2vw, 32px) !important; }
+  html body .st-top.phx, html body main#main > section.st-top.phx { padding-top: calc(var(--hh, 67px) + 22px) !important; padding-bottom: 40px !important; }
+  html body .st-top.phx > .wrap { max-width: none !important; padding-left: clamp(28px, 3.2vw, 60px) !important; padding-right: clamp(28px, 3.2vw, 60px) !important; }
   html body .st-top.phx .st-crumb { display: none !important; }
   html body .st-top.phx .st-head { display: flex !important; align-items: baseline; gap: 14px; margin: 0 !important; padding: 0 !important; }
   html body .st-top.phx .st-head h1 { font-size: 40px !important; line-height: 1.05 !important; margin: 0 !important; }
   html body .st-top.phx .st-head .st-hash { font-size: 20px !important; margin: 0 !important; }
   html body .st-top.phx .st-head .st-count { margin: 0 0 0 auto !important; }
-  html body .st-top.phx .st-bar { margin: 8px 0 12px !important; padding: 8px 0 !important; }
-  html body .st-top.phx .st-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px 14px !important; }
+  html body .st-top.phx .st-bar { margin: 12px 0 18px !important; padding: 10px 0 !important; }
+  html body .st-top.phx .st-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 18px 22px !important; }
   html body .st-top.phx .st-card { padding: 8px 8px 10px !important; border-radius: 22px !important; }
   html body .st-top.phx .st-card .st-img.box { aspect-ratio: auto !important; height: var(--imgh, 260px) !important; border-radius: 16px !important; }
   html body .st-top.phx .st-card .st-img.box img { padding: 1% 2% !important; }
@@ -3966,7 +3966,7 @@ document.querySelectorAll(".gm-flv").forEach(function (g) {
 <script src="search.js?v=10" defer></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 <script>/* Shop all band height */(function(){var s=document.querySelector(".st-top.phx"),b=s&&s.querySelector(".st-bar");if(!b)return;function f(){s.style.setProperty("--band-h",(b.getBoundingClientRect().bottom-s.getBoundingClientRect().top+28)+"px")}f();addEventListener("resize",f);addEventListener("load",f);})();</script>
-<script src="vendor/tint-cycle.js?v=12"></script><script src="vendor/hashfix.js?v=4"></script><script src="vendor/lovely-float.js?v=7"></script>
+<script src="vendor/tint-cycle.js?v=12"></script><script src="vendor/hashfix.js?v=4"></script><script src="vendor/lovely-float.js?v=8"></script>
 <script>/* phone flavor rail: dots + swipe hint, and a one-time peek so it's clear you can swipe */(function(){var rail=document.querySelector("section.shelf .rail");if(!rail)return;var nav=document.createElement("div");nav.className="rail-nav";nav.innerHTML='<div class="rail-dots" role="tablist" aria-label="Flavors"></div><button type="button" class="rail-hint"><span>Swipe for more flavors</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';rail.parentNode.insertBefore(nav,rail.nextSibling);var dots=nav.querySelector(".rail-dots"),hint=nav.querySelector(".rail-hint"),lab=hint.querySelector("span");
 function cards(){return [].filter.call(rail.querySelectorAll(".fl"),function(c){return c.offsetParent!==null&&getComputedStyle(c).display!=="none"})}
 function build(){var cs=cards();dots.innerHTML=cs.map(function(c,i){var n=(c.querySelector("h3")||{}).textContent||("Flavor "+(i+1));return '<button type="button" role="tab" aria-label="'+n.trim()+'" data-i="'+i+'"></button>'}).join("");upd()}

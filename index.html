@@ -305,15 +305,9 @@ html body .cats a.cat span.cat-sub, html body .cats a.cat .cat-sub { color: #a72
 </style>
 <style id="hash-small">html body footer.site .f-hash .hash, html body footer.site .f-hash .hash * { font-size: clamp(22px, 2vw, 28px) !important; } html body footer.site .f-hash { margin: 14px 0 4px !important; }</style>
 <style id="every-fit">
-/* desktop: What's in it + Made Without fit on one screen */
+/* desktop: What's in it + Made Without fit on one screen (the bottle stays as is) */
 @media (min-width: 861px) {
-  html body main section#every.every-sec { padding-top: 18px !important; padding-bottom: 18px !important; }
-  html body main section#every .every-in { align-items: center !important; column-gap: clamp(20px, 2.4vw, 40px) !important; grid-template-columns: minmax(0, .78fr) minmax(0, 1.5fr) !important; }
-  html body main section#every .every-pic .nfs-stage { height: calc(100vh - var(--hh, 67px) - 170px) !important; max-height: 640px; min-height: 300px; }
-  html body main section#every .every-pic .nfs-stage :is(canvas, img) { height: 100% !important; width: auto !important; max-width: 100% !important; object-fit: contain; }
-  html body main section#every .nfs-tabs { margin-top: 6px !important; gap: 6px !important; }
-  html body main section#every .nfs-tabs button { padding: 6px 12px !important; font-size: 12.5px !important; min-height: 0 !important; }
-  html body main section#every .nfs-hint { margin: 4px 0 0 !important; font-size: 11px !important; }
+  html body main section#every .every-in > div:not(.every-pic) { position: sticky; top: calc(var(--hh, 67px) + 14px); align-self: start !important; }
   html body main section#every h2#h-every { font-size: clamp(30px, 2.6vw, 40px) !important; line-height: 1.05 !important; margin: 0 0 12px !important; }
   html body main section#every .eben { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; margin: 0 0 14px !important; }
   html body main section#every .eben > div { padding: 12px 14px 13px !important; border-radius: 16px !important; min-height: 0 !important; margin: 0 !important; }
@@ -333,9 +327,9 @@ html body .cats a.cat span.cat-sub, html body .cats a.cat .cat-sub { color: #a72
 <style id="find-fill">
 /* desktop: Find a fridge fills the screen; map and list run to the bottom */
 @media (min-width: 861px) {
-  html body main section#find.find-sec { padding: 10px 0 10px !important; }
-  html body main section#find.find-sec > .wrap { max-width: none !important; padding-left: clamp(12px, 1.4vw, 24px) !important; padding-right: clamp(12px, 1.4vw, 24px) !important; }
-  html body main section#find .finder2 { height: calc(100vh - var(--hh, 67px) - 26px) !important; min-height: 520px; }
+  html body main section#find.find-sec { padding: 26px 0 26px !important; }
+  html body main section#find.find-sec > .wrap { max-width: none !important; padding-left: clamp(24px, 3vw, 56px) !important; padding-right: clamp(24px, 3vw, 56px) !important; }
+  html body main section#find .finder2 { height: calc(100vh - var(--hh, 67px) - 58px) !important; min-height: 520px; }
 }
 </style>
 </head>
@@ -3911,7 +3905,7 @@ for(var i=0;i<3;i++){w.style.setProperty("width",W+"px","important");var k=ink(w
 var k2=ink(w);if(k2)w.style.setProperty("margin-left",((av/2)-(k2.l+k2.r)/2)+"px","important")})}
 window.__fitLovely=fit;addEventListener("load",fit);addEventListener("resize",function(){setTimeout(fit,30)});setTimeout(fit,450);setTimeout(fit,1550);setTimeout(fit,3500);if(document.fonts)document.fonts.ready.then(fit);document.querySelectorAll("section.shelf .pic img").forEach(function(i){i.addEventListener("load",function(){setTimeout(fit,30)})})})();</script>
 <script>/* phones: hero bottle matches the shelf bottle size */(function(){var h=document.querySelector(".hstage");if(!h)return;function f(){var i=document.querySelector("section.shelf [data-spin] img")||document.querySelector("[data-spin] img");if(!i)return;var r=i.getBoundingClientRect().height;if(r>100)h.style.setProperty("--shelf-h",Math.round(r)+"px");else h.style.removeProperty("--shelf-h")}f();addEventListener("load",f);addEventListener("resize",f)})();</script>
-<script src="vendor/tint-cycle.js?v=12"></script><script src="vendor/hashfix.js?v=4"></script><script src="vendor/lovely-float.js?v=7"></script>
+<script src="vendor/tint-cycle.js?v=12"></script><script src="vendor/hashfix.js?v=4"></script><script src="vendor/lovely-float.js?v=8"></script>
 <script>/* flavor-row Lovely: restart the hand-writing whenever the row comes into view, and after back/forward or returning to the tab (iOS can freeze it) */(function(){var w=document.querySelector("section.shelf .shelf-word");if(!w)return;var ps=w.querySelectorAll("path"),seen=false;function go(){ps.forEach(function(p){p.style.animation="none"});void w.offsetWidth;ps.forEach(function(p){p.style.animation=""})}
 if("IntersectionObserver"in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;go()}else if(!e.isIntersecting)seen=false})},{threshold:.15}).observe(w.closest("section"))}
 addEventListener("pageshow",function(e){if(e.persisted)go()});document.addEventListener("visibilitychange",function(){if(!document.hidden)go()})})();</script>
