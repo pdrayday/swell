@@ -2718,6 +2718,13 @@ html.embed section.pdp { padding-bottom: 0 !important; }
   html body #main #build .pdp-box .slots { padding-top: 6px !important; padding-bottom: 6px !important; row-gap: 3px !important; }
   html body #main #build .pdp-box .slots.s24 i .b { aspect-ratio: 1 / 1.45 !important; }
 }
+/* Phone: bigger fill-in box (the pack picture can sit below the fold) */
+@media (max-width: 760px) {
+  html body #main #build .pdp-box .slots { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px 8px !important; padding: 12px 10px 10px !important; }
+  html body #main #build .pdp-box .slots.s24 { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px 8px !important; }
+  html body #main #build .pdp-box .slots i .b { aspect-ratio: 1 / 2.1 !important; }
+  html body #main #build .pdp-box .slots.s24 i .b { aspect-ratio: 1 / 2 !important; }
+}
 </style>
 <header class="top over"><div class="wrap">
   <button type="button" class="burger press" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
