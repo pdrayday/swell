@@ -283,7 +283,27 @@ html body .cats a.cat.in .cat-draw path { animation-play-state: running !importa
 html body .cats a.cat span.cat-sub, html body .cats a.cat .cat-sub { color: #a72451 !important; -webkit-text-fill-color: currentColor !important; text-shadow: 0 0 10px rgba(255,255,255,.55) !important; font-weight: 700 !important; }
 </style><style id="hero-lead-size">/* hero lead: grows with the screen so it reads on big monitors */
 @media (min-width: 861px) { html body section.hstage p.lead, html body section.hstage .lead.lead { font-size: clamp(16.5px, 1.12vw, 24px) !important; line-height: 1.5 !important; width: clamp(330px, 24vw, 560px) !important; max-width: none !important; } }
-</style></head>
+</style><style id="every-tight">
+/* phone: the good-things list and Made Without fit on one screen */
+@media (max-width: 760px) {
+  html body main section#every.every-sec { padding-top: 14px !important; padding-bottom: 18px !important; }
+  html body main section#every.every-sec h2#h-every { font-size: 24px !important; line-height: 1.1 !important; margin: 0 0 10px !important; }
+  html body main section#every.every-sec .eben { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; margin: 0 0 8px !important; }
+  html body main section#every.every-sec .eben > div { padding: 8px 10px 9px !important; border-radius: 14px !important; min-height: 0 !important; margin: 0 !important; }
+  html body main section#every.every-sec .eben > div b { display: block; font-size: 19px !important; line-height: 1.05 !important; margin: 0 !important; }
+  html body main section#every.every-sec .eben > div h3 { font-size: 13px !important; line-height: 1.15 !important; margin: 1px 0 2px !important; }
+  html body main section#every.every-sec .eben > div p { font-size: 10.5px !important; line-height: 1.3 !important; margin: 0 !important; }
+  html body main section#every.every-sec .never.lbl.mw2 { padding: 10px 12px !important; margin: 0 !important; border-radius: 14px !important; }
+  html body main section#every.every-sec .never.lbl.mw2 .mw2-h { margin: 0 0 6px !important; padding: 0 0 6px !important; }
+  html body main section#every.every-sec .never.lbl.mw2 .mw2-h h3#h-never { font-size: 17px !important; line-height: 1.1 !important; margin: 0 !important; }
+  html body main section#every.every-sec .never.lbl.mw2 .mw2-h span { font-size: 10px !important; }
+  html body main section#every.every-sec .never.lbl.mw2 ul { display: grid !important; grid-template-columns: 1fr 1fr 1fr !important; gap: 3px 8px !important; margin: 0 !important; padding: 0 !important; }
+  html body main section#every.every-sec .never.lbl.mw2 li { font-size: 10.5px !important; line-height: 1.25 !important; padding: 2px 0 !important; margin: 0 !important; gap: 4px !important; min-height: 0 !important; border: 0 !important; }
+  html body main section#every.every-sec .never.lbl.mw2 li svg { width: 8px !important; height: 8px !important; flex: none; }
+  html body main section#every.every-sec p.small { font-size: 9px !important; line-height: 1.3 !important; margin-top: 6px !important; }
+}
+</style>
+</head>
 <body>
 <style>
 /* Lovely: light pink on every page and device. */
@@ -2916,7 +2936,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   <div><h2>Own a studio? Stock <span class="swl"><span>Lovely</span></span>.</h2><p>Wholesale for studios and gyms, plus a member code that pays you back.</p></div>
   <div><form data-simple="Thanks. We'll reach out within two business days." novalidate><label class="sr" for="host-type">Type of location</label><select id="host-type" class="hsel"><option>Pilates studio</option><option>Barre studio</option><option>Yoga studio</option><option>Boutique gym</option><option>Gym</option><option>Hotel</option><option>College rec center</option><option>Other</option></select><label class="sr" for="host-email">Email</label><input type="email" id="host-email" placeholder="you@yourstudio.com" autocomplete="email"><button class="btn" type="submit">Ask about wholesale</button></form><p class="fmsg small" style="color:inherit;opacity:.8;margin-top:10px" aria-live="polite"></p></div>
 </div></div></section>
-<section class="endcta" data-lfloat aria-labelledby="h-end"><div class="wrap"><p class="ec-k"><span class="lvh">#lifeislovely</span></p><h2 id="h-end">Your first box is <em>one tap away.</em></h2><div class="ec-row"><p>12 or 24 bottles. Any flavors, 30g or 50g. Skip or pause anytime.</p><div class="ec-ctas"><a class="btn" href="shop.html">Build a box</a><a class="btn alt" href="#find">Find a fridge</a></div></div></div></section>
+<section class="endcta" data-lfloat aria-labelledby="h-end"><div class="wrap"><h2 id="h-end">Your first box is <em>one tap away.</em></h2><div class="ec-row"><p>12 or 24 bottles. Any flavors, 30g or 50g. Skip or pause anytime.</p><div class="ec-ctas"><a class="btn" href="shop.html">Build a box</a><a class="btn alt" href="#find">Find a fridge</a></div></div></div></section>
 </main>
 <footer class="site"><div class="wrap">
   <div class="cols">
