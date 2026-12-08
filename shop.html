@@ -278,10 +278,11 @@ html body #build .pdp-box .box-size-row.in-box button[data-size][aria-pressed="t
 /* side box (desktop): shorter slots and pack picture so the box and both 12-packs fit without scrolling */
 html.embed body #main #build .pdp-box .slots i .b, html.embed body #main #build .pdp-box .slots.s24 i .b, html.embed body #build .pdp-box .slots i .b { aspect-ratio: 1 / var(--sa, 1.1) !important; }
 html.embed body #main #build .pdp-box .slots, html.embed body #build .pdp-box .slots { gap: 6px !important; padding-top: 8px !important; padding-bottom: 8px !important; }
-html.embed body #build .pdp-carton img { max-height: clamp(200px, calc(var(--ph, 860px) - 500px), 360px) !important; width: auto !important; max-width: 100% !important; margin: 0 auto !important; display: block !important; }
+html.embed body #build .pdp-carton img { max-height: clamp(170px, calc(var(--ph, 860px) - 590px), 280px) !important; width: auto !important; max-width: 100% !important; margin: 0 auto !important; display: block !important; }
 html.embed body #build .pdp-carton { margin-top: 4px !important; }
 html.embed body #build .pdp-box > #pdp-h { margin-bottom: 4px !important; }
 </style>
+<style id="hash-small">html body footer.site .f-hash .hash, html body footer.site .f-hash .hash * { font-size: clamp(22px, 2vw, 28px) !important; } html body footer.site .f-hash { margin: 14px 0 4px !important; }</style>
 </head>
 <body><script>/* embed: the builder shown inside the desktop right column */if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add("embed");var _b=document.createElement("base");_b.target="_top";document.head.appendChild(_b);addEventListener("storage",function(e){if(e.key==="swell-box")location.reload();});}</script>
 <style>
@@ -2698,8 +2699,8 @@ html body .tick { background: linear-gradient(90deg, color-mix(in srgb, #ec8fa4,
 #sidebox { display: none; }
 @media (min-width: 1180px) {
   html.side-wide body main#main > :not(.hstage):not(.hero),
-  html.side-wide body > footer.site { padding-right: 380px !important; }
-  html.side-wide #sidebox { display: block; position: fixed; z-index: 40; top: var(--hh, 66px); right: 0; bottom: 0; width: 380px; overflow-y: auto; overscroll-behavior: contain; background: color-mix(in srgb, #f4cfd6, #d9503f calc(var(--lv, 0) * 100%)); border-left: 1px solid rgba(185,58,88,.14); box-shadow: -18px 0 40px -30px rgba(120,20,50,.35); transform: translateX(105%); transition: transform .32s ease; }
+  html.side-wide body > footer.site { padding-right: 330px !important; }
+  html.side-wide #sidebox { display: block; position: fixed; z-index: 40; top: var(--hh, 66px); right: 0; bottom: 0; width: 330px; overflow-y: auto; overscroll-behavior: contain; background: color-mix(in srgb, #f4cfd6, #d9503f calc(var(--lv, 0) * 100%)); border-left: 1px solid rgba(185,58,88,.14); box-shadow: -18px 0 40px -30px rgba(120,20,50,.35); transform: translateX(105%); transition: transform .32s ease; }
   html.side-on #sidebox { transform: none; }
   #sidebox iframe { display: block; width: 100%; height: 900px; border: 0; background: transparent; }
   #sidebox .cdrawer { position: static !important; transform: none !important; visibility: visible !important; width: auto !important; height: auto !important; box-shadow: none !important; z-index: auto !important; border-top: 1px solid rgba(185,58,88,.14); }
@@ -3750,5 +3751,6 @@ addEventListener("pageshow",function(e){if(e.persisted)go()});document.addEventL
 <script>/* box size: under the bottles on phone, at the top of the box card (under the title) on desktop */(function(){var f=document.querySelector(".box-size-row");if(!f)return;var home=f.parentNode,next=f.nextSibling,mq=matchMedia("(min-width: 861px)"),H=document.documentElement;function place(){var box=document.querySelector("#build .pdp-box"),pack=box&&box.querySelector(".pack");if(pack){if(f.parentNode!==box)box.insertBefore(f,pack);f.classList.add("in-box")}else{if(f.parentNode!==home)home.insertBefore(f,next);f.classList.remove("in-box")}}place();mq.addEventListener?mq.addEventListener("change",place):mq.addListener(place);new MutationObserver(place).observe(H,{attributes:true,attributeFilter:["class"]})})();</script>
 <script>/* side box: know the parent window height (the iframe grows to its content) */(function(){var H=document.documentElement;if(!H.classList.contains("embed"))return;function f(){try{H.style.setProperty("--ph",parent.innerHeight+"px")}catch(e){}}f();try{parent.addEventListener("resize",f)}catch(e){}})();</script>
 <script>/* side box (desktop): stretch the bottle slots taller so the pack caption lands at the very bottom of the screen */(function(){var H=document.documentElement;if(!H.classList.contains("embed"))return;var busy=0;function fit(){if(busy)return;busy=1;try{var sb=parent.document.getElementById("sidebox"),cap=document.getElementById("carton-cap"),sl=document.getElementById("slots");if(!sb||!cap||!sl){busy=0;return}var top=sb.getBoundingClientRect().top,target=parent.innerHeight-top-14,n=sl.children.length,cols=getComputedStyle(sl).gridTemplateColumns.split(" ").length||6,rows=Math.ceil(n/cols),cell=sl.children[0];if(!cell||!rows){busy=0;return}var w=cell.getBoundingClientRect().width,f=parseFloat(H.style.getPropertyValue("--sa"))||1.1;for(var k=0;k<3;k++){var d=target-cap.getBoundingClientRect().bottom;if(Math.abs(d)<2)break;f=Math.max(1,Math.min(2.4,f+d/(rows*w)));H.style.setProperty("--sa",f.toFixed(3))}}catch(e){}busy=0}var t,t2;function q(){clearTimeout(t);clearTimeout(t2);t=setTimeout(fit,60);t2=setTimeout(fit,450)}document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("button[data-size]"))q()},true);addEventListener("load",function(){q();setTimeout(fit,700)});try{parent.addEventListener("resize",q)}catch(e){}var sl=document.getElementById("slots");if(sl)new MutationObserver(q).observe(sl,{childList:true});q()})();</script>
+<script src="vendor/hash-type.js?v=2"></script>
 </body>
 </html>

@@ -375,6 +375,33 @@ html body section#creatine-info .ctas .btn { background: #fff !important; color:
   html body section#creatine-info .crw-why, html body section#creatine-info .crw-how ol { grid-template-columns: 1fr; gap: 10px; }
 }
 </style>
+<style id="shop-fold">
+/* Desktop: all six shake boxes on the first screen, images as big as they fit */
+@media (min-width: 861px) {
+  html body .st-top.phx, html body main#main > section.st-top.phx { padding-top: calc(var(--hh, 67px) + 12px) !important; padding-bottom: 28px !important; }
+  html body .st-top.phx > .wrap { max-width: none !important; padding-left: clamp(18px, 2vw, 32px) !important; padding-right: clamp(18px, 2vw, 32px) !important; }
+  html body .st-top.phx .st-crumb { display: none !important; }
+  html body .st-top.phx .st-head { display: flex !important; align-items: baseline; gap: 14px; margin: 0 !important; padding: 0 !important; }
+  html body .st-top.phx .st-head h1 { font-size: 40px !important; line-height: 1.05 !important; margin: 0 !important; }
+  html body .st-top.phx .st-head .st-hash { font-size: 20px !important; margin: 0 !important; }
+  html body .st-top.phx .st-head .st-count { margin: 0 0 0 auto !important; }
+  html body .st-top.phx .st-bar { margin: 8px 0 12px !important; padding: 8px 0 !important; }
+  html body .st-top.phx .st-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px 14px !important; }
+  html body .st-top.phx .st-card { padding: 8px 8px 10px !important; border-radius: 22px !important; }
+  html body .st-top.phx .st-card .st-img.box { aspect-ratio: auto !important; height: var(--imgh, 260px) !important; border-radius: 16px !important; }
+  html body .st-top.phx .st-card .st-img.box img { padding: 1% 2% !important; }
+  html body .st-top.phx .st-card .st-body { padding: 8px 6px 0 !important; display: grid !important; grid-template-columns: 1fr auto; column-gap: 10px; row-gap: 4px; align-items: center; }
+  html body .st-top.phx .st-card .st-body h3 { grid-column: 1; margin: 0 !important; font-size: 17px !important; line-height: 1.2 !important; }
+  html body .st-top.phx .st-card .st-body .st-price { grid-column: 2; grid-row: 1; margin: 0 !important; text-align: right; font-size: 15px !important; }
+  html body .st-top.phx .st-card .st-body .st-price b { font-size: 17px !important; }
+  html body .st-top.phx .st-card .st-body .st-var { grid-column: 1 / -1; margin: 0 !important; font-size: 13px !important; line-height: 1.3 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body .st-top.phx .st-card .st-body .st-size, html body .st-top.phx .st-card .st-body .st-sw { grid-column: 1; margin: 2px 0 0 !important; }
+  html body .st-top.phx .st-card .st-body .st-size button { padding: 6px 12px !important; font-size: 13px !important; }
+  html body .st-top.phx .st-card .st-body .st-btn { grid-column: 2; margin: 2px 0 0 !important; min-height: 0 !important; padding: 9px 22px !important; width: auto !important; font-size: 14px !important; white-space: nowrap; }
+  html body .st-top.phx .st-card.st-mix .st-body .st-btn { grid-column: 1 / -1; justify-self: end; }
+}
+</style>
+<style id="hash-small">html body footer.site .f-hash .hash, html body footer.site .f-hash .hash * { font-size: clamp(22px, 2vw, 28px) !important; } html body footer.site .f-hash { margin: 14px 0 4px !important; }</style>
 </head>
 <body>
 <style>
@@ -2796,8 +2823,8 @@ html body .tick { background: linear-gradient(90deg, color-mix(in srgb, #ec8fa4,
 #sidebox { display: none; }
 @media (min-width: 1180px) {
   html.side-wide body main#main > :not(.hstage):not(.hero),
-  html.side-wide body > footer.site { padding-right: 380px !important; }
-  html.side-wide #sidebox { display: block; position: fixed; z-index: 40; top: var(--hh, 66px); right: 0; bottom: 0; width: 380px; overflow-y: auto; overscroll-behavior: contain; background: color-mix(in srgb, #f4cfd6, #d9503f calc(var(--lv, 0) * 100%)); border-left: 1px solid rgba(185,58,88,.14); box-shadow: -18px 0 40px -30px rgba(120,20,50,.35); transform: translateX(105%); transition: transform .32s ease; }
+  html.side-wide body > footer.site { padding-right: 330px !important; }
+  html.side-wide #sidebox { display: block; position: fixed; z-index: 40; top: var(--hh, 66px); right: 0; bottom: 0; width: 330px; overflow-y: auto; overscroll-behavior: contain; background: color-mix(in srgb, #f4cfd6, #d9503f calc(var(--lv, 0) * 100%)); border-left: 1px solid rgba(185,58,88,.14); box-shadow: -18px 0 40px -30px rgba(120,20,50,.35); transform: translateX(105%); transition: transform .32s ease; }
   html.side-on #sidebox { transform: none; }
   #sidebox iframe { display: block; width: 100%; height: 900px; border: 0; background: transparent; }
   #sidebox .cdrawer { position: static !important; transform: none !important; visibility: visible !important; width: auto !important; height: auto !important; box-shadow: none !important; z-index: auto !important; border-top: 1px solid rgba(185,58,88,.14); }
@@ -3983,5 +4010,7 @@ addEventListener("pageshow",function(e){if(e.persisted)go()});document.addEventL
 var gc=document.getElementById("gm-chips"),gi=document.getElementById("gm-img"),gn=document.getElementById("gm-name");if(gc)gc.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(gc,b);gi.src=b.dataset.src;gi.alt="Lovely Creatine Gummies, "+b.textContent;gn.textContent=b.textContent});
 var sc=document.getElementById("st-chips"),st=document.getElementById("st-types"),si=document.getElementById("st-img"),sn=document.getElementById("st-name");function sync(){var b=sc.querySelector('[aria-pressed="true"]'),t=st.querySelector('[aria-pressed="true"]').dataset.t;si.src=b.dataset[t];si.alt="Lovely Creatine "+(t==="elec"?"+ Electrolytes ":"Monohydrate ")+"stick, "+b.textContent;sn.textContent=b.textContent;si.parentNode.classList.toggle("mono",t==="mono")}
 if(sc&&st){sc.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(sc,b);sync()});st.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(st,b);sync()})}})();</script>
+<script>/* desktop: size the box pictures so the six shake boxes fill the first screen */(function(){var g=document.getElementById("st-grid");if(!g)return;function f(){if(innerWidth<861){g.style.removeProperty("--imgh");return}var c=g.querySelector(".st-card"),b=c&&c.querySelector(".st-body");if(!b)return;var top=g.getBoundingClientRect().top+scrollY,cs=getComputedStyle(c),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+2,rg=parseFloat(getComputedStyle(g).rowGap)||12,bodies=[].slice.call(g.querySelectorAll(".st-card")).slice(0,6).map(function(x){return x.querySelector(".st-body").offsetHeight}),bh=Math.max.apply(null,bodies),h=(innerHeight-top-2*(bh+pad)-rg-12)/2,w=c.clientWidth-16;h=Math.max(170,Math.min(h,w*685/1100+40));g.style.setProperty("--imgh",Math.round(h)+"px")}var t;function q(){clearTimeout(t);t=setTimeout(f,80)}addEventListener("resize",q);addEventListener("load",f);if(document.fonts)document.fonts.ready.then(f);f()})();</script>
+<script src="vendor/hash-type.js?v=2"></script>
 </body>
 </html>

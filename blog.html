@@ -181,6 +181,7 @@ footer.site .logo img { height: 66px !important; }
 .demo-entry b { color: var(--fg); font-size: 15px; } .demo-entry div span { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
 .demo-entry > .btn { flex: none; }
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600..800;1,8..60,500..700&family=Instrument+Sans:wght@400;500;600;700&display=swap"><script>try{localStorage.removeItem('swell-line');}catch(e){}</script>
+<style id="hash-small">html body .btop .tagline, html body .btop .tagline span, html body .btop .tagline .ht-type { font-size: clamp(22px, 2.2vw, 30px) !important; line-height: 1.2 !important; } html body footer.site .f-hash .hash, html body footer.site .f-hash .hash * { font-size: clamp(22px, 2vw, 28px) !important; } html body footer.site .f-hash { margin: 14px 0 4px !important; }</style>
 </head>
 <body>
 <style>
@@ -2479,8 +2480,8 @@ html body .tick { background: linear-gradient(90deg, color-mix(in srgb, #ec8fa4,
 #sidebox { display: none; }
 @media (min-width: 1180px) {
   html.side-wide body main#main > :not(.hstage):not(.hero),
-  html.side-wide body > footer.site { padding-right: 380px !important; }
-  html.side-wide #sidebox { display: block; position: fixed; z-index: 40; top: var(--hh, 66px); right: 0; bottom: 0; width: 380px; overflow-y: auto; overscroll-behavior: contain; background: color-mix(in srgb, #f4cfd6, #d9503f calc(var(--lv, 0) * 100%)); border-left: 1px solid rgba(185,58,88,.14); box-shadow: -18px 0 40px -30px rgba(120,20,50,.35); transform: translateX(105%); transition: transform .32s ease; }
+  html.side-wide body > footer.site { padding-right: 330px !important; }
+  html.side-wide #sidebox { display: block; position: fixed; z-index: 40; top: var(--hh, 66px); right: 0; bottom: 0; width: 330px; overflow-y: auto; overscroll-behavior: contain; background: color-mix(in srgb, #f4cfd6, #d9503f calc(var(--lv, 0) * 100%)); border-left: 1px solid rgba(185,58,88,.14); box-shadow: -18px 0 40px -30px rgba(120,20,50,.35); transform: translateX(105%); transition: transform .32s ease; }
   html.side-on #sidebox { transform: none; }
   #sidebox iframe { display: block; width: 100%; height: 900px; border: 0; background: transparent; }
   #sidebox .cdrawer { position: static !important; transform: none !important; visibility: visible !important; width: auto !important; height: auto !important; box-shadow: none !important; z-index: auto !important; border-top: 1px solid rgba(185,58,88,.14); }
@@ -2524,9 +2525,9 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   <button type="button" class="btn alt pass-open" data-pass>Show my <span class="swl"><span>Lovely</span></span> Pass</button>
   <a class="btn" href="shop.html">Build a box <span class="boxcount" hidden>0</span></a>
 </aside><main id="main">
-<section class="page-h phx blog-top"><div class="wrap btop">
+<section class="page-h phx blog-top" data-lfloat><div class="wrap btop">
   <div>
-    <h1 class="blog-title ll" aria-label="Lovely lifestyle"><span class="swl"><span>Lovely</span></span> <span class="ll-w">lifestyle</span></h1>
+    <h1 class="blog-ll" aria-label="Lovely lifestyle"><span class="swl"><span>Lovely</span></span> <em>lifestyle</em></h1>
     <p class="tagline"><span>#lifeislovely</span></p>
     <p class="lead">Post your <span class="swl"><span>Lovely</span></span>. Tag <b>@drinklovely</b> and use <b>#lifeislovely</b>, and your post could show up right here and on our feed. Good lighting encouraged, not required.</p>
     <div class="ctas"><button type="button" class="btn" id="copytag" data-copy="#lifeislovely">Copy #lifeislovely</button>
@@ -3420,7 +3421,8 @@ box.addEventListener("click",function(e){if(e.target===box||e.target.closest(".p
 document.addEventListener("click",function(e){var p=e.target.closest(".post");if(!p||p.closest(".pzoom")||e.target.closest("button,a"))return;e.preventDefault();open(p)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("post")){e.preventDefault();open(document.activeElement)}});
 function tab(){document.querySelectorAll(".post:not([tabindex])").forEach(function(p){if(!p.closest(".pzoom")){p.tabIndex=0;p.setAttribute("aria-label","Open post")}})}tab();addEventListener("load",tab);setTimeout(tab,1500)})();</script>
-<script src="vendor/tint-cycle.js?v=11"></script><script src="vendor/hashfix.js?v=4"></script>
+<script src="vendor/tint-cycle.js?v=11"></script><script src="vendor/hashfix.js?v=4"></script><script src="vendor/lovely-float.js?v=6"></script>
 <script>/* sidebox: desktop right column = box builder + cart (not on Build a box or the cart page; landing page once past the top) */(function(){var h=document.documentElement;if(h.classList.contains("embed")||document.getElementById("cartpage")||/(blog|about|faq|affiliate|account|cart)\.html/.test(location.pathname))return;var P=/\/creami\//.test(location.pathname)?"../":"";var mq=matchMedia("(min-width: 1180px)"),hero=document.querySelector("main .hstage"),side=null,fr=null;function hh(){var t=document.querySelector("header.top");return t?t.getBoundingClientRect().bottom:66;}function drawer(){return document.getElementById("cdrawer");}function fit(){try{var doc=fr.contentDocument;if(!doc||!doc.body)return;fr.style.height=doc.documentElement.scrollHeight+"px";if(!fr._ro&&window.ResizeObserver){fr._ro=new ResizeObserver(function(){fr.style.height=doc.documentElement.scrollHeight+"px";});fr._ro.observe(doc.body);}}catch(e){}}function build(){if(side)return;side=document.createElement("aside");side.id="sidebox";side.setAttribute("aria-label","Build a box and your cart");fr=document.createElement("iframe");fr.title="Build a box";fr.src=P+"shop.html?embed=1#build";fr.addEventListener("load",function(){fr._ro=null;fit();setTimeout(fit,600);setTimeout(fit,2000);});side.appendChild(fr);document.body.appendChild(side);var last=-1;(function sync(){try{var v=getComputedStyle(h).getPropertyValue("--lv").trim();if(v!==last&&fr.contentDocument&&fr.contentDocument.documentElement){fr.contentDocument.documentElement.style.setProperty("--lv",v);last=v;}}catch(e){}requestAnimationFrame(sync);})();fr.addEventListener("load",function(){last=-1;});}function place(wide){var d=drawer();if(!d)return;if(wide){if(d.parentNode!==side)side.appendChild(d);d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}else if(side&&d.parentNode===side){document.body.appendChild(d);d.classList.remove("on");d.setAttribute("inert","");d.setAttribute("aria-hidden","true");}}function s(){var wide=mq.matches;h.classList.toggle("side-wide",wide);if(window.__fitLovely&&h.dataset.sw!==String(wide)){h.dataset.sw=String(wide);setTimeout(window.__fitLovely,30);}if(wide)build();place(wide);h.style.setProperty("--hh",Math.round(hh())+"px");h.classList.toggle("side-on",wide&&(!hero||hero.getBoundingClientRect().bottom<=hh()+8));}s();mq.addEventListener("change",s);addEventListener("scroll",function(){if(mq.matches)h.classList.toggle("side-on",!hero||hero.getBoundingClientRect().bottom<=hh()+8);},{passive:true});addEventListener("resize",s);var d=drawer();if(d)new MutationObserver(function(){if(mq.matches&&d.hasAttribute("inert")){d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}}).observe(d,{attributes:true,attributeFilter:["inert"]});})();</script>
+<script src="vendor/hash-type.js?v=2"></script>
 </body>
 </html>
