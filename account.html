@@ -2555,7 +2555,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   <button type="button" class="btn alt pass-open" data-pass>Show my <span class="swl"><span>Lovely</span></span> Pass</button>
   <a class="btn" href="shop.html">Build a box <span class="boxcount" hidden>0</span></a>
 </aside><main id="main">
-<section class="page-h phx"><div class="wrap"><h1>Your <span class="swl"><span>Lovely</span></span> account</h1><p class="lead">Your <span class="swl"><span>Lovely</span></span> Pass, membership, points, box delivery, the card on file and your affiliate dashboard. Basically your whole lovely life.</p><img class="acct-hero-img" src="img/lineup_mix.webp?v=73" alt="Lovely bottles in every flavor" width="1315" height="867"></div></section>
+<section class="page-h phx"><div class="wrap"><h1>Your <span class="swl"><span>Lovely</span></span> account</h1><p class="lead">Your Pass, box and points in one place.</p><img class="acct-hero-img" src="img/lineup_mix.webp?v=73" alt="Lovely bottles in every flavor" width="1315" height="867"></div></section>
 <section style="padding-top:10px"><div class="wrap" id="acct"></div></section></main>
 <footer class="site"><div class="wrap">
   <div class="cols">
@@ -3219,8 +3219,8 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   // ---- account page ----
   function favCard() { var F = [["choc","Chocolate"],["van","Vanilla"],["pb","Peanut Butter"],["cbutter","Cookie Butter"],["matcha","Matcha"]];
     return '<div class="acard favs"><div class="fav-h"><h2>Reorder a favorite</h2><a class="linkbtn" href="' + P + 'products.html">Shop all</a></div><div class="fav-grid">' +
-      '<a class="fav mix" href="' + P + 'shop.html#build"><span class="fav-img"><img src="' + P + 'img/pk_mix_both.webp?v=4" alt="Lovely Mix &amp; Match pack" loading="lazy"></span><b>Mix &amp; Match</b><small>Build your own box</small></a>' +
-      F.map(function (f) { return '<a class="fav" href="' + P + 'shop.html?f=' + f[0] + '"><span class="fav-img"><img src="' + P + 'img/hp30_' + f[0] + '.webp?v=79" alt="Lovely ' + f[1] + ' 12-pack and bottle" loading="lazy"></span><b>' + f[1] + '</b><small>12 or 24 bottles · 30g or 50g</small></a>'; }).join("") + '</div></div>'; }
+      '<a class="fav mix" href="' + P + 'shop.html#build"><span class="fav-img"><img src="' + P + 'img/pk_mix_both.webp?v=4" alt="Lovely Mix &amp; Match pack" loading="lazy"></span><b>Mix &amp; Match</b></a>' +
+      F.map(function (f) { return '<a class="fav" href="' + P + 'shop.html?f=' + f[0] + '"><span class="fav-img"><img src="' + P + 'img/hp30_' + f[0] + '.webp?v=79" alt="Lovely ' + f[1] + ' 12-pack and bottle" loading="lazy"></span><b>' + f[1] + '</b></a>'; }).join("") + '</div></div>'; }
   function nextBoxCard(m) {
     var bs = m.boxSub; if (!bs || bs.status !== "active") return "";
     var NMx = { choc: "Chocolate", van: "Vanilla", cbutter: "Cookie Butter", matcha: "Matcha", pb: "Peanut Butter" }, items = null;
@@ -3252,31 +3252,28 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
         value = mp.filter(function (x) { return x.inc; }).reduce(function (a, x) { return a + PRICE[x.p]; }, 0), start = m.planStart || m.since, renew = start;
     while (new Date(renew + "T12:00") <= new Date()) renew = addMonth(renew);
     var bs = m.boxSub || { status: "off" };
-    var plans = Object.keys(PLANS).map(function (k) { var x = PLANS[k]; return '<button type="button" class="planopt' + (k === pk ? " on" : "") + '" data-plan="' + k + '" aria-pressed="' + (k === pk) + '"><span class="pn">' + x.name + '</span><span class="pp">' + (x.price ? "$" + x.price + "<small>/mo</small>" : "Free") + '</span><span class="pl">' + x.line + (x.price ? " · 1 point per $1, 50 points is a free Lovely" : "") + (x.badge ? '<em class="save2">' + x.badge + "</em>" : "") + "</span></button>"; }).join("");
+    var plans = Object.keys(PLANS).map(function (k) { var x = PLANS[k]; return '<button type="button" class="planopt' + (k === pk ? " on" : "") + '" data-plan="' + k + '" aria-pressed="' + (k === pk) + '"><span class="pn">' + x.name + '</span><span class="pp">' + (x.price ? "$" + x.price + "<small>/mo</small>" : "Free") + '</span><span class="pl">' + x.line+(x.badge ? '<em class="save2">' + x.badge + "</em>" : "") + "</span></button>"; }).join("");
     var homePick = "";
     var subCard = '<div class="acard" id="plan"><h2>Subscriptions</h2>' +
       '<div class="plancur"><div><span class="tagp">' + (pl.price ? "Active" : "No plan") + '</span><b>' + pl.name + '</b><small>' + pl.line + '</small></div><div class="pr">' + (pl.price ? "$" + pl.price + "<small>/mo</small>" : "$0") + "</div></div>" +
-      (pl.price ? '<div class="arow"><span>Renews</span><b>' + nice(renew) + '</b></div><div class="arow"><span>Billed to</span><b>' + (m.card ? m.card.brand + " •••• " + m.card.last4 : "Add a card") + '</b></div>' +
-        '<div class="arow"><span>This month</span><b>' + incN + " of " + pl.incl + " shakes included</b></div>" +
-        '<div class="arow"><span>Value so far</span><b>$' + value.toFixed(2) + " of $" + pl.price + "</b></div>" +
-        '<div class="pbar" aria-hidden="true"><i style="width:' + Math.min(100, value / pl.price * 100) + '%"></i></div>' +
-        '<p class="small" style="margin-top:6px;color:var(--muted)">' + (value >= pl.price ? "Your plan has paid for itself this month." : "Break even after " + Math.ceil((pl.price - value) / PRICE[30]) + " more bottle" + (Math.ceil((pl.price - value) / PRICE[30]) === 1 ? "" : "s") + ".") + "</p>" : "") +
+      (pl.price ? '<div class="arow"><span>Renews</span><b>' + nice(renew) + '</b></div>' +
+        '<div class="arow"><span>This month</span><b>' + incN + " of " + pl.incl + " shakes included</b></div>" : "") +
       homePick + '<h3 class="subh">Change plan</h3><div class="plans">' + plans + "</div>" +
       '<h3 class="subh">Box delivery</h3><div class="plancur sm bd-pic"><img src="' + P + 'img/' + ((bs.size || 12) === 24 ? 'box_mix_both' : 'pk_mix_both') + '.webp?v=4" alt=""><div><span class="tagp' + (bs.status === "active" ? "" : " off") + '">' + (bs.status === "active" ? "Active" : bs.status === "paused" ? "Paused" : "Off") + '</span><b>' + (bs.size || 12) + "-bottle box every " + (bs.every || 4) + ' weeks</b><small>' + (bs.status === "active" ? "Next box ships " + nice(bs.next) + " · double points" : "Any mix of flavors. $4.99 shipping on 12s, free on 24s.") + '</small></div></div>' +
       '<div class="subbtns">' + (bs.status === "active" ? '<a class="btn sm alt" href="' + P + 'shop.html">Edit flavors</a><button type="button" class="btn sm alt" data-box="paused">Pause</button>'
         : '<button type="button" class="btn sm" data-box="active">' + (bs.status === "paused" ? "Resume" : "Start box delivery") + "</button>") + "</div>" +
-      '<p class="small" style="margin-top:12px"><span class="ph">Mock-up plans and prices for layout. Nothing is billed.</span></p></div>';
+      '</div>';
     host.innerHTML = '<div class="acct-grid"><div><div class="acard"><div class="who-hi"><label class="pav pavedit" for="photo-in" title="Change profile photo">' + avatar(m) + '<span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span></label>' +
       '<input type="file" id="photo-in" accept="image/*" class="sr" aria-label="Upload a profile photo"><div><b>' + m.name + '</b><small>' + (m.email || "") + (m.provider ? " · " + m.provider : "") + (m.demo ? " · demo" : "") + '</small><span class="photobtns"><label for="photo-in" class="linkbtn">' + (m.photo ? "Change photo" : "Add a photo") + '</label>' + (m.photo ? '<button type="button" class="linkbtn" data-rmphoto>Remove</button>' : "") + '</span></div></div>' +
       '<button type="button" class="btn" data-pass2 style="width:100%">Show my Lovely Pass</button>' + '<a class="btn alt" href="#affiliate" style="width:100%;margin-top:8px">' + (store("swell-aff") ? "Affiliate dashboard" : "Become an affiliate") + "</a></div>" +
       '<div class="acard" id="pay"><h2>Payment</h2>' + (m.card ? '<div class="arow"><b>' + m.card.brand + " •••• " + m.card.last4 + '</b><span>Default' + (m.card.demo ? " · demo" : "") + '</span></div><div class="arow"><button type="button" class="btn sm alt" data-rmcard>Remove card</button></div>'
-                                                     : '<p style="color:var(--muted);font-size:15px">Attach a card for your box and for Lovely fridges.</p><button type="button" class="btn" data-addcard>Add card</button>') +
-      '<p class="small" style="margin-top:12px"><span class="ph">Demo: no real card is collected. Live cards connect through a secure payment processor (for example Stripe, Apple Pay or Google Pay).</span></p></div>' +
+                                                     : '<p style="color:var(--muted);font-size:14px">For your box and the fridges.</p><button type="button" class="btn" data-addcard>Add card</button>') +
+      '<p class="small" style="margin-top:10px"><span class="ph">Demo: no real card is collected.</span></p></div>' +
       '<div class="acard"><h2>Settings</h2><div class="arow"><span>Member ID</span><b style="font-family:ui-monospace,Menlo,monospace">' + m.id + '</b></div><div class="arow"><span>Member since</span><b>' + m.since + '</b></div>' +
-      '<div class="arow"><span>Favorite bottle</span><b>' + (box.protein === 50 ? "Lovely · 50g" : "Lovely · 30g") + '</b></div><div class="arow"><button type="button" class="btn sm alt" data-signout>Sign out</button></div></div>' + '<div class="acard" id="points"><h2>Points</h2><div class="arow"><span>Balance</span><b>' + pts(m) + ' points</b></div><div class="pbar" aria-hidden="true"><i style="width:' + (pts(m) % 50 / 50 * 100) + '%"></i></div>' +
-      '<p class="small" style="margin-top:6px;color:var(--muted)">' + (50 - pts(m) % 50) + ' more to a free Lovely. 1 point per $1 at home or at the fridge; box subscribers earn double.</p></div>' +
+      '<div class="arow"><button type="button" class="btn sm alt" data-signout>Sign out</button></div></div>' + '<div class="acard" id="points"><h2>Points</h2><div class="arow"><span>Balance</span><b>' + pts(m) + ' points</b></div><div class="pbar" aria-hidden="true"><i style="width:' + (pts(m) % 50 / 50 * 100) + '%"></i></div>' +
+      '<p class="small" style="margin-top:6px;color:var(--muted)">' + (50 - pts(m) % 50) + ' more to a free Lovely.</p></div>' +
       '<div class="acard"><h2>Fridge history</h2><div class="arow"><span>Bottles from fridges</span><b>' + (m.pulls || []).length + '</b></div><div class="arow"><span>Total charged</span><b>$' + spent.toFixed(2) + '</b></div>' +
-      (pulls ? '<ul class="pulls">' + pulls + "</ul>" : '<p style="color:var(--muted);font-size:15px;margin-top:10px">No fridge scans yet. Tap <b>Scan</b> at a Lovely fridge and your shakes show up here.</p>') +
+      (pulls ? '<ul class="pulls">' + pulls + "</ul>" : '<p style="color:var(--muted);font-size:14px;margin-top:8px">No fridge scans yet.</p>') +
       (m.card ? '<button type="button" class="btn alt" data-simpull style="margin-top:12px">Simulate a fridge scan (demo)</button>' : "") + "</div></div>" +
       '<div>' + nextBoxCard(m) + favCard() + subCard + ordersCard() + '</div></div>';
     var aff = store("swell-aff"); if (!(aff && aff.code) && m.demo && !store("swell-aff-off")) { demoAff(m); aff = store("swell-aff"); }
