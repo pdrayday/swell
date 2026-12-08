@@ -12,11 +12,11 @@
 <meta name="apple-mobile-web-app-title" content="Lovely">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>All Products | Lovely</title>
-<meta name="description" content="Lovely Creatine sticks to stir into your shake, Lovely Creatine Gummies in five flavors, protein ice cream pints and Ninja Creami recipes.">
+<meta name="description" content="Lovely Creatine sticks to stir into your shake, Lovely Creatine Gummies in five flavors.">
 <link rel="canonical" href="https://pdrayday.github.io/swell/products.html">
 <meta name="theme-color" content="#f4cfd6">
 <meta name="color-scheme" content="light dark">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Lovely"><meta property="og:title" content="All Products | Lovely"><meta property="og:description" content="Lovely Creatine sticks to stir into your shake, Lovely Creatine Gummies in five flavors, protein ice cream pints and Ninja Creami recipes."><meta property="og:url" content="https://pdrayday.github.io/swell/products.html"><meta property="og:image" content="https://pdrayday.github.io/swell/img/og-lovely-p19.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Lovely"><meta property="og:title" content="All Products | Lovely"><meta property="og:description" content="Lovely Creatine sticks to stir into your shake, Lovely Creatine Gummies in five flavors."><meta property="og:url" content="https://pdrayday.github.io/swell/products.html"><meta property="og:image" content="https://pdrayday.github.io/swell/img/og-lovely-p19.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -283,35 +283,97 @@ footer.site .logo img { height: 66px !important; }
 .demo-entry b { color: var(--fg); font-size: 15px; } .demo-entry div span { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
 .demo-entry > .btn { flex: none; }
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600..800;1,8..60,500..700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Lovely protein ice cream pints", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lovely Chocolate protein ice cream", "image": "https://pdrayday.github.io/swell/img/ic/chocolate.webp"}, {"@type": "ListItem", "position": 2, "name": "Lovely Vanilla protein ice cream", "image": "https://pdrayday.github.io/swell/img/ic/vanilla.webp"}, {"@type": "ListItem", "position": 3, "name": "Lovely Cookie Butter protein ice cream", "image": "https://pdrayday.github.io/swell/img/ic/cookie_butter.webp"}]}</script><script>try{localStorage.removeItem('swell-line');}catch(e){}</script>
-<style id="cr-glass">
-/* Creatine gummies + sticks: same satin and glass cards as Shop all */
-html body section#creatine-info.cr-all { position: relative; isolation: isolate; background: #e8afb9 url(img/hero_bd_w_bg2.webp) center 30% / cover no-repeat !important; color: #fff; }
-html body section#creatine-info.cr-all::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(168,59,91,.42), rgba(168,59,91,.2) 30%, rgba(168,59,91,.28) 100%); }
+<script>try{localStorage.removeItem('swell-line');}catch(e){}</script>
+
+<style id="products-v2">
+/* Shop all: less space on top */
+html body .st-top.phx { padding-top: clamp(14px, 2vw, 26px) !important; }
+html body .st-top.phx > .wrap { padding-top: 0 !important; }
+html body .st-top.phx .st-crumb { margin-bottom: 6px !important; }
+html body .st-top.phx .st-head { margin-top: 0 !important; padding-top: 0 !important; }
+html body .st-top.phx .st-head h1 { margin-top: 0 !important; }
+/* shake cards: pack + bottle, like Pick your bottle on the home page */
+html body .st-top.phx .st-card .st-img.box { aspect-ratio: 1100 / 685 !important; background: linear-gradient(135deg, #fff6f8, #f9d2da 55%, #f6bfcb) !important; }
+html body .st-top.phx .st-card:has(.st-size button[data-p="50"][aria-pressed="true"]) .st-img.box { background: linear-gradient(135deg, #f26a57, #e0402e 55%, #c92a22) !important; }
+html body .st-top.phx .st-card .st-img.box img { object-fit: contain !important; padding: 2% 3% !important; filter: drop-shadow(0 14px 16px rgba(125,41,66,.25)) !important; width: 100%; height: 100%; }
+html body .st-top.phx .st-card.st-mix .st-img.box { background: linear-gradient(120deg, #fff6f8, #f9d2da 35%, #f26a57 75%, #e0402e) !important; }
+html body .st-top.phx .st-card.st-mix .st-img.box img { padding: 6% 10% !important; }
+html body .st-top.phx .st-card a.st-btn { display: flex !important; align-items: center; justify-content: center; text-decoration: none !important; background: #fff !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
+/* creatine: big imagery and an organised breakdown */
+html body section#creatine-info.cr-all { position: relative; isolation: isolate; background: #e8afb9 url(img/hero_bd_w_bg2.webp) center 30% / cover no-repeat !important; padding-block: clamp(40px, 6vw, 88px) !important; }
+html body section#creatine-info.cr-all::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(168,59,91,.42), rgba(168,59,91,.2) 30%, rgba(168,59,91,.32) 100%); }
 @media (max-width: 860px) { html body section#creatine-info.cr-all { background-image: url(img/hero_bd_m_bg2.webp) !important; } }
-html body section#creatine-info.cr-all :is(.cr-top h2, .cr-top h2 em, .cr-top .lead, .cr-ph h3, .cr-ph p, .cr-edu h3, .cr-edu b, .cr-edu small, .cr-edu p, .edu-note) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
-html body section#creatine-info.cr-all .cr-top .soon { background: rgba(255,255,255,.18) !important; border: 1px solid rgba(255,255,255,.6) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
-html body section#creatine-info.cr-all .cr-part { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 26px 0 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-html body section#creatine-info.cr-all .cr-ph h3 { font: 600 clamp(24px, 3vw, 34px)/1.1 var(--body) !important; margin: 0 0 4px !important; }
-html body section#creatine-info.cr-all .cr-ph p { margin: 0 0 14px !important; opacity: .92; }
-html body section#creatine-info.cr-all .gm-grid, html body section#creatine-info.cr-all .cr-sticks { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 14px !important; justify-content: stretch !important; }
-html body section#creatine-info.cr-all .gm-grid figure, html body section#creatine-info.cr-all .cr-sticks figure.stick { grid-column: auto !important; grid-row: auto !important; display: block !important; margin: 0 !important; background: rgba(255,255,255,.12) !important; border: 1px solid rgba(255,236,241,.65) !important; border-radius: 26px !important; padding: 10px 10px 14px !important; box-shadow: none !important; opacity: 1 !important; transform: none !important; width: auto !important; max-width: none !important; }
-html body section#creatine-info.cr-all .gm-grid figure img, html body section#creatine-info.cr-all .cr-sticks figure.stick img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px !important; background: #f8d3dd !important; box-shadow: none !important; }
-html body section#creatine-info.cr-all .cr-sticks figure.stick img { object-fit: contain; }
-html body section#creatine-info.cr-all .gm-grid figcaption, html body section#creatine-info.cr-all .cr-sticks figcaption { background: transparent !important; padding: 12px 6px 0 !important; margin: 0 !important; text-align: left !important; font: 600 17px/1.2 var(--body) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; position: static !important; }
-html body section#creatine-info.cr-all .gm-grid figcaption b { font: inherit !important; color: inherit !important; -webkit-text-fill-color: inherit !important; }
-html body section#creatine-info.cr-all .cr-types { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; margin: 0 0 14px !important; }
-html body section#creatine-info.cr-all .cr-type { background: transparent !important; border: 1.5px solid rgba(255,255,255,.6) !important; border-radius: 16px !important; padding: 10px 12px !important; box-shadow: none !important; text-align: left; }
-html body section#creatine-info.cr-all .cr-type b, html body section#creatine-info.cr-all .cr-type span { color: #fff !important; -webkit-text-fill-color: #fff !important; }
-html body section#creatine-info.cr-all .cr-type b { font: 600 14px/1.2 var(--body) !important; }
-html body section#creatine-info.cr-all .cr-type span { font: 500 12px/1.3 var(--body) !important; opacity: .9; }
-html body section#creatine-info.cr-all .cr-type[aria-pressed="true"] { background: #fff !important; border-color: #fff !important; }
-html body section#creatine-info.cr-all .cr-type[aria-pressed="true"] :is(b, span) { color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
-html body section#creatine-info.cr-all .cr-edu { background: rgba(255,255,255,.12) !important; border: 1px solid rgba(255,236,241,.65) !important; border-radius: 26px !important; box-shadow: none !important; }
-html body section#creatine-info.cr-all .cr-edu .edu-grid > div { background: rgba(255,255,255,.12) !important; border: 1px solid rgba(255,236,241,.5) !important; box-shadow: none !important; }
-html body section#creatine-info.cr-all .ctas .btn { background: #fff !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; border-color: #fff !important; }
-@media (max-width: 860px) { html body section#creatine-info.cr-all .gm-grid, html body section#creatine-info.cr-all .cr-sticks { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; } html body section#creatine-info.cr-all .gm-grid figcaption, html body section#creatine-info.cr-all .cr-sticks figcaption { font-size: 15px !important; } }
-html body section#creatine-info.cr-all :is(h2, h2 *, h3, .cr-ph h3, .cr-ph h3 *, .swl, .swl span) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body section#creatine-info :is(h2, h2 *, h3, h3 *, p, b, span, small, li, i, .swl, .swl span) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body section#creatine-info .cr-top { text-align: center; margin: 0 auto clamp(26px, 4vw, 54px) !important; max-width: 760px; }
+html body section#creatine-info .cr-top .soon { display: inline-block; background: rgba(255,255,255,.18) !important; border: 1px solid rgba(255,255,255,.6) !important; border-radius: 999px; padding: 7px 14px; font: 700 11px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+html body section#creatine-info .cr-top .lead { opacity: .92; margin-top: 10px; }
+html body section#creatine-info .crx { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 64px); align-items: center; margin: 0 0 clamp(34px, 5vw, 80px); }
+html body section#creatine-info .crx.flip .crx-img { order: 2; }
+html body section#creatine-info .crx-img { border-radius: 30px; overflow: hidden; background: #f2a9bb; border: 1px solid rgba(255,236,241,.7); box-shadow: 0 40px 80px -40px rgba(110,20,45,.6); aspect-ratio: 4 / 5; }
+html body section#creatine-info .crx-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .25s; }
+html body section#creatine-info .crx-img.stick { background: #f3aec0; display: grid; place-items: center; }
+html body section#creatine-info .crx-img.stick.mono img { object-fit: contain; height: 86%; width: auto; filter: drop-shadow(0 18px 24px rgba(110,20,45,.25)); }
+html body section#creatine-info .crx-k { font: 700 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; opacity: .9; margin: 0 0 10px; }
+html body section#creatine-info .crx-info h3 { font: 500 clamp(32px, 3.6vw, 52px)/1.04 var(--body) !important; letter-spacing: -.02em; margin: 0 0 14px; }
+html body section#creatine-info .crx-info h3 em { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400; }
+html body section#creatine-info .crx-d { font: 400 clamp(15px, 1.2vw, 18px)/1.5 var(--body); opacity: .95; margin: 0 0 22px; max-width: 34em; }
+html body section#creatine-info .crx-lbl { font: 700 11.5px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; opacity: .85; }
+html body section#creatine-info .crx-lbl span { letter-spacing: 0; text-transform: none; font-weight: 500; font-size: 14px; margin-left: 8px; opacity: 1; }
+html body section#creatine-info .crx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+html body section#creatine-info .crx-chips button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.6); background: rgba(255,255,255,.12); color: #fff; font: 600 13.5px/1 var(--body); cursor: pointer; }
+html body section#creatine-info .crx-chips button i { width: 12px; height: 12px; border-radius: 50%; background: var(--fc); box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
+html body section#creatine-info .crx-chips button[aria-pressed="true"] { background: #fff; border-color: #fff; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
+html body section#creatine-info .crx-types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 20px; }
+html body section#creatine-info .crx-types button { text-align: left; padding: 12px 14px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,.6); background: rgba(255,255,255,.12); cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+html body section#creatine-info .crx-types button b { font: 700 15px/1.2 var(--body); }
+html body section#creatine-info .crx-types button span { font: 500 12.5px/1.3 var(--body); opacity: .9; }
+html body section#creatine-info .crx-types button[aria-pressed="true"] { background: #fff; border-color: #fff; }
+html body section#creatine-info .crx-types button[aria-pressed="true"] :is(b, span) { color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
+html body section#creatine-info .crx-facts { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 4px 0 24px; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,.4); }
+html body section#creatine-info .crx-facts li { display: flex; flex-direction: column; gap: 4px; padding-right: 10px; }
+html body section#creatine-info .crx-facts b { font: 500 clamp(26px, 2.6vw, 38px)/1 "Source Serif 4", Georgia, serif; }
+html body section#creatine-info .crx-facts span { font: 500 12.5px/1.3 var(--body); opacity: .9; }
+html body section#creatine-info .crx-btn { background: #fff !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; border-color: #fff !important; min-width: 180px; justify-content: center; }
+html body section#creatine-info .crw { background: rgba(255,255,255,.12); border: 1px solid rgba(255,236,241,.65); border-radius: 30px; padding: clamp(20px, 3.4vw, 48px); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+html body section#creatine-info .crw-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+html body section#creatine-info .crw-h h3 { font: 500 clamp(28px, 3vw, 44px)/1.05 var(--body) !important; letter-spacing: -.02em; margin: 0; }
+html body section#creatine-info .crw-h h3 em { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400; }
+html body section#creatine-info .crw-h p { margin: 0; opacity: .9; }
+html body section#creatine-info .crw-tbl { border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.45); margin-bottom: clamp(20px, 3vw, 36px); }
+html body section#creatine-info .crw-tbl .r { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+html body section#creatine-info .crw-tbl .r + .r { border-top: 1px solid rgba(255,255,255,.3); }
+html body section#creatine-info .crw-tbl .r > span { padding: 14px 16px; font: 500 14.5px/1.3 var(--body); display: flex; flex-direction: column; justify-content: center; }
+html body section#creatine-info .crw-tbl .r > span[role="rowheader"] { font-weight: 700; }
+html body section#creatine-info .crw-tbl .r > span + span { border-left: 1px solid rgba(255,255,255,.22); }
+html body section#creatine-info .crw-tbl .r.h { background: rgba(255,255,255,.92); }
+html body section#creatine-info .crw-tbl .r.h > span, html body section#creatine-info .crw-tbl .r.h small { color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; font-weight: 700; }
+html body section#creatine-info .crw-tbl .r.h > span + span { border-left-color: rgba(185,58,88,.15); }
+html body section#creatine-info .crw-tbl small { font: 500 11.5px/1.3 var(--body) !important; opacity: .8; margin-top: 2px; }
+html body section#creatine-info .crw-tbl b { font: 600 18px/1 "Source Serif 4", Georgia, serif; }
+html body section#creatine-info .crw-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: clamp(20px, 3vw, 36px); }
+html body section#creatine-info .crw-why > div { background: rgba(255,255,255,.12); border: 1px solid rgba(255,236,241,.5); border-radius: 20px; padding: 18px 18px 20px; }
+html body section#creatine-info .crw-why i { display: block; font: 500 13px/1 var(--body); font-style: normal; letter-spacing: .12em; opacity: .75; margin-bottom: 12px; }
+html body section#creatine-info .crw-why b { display: block; font: 600 20px/1.2 var(--body); margin-bottom: 6px; }
+html body section#creatine-info .crw-why p { margin: 0; font: 400 14.5px/1.5 var(--body); opacity: .95; }
+html body section#creatine-info .crw-hk { font: 700 11.5px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px; opacity: .85; }
+html body section#creatine-info .crw-how ol { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 14px; padding: 0; }
+html body section#creatine-info .crw-how li { counter-increment: s; display: flex; flex-direction: column; gap: 4px; padding-left: 40px; position: relative; }
+html body section#creatine-info .crw-how li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #b93a58; font: 700 13px/28px var(--body); text-align: center; }
+html body section#creatine-info .crw-how li b { font: 700 15.5px/1.25 var(--body); }
+html body section#creatine-info .crw-how li span { font: 400 14px/1.45 var(--body); opacity: .92; }
+html body section#creatine-info .crw-note { margin: 6px 0 0; font: 400 13px/1.5 var(--body); opacity: .85; }
+html body section#creatine-info .ctas .btn { background: #fff !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; border-color: #fff !important; }
+@media (max-width: 860px) {
+  html body section#creatine-info .crx { grid-template-columns: 1fr; gap: 18px; }
+  html body section#creatine-info .crx.flip .crx-img { order: 0; }
+  html body section#creatine-info .crx-img { aspect-ratio: 1 / 1; border-radius: 24px; }
+  html body section#creatine-info .crx-types button b { font-size: 13.5px; }
+  html body section#creatine-info .crw-tbl .r { grid-template-columns: 1.15fr 1fr 1fr 1fr; }
+  html body section#creatine-info .crw-tbl .r > span { padding: 10px 7px; font-size: 11.5px; }
+  html body section#creatine-info .crw-tbl b { font-size: 15px; }
+  html body section#creatine-info .crw-tbl small { font-size: 9.5px !important; }
+  html body section#creatine-info .crw-why, html body section#creatine-info .crw-how ol { grid-template-columns: 1fr; gap: 10px; }
+}
 </style>
 </head>
 <body>
@@ -2775,29 +2837,29 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Menu">
   <button type="button" class="x press" id="drawer-x" aria-label="Close menu">×</button>
-  <nav><a href="index.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></i><b>Home</b><span></span></a><a href="shop.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></i><b>Build a box</b><span>Mix your flavors</span></a><a href="products.html" aria-current="page"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11h8l-4 10z"/><path d="M7.5 11a4.5 4.5 0 0 1 9 0"/></svg></i><b>Products</b><span>Creatine, ice cream, recipes</span></a><a href="index.html#find"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></i><b>Find a fridge</b><span>Studios and gyms</span></a><a href="blog.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></svg></i><b>Blog</b><span>#lifeislovely</span></a><a href="about.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></i><b>About</b><span>Our story</span></a><a href="faq.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.6v.1"/></svg></i><b>FAQ</b><span>Questions</span></a><a href="affiliate.html" class="aff"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.2v3.6a1 1 0 0 0 1 1H7l6 4.2V5L7 9.2H4.5a1 1 0 0 0-1 1z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></i><b>Become an affiliate</b><span>Get paid to post</span></a></nav>
+  <nav><a href="index.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></i><b>Home</b><span></span></a><a href="shop.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></i><b>Build a box</b><span>Mix your flavors</span></a><a href="products.html" aria-current="page"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11h8l-4 10z"/><path d="M7.5 11a4.5 4.5 0 0 1 9 0"/></svg></i><b>Products</b><span>Shakes and creatine</span></a><a href="index.html#find"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></i><b>Find a fridge</b><span>Studios and gyms</span></a><a href="blog.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></svg></i><b>Blog</b><span>#lifeislovely</span></a><a href="about.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></i><b>About</b><span>Our story</span></a><a href="faq.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.6v.1"/></svg></i><b>FAQ</b><span>Questions</span></a><a href="affiliate.html" class="aff"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.2v3.6a1 1 0 0 0 1 1H7l6 4.2V5L7 9.2H4.5a1 1 0 0 0-1 1z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></i><b>Become an affiliate</b><span>Get paid to post</span></a></nav>
   <button type="button" class="btn alt pass-open" data-pass>Show my <span class="swl"><span>Lovely</span></span> Pass</button>
   <a class="btn" href="shop.html">Build a box <span class="boxcount" hidden>0</span></a>
 </aside><main id="main">
 <section class="st-top phx" aria-labelledby="h-all"><div class="wrap">
   <nav class="st-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Shop all</span></nav>
-  <div class="st-head"><h1 id="h-all">Shop all</h1><p class="st-hash"><span class="lvh">#lifeislovely</span></p><p class="st-count" id="st-count">12 products</p></div>
+  <div class="st-head"><h1 id="h-all">Shop all</h1><p class="st-hash"><span class="lvh">#lifeislovely</span></p><p class="st-count" id="st-count">10 products</p></div>
   <div class="st-bar">
-    <div class="st-cats" role="group" aria-label="Category"><button type="button" data-cat="all" aria-pressed="true">All <small>12</small></button><button type="button" data-cat="shakes" aria-pressed="false">Protein shakes <small>7</small></button><button type="button" data-cat="creatine" aria-pressed="false">Creatine <small>3</small></button><button type="button" data-cat="icecream" aria-pressed="false">Ice cream <small>1</small></button><button type="button" data-cat="membership" aria-pressed="false">Membership <small>1</small></button></div>
+    <div class="st-cats" role="group" aria-label="Category"><button type="button" data-cat="all" aria-pressed="true">All <small>10</small></button><button type="button" data-cat="shakes" aria-pressed="false">Protein shakes <small>6</small></button><button type="button" data-cat="creatine" aria-pressed="false">Creatine <small>3</small></button><button type="button" data-cat="membership" aria-pressed="false">Membership <small>1</small></button></div>
     <label class="st-sort"><span>Sort</span><select id="st-sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
   </div>
   <div class="st-grid" id="st-grid">
-<article class="st-card st-mix" data-cat="shakes" data-price="50.99" data-order="-1" data-new="0">
-  <a class="st-img box" href="shop.html" aria-label="Build a box: Mix and Match, 12 or 24 bottles"><img class="main" src="img/box_mix_both.webp?v=4" alt="Two Lovely Mix and Match 12-packs" width="800" height="1000" loading="lazy"><span class="st-badges"></span></a>
+<article class="st-card st-mix" data-cat="shakes" data-price="101.99" data-order="-1" data-new="0">
+  <a class="st-img box" href="shop.html#build"><img src="img/pk_mix_both.webp?v=4" alt="Lovely Mix &amp; Match 12-pack, pink satin blending into red" width="900" height="651" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
-    <h3><a href="shop.html">Build a box · Mix &amp; Match</a></h3>
-    <p class="st-var"><span>12 or 24 bottles, any flavors · 30g or 50g</span></p>
-    <p class="st-price"><b>From $50.99</b></p>
-    <a class="st-btn" href="shop.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Build a box</a>
+    <h3><a href="shop.html#build">Build a box · Mix &amp; Match</a></h3>
+    <p class="st-var">12 or 24 bottles · any flavors · 30g, 50g or both</p>
+    <p class="st-price"><span class="from">From</span> <b>$50.99</b></p>
+    <a class="st-btn" href="shop.html#build">Build a box</a>
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="101.99" data-order="0" data-new="0" data-k="choc" data-p="30">
-  <a class="st-img box" href="shop.html?f=choc" aria-label="Chocolate full box, 24 bottles"><img class="main" src="img/box_30_choc.webp?v=8" data-30="img/box_30_choc.webp?v=8" data-50="img/box_50_choc.webp?v=8" alt="Two 12-packs of Chocolate protein shakes, 30g protein" width="800" height="1000" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img box" href="shop.html?f=choc" aria-label="Chocolate full box, 24 bottles"><img class="main" src="img/hp30_choc.webp?v=79" data-30="img/hp30_choc.webp?v=79" data-50="img/hp50_choc.webp?v=79" alt="Two 12-packs of Chocolate protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=choc">Chocolate Full Box</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g pink</span></p>
@@ -2807,7 +2869,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="101.99" data-order="1" data-new="0" data-k="van" data-p="30">
-  <a class="st-img box" href="shop.html?f=van" aria-label="Vanilla full box, 24 bottles"><img class="main" src="img/box_30_van.webp?v=8" data-30="img/box_30_van.webp?v=8" data-50="img/box_50_van.webp?v=8" alt="Two 12-packs of Vanilla protein shakes, 30g protein" width="800" height="1000" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img box" href="shop.html?f=van" aria-label="Vanilla full box, 24 bottles"><img class="main" src="img/hp30_van.webp?v=79" data-30="img/hp30_van.webp?v=79" data-50="img/hp50_van.webp?v=79" alt="Two 12-packs of Vanilla protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=van">Vanilla Full Box</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g pink</span></p>
@@ -2817,7 +2879,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="101.99" data-order="2" data-new="0" data-k="pb" data-p="30">
-  <a class="st-img box" href="shop.html?f=pb" aria-label="Peanut Butter full box, 24 bottles"><img class="main" src="img/box_30_pb.webp?v=8" data-30="img/box_30_pb.webp?v=8" data-50="img/box_50_pb.webp?v=8" alt="Two 12-packs of Peanut Butter protein shakes, 30g protein" width="800" height="1000" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img box" href="shop.html?f=pb" aria-label="Peanut Butter full box, 24 bottles"><img class="main" src="img/hp30_pb.webp?v=79" data-30="img/hp30_pb.webp?v=79" data-50="img/hp50_pb.webp?v=79" alt="Two 12-packs of Peanut Butter protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=pb">Peanut Butter Full Box</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g pink</span></p>
@@ -2827,7 +2889,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="101.99" data-order="3" data-new="0" data-k="matcha" data-p="30">
-  <a class="st-img box" href="shop.html?f=matcha" aria-label="Matcha full box, 24 bottles"><img class="main" src="img/box_30_matcha.webp?v=8" data-30="img/box_30_matcha.webp?v=8" data-50="img/box_50_matcha.webp?v=8" alt="Two 12-packs of Matcha protein shakes, 30g protein" width="800" height="1000" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img box" href="shop.html?f=matcha" aria-label="Matcha full box, 24 bottles"><img class="main" src="img/hp30_matcha.webp?v=79" data-30="img/hp30_matcha.webp?v=79" data-50="img/hp50_matcha.webp?v=79" alt="Two 12-packs of Matcha protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=matcha">Matcha Full Box</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g pink</span></p>
@@ -2837,22 +2899,13 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="101.99" data-order="4" data-new="0" data-k="cbutter" data-p="30">
-  <a class="st-img box" href="shop.html?f=cbutter" aria-label="Cookie Butter full box, 24 bottles"><img class="main" src="img/box_30_cbutter.webp?v=8" data-30="img/box_30_cbutter.webp?v=8" data-50="img/box_50_cbutter.webp?v=8" alt="Two 12-packs of Cookie Butter protein shakes, 30g protein" width="800" height="1000" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img box" href="shop.html?f=cbutter" aria-label="Cookie Butter full box, 24 bottles"><img class="main" src="img/hp30_cbutter.webp?v=79" data-30="img/hp30_cbutter.webp?v=79" data-50="img/hp50_cbutter.webp?v=79" alt="Two 12-packs of Cookie Butter protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=cbutter">Cookie Butter Full Box</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g pink</span></p>
     <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="30" aria-pressed="true">30g Pink</button><button type="button" data-p="50" aria-pressed="false">50g Red</button></div>
     <p class="st-price"><b data-now>$101.99</b></p>
     <button type="button" class="st-btn" data-quick>Add to cart</button>
-  </div>
-</article>
-<article class="st-card" data-cat="shakes" data-price="101.99" data-order="5" data-new="0">
-  <a class="st-img box" href="shop.html#build"><img src="img/box_mix_both.webp?v=4" alt="Two Mix &amp; Match 12-packs, pink satin blending into red, 30g and 50g" width="800" height="1000" loading="lazy"><span class="st-badges"></span></a>
-  <div class="st-body">
-    <h3><a href="shop.html#build">Mix &amp; Match 24-Pack</a></h3>
-    <p class="st-var">Pick any flavors · 30g, 50g or both</p>
-    <p class="st-price"><span class="from">From</span> <b>$101.99</b></p>
-    <a class="st-btn" href="shop.html#build">Build your box</a>
   </div>
 </article>
 <article class="st-card" data-cat="creatine" data-price="24.99" data-order="6" data-new="0">
@@ -2885,16 +2938,6 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     <a class="st-btn ghost" href="#notify" data-notify>Notify me</a>
   </div>
 </article>
-<article class="st-card" data-cat="icecream" data-price="999" data-order="9" data-new="0">
-  <a class="st-img photo" href="#icecream-info"><img src="img/ic/pint2_choc.webp?v=22" alt="Protein ice cream pint, Chocolate" width="640" height="800" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
-  <div class="st-body">
-    <h3><a href="#icecream-info">Protein Ice Cream</a></h3>
-    <p class="st-var"><span data-var>Chocolate</span> · 1 pint · 30g protein</p>
-    <div class="st-sw" role="group" aria-label="Flavor"><button type="button" data-img="img/ic/pint2_choc.webp?v=22" data-v="Chocolate" aria-label="Chocolate" aria-pressed="true" style="--c:#5a2c22"></button><button type="button" data-img="img/ic/pint2_van.webp?v=22" data-v="Vanilla" aria-label="Vanilla" aria-pressed="false" style="--c:#efe2c8"></button><button type="button" data-img="img/ic/pint2_cbutter.webp?v=22" data-v="Cookie Butter" aria-label="Cookie Butter" aria-pressed="false" style="--c:#c98a55"></button><button type="button" data-img="img/ic/pint2_matcha.webp?v=22" data-v="Matcha" aria-label="Matcha" aria-pressed="false" style="--c:#8db04a"></button></div>
-    <p class="st-price"><span>Price coming soon</span></p>
-    <a class="st-btn ghost" href="#notify" data-notify>Notify me</a>
-  </div>
-</article>
 <article class="st-card" data-cat="membership" data-price="19" data-order="10" data-new="0">
   <a class="st-img photo" href="index.html#lovelypass"><img src="img/shot_pass.webp?v=21" alt="The member pass on a phone, a QR code you scan at the fridge" width="540" height="760" loading="lazy"></a>
   <div class="st-body">
@@ -2906,51 +2949,64 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
 </article>
   </div>
 </div></section>
-<div class="wrap st-more"><h2>About the products</h2><nav aria-label="Product details"><a href="#creatine-info">Creatine</a><a href="#icecream-info">Ice cream</a><a href="#creami">Creami recipes</a></nav></div>
 <section class="cr-all" id="creatine-info" aria-labelledby="h-crall"><div class="wrap">
-  <div class="cr-top"><span class="soon">Coming soon</span><h2 id="h-crall">Lovely Creatine. <em>Chew it or stir it.</em></h2><p class="lead">Daily creatine, two ways.</p></div>
-  <div class="cr-part" id="gummies-info"><div class="cr-ph"><h3>Gummies</h3><p>2 hearts = 3g creatine. 60 to a jar. No shaker.</p></div>
-  <div class="gm-grid"><figure><img src="img/gummies/strawberry.webp?v=37" alt="Lovely Creatine Gummies, Strawberry: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#b3123f"><b>Strawberry</b></figcaption></figure><figure><img src="img/gummies/blue.webp?v=37" alt="Lovely Creatine Gummies, Blue Raspberry: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#880095"><b>Blue Raspberry</b></figcaption></figure><figure><img src="img/gummies/watermelon.webp?v=37" alt="Lovely Creatine Gummies, Watermelon: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#d81f2a"><b>Watermelon</b></figcaption></figure><figure><img src="img/gummies/pina.webp?v=38" alt="Lovely Creatine Gummies, Piña Colada: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#85590a"><b>Piña Colada</b></figcaption></figure><figure><img src="img/gummies/apple.webp?v=37" alt="Lovely Creatine Gummies, Sour Apple: two pink jars of heart-shaped gummies" width="1100" height="1375" loading="lazy"><figcaption style="--fc:#3f7a1f"><b>Sour Apple</b></figcaption></figure></div></div>
-  <div class="cr-part" id="sticks-info"><div class="cr-ph"><h3>Sticks</h3><p>Flavorless goes in your shake. Flavors go in water.</p></div>
-  <div class="cr-types" role="group" aria-label="Choose a creatine">
-    <button type="button" class="cr-type" data-t="mono" aria-pressed="false"><b>Creatine Monohydrate</b><span>5g creatine. That's it.</span></button>
-    <button type="button" class="cr-type" data-t="elec" aria-pressed="true"><b>Creatine + Electrolytes</b><span>5g creatine + magnesium + potassium.</span></button>
+  <div class="cr-top"><span class="soon">Coming soon</span><h2 id="h-crall"><span class="swl"><span>Lovely</span></span> Creatine. <em>Chew it or stir it.</em></h2><p class="lead">The most-studied supplement in strength training, made easy to take every day.</p></div>
+
+  <div class="crx" id="gummies-info">
+    <div class="crx-img"><img id="gm-img" src="img/gummies/strawberry.webp?v=37" alt="Lovely Creatine Gummies, Strawberry" width="1100" height="1375" loading="lazy"></div>
+    <div class="crx-info">
+      <p class="crx-k">Creatine Gummies</p>
+      <h3>Two hearts. <em>3g creatine.</em></h3>
+      <p class="crx-d">Chewable creatine in five fruit flavors. No shaker, no scoop, no chalky water.</p>
+      <p class="crx-lbl">Flavor <span id="gm-name">Strawberry</span></p>
+      <div class="crx-chips" id="gm-chips" role="group" aria-label="Gummy flavor"><button type="button" data-i="0" data-src="img/gummies/strawberry.webp?v=37" style="--fc:#b3123f" aria-pressed="true"><i></i>Strawberry</button><button type="button" data-i="1" data-src="img/gummies/blue.webp?v=37" style="--fc:#880095" aria-pressed="false"><i></i>Blue Raspberry</button><button type="button" data-i="2" data-src="img/gummies/watermelon.webp?v=37" style="--fc:#d81f2a" aria-pressed="false"><i></i>Watermelon</button><button type="button" data-i="3" data-src="img/gummies/pina.webp?v=38" style="--fc:#85590a" aria-pressed="false"><i></i>Piña Colada</button><button type="button" data-i="4" data-src="img/gummies/apple.webp?v=37" style="--fc:#3f7a1f" aria-pressed="false"><i></i>Sour Apple</button></div>
+      <ul class="crx-facts"><li><b>3g</b><span>creatine in 2 gummies</span></li><li><b>60</b><span>gummies a jar</span></li><li><b>30</b><span>days a jar</span></li></ul>
+      <a class="btn crx-btn" href="#notify">Notify me</a>
+    </div>
   </div>
-  <div class="cr-sticks" data-t="elec"><figure class="stick on" data-f="flavorless"><img src="img/creatine/elec_flavorless.webp?v=22" data-mono="img/creatine/mono_flavorless.webp?v=22" data-elec="img/creatine/elec_flavorless.webp?v=22" alt="Lovely Creatine + Electrolytes stick, Flavorless" loading="lazy"><figcaption style="--fc:#904a60">Flavorless</figcaption></figure><figure class="stick" data-f="blue"><img src="img/creatine/elec_blue.webp?v=25" data-mono="img/creatine/mono_blue.webp?v=25" data-elec="img/creatine/elec_blue.webp?v=25" alt="Lovely Creatine + Electrolytes stick, Blue Raspberry" loading="lazy"><figcaption style="--fc:#3869a7">Blue Raspberry</figcaption></figure><figure class="stick" data-f="pina"><img src="img/creatine/elec_pina.webp?v=25" data-mono="img/creatine/mono_pina.webp?v=25" data-elec="img/creatine/elec_pina.webp?v=25" alt="Lovely Creatine + Electrolytes stick, Piña Colada" loading="lazy"><figcaption style="--fc:#85590a">Piña Colada</figcaption></figure><figure class="stick" data-f="apple"><img src="img/creatine/elec_apple.webp?v=25" data-mono="img/creatine/mono_apple.webp?v=25" data-elec="img/creatine/elec_apple.webp?v=25" alt="Lovely Creatine + Electrolytes stick, Sour Apple" loading="lazy"><figcaption style="--fc:#3f6e1c">Sour Apple</figcaption></figure><figure class="stick" data-f="melon"><img src="img/creatine/elec_melon.webp?v=23" data-mono="img/creatine/mono_melon.webp?v=23" data-elec="img/creatine/elec_melon.webp?v=23" alt="Lovely Creatine + Electrolytes stick, Watermelon" loading="lazy"><figcaption style="--fc:#b8323e">Watermelon</figcaption></figure></div></div>
-  <div class="cr-edu" aria-labelledby="h-edu"><h3 id="h-edu">What's in it. Why it matters.</h3><div class="edu-grid">
-<div><b>Creatine</b><small>5g a stick · 3g in 2 gummies</small><p>The most-studied supplement in strength training. Helps muscles make quick energy for lifts and sprints.*</p></div>
-<div><b>Magnesium</b><small>About 100mg · Electrolytes sticks</small><p>Helps muscles and nerves work normally.* Most of us don't get enough.</p></div>
-<div><b>Potassium</b><small>About 300mg · Electrolytes sticks</small><p>An electrolyte you sweat out. Helps keep fluids balanced.*</p></div>
-<div><b>The rest</b><small>Flavored sticks and gummies</small><p>Natural flavors, a little citric or malic acid, stevia and monk fruit. Flavorless is just creatine.</p></div>
-</div><p class="edu-note">Women tend to store, and eat, less creatine than men, so a daily dose matters more.* Take it any time. No loading phase. Not bulky: extra water goes into muscle, not your belly.</p></div>
-<div class="ctas" style="justify-content:center;margin-top:26px"><a class="btn" href="#notify">Get first dibs</a></div>
-</div></section>
-<section class="alt-bg" id="icecream-info"><div class="wrap icwhy">
-  <div class="icwhy-img"><img src="img/ic/ic2_fridge.webp?v=20" alt="Two women at a Pilates studio picking Lovely protein ice cream pints from a pink Lovely fridge" width="720" height="900" loading="lazy"></div>
-  <div>
-    <h2>Dessert first. Protein included.</h2>
-    <ul class="icpoints">
-      <li><b>Shake flavors, as pints</b></li>
-      <li><b>Protein in every pint</b></li>
-    </ul>
-    <span class="soon">Coming soon</span>
+
+  <div class="crx flip" id="sticks-info">
+    <div class="crx-img stick"><img id="st-img" src="img/creatine/elec_flavorless.webp?v=22" alt="Lovely Creatine + Electrolytes stick, Flavorless" loading="lazy"></div>
+    <div class="crx-info">
+      <p class="crx-k">Creatine Sticks</p>
+      <h3>One stick. <em>5g creatine.</em></h3>
+      <p class="crx-d">Flavorless disappears into your shake. The flavors turn plain water into a drink. 30 sticks to a box.</p>
+      <p class="crx-lbl">Formula</p>
+      <div class="crx-types" id="st-types" role="group" aria-label="Formula"><button type="button" data-t="mono" aria-pressed="false"><b>Monohydrate</b><span>5g creatine. That's it.</span></button><button type="button" data-t="elec" aria-pressed="true"><b>+ Electrolytes</b><span>Plus magnesium and potassium.</span></button></div>
+      <p class="crx-lbl">Flavor <span id="st-name">Flavorless</span></p>
+      <div class="crx-chips" id="st-chips" role="group" aria-label="Stick flavor"><button type="button" data-i="0" data-mono="img/creatine/mono_flavorless.webp?v=22" data-elec="img/creatine/elec_flavorless.webp?v=22" style="--fc:#904a60" aria-pressed="true"><i></i>Flavorless</button><button type="button" data-i="1" data-mono="img/creatine/mono_blue.webp?v=25" data-elec="img/creatine/elec_blue.webp?v=25" style="--fc:#3869a7" aria-pressed="false"><i></i>Blue Raspberry</button><button type="button" data-i="2" data-mono="img/creatine/mono_pina.webp?v=25" data-elec="img/creatine/elec_pina.webp?v=25" style="--fc:#85590a" aria-pressed="false"><i></i>Piña Colada</button><button type="button" data-i="3" data-mono="img/creatine/mono_apple.webp?v=25" data-elec="img/creatine/elec_apple.webp?v=25" style="--fc:#3f6e1c" aria-pressed="false"><i></i>Sour Apple</button><button type="button" data-i="4" data-mono="img/creatine/mono_melon.webp?v=23" data-elec="img/creatine/elec_melon.webp?v=23" style="--fc:#b8323e" aria-pressed="false"><i></i>Watermelon</button></div>
+      <ul class="crx-facts"><li><b>5g</b><span>creatine a stick</span></li><li><b>30</b><span>sticks a box</span></li><li><b>0</b><span>loading phase</span></li></ul>
+      <a class="btn crx-btn" href="#notify">Notify me</a>
+    </div>
   </div>
+
+  <div class="crw" aria-labelledby="h-edu">
+    <div class="crw-h"><h3 id="h-edu">What's in it. <em>Why it matters.</em></h3><p>Every Lovely creatine, side by side.</p></div>
+    <div class="crw-tbl" role="table" aria-label="What's in each Lovely creatine">
+      <div class="r h" role="row"><span role="columnheader"></span><span role="columnheader">Gummies<small>2 hearts</small></span><span role="columnheader">Monohydrate<small>1 stick</small></span><span role="columnheader">+ Electrolytes<small>1 stick</small></span></div>
+      <div class="r" role="row"><span role="rowheader">Creatine monohydrate</span><span role="cell"><b>3g</b></span><span role="cell"><b>5g</b></span><span role="cell"><b>5g</b></span></div>
+      <div class="r" role="row"><span role="rowheader">Magnesium</span><span role="cell">–</span><span role="cell">–</span><span role="cell"><b>~100mg</b></span></div>
+      <div class="r" role="row"><span role="rowheader">Potassium</span><span role="cell">–</span><span role="cell">–</span><span role="cell"><b>~300mg</b></span></div>
+      <div class="r" role="row"><span role="rowheader">Flavors</span><span role="cell">5 fruit</span><span role="cell">Flavorless + 4</span><span role="cell">Flavorless + 4</span></div>
+      <div class="r" role="row"><span role="rowheader">Sweetened with</span><span role="cell">Stevia, monk fruit</span><span role="cell">Stevia, monk fruit<small>Flavorless: nothing</small></span><span role="cell">Stevia, monk fruit<small>Flavorless: nothing</small></span></div>
+      <div class="r" role="row"><span role="rowheader">In a pack</span><span role="cell">60 gummies</span><span role="cell">30 sticks</span><span role="cell">30 sticks</span></div>
+    </div>
+    <div class="crw-why">
+      <div><i>01</i><b>Creatine</b><p>Helps muscles make quick energy for lifts and sprints. The most-studied supplement in strength training.*</p></div>
+      <div><i>02</i><b>Magnesium</b><p>Helps muscles and nerves work normally.* Most of us don't get enough.</p></div>
+      <div><i>03</i><b>Potassium</b><p>An electrolyte you sweat out. Helps keep fluids balanced.*</p></div>
+    </div>
+    <div class="crw-how"><p class="crw-hk">How to take it</p><ol><li><b>Once a day</b><span>Any time. With a shake, water or breakfast.</span></li><li><b>No loading phase</b><span>Just stay consistent. It builds up over a few weeks.</span></li><li><b>Not bulky</b><span>Extra water goes into muscle, not your belly.</span></li></ol><p class="crw-note">Women tend to store, and eat, less creatine than men, so a daily dose matters more.*</p></div>
+  </div>
+  <div class="ctas" style="justify-content:center;margin-top:26px"><a class="btn" href="#notify">Get first dibs</a></div>
 </div></section>
-<section id="creami" aria-labelledby="h-creami"><div class="wrap icdiy"> <div><h2 id="h-creami">Make it at home tonight</h2><p class="lead">Pour a <span class="swl"><span>Lovely</span></span> into a Ninja Creami pint, freeze 24 hours, spin.</p><div class="ctas"><a class="btn" href="#recipes">See the recipes</a></div></div></div></section>
-<section style="padding-top:10px" aria-labelledby="h-basics"><div class="wrap">
-  <div class="sec-h"><h2 id="h-basics">The basics</h2><p>Any flavor works. One bottle, one pint.</p></div>
-  <ol class="cbasics"><li><b>Pour and freeze.</b> Lid off, flat, 24 hours.</li>
-    <li><b>Spin on Lite Ice Cream.</b> Crumbly the first time is normal.</li>
-    <li><b>Re-spin.</b> Add 1–2 tbsp milk. Now it's creamy.</li>
-    <li><b>Mix in last.</b> Use the Mix-in button.</li></ol>
-</div></section>
-<section style="padding-top:0" aria-label="Troubleshooting and upgrades"><div class="wrap"><div class="cmore"><details><summary>Fix the usual problems</summary><ul class="cups"><li><b>Powdery or crumbly after the first spin.</b> Normal with protein. Don't panic. Make a well, add 1 to 2 tbsp milk and re-spin. It almost always turns creamy on the second spin.</li><li><b>Icy instead of creamy.</b> Whisk in 1 tbsp sugar-free pudding mix (or a pinch of xanthan or guar gum) before you freeze. They thicken the base so fewer ice crystals form.</li><li><b>A hump in the middle.</b> Freeze with the lid off on a flat shelf. If it still domes, scrape the top level before spinning so the blade doesn&#x27;t strain.</li><li><b>Rock hard the next day.</b> Leave it in the pint, smooth the top, and re-spin straight from the freezer. Don&#x27;t microwave it. We know. Don&#x27;t.</li><li><b>Melts too fast.</b> Spin straight from a very cold freezer, then put the pint back for 10 minutes before you scoop.</li><li><b>Mix-ins pulverized.</b> Add them last with the Mix-in button, and freeze chocolate or cookies first so they stay chunky.</li></ul></details><details><summary>Upgrade any pint</summary><ul class="cups"><li><b>Pudding mix.</b> 1 tbsp of a matching sugar-free flavor. The single best upgrade: thicker and less icy.</li><li><b>Greek yogurt or cottage cheese.</b> 1/4 cup, blended in first. More protein and a cheesecake or froyo tang.</li><li><b>A pinch of salt.</b> Makes chocolate, peanut butter and caramel flavors taste richer.</li><li><b>Espresso.</b> A shot in Vanilla, Chocolate or Cookie Butter makes a latte pint.</li><li><b>Two bottles, one pint.</b> Half Chocolate and half Vanilla, or half Matcha and half Vanilla. Pour both in and freeze.</li><li><b>Fruit.</b> Blend 1/2 cup strawberries into Vanilla before freezing for a strawberry pint.</li></ul></details></div></div></section>
-<section id="recipes" style="padding-top:0" aria-labelledby="h-rec"><div class="wrap">
-  <div class="sec-h"><h2 id="h-rec">Popular recipes</h2></div>
-  <div class="recipes"><a class="rc" href="creami/strawberry-cheesecake-protein-ice-cream.html"><div class="stage rphoto"><img src="img/creami/van.webp?v=36" alt="Vanilla protein ice cream in a Ninja Creami pint next to a pink Lovely 30g Vanilla bottle" width="480" height="600" loading="lazy"></div><div class="t"><span class="rset">Lite Ice Cream</span><h3>Strawberry Cheesecake Protein Ice Cream</h3><span class="go">Get the recipe →</span></div></a><a class="rc" href="creami/chocolate-fudge-protein-ice-cream.html"><div class="stage rphoto"><img src="img/creami/choc.webp?v=35" alt="Chocolate protein ice cream in a Ninja Creami pint next to a light-blue Lovely 50g Chocolate bottle" width="480" height="600" loading="lazy"></div><div class="t"><span class="rset">Lite Ice Cream</span><h3>Chocolate Fudge Protein Ice Cream</h3><span class="go">Get the recipe →</span></div></a><a class="rc" href="creami/matcha-latte-protein-ice-cream.html"><div class="stage rphoto"><img src="img/creami/matcha.webp?v=36" alt="Matcha protein ice cream in a Ninja Creami pint next to a pink Lovely 30g Matcha bottle" width="480" height="600" loading="lazy"></div><div class="t"><span class="rset">Lite Ice Cream</span><h3>Matcha Latte Protein Ice Cream</h3><span class="go">Get the recipe →</span></div></a><a class="rc" href="creami/protein-milkshake-from-a-pint.html"><div class="stage rphoto"><img src="img/creami/cbutter.webp?v=36" alt="Cookie butter protein ice cream in a Ninja Creami pint next to a light-blue Lovely 50g Cookie Butter bottle" width="480" height="600" loading="lazy"></div><div class="t"><span class="rset">Milkshake</span><h3>Thick Protein Milkshake from Any Pint</h3><span class="go">Get the recipe →</span></div></a></div>
-</div></section>
+
+
+
+
+
 <section id="notify" style="padding-top:0"><div class="wrap"><div class="host">
-  <div><h2>Be first in line.</h2><p>One email when creatine, gummies and pints drop. Just one.</p></div>
+  <div><h2>Be first in line.</h2><p>One email when creatine sticks and gummies drop. Just one.</p></div>
   <div><form data-simple="You're on the list. We'll email you when they drop." novalidate><label class="sr" for="ic-email">Email</label><input type="email" id="ic-email" placeholder="you@email.com" autocomplete="email"><button class="btn" type="submit">Notify me</button></form><p class="fmsg small" style="color:inherit;opacity:.8;margin-top:10px" aria-live="polite"></p></div>
 </div></div></section><section class="endcta" aria-labelledby="h-end"><div class="wrap"><p class="ec-k"><span class="lvh">#lifeislovely</span></p><h2 id="h-end">Your first box is <em>one tap away.</em></h2><div class="ec-row"><p>12 or 24 bottles. Any flavors, 30g or 50g. Skip or pause anytime.</p><div class="ec-ctas"><a class="btn" href="shop.html">Build a box</a><a class="btn alt" href="index.html#find">Find a fridge</a></div></div></div></section>
 </main>
@@ -2958,13 +3014,13 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   <div class="cols">
     <div><a class="logo" href="index.html"><img src="img/logo.png" alt="Lovely" width="416" height="159" loading="lazy"></a><p class="small" style="margin-top:12px;max-width:22em">Protein shakes that taste like dessert, not drywall. 30g protein, lactose-free. Made in Utah County.</p></div>
     <div><h2>Shop</h2><ul><li><a href="shop.html">Build a box</a></li><li><a href="index.html#shelf-shakes">Flavors</a></li><li><a href="shop.html?f=matcha">Matcha</a></li><li><a href="index.html#lovelypass"><span class="swl"><span>Lovely</span></span> Pass</a></li></ul></div>
-    <div><h2><span class="swl"><span>Lovely</span></span></h2><ul><li><a href="index.html#find"><span class="swl"><span>Lovely</span></span> fridges</a></li><li><a href="products.html#creami">Creami recipes</a></li><li><a href="about.html">About</a></li></ul></div>
+    <div><h2><span class="swl"><span>Lovely</span></span></h2><ul><li><a href="index.html#find"><span class="swl"><span>Lovely</span></span> fridges</a></li><li><a href="about.html">About</a></li></ul></div>
     <div><h2>Help</h2><ul><li><a href="faq.html">FAQ</a></li><li><a href="index.html#host">Stock <span class="swl"><span>Lovely</span></span> at your studio</a></li><li><a href="affiliate.html">Become an affiliate</a></li><li><a href="account.html#affiliate-demo">Affiliate dashboard (demo)</a></li></ul></div>
   </div>
   <p class="f-ll ll"><span class="swl"><span>Lovely</span></span> <span class="ll-w">lifestyle</span></p><p class="f-hash"><span class="hash">#lifeislovely</span></p>
   <div class="fsocial"><ul class="social" aria-label="Lovely on social media"><li><a class="press" href="https://www.instagram.com/drinklovely" target="_blank" rel="noopener" aria-label="Lovely on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a></li><li><a class="press" href="https://www.tiktok.com/@drinklovely" target="_blank" rel="noopener" aria-label="Lovely on TikTok"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 3v11.2a3.6 3.6 0 1 1-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14.5 3c.4 2.6 2.2 4.4 5 4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a></li><li><a class="press" href="https://www.facebook.com/drinklovely" target="_blank" rel="noopener" aria-label="Lovely on Facebook"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5H17V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8.2v3h2.6V21z" fill="currentColor"/></svg></a></li></ul><p>Tag <b>@drinklovely</b> and use <a href="blog.html"><b>#lifeislovely</b></a> to get featured.</p></div>
   <div class="legal"><p>*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
-  <p>fairlife and Core Power are trademarks of fairlife, LLC; Ninja Creami is a trademark of its owner. <span class="swl"><span>Lovely</span></span> isn't affiliated with either.</p>
+  <p>fairlife and Core Power are trademarks of fairlife, LLC. <span class="swl"><span>Lovely</span></span> isn't affiliated with either.</p>
   <p>© 2026 <span class="swl"><span>Lovely</span></span>.</p></div>
 </div></footer>
 <nav class="mbar-nav" aria-label="Build a box"><a class="mbar pre" id="mbar" href="shop.html"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12"/><path d="M12 8v12.5"/><path d="M12 8c-1.2-2.6-4.6-3.4-4.6-1.3C7.4 8 10 8 12 8z"/><path d="M12 8c1.2-2.6 4.6-3.4 4.6-1.3C16.6 8 14 8 12 8z"/></svg></i><span class="p"><b>Build a box</b></span><span class="go" aria-hidden="true">Start <span>→</span></span></a></nav>
@@ -2983,7 +3039,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   <div class="sh-grab" id="sh-grab" aria-hidden="true"><span></span></div>
   <button type="button" class="sh-x press" id="sh-x" aria-label="Close">×</button>
   <div class="sh-body" id="sh-body"></div>
-</div><script>var ONLY30 = {}; var NAMES = {"choc": "Chocolate", "van": "Vanilla", "cbutter": "Cookie Butter", "matcha": "Matcha", "pb": "Peanut Butter"}; var MACHS = [{"id": "provo", "city": "Provo", "venue": "Pilates studio", "addr": "1200 Towne Centre Blvd"}, {"id": "orem", "city": "Orem", "venue": "Pilates studio", "addr": "575 E University Pkwy"}, {"id": "lehi", "city": "Lehi", "venue": "Gym", "addr": "1230 E Main St"}, {"id": "af", "city": "American Fork", "venue": "Gym", "addr": "51 E 100 N"}, {"id": "pg", "city": "Pleasant Grove", "venue": "Pilates studio", "addr": "Address coming soon"}, {"id": "em", "city": "Eagle Mountain", "venue": "Gym", "addr": "Address coming soon"}, {"id": "ss", "city": "Saratoga Springs", "venue": "Pilates studio", "addr": "Address coming soon"}, {"id": "sv", "city": "Springville", "venue": "College rec center", "addr": "Address coming soon"}, {"id": "sf", "city": "Spanish Fork", "venue": "Hotel", "addr": "Address coming soon"}]; var DRINKS = {"choc": {"n": "Chocolate", "t": "classic", "d": "Like a chocolate milkshake. Cocoa hides protein flavor best, so it's the easiest to love.", "l": "shakes"}, "van": {"n": "Vanilla", "t": "classic", "d": "The everyday base. Great on its own, in coffee or in a Ninja Creami.", "l": "shakes"}, "cbutter": {"n": "Cookie Butter", "t": "new", "d": "The dessert. Spiced speculoos cookie butter in a sweet cream base.", "l": "shakes"}, "matcha": {"n": "Matcha", "t": "new", "d": "The coffee-shop order, now with 30g protein. Has natural caffeine from matcha.", "l": "shakes"}, "pb": {"n": "Peanut Butter", "t": "classic", "d": "Tastes like a peanut butter milkshake. Salty-sweet and creamy.", "l": "shakes"}};</script><script>
+</div><script>var ONLY30 = {}; var NAMES = {"choc": "Chocolate", "van": "Vanilla", "cbutter": "Cookie Butter", "matcha": "Matcha", "pb": "Peanut Butter"}; var MACHS = [{"id": "provo", "city": "Provo", "venue": "Pilates studio", "addr": "1200 Towne Centre Blvd"}, {"id": "orem", "city": "Orem", "venue": "Pilates studio", "addr": "575 E University Pkwy"}, {"id": "lehi", "city": "Lehi", "venue": "Gym", "addr": "1230 E Main St"}, {"id": "af", "city": "American Fork", "venue": "Gym", "addr": "51 E 100 N"}, {"id": "pg", "city": "Pleasant Grove", "venue": "Pilates studio", "addr": "Address coming soon"}, {"id": "em", "city": "Eagle Mountain", "venue": "Gym", "addr": "Address coming soon"}, {"id": "ss", "city": "Saratoga Springs", "venue": "Pilates studio", "addr": "Address coming soon"}, {"id": "sv", "city": "Springville", "venue": "College rec center", "addr": "Address coming soon"}, {"id": "sf", "city": "Spanish Fork", "venue": "Hotel", "addr": "Address coming soon"}]; var DRINKS = {"choc": {"n": "Chocolate", "t": "classic", "d": "Like a chocolate milkshake. Cocoa hides protein flavor best, so it's the easiest to love.", "l": "shakes"}, "van": {"n": "Vanilla", "t": "classic", "d": "The everyday base. Great on its own or in coffee.", "l": "shakes"}, "cbutter": {"n": "Cookie Butter", "t": "new", "d": "The dessert. Spiced speculoos cookie butter in a sweet cream base.", "l": "shakes"}, "matcha": {"n": "Matcha", "t": "new", "d": "The coffee-shop order, now with 30g protein. Has natural caffeine from matcha.", "l": "shakes"}, "pb": {"n": "Peanut Butter", "t": "classic", "d": "Tastes like a peanut butter milkshake. Salty-sweet and creamy.", "l": "shakes"}};</script><script>
 (function () {
   var root = document.documentElement;
   function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
@@ -3923,5 +3979,9 @@ if("IntersectionObserver"in window){new IntersectionObserver(function(es){es.for
 addEventListener("pageshow",function(e){if(e.persisted)go()});document.addEventListener("visibilitychange",function(){if(!document.hidden)go()})})();</script>
 <script type="module" src="vendor/three/spin.js?v=20"></script>
 <script>/* sidebox: desktop right column = box builder + cart (not on Build a box or the cart page; landing page once past the top) */(function(){var h=document.documentElement;if(h.classList.contains("embed")||document.getElementById("cartpage"))return;var P=/\/creami\//.test(location.pathname)?"../":"";var mq=matchMedia("(min-width: 1180px)"),hero=document.querySelector("main .hstage"),side=null,fr=null;function hh(){var t=document.querySelector("header.top");return t?t.getBoundingClientRect().bottom:66;}function drawer(){return document.getElementById("cdrawer");}function fit(){try{var doc=fr.contentDocument;if(!doc||!doc.body)return;fr.style.height=doc.documentElement.scrollHeight+"px";if(!fr._ro&&window.ResizeObserver){fr._ro=new ResizeObserver(function(){fr.style.height=doc.documentElement.scrollHeight+"px";});fr._ro.observe(doc.body);}}catch(e){}}function build(){if(side)return;side=document.createElement("aside");side.id="sidebox";side.setAttribute("aria-label","Build a box and your cart");fr=document.createElement("iframe");fr.title="Build a box";fr.src=P+"shop.html?embed=1#build";fr.addEventListener("load",function(){fr._ro=null;fit();setTimeout(fit,600);setTimeout(fit,2000);});side.appendChild(fr);document.body.appendChild(side);var last=-1;(function sync(){try{var v=getComputedStyle(h).getPropertyValue("--lv").trim();if(v!==last&&fr.contentDocument&&fr.contentDocument.documentElement){fr.contentDocument.documentElement.style.setProperty("--lv",v);last=v;}}catch(e){}requestAnimationFrame(sync);})();fr.addEventListener("load",function(){last=-1;});}function place(wide){var d=drawer();if(!d)return;if(wide){if(d.parentNode!==side)side.appendChild(d);d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}else if(side&&d.parentNode===side){document.body.appendChild(d);d.classList.remove("on");d.setAttribute("inert","");d.setAttribute("aria-hidden","true");}}function s(){var wide=mq.matches;h.classList.toggle("side-wide",wide);if(window.__fitLovely&&h.dataset.sw!==String(wide)){h.dataset.sw=String(wide);setTimeout(window.__fitLovely,30);}if(wide)build();place(wide);h.style.setProperty("--hh",Math.round(hh())+"px");h.classList.toggle("side-on",wide&&(!hero||hero.getBoundingClientRect().bottom<=hh()+8));}s();mq.addEventListener("change",s);addEventListener("scroll",function(){if(mq.matches)h.classList.toggle("side-on",!hero||hero.getBoundingClientRect().bottom<=hh()+8);},{passive:true});addEventListener("resize",s);var d=drawer();if(d)new MutationObserver(function(){if(mq.matches&&d.hasAttribute("inert")){d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}}).observe(d,{attributes:true,attributeFilter:["inert"]});})();</script>
+<script>/* creatine showcase: flavor + formula pickers swap the big picture */(function(){function pick(box,b){box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))})}
+var gc=document.getElementById("gm-chips"),gi=document.getElementById("gm-img"),gn=document.getElementById("gm-name");if(gc)gc.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(gc,b);gi.src=b.dataset.src;gi.alt="Lovely Creatine Gummies, "+b.textContent;gn.textContent=b.textContent});
+var sc=document.getElementById("st-chips"),st=document.getElementById("st-types"),si=document.getElementById("st-img"),sn=document.getElementById("st-name");function sync(){var b=sc.querySelector('[aria-pressed="true"]'),t=st.querySelector('[aria-pressed="true"]').dataset.t;si.src=b.dataset[t];si.alt="Lovely Creatine "+(t==="elec"?"+ Electrolytes ":"Monohydrate ")+"stick, "+b.textContent;sn.textContent=b.textContent;si.parentNode.classList.toggle("mono",t==="mono")}
+if(sc&&st){sc.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(sc,b);sync()});st.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(st,b);sync()})}})();</script>
 </body>
 </html>
