@@ -14,8 +14,6 @@
     "@keyframes lf-drift{0%,100%{transform:translate(0,0) rotate(var(--r0,0deg))}25%{transform:translate(var(--ax),var(--ay)) rotate(var(--r1,0deg))}50%{transform:translate(var(--bx),var(--by)) rotate(var(--r0,0deg))}75%{transform:translate(var(--cx),var(--cy)) rotate(var(--r1,0deg))}}" +
     ".lfloat i.t{left:0;top:0;animation:lf-travel var(--d,24s) linear var(--dl,0s) infinite}" +
     "@keyframes lf-travel{0%{transform:translate(var(--sx),var(--sy)) rotate(var(--r0,0deg))}100%{transform:translate(var(--ex),var(--ey)) rotate(var(--r1,0deg))}}" +
-    "html body .endcta[data-lfloat]>.wrap{position:relative;z-index:1;background:rgba(150,40,72,.34);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);border:1px solid rgba(255,255,255,.32);border-radius:32px;padding:clamp(24px,3.4vw,48px) clamp(22px,3.6vw,56px) !important;box-shadow:0 30px 70px -40px rgba(90,10,35,.55)}" +
-    "@media (max-width:860px){html body .endcta[data-lfloat]>.wrap{width:calc(100% - 24px);margin-left:auto;margin-right:auto;border-radius:24px}}" +
     "@media (prefers-reduced-motion:reduce){.lfloat i{animation:none}}";
   document.head.appendChild(css);
 
@@ -43,11 +41,19 @@
     var scale = Math.min(1, H / 420), list = [];
     /* a few feature logos, then a jittered grid of small ones so they fill the whole background */
     /* every logo the same size: no larger feature logos */
+    /* logos fade right down behind the words so the copy stays easy to read */
+    if (keep.length) {
+      var L = Math.min.apply(null, keep.map(function (r) { return r[0]; })), T = Math.min.apply(null, keep.map(function (r) { return r[1]; })),
+          Rr = Math.max.apply(null, keep.map(function (r) { return r[2]; })), B = Math.max.apply(null, keep.map(function (r) { return r[3]; }));
+      var cx = (L + Rr) / 2, cy = (T + B) / 2, rx = (Rr - L) / 2 + 60, ry = (B - T) / 2 + 50;
+      var m = "radial-gradient(" + rx.toFixed(0) + "px " + ry.toFixed(0) + "px at " + cx.toFixed(0) + "px " + cy.toFixed(0) + "px, rgba(0,0,0,.16) 0%, rgba(0,0,0,.2) 70%, #000 100%)";
+      lay.style.webkitMaskImage = m; lay.style.maskImage = m;
+    }
     function hit(box, arr) { return arr.some(function (q) { return box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1]; }); }
     /* travellers: logos that sail across the whole section — sideways, up, down and diagonally */
     var n = mob ? 12 : Math.max(16, Math.round(right * H / 34000));
     for (var k = 0; k < n; k++) {
-      var w = mob ? 62 : 86; R(), h = w * 456 / 1110, dir = Math.floor(R() * 6), sx, sy, ex, ey;
+      var w = mob ? 92 : 140, _r = R(), h = w * 456 / 1110, dir = Math.floor(R() * 6), sx, sy, ex, ey;
       var rx = function () { return R() * (right - w); }, ry = function () { return R() * (H - h); };
       if (dir === 0) { sx = -w - 20; sy = ry(); ex = right + 20; ey = ry(); }            /* left to right */
       else if (dir === 1) { sx = right + 20; sy = ry(); ex = -w - 20; ey = ry(); }        /* right to left */
@@ -57,7 +63,7 @@
       else { sx = -w - 20; sy = -h - 10; ex = right + 20; ey = H + 10; }                  /* diagonal down */
       var dist = Math.hypot(ex - sx, ey - sy), sp = (mob ? 40 : 60) + R() * 50, dur = dist / sp;
       var i = document.createElement("i"); i.className = "t " + (R() < .3 ? "w" : "p");
-      i.style.cssText = "width:" + w.toFixed(0) + "px;opacity:" + (.14 + R() * .2).toFixed(2) + ";--sx:" + sx.toFixed(0) + "px;--sy:" + sy.toFixed(0) + "px;--ex:" + ex.toFixed(0) + "px;--ey:" + ey.toFixed(0) + "px;--d:" + dur.toFixed(1) + "s;--dl:-" + (R() * dur).toFixed(1) + "s;--r0:" + ((R() - .5) * 16).toFixed(1) + "deg;--r1:" + ((R() - .5) * 16).toFixed(1) + "deg";
+      i.style.cssText = "width:" + w.toFixed(0) + "px;opacity:" + (.3 + R() * .3).toFixed(2) + ";--sx:" + sx.toFixed(0) + "px;--sy:" + sy.toFixed(0) + "px;--ex:" + ex.toFixed(0) + "px;--ey:" + ey.toFixed(0) + "px;--d:" + dur.toFixed(1) + "s;--dl:-" + (R() * dur).toFixed(1) + "s;--r0:" + ((R() - .5) * 16).toFixed(1) + "deg;--r1:" + ((R() - .5) * 16).toFixed(1) + "deg";
       lay.appendChild(i);
     }
     list.forEach(function (d) {
