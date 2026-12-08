@@ -12,6 +12,8 @@
     ".lfloat i.w{background:#fff;filter:drop-shadow(0 2px 10px rgba(120,20,50,.18))}" +
     ".lfloat i.p{background:color-mix(in srgb,#b3264f,#8f1424 calc(var(--lv,0)*100%))}" +
     "@keyframes lf-drift{0%,100%{transform:translate(0,0) rotate(var(--r0,0deg))}25%{transform:translate(var(--ax),var(--ay)) rotate(var(--r1,0deg))}50%{transform:translate(var(--bx),var(--by)) rotate(var(--r0,0deg))}75%{transform:translate(var(--cx),var(--cy)) rotate(var(--r1,0deg))}}" +
+    ".lfloat i.t{left:0;top:0;animation:lf-travel var(--d,24s) linear var(--dl,0s) infinite}" +
+    "@keyframes lf-travel{0%{transform:translate(var(--sx),var(--sy)) rotate(var(--r0,0deg))}100%{transform:translate(var(--ex),var(--ey)) rotate(var(--r1,0deg))}}" +
     "@media (prefers-reduced-motion:reduce){.lfloat i{animation:none}}";
   document.head.appendChild(css);
 
@@ -38,25 +40,34 @@
     var R = rng(hash((sec.id || sec.className || "") + location.pathname)), mob = innerWidth < 700, placed = [];
     var scale = Math.min(1, H / 420), list = [];
     /* a few feature logos, then a jittered grid of small ones so they fill the whole background */
-    list.push([17, "p", .9], [10.5, "w", .97], [7, "w", .85]);
-    var cw = mob ? 58 : 112, ch = mob ? 42 : 70, cols = Math.max(2, Math.round(right / cw)), rows = Math.max(2, Math.round(H / ch));
-    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) list.push([null, R() < .22 ? "w" : "p", .45 + R() * .45, (c + .15 + R() * .7) * right / cols, (r + .15 + R() * .7) * H / rows]);
+    list.push([17, "p", .9], [10.5, "w", .97]);
     function hit(box, arr) { return arr.some(function (q) { return box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1]; }); }
+    /* travellers: logos that sail across the whole section — sideways, up, down and diagonally */
+    var n = mob ? 14 : Math.max(18, Math.round(right * H / 26000));
+    for (var k = 0; k < n; k++) {
+      var w = (mob ? 46 : 62) + R() * (mob ? 30 : 56), h = w * 456 / 1110, dir = Math.floor(R() * 6), sx, sy, ex, ey;
+      var rx = function () { return R() * (right - w); }, ry = function () { return R() * (H - h); };
+      if (dir === 0) { sx = -w - 20; sy = ry(); ex = right + 20; ey = ry(); }            /* left to right */
+      else if (dir === 1) { sx = right + 20; sy = ry(); ex = -w - 20; ey = ry(); }        /* right to left */
+      else if (dir === 2) { sx = rx(); sy = H + 10; ex = rx(); ey = -h - 10; }            /* bottom to top */
+      else if (dir === 3) { sx = rx(); sy = -h - 10; ex = rx(); ey = H + 10; }            /* top to bottom */
+      else if (dir === 4) { sx = -w - 20; sy = H + 10; ex = right + 20; ey = -h - 10; }   /* diagonal up */
+      else { sx = -w - 20; sy = -h - 10; ex = right + 20; ey = H + 10; }                  /* diagonal down */
+      var dist = Math.hypot(ex - sx, ey - sy), sp = (mob ? 26 : 34) + R() * 30, dur = dist / sp;
+      var i = document.createElement("i"); i.className = "t " + (R() < .3 ? "w" : "p");
+      i.style.cssText = "width:" + w.toFixed(0) + "px;opacity:" + (.4 + R() * .45).toFixed(2) + ";--sx:" + sx.toFixed(0) + "px;--sy:" + sy.toFixed(0) + "px;--ex:" + ex.toFixed(0) + "px;--ey:" + ey.toFixed(0) + "px;--d:" + dur.toFixed(1) + "s;--dl:-" + (R() * dur).toFixed(1) + "s;--r0:" + ((R() - .5) * 16).toFixed(1) + "deg;--r1:" + ((R() - .5) * 16).toFixed(1) + "deg";
+      lay.appendChild(i);
+    }
     list.forEach(function (d) {
       var w, h, x, y, ok = false;
-      if (d[0]) {
-        w = Math.max(30, d[0] / 100 * right * (mob ? 1.9 : 1) * Math.max(.55, scale)); h = w * 456 / 1110;
-        for (var t = 0; t < 120 && !ok; t++) { x = 8 + R() * Math.max(1, right - w - 16); y = 8 + R() * Math.max(1, H - h - 16); ok = !hit([x - 6, y - 6, x + w + 6, y + h + 6], keep.concat(placed)); }
-      } else {
-        w = (mob ? 26 : 34) + R() * (mob ? 14 : 26); h = w * 456 / 1110; x = d[3] - w / 2; y = d[4] - h / 2;
-        ok = x > -w / 3 && x + w < right + w / 3 && !hit([x - 4, y - 4, x + w + 4, y + h + 4], keep.concat(placed));
-      }
+      w = Math.max(30, d[0] / 100 * right * (mob ? 1.9 : 1) * Math.max(.55, scale)); h = w * 456 / 1110;
+      for (var t = 0; t < 120 && !ok; t++) { x = 8 + R() * Math.max(1, right - w - 16); y = 8 + R() * Math.max(1, H - h - 16); ok = !hit([x - 6, y - 6, x + w + 6, y + h + 6], keep.concat(placed)); }
       if (!ok) return;
       placed.push([x - 6, y - 6, x + w + 6, y + h + 6]);
-      var m = d[0] ? 26 : 60, i = document.createElement("i"); i.className = d[1];
+      var m = 40, i = document.createElement("i"); i.className = d[1];
       function v() { return ((R() - .5) * 2 * m).toFixed(0) + "px"; }
       i.style.cssText = "left:" + x.toFixed(0) + "px;top:" + y.toFixed(0) + "px;width:" + w.toFixed(0) + "px;opacity:" + d[2].toFixed(2) +
-        ";--d:" + (d[0] ? 14 + R() * 8 : 7 + R() * 7).toFixed(1) + "s;--dl:-" + (R() * 16).toFixed(1) + "s;--ax:" + v() + ";--ay:" + v() + ";--bx:" + v() + ";--by:" + v() + ";--cx:" + v() + ";--cy:" + v() + ";--r0:" + ((R() - .5) * 10).toFixed(1) + "deg;--r1:" + ((R() - .5) * 10).toFixed(1) + "deg";
+        ";--d:" + (14 + R() * 8).toFixed(1) + "s;--dl:-" + (R() * 16).toFixed(1) + "s;--ax:" + v() + ";--ay:" + v() + ";--bx:" + v() + ";--by:" + v() + ";--cx:" + v() + ";--cy:" + v() + ";--r0:" + ((R() - .5) * 10).toFixed(1) + "deg;--r1:" + ((R() - .5) * 10).toFixed(1) + "deg";
       lay.appendChild(i);
     });
   }
