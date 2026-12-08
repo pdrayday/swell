@@ -86,6 +86,8 @@
     var props = []; for (var i = 0; i < sd.length; i++) props.push(sd[i]);
     props.forEach(function (p) {
       var v = sd.getPropertyValue(p), pr = sd.getPropertyPriority(p), nv = null;
+      /* Safari drops a color-mix() that depends on --lv inside -webkit-text-fill-color and the text turns the parent colour (white on white), so leave that one alone */
+      if (p === "-webkit-text-fill-color") return;
       nv = convert(v);
       if (nv) { try { sd.setProperty(p, nv, pr); } catch (e) {} }
     });
