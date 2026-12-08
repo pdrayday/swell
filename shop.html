@@ -207,8 +207,10 @@ html body button[data-size] .szu, html body button[data-size] .szs { font: 500 1
 html body #box-submit:disabled { display: none !important; }
 html body .packband #packtxt { display: none !important; }
 /* red phase: the Build a box backdrop goes as deep a red as the landing hero */
-html body .shop-stage::after { background: linear-gradient(rgb(160 30 34 / calc(.40 * var(--lv, 0))), rgb(160 30 34 / calc(.52 * var(--lv, 0)))) !important; }
-</style></head>
+html body .shop-stage::after { background: linear-gradient(rgb(160 30 34 / calc(.15 * var(--lv, 0))) 0, rgb(160 30 34 / calc(.15 * var(--lv, 0))) 440px, rgb(160 30 34 / calc(.29 * var(--lv, 0))) 640px, rgb(160 30 34 / calc(.29 * var(--lv, 0))) 100%) !important; }
+html body .shop-stage section.shelf::after { opacity: calc(1 - var(--lv, 0)) !important; } /* red phase: same red as the landing hero */
+</style><style id="shelf-word-flat">@media (max-width: 860px) { html body section.shelf .shelf-word { transform: translate(-50%, -50%) !important; opacity: .5 !important; } }</style>
+</head>
 <body><script>/* embed: the builder shown inside the desktop right column */if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add("embed");var _b=document.createElement("base");_b.target="_top";document.head.appendChild(_b);addEventListener("storage",function(e){if(e.key==="swell-box")location.reload();});}</script>
 <style>
 /* Lovely: light pink on every page and device. */
@@ -3642,10 +3644,9 @@ var bv=document.querySelector("section.shelf .bottle-view");if(bv)bv.style.displ
 <script>/* center the flavor-section Lovely on the bottles; on phones keep the whole word just inside the card */(function(){var s=document.querySelector("section.shelf"),w=s&&s.querySelector(".shelf-word");if(!w)return;
 function ink(){var r=null;w.querySelectorAll("path").forEach(function(p){var b=p.getBoundingClientRect();if(!b.width&&!b.height)return;r=r?{t:Math.min(r.t,b.top),b:Math.max(r.b,b.bottom),l:Math.min(r.l,b.left),r:Math.max(r.r,b.right)}:{t:b.top,b:b.bottom,l:b.left,r:b.right}});return r}
 function f(){var im=s.querySelector(".rail .fl .pic img");if(!im)return;var r=im.getBoundingClientRect(),sr=s.getBoundingClientRect();if(!r.height)return;
-if(innerWidth<=860){var fl=s.querySelector(".rail .fl");if(!fl)return;var fr=fl.getBoundingClientRect(),m=14,c0=r.top+r.height/2,W=parseFloat(w.style.width)||fr.height;
-w.style.setProperty("width",Math.round(W)+"px","important");w.style.setProperty("top",Math.round(c0-sr.top)+"px","important");
-for(var i=0;i<3;i++){var k=ink();if(!k||k.b-k.t<10)break;var room=fr.height-2*m,hh=k.b-k.t,wd=k.r-k.l;var sc=Math.min(room/hh,(fr.width-2*m)/wd);W=W*sc;w.style.setProperty("width",Math.round(W)+"px","important");
-k=ink();hh=k.b-k.t;var want=Math.min(Math.max(c0,fr.top+m+hh/2),fr.bottom-m-hh/2),cur=(k.t+k.b)/2,top=parseFloat(w.style.top)+(want-cur);w.style.setProperty("top",Math.round(top)+"px","important");var dx=(fr.left+fr.right)/2-(k.l+k.r)/2;w.style.setProperty("margin-left",Math.round((parseFloat(w.style.marginLeft)||0)+dx)+"px","important");}
+if(innerWidth<=860){var vw=document.documentElement.clientWidth,m=Math.round(vw*.025),tw=vw-2*m,c0=r.top+r.height/2,W=parseFloat(w.style.width)||vw;w.style.removeProperty("margin-left");w.style.setProperty("top",Math.round(c0-sr.top)+"px","important");
+for(var i=0;i<3;i++){w.style.setProperty("width",Math.round(W)+"px","important");var k=ink();if(!k||k.r-k.l<10)break;var iw=k.r-k.l;if(Math.abs(iw-tw)<1)break;W=W*tw/iw}
+w.style.setProperty("width",Math.round(W)+"px","important");var k2=ink();if(k2){w.style.setProperty("top",Math.round(parseFloat(w.style.top)+(c0-(k2.t+k2.b)/2))+"px","important");w.style.setProperty("margin-left",Math.round(vw/2-(k2.l+k2.r)/2)+"px","important")}
 }else{var adj=w.getBoundingClientRect().height*0.052;w.style.setProperty("top",Math.round(r.top+r.height/2-sr.top+adj)+"px","important");if(window.__fitLovely)window.__fitLovely()}}
 addEventListener("load",f);addEventListener("resize",f);setTimeout(f,400);setTimeout(f,1500);s.querySelectorAll(".pic img").forEach(function(i){i.addEventListener("load",f)})})();</script>
 <script>/* desktop: hero + flavor Lovely span the full screen width, same size */(function(){if(!window.matchMedia)return;var mq=matchMedia("(min-width: 861px)");
