@@ -186,6 +186,31 @@ body { padding-bottom: env(safe-area-inset-bottom, 0px) !important; }
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600..800;1,8..60,500..700&family=Instrument+Sans:wght@400;500;600;700&display=swap"><script>try{localStorage.removeItem('swell-line');}catch(e){}</script>
 <style id="hash-small">html body footer.site .f-hash .hash, html body footer.site .f-hash .hash * { font-size: clamp(22px, 2vw, 28px) !important; } html body footer.site .f-hash { margin: 14px 0 4px !important; }</style>
 <style id="btn-text-fix">/* white buttons on the satin: fixed text colour that never depends on the colour cycle (Safari sometimes dropped it) */ html body :is(.endcta, .blog-top, #creatine-info, .st-top, .pass-sec, .hstage, .page-h, .topbox, .host) :is(a.btn:not(.alt), button.btn:not(.alt), .st-btn:not(.ghost), .crx-btn) { color: hsl(343 62% 42%) !important; -webkit-text-fill-color: hsl(343 62% 42%) !important; opacity: 1 !important; visibility: visible !important; }</style>
+<style id="acct-pics">
+html body .page-h.phx > .wrap:has(.acct-hero-img) { position: relative; } @media (min-width: 861px) { html body .page-h.phx > .wrap:has(.acct-hero-img) > :not(.acct-hero-img) { max-width: 62%; } }
+html body .acct-hero-img { display: none; }
+@media (min-width: 861px) { html body .acct-hero-img { display: block; position: absolute; right: 0; bottom: -40px; width: min(30%, 380px); height: auto; filter: drop-shadow(0 24px 30px rgba(110,20,45,.35)); pointer-events: none; } html body .page-h.phx:has(.acct-hero-img) { overflow: visible !important; } }
+@media (max-width: 860px) { html body .acct-hero-img { display: block; width: 78%; max-width: 340px; margin: 14px auto -10px; filter: drop-shadow(0 18px 24px rgba(110,20,45,.3)); } }
+html body .nextbox .nb-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+html body .nextbox .nb-pack { width: clamp(150px, 26%, 240px); height: auto; filter: drop-shadow(0 14px 16px rgba(125,41,66,.28)); }
+html body .nextbox .nb-pics { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 10px; margin: 14px 0 12px !important; }
+html body .nextbox .nb-b { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px 10px; border-radius: 16px; background: linear-gradient(180deg, #fff7f9, #f8dbe3); }
+html body .nextbox .nb-b img { width: auto !important; height: clamp(120px, 13vw, 170px) !important; max-width: none !important; filter: drop-shadow(0 10px 12px rgba(125,41,66,.25)); }
+html body .nextbox .nb-b figcaption { font: 600 12.5px/1.2 var(--body); color: #b93a58; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+html body .nextbox .nb-b figcaption b { font: 700 15px/1 var(--body); }
+html body .favs .fav-h { display: flex; align-items: baseline; justify-content: space-between; }
+html body .favs .fav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+html body .favs .fav { display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #b93a58; }
+html body .favs .fav-img { display: block; aspect-ratio: 1100 / 685; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #fff6f8, #f9d2da 55%, #f6bfcb); margin-bottom: 6px; transition: transform .2s; }
+html body .favs .fav.mix .fav-img { background: linear-gradient(120deg, #fff6f8, #f9d2da 35%, #f26a57 75%, #e0402e); }
+html body .favs .fav-img img { width: 100%; height: 100%; object-fit: contain; padding: 4%; box-sizing: border-box; filter: drop-shadow(0 10px 12px rgba(125,41,66,.25)); }
+html body .favs .fav:hover .fav-img { transform: translateY(-2px); }
+html body .favs .fav b { font: 700 15px/1.2 var(--body); }
+html body .favs .fav small { font: 500 12px/1.3 var(--body); opacity: .8; }
+html body .bd-pic { display: flex !important; align-items: center; gap: 14px; }
+html body .bd-pic > img { width: clamp(110px, 22%, 170px); height: auto; flex: none; filter: drop-shadow(0 10px 12px rgba(125,41,66,.25)); }
+@media (max-width: 860px) { html body .favs .fav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } html body .nextbox .nb-pack { width: 120px; } html body .nextbox .nb-pics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
 </head>
 <body>
 <style>
@@ -2529,7 +2554,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   <button type="button" class="btn alt pass-open" data-pass>Show my <span class="swl"><span>Lovely</span></span> Pass</button>
   <a class="btn" href="shop.html">Build a box <span class="boxcount" hidden>0</span></a>
 </aside><main id="main">
-<section class="page-h phx"><div class="wrap"><h1>Your <span class="swl"><span>Lovely</span></span> account</h1><p class="lead">Your <span class="swl"><span>Lovely</span></span> Pass, membership, points, box delivery, the card on file and your affiliate dashboard. Basically your whole lovely life.</p></div></section>
+<section class="page-h phx"><div class="wrap"><h1>Your <span class="swl"><span>Lovely</span></span> account</h1><p class="lead">Your <span class="swl"><span>Lovely</span></span> Pass, membership, points, box delivery, the card on file and your affiliate dashboard. Basically your whole lovely life.</p><img class="acct-hero-img" src="img/lineup_mix.webp?v=73" alt="Lovely bottles in every flavor" width="1315" height="867"></div></section>
 <section style="padding-top:10px"><div class="wrap" id="acct"></div></section></main>
 <footer class="site"><div class="wrap">
   <div class="cols">
@@ -3191,17 +3216,21 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     svg.addEventListener("pointerleave", hide);
   }
   // ---- account page ----
+  function favCard() { var F = [["choc","Chocolate"],["van","Vanilla"],["pb","Peanut Butter"],["cbutter","Cookie Butter"],["matcha","Matcha"]];
+    return '<div class="acard favs"><div class="fav-h"><h2>Reorder a favorite</h2><a class="linkbtn" href="' + P + 'products.html">Shop all</a></div><div class="fav-grid">' +
+      '<a class="fav mix" href="' + P + 'shop.html#build"><span class="fav-img"><img src="' + P + 'img/pk_mix_both.webp?v=4" alt="Lovely Mix &amp; Match pack" loading="lazy"></span><b>Mix &amp; Match</b><small>Build your own box</small></a>' +
+      F.map(function (f) { return '<a class="fav" href="' + P + 'shop.html?f=' + f[0] + '"><span class="fav-img"><img src="' + P + 'img/hp30_' + f[0] + '.webp?v=79" alt="Lovely ' + f[1] + ' 12-pack and bottle" loading="lazy"></span><b>' + f[1] + '</b><small>12 or 24 bottles · 30g or 50g</small></a>'; }).join("") + '</div></div>'; }
   function nextBoxCard(m) {
     var bs = m.boxSub; if (!bs || bs.status !== "active") return "";
     var NMx = { choc: "Chocolate", van: "Vanilla", cbutter: "Cookie Butter", matcha: "Matcha", pb: "Peanut Butter" }, items = null;
     try { var o = JSON.parse(localStorage.getItem("swell-orders")) || []; for (var i = o.length - 1; i >= 0 && !items; i--) (o[i].cart || []).forEach(function (b) { if (!items && b.sub) { items = b.items; } }); } catch (e) {}
     if (!items) items = bs.size === 24 ? { choc: 5, van: 5, pb: 5, matcha: 5, cbutter: 4 } : { choc: 3, van: 3, pb: 2, matcha: 2, cbutter: 2 };
     var ks = Object.keys(items).filter(function (k) { return items[k]; });
-    var pics = ks.slice(0, 5).map(function (k) { var b = k.replace(/~50$/, ""); return '<img src="' + P + "img/" + (/~50$/.test(k) ? "sw_" : "b_") + b + '.webp?v=46" alt="">'; }).join("");
+    var pics = ks.slice(0, 6).map(function (k) { var b = k.replace(/~50$/, ""); return '<figure class="nb-b"><img src="' + P + "img/" + (/~50$/.test(k) ? "sw_" : "b_") + b + '.webp?v=74" alt="' + NMx[b] + '"><figcaption>' + NMx[b] + (/~50$/.test(k) ? ' 50g' : '') + '<b>×' + items[k] + '</b></figcaption></figure>'; }).join("");
     var list = ks.map(function (k) { return NMx[k.replace(/~50$/, "")] + (/~50$/.test(k) ? " 50g" : "") + " × " + items[k]; }).join(" · ");
     var days = Math.max(0, Math.round((new Date(bs.next + "T12:00") - new Date()) / 864e5));
-    return '<div class="acard nextbox"><div class="nb-top"><div><span class="tagp">Next box</span><h2>' + nice(bs.next) + '</h2><small>' + (days === 0 ? "Ships today" : "Ships in " + days + " day" + (days === 1 ? "" : "s")) + " · " + (bs.size || 12) + ' bottles · double points</small></div><div class="nb-pics">' + pics + '</div></div>' +
-      '<p class="nb-list">' + list + '</p>' +
+    return '<div class="acard nextbox"><div class="nb-top"><div><span class="tagp">Next box</span><h2>' + nice(bs.next) + '</h2><small>' + (days === 0 ? "Ships today" : "Ships in " + days + " day" + (days === 1 ? "" : "s")) + " · " + (bs.size || 12) + ' bottles · double points</small></div><img class="nb-pack" src="' + P + 'img/' + ((bs.size || 12) === 24 ? 'box_mix_both' : 'pk_mix_both') + '.webp?v=4" alt="Lovely Mix &amp; Match pack"></div>' +
+      '<div class="nb-pics">' + pics + '</div>' +
       '<div class="nb-acts"><a class="btn sm" href="' + P + 'shop.html#build">Edit flavors</a><button type="button" class="btn sm alt" data-nb="skip">Skip this box</button><button type="button" class="btn sm alt" data-nb="sooner">Ship a week sooner</button>' +
       '<label class="nb-every">Every <select data-nbevery>' + [2, 4, 6, 8].map(function (n) { return '<option value="' + n + '"' + ((bs.every || 4) === n ? " selected" : "") + ">" + n + " weeks</option>"; }).join("") + "</select></label></div></div>";
   }
@@ -3232,7 +3261,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
         '<div class="pbar" aria-hidden="true"><i style="width:' + Math.min(100, value / pl.price * 100) + '%"></i></div>' +
         '<p class="small" style="margin-top:6px;color:var(--muted)">' + (value >= pl.price ? "Your plan has paid for itself this month." : "Break even after " + Math.ceil((pl.price - value) / PRICE[30]) + " more bottle" + (Math.ceil((pl.price - value) / PRICE[30]) === 1 ? "" : "s") + ".") + "</p>" : "") +
       homePick + '<h3 class="subh">Change plan</h3><div class="plans">' + plans + "</div>" +
-      '<h3 class="subh">Box delivery</h3><div class="plancur sm"><div><span class="tagp' + (bs.status === "active" ? "" : " off") + '">' + (bs.status === "active" ? "Active" : bs.status === "paused" ? "Paused" : "Off") + '</span><b>' + (bs.size || 12) + "-bottle box every " + (bs.every || 4) + ' weeks</b><small>' + (bs.status === "active" ? "Next box ships " + nice(bs.next) + " · double points" : "Any mix of flavors. $4.99 shipping on 12s, free on 24s.") + '</small></div></div>' +
+      '<h3 class="subh">Box delivery</h3><div class="plancur sm bd-pic"><img src="' + P + 'img/' + ((bs.size || 12) === 24 ? 'box_mix_both' : 'pk_mix_both') + '.webp?v=4" alt=""><div><span class="tagp' + (bs.status === "active" ? "" : " off") + '">' + (bs.status === "active" ? "Active" : bs.status === "paused" ? "Paused" : "Off") + '</span><b>' + (bs.size || 12) + "-bottle box every " + (bs.every || 4) + ' weeks</b><small>' + (bs.status === "active" ? "Next box ships " + nice(bs.next) + " · double points" : "Any mix of flavors. $4.99 shipping on 12s, free on 24s.") + '</small></div></div>' +
       '<div class="subbtns">' + (bs.status === "active" ? '<a class="btn sm alt" href="' + P + 'shop.html">Edit flavors</a><button type="button" class="btn sm alt" data-box="paused">Pause</button>'
         : '<button type="button" class="btn sm" data-box="active">' + (bs.status === "paused" ? "Resume" : "Start box delivery") + "</button>") + "</div>" +
       '<p class="small" style="margin-top:12px"><span class="ph">Mock-up plans and prices for layout. Nothing is billed.</span></p></div>';
@@ -3244,7 +3273,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
       '<p class="small" style="margin-top:12px"><span class="ph">Demo: no real card is collected. Live cards connect through a secure payment processor (for example Stripe, Apple Pay or Google Pay).</span></p></div>' +
       '<div class="acard"><h2>Settings</h2><div class="arow"><span>Member ID</span><b style="font-family:ui-monospace,Menlo,monospace">' + m.id + '</b></div><div class="arow"><span>Member since</span><b>' + m.since + '</b></div>' +
       '<div class="arow"><span>Favorite bottle</span><b>' + (box.protein === 50 ? "Lovely · 50g" : "Lovely · 30g") + '</b></div><div class="arow"><button type="button" class="btn sm alt" data-signout>Sign out</button></div></div></div>' +
-      '<div>' + nextBoxCard(m) + subCard + ordersCard() + '<div class="acard" id="points"><h2>Points</h2><div class="arow"><span>Balance</span><b>' + pts(m) + ' points</b></div><div class="pbar" aria-hidden="true"><i style="width:' + (pts(m) % 50 / 50 * 100) + '%"></i></div>' +
+      '<div>' + nextBoxCard(m) + favCard() + subCard + ordersCard() + '<div class="acard" id="points"><h2>Points</h2><div class="arow"><span>Balance</span><b>' + pts(m) + ' points</b></div><div class="pbar" aria-hidden="true"><i style="width:' + (pts(m) % 50 / 50 * 100) + '%"></i></div>' +
       '<p class="small" style="margin-top:6px;color:var(--muted)">' + (50 - pts(m) % 50) + ' more to a free Lovely. 1 point per $1 at home or at the fridge; box subscribers earn double.</p></div>' +
       '<div class="acard"><h2>Fridge history</h2><div class="arow"><span>Bottles from fridges</span><b>' + (m.pulls || []).length + '</b></div><div class="arow"><span>Total charged</span><b>$' + spent.toFixed(2) + '</b></div>' +
       (pulls ? '<ul class="pulls">' + pulls + "</ul>" : '<p style="color:var(--muted);font-size:15px;margin-top:10px">No fridge scans yet. Tap <b>Scan</b> at a Lovely fridge and your shakes show up here.</p>') +
