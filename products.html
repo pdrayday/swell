@@ -300,79 +300,80 @@ html body .st-top.phx .st-card.st-mix .st-img.box { background: linear-gradient(
 html body .st-top.phx .st-card.st-mix .st-img.box img { padding: 6% 10% !important; }
 html body .st-top.phx .st-card a.st-btn { display: flex !important; align-items: center; justify-content: center; text-decoration: none !important; background: #fff !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
 /* creatine: big imagery and an organised breakdown */
-html body section#creatine-info.cr-all { position: relative; isolation: isolate; background: #e8afb9 url(img/hero_bd_w_bg2.webp) center 30% / cover no-repeat !important; padding-block: clamp(40px, 6vw, 88px) !important; }
-html body section#creatine-info.cr-all::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(168,59,91,.42), rgba(168,59,91,.2) 30%, rgba(168,59,91,.32) 100%); }
-@media (max-width: 860px) { html body section#creatine-info.cr-all { background-image: url(img/hero_bd_m_bg2.webp) !important; } }
-html body section#creatine-info :is(h2, h2 *, h3, h3 *, p, b, span, small, li, i, .swl, .swl span) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
-html body section#creatine-info .cr-top { text-align: center; margin: 0 auto clamp(26px, 4vw, 54px) !important; max-width: 760px; }
-html body section#creatine-info .cr-top .soon { display: inline-block; background: rgba(255,255,255,.18) !important; border: 1px solid rgba(255,255,255,.6) !important; border-radius: 999px; padding: 7px 14px; font: 700 11px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
-html body section#creatine-info .cr-top .lead { opacity: .92; margin-top: 10px; }
-html body section#creatine-info .crx { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 64px); align-items: center; margin: 0 0 clamp(34px, 5vw, 80px); }
-html body section#creatine-info .crx.flip .crx-img { order: 2; }
-html body section#creatine-info .crx-img { border-radius: 30px; overflow: hidden; background: #f2a9bb; border: 1px solid rgba(255,236,241,.7); box-shadow: 0 40px 80px -40px rgba(110,20,45,.6); aspect-ratio: 4 / 5; }
-html body section#creatine-info .crx-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .25s; }
-html body section#creatine-info .crx-img.stick { background: #f3aec0; display: grid; place-items: center; }
-html body section#creatine-info .crx-img.stick.mono img { object-fit: contain; height: 86%; width: auto; filter: drop-shadow(0 18px 24px rgba(110,20,45,.25)); }
-html body section#creatine-info .crx-k { font: 700 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; opacity: .9; margin: 0 0 10px; }
-html body section#creatine-info .crx-info h3 { font: 500 clamp(32px, 3.6vw, 52px)/1.04 var(--body) !important; letter-spacing: -.02em; margin: 0 0 14px; }
-html body section#creatine-info .crx-info h3 em { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400; }
-html body section#creatine-info .crx-d { font: 400 clamp(15px, 1.2vw, 18px)/1.5 var(--body); opacity: .95; margin: 0 0 22px; max-width: 34em; }
-html body section#creatine-info .crx-lbl { font: 700 11.5px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; opacity: .85; }
-html body section#creatine-info .crx-lbl span { letter-spacing: 0; text-transform: none; font-weight: 500; font-size: 14px; margin-left: 8px; opacity: 1; }
-html body section#creatine-info .crx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
-html body section#creatine-info .crx-chips button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.6); background: rgba(255,255,255,.12); color: #fff; font: 600 13.5px/1 var(--body); cursor: pointer; }
-html body section#creatine-info .crx-chips button i { width: 12px; height: 12px; border-radius: 50%; background: var(--fc); box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
-html body section#creatine-info .crx-chips button[aria-pressed="true"] { background: #fff; border-color: #fff; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
-html body section#creatine-info .crx-types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 20px; }
-html body section#creatine-info .crx-types button { text-align: left; padding: 12px 14px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,.6); background: rgba(255,255,255,.12); cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
-html body section#creatine-info .crx-types button b { font: 700 15px/1.2 var(--body); }
-html body section#creatine-info .crx-types button span { font: 500 12.5px/1.3 var(--body); opacity: .9; }
-html body section#creatine-info .crx-types button[aria-pressed="true"] { background: #fff; border-color: #fff; }
-html body section#creatine-info .crx-types button[aria-pressed="true"] :is(b, span) { color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
-html body section#creatine-info .crx-facts { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 4px 0 24px; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,.4); }
-html body section#creatine-info .crx-facts li { display: flex; flex-direction: column; gap: 4px; padding-right: 10px; }
-html body section#creatine-info .crx-facts b { font: 500 clamp(26px, 2.6vw, 38px)/1 "Source Serif 4", Georgia, serif; }
-html body section#creatine-info .crx-facts span { font: 500 12.5px/1.3 var(--body); opacity: .9; }
-html body section#creatine-info .crx-btn { background: #fff !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; border-color: #fff !important; min-width: 180px; justify-content: center; }
-html body section#creatine-info .crw { background: rgba(255,255,255,.12); border: 1px solid rgba(255,236,241,.65); border-radius: 30px; padding: clamp(20px, 3.4vw, 48px); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-html body section#creatine-info .crw-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
-html body section#creatine-info .crw-h h3 { font: 500 clamp(28px, 3vw, 44px)/1.05 var(--body) !important; letter-spacing: -.02em; margin: 0; }
-html body section#creatine-info .crw-h h3 em { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400; }
-html body section#creatine-info .crw-h p { margin: 0; opacity: .9; }
-html body section#creatine-info .crw-tbl { border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.45); margin-bottom: clamp(20px, 3vw, 36px); }
-html body section#creatine-info .crw-tbl .r { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; }
-html body section#creatine-info .crw-tbl .r + .r { border-top: 1px solid rgba(255,255,255,.3); }
-html body section#creatine-info .crw-tbl .r > span { padding: 14px 16px; font: 500 14.5px/1.3 var(--body); display: flex; flex-direction: column; justify-content: center; }
-html body section#creatine-info .crw-tbl .r > span[role="rowheader"] { font-weight: 700; }
-html body section#creatine-info .crw-tbl .r > span + span { border-left: 1px solid rgba(255,255,255,.22); }
-html body section#creatine-info .crw-tbl .r.h { background: rgba(255,255,255,.92); }
-html body section#creatine-info .crw-tbl .r.h > span, html body section#creatine-info .crw-tbl .r.h small { color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; font-weight: 700; }
-html body section#creatine-info .crw-tbl .r.h > span + span { border-left-color: rgba(185,58,88,.15); }
-html body section#creatine-info .crw-tbl small { font: 500 11.5px/1.3 var(--body) !important; opacity: .8; margin-top: 2px; }
-html body section#creatine-info .crw-tbl b { font: 600 18px/1 "Source Serif 4", Georgia, serif; }
-html body section#creatine-info .crw-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: clamp(20px, 3vw, 36px); }
-html body section#creatine-info .crw-why > div { background: rgba(255,255,255,.12); border: 1px solid rgba(255,236,241,.5); border-radius: 20px; padding: 18px 18px 20px; }
-html body section#creatine-info .crw-why i { display: block; font: 500 13px/1 var(--body); font-style: normal; letter-spacing: .12em; opacity: .75; margin-bottom: 12px; }
-html body section#creatine-info .crw-why b { display: block; font: 600 20px/1.2 var(--body); margin-bottom: 6px; }
-html body section#creatine-info .crw-why p { margin: 0; font: 400 14.5px/1.5 var(--body); opacity: .95; }
-html body section#creatine-info .crw-hk { font: 700 11.5px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px; opacity: .85; }
-html body section#creatine-info .crw-how ol { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 14px; padding: 0; }
-html body section#creatine-info .crw-how li { counter-increment: s; display: flex; flex-direction: column; gap: 4px; padding-left: 40px; position: relative; }
-html body section#creatine-info .crw-how li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #b93a58; font: 700 13px/28px var(--body); text-align: center; }
-html body section#creatine-info .crw-how li b { font: 700 15.5px/1.25 var(--body); }
-html body section#creatine-info .crw-how li span { font: 400 14px/1.45 var(--body); opacity: .92; }
-html body section#creatine-info .crw-note { margin: 6px 0 0; font: 400 13px/1.5 var(--body); opacity: .85; }
-html body section#creatine-info .ctas .btn { background: #fff !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; border-color: #fff !important; }
+html body section#creatine-info.cr-all, /* creatine: big imagery and an organised breakdown */
+html body section#pods-info.cr-all { position: relative; isolation: isolate; background: #e8afb9 url(img/hero_bd_w_bg2.webp) center 30% / cover no-repeat !important; padding-block: clamp(40px, 6vw, 88px) !important; }
+html body section#creatine-info.cr-all::after, html body section#pods-info.cr-all::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(168,59,91,.42), rgba(168,59,91,.2) 30%, rgba(168,59,91,.32) 100%); }
+@media (max-width: 860px) { html body section#creatine-info.cr-all, html body section#pods-info.cr-all { background-image: url(img/hero_bd_m_bg2.webp) !important; } }
+html body section#creatine-info :is(h2, h2 *, h3, h3 *, p, b, span, small, li, i, .swl, .swl span), html body section#pods-info :is(h2, h2 *, h3, h3 *, p, b, span, small, li, i, .swl, .swl span) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body section#creatine-info .cr-top, html body section#pods-info .cr-top { text-align: center; margin: 0 auto clamp(26px, 4vw, 54px) !important; max-width: 760px; }
+html body section#creatine-info .cr-top .soon, html body section#pods-info .cr-top .soon { display: inline-block; background: rgba(255,255,255,.18) !important; border: 1px solid rgba(255,255,255,.6) !important; border-radius: 999px; padding: 7px 14px; font: 700 11px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+html body section#creatine-info .cr-top .lead, html body section#pods-info .cr-top .lead { opacity: .92; margin-top: 10px; }
+html body section#creatine-info .crx, html body section#pods-info .crx { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 64px); align-items: center; margin: 0 0 clamp(34px, 5vw, 80px); }
+html body section#creatine-info .crx.flip .crx-img, html body section#pods-info .crx.flip .crx-img { order: 2; }
+html body section#creatine-info .crx-img, html body section#pods-info .crx-img { border-radius: 30px; overflow: hidden; background: #f2a9bb; border: 1px solid rgba(255,236,241,.7); box-shadow: 0 40px 80px -40px rgba(110,20,45,.6); aspect-ratio: 4 / 5; }
+html body section#creatine-info .crx-img img, html body section#pods-info .crx-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .25s; }
+html body section#creatine-info .crx-img.stick, html body section#pods-info .crx-img.stick { background: #f3aec0; display: grid; place-items: center; }
+html body section#creatine-info .crx-img.stick.mono img, html body section#pods-info .crx-img.stick.mono img { object-fit: contain; height: 86%; width: auto; filter: drop-shadow(0 18px 24px rgba(110,20,45,.25)); }
+html body section#creatine-info .crx-k, html body section#pods-info .crx-k { font: 700 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; opacity: .9; margin: 0 0 10px; }
+html body section#creatine-info .crx-info h3, html body section#pods-info .crx-info h3 { font: 500 clamp(32px, 3.6vw, 52px)/1.04 var(--body) !important; letter-spacing: -.02em; margin: 0 0 14px; }
+html body section#creatine-info .crx-info h3 em, html body section#pods-info .crx-info h3 em { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400; }
+html body section#creatine-info .crx-d, html body section#pods-info .crx-d { font: 400 clamp(15px, 1.2vw, 18px)/1.5 var(--body); opacity: .95; margin: 0 0 22px; max-width: 34em; }
+html body section#creatine-info .crx-lbl, html body section#pods-info .crx-lbl { font: 700 11.5px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; opacity: .85; }
+html body section#creatine-info .crx-lbl span, html body section#pods-info .crx-lbl span { letter-spacing: 0; text-transform: none; font-weight: 500; font-size: 14px; margin-left: 8px; opacity: 1; }
+html body section#creatine-info .crx-chips, html body section#pods-info .crx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+html body section#creatine-info .crx-chips button, html body section#pods-info .crx-chips button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.6); background: rgba(255,255,255,.12); color: #fff; font: 600 13.5px/1 var(--body); cursor: pointer; }
+html body section#creatine-info .crx-chips button i, html body section#pods-info .crx-chips button i { width: 12px; height: 12px; border-radius: 50%; background: var(--fc); box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
+html body section#creatine-info .crx-chips button[aria-pressed="true"], html body section#pods-info .crx-chips button[aria-pressed="true"] { background: #fff; border-color: #fff; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
+html body section#creatine-info .crx-types, html body section#pods-info .crx-types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 20px; }
+html body section#creatine-info .crx-types button, html body section#pods-info .crx-types button { text-align: left; padding: 12px 14px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,.6); background: rgba(255,255,255,.12); cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+html body section#creatine-info .crx-types button b, html body section#pods-info .crx-types button b { font: 700 15px/1.2 var(--body); }
+html body section#creatine-info .crx-types button span, html body section#pods-info .crx-types button span { font: 500 12.5px/1.3 var(--body); opacity: .9; }
+html body section#creatine-info .crx-types button[aria-pressed="true"], html body section#pods-info .crx-types button[aria-pressed="true"] { background: #fff; border-color: #fff; }
+html body section#creatine-info .crx-types button[aria-pressed="true"] :is(b, span), html body section#pods-info .crx-types button[aria-pressed="true"] :is(b, span) { color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
+html body section#creatine-info .crx-facts, html body section#pods-info .crx-facts { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 4px 0 24px; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,.4); }
+html body section#creatine-info .crx-facts li, html body section#pods-info .crx-facts li { display: flex; flex-direction: column; gap: 4px; padding-right: 10px; }
+html body section#creatine-info .crx-facts b, html body section#pods-info .crx-facts b { font: 500 clamp(26px, 2.6vw, 38px)/1 "Source Serif 4", Georgia, serif; }
+html body section#creatine-info .crx-facts span, html body section#pods-info .crx-facts span { font: 500 12.5px/1.3 var(--body); opacity: .9; }
+html body section#creatine-info .crx-btn, html body section#pods-info .crx-btn { background: #fff !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; border-color: #fff !important; min-width: 180px; justify-content: center; }
+html body section#creatine-info .crw, html body section#pods-info .crw { background: rgba(255,255,255,.12); border: 1px solid rgba(255,236,241,.65); border-radius: 30px; padding: clamp(20px, 3.4vw, 48px); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+html body section#creatine-info .crw-h, html body section#pods-info .crw-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+html body section#creatine-info .crw-h h3, html body section#pods-info .crw-h h3 { font: 500 clamp(28px, 3vw, 44px)/1.05 var(--body) !important; letter-spacing: -.02em; margin: 0; }
+html body section#creatine-info .crw-h h3 em, html body section#pods-info .crw-h h3 em { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400; }
+html body section#creatine-info .crw-h p, html body section#pods-info .crw-h p { margin: 0; opacity: .9; }
+html body section#creatine-info .crw-tbl, html body section#pods-info .crw-tbl { border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.45); margin-bottom: clamp(20px, 3vw, 36px); }
+html body section#creatine-info .crw-tbl .r, html body section#pods-info .crw-tbl .r { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+html body section#creatine-info .crw-tbl .r + .r, html body section#pods-info .crw-tbl .r + .r { border-top: 1px solid rgba(255,255,255,.3); }
+html body section#creatine-info .crw-tbl .r > span, html body section#pods-info .crw-tbl .r > span { padding: 14px 16px; font: 500 14.5px/1.3 var(--body); display: flex; flex-direction: column; justify-content: center; }
+html body section#creatine-info .crw-tbl .r > span[role="rowheader"], html body section#pods-info .crw-tbl .r > span[role="rowheader"] { font-weight: 700; }
+html body section#creatine-info .crw-tbl .r > span + span, html body section#pods-info .crw-tbl .r > span + span { border-left: 1px solid rgba(255,255,255,.22); }
+html body section#creatine-info .crw-tbl .r.h, html body section#pods-info .crw-tbl .r.h { background: rgba(255,255,255,.92); }
+html body section#creatine-info .crw-tbl .r.h > span, html body section#creatine-info .crw-tbl .r.h small, html body section#pods-info .crw-tbl .r.h > span, html body section#pods-info .crw-tbl .r.h small { color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; font-weight: 700; }
+html body section#creatine-info .crw-tbl .r.h > span + span, html body section#pods-info .crw-tbl .r.h > span + span { border-left-color: rgba(185,58,88,.15); }
+html body section#creatine-info .crw-tbl small, html body section#pods-info .crw-tbl small { font: 500 11.5px/1.3 var(--body) !important; opacity: .8; margin-top: 2px; }
+html body section#creatine-info .crw-tbl b, html body section#pods-info .crw-tbl b { font: 600 18px/1 "Source Serif 4", Georgia, serif; }
+html body section#creatine-info .crw-why, html body section#pods-info .crw-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: clamp(20px, 3vw, 36px); }
+html body section#creatine-info .crw-why > div, html body section#pods-info .crw-why > div { background: rgba(255,255,255,.12); border: 1px solid rgba(255,236,241,.5); border-radius: 20px; padding: 18px 18px 20px; }
+html body section#creatine-info .crw-why i, html body section#pods-info .crw-why i { display: block; font: 500 13px/1 var(--body); font-style: normal; letter-spacing: .12em; opacity: .75; margin-bottom: 12px; }
+html body section#creatine-info .crw-why b, html body section#pods-info .crw-why b { display: block; font: 600 20px/1.2 var(--body); margin-bottom: 6px; }
+html body section#creatine-info .crw-why p, html body section#pods-info .crw-why p { margin: 0; font: 400 14.5px/1.5 var(--body); opacity: .95; }
+html body section#creatine-info .crw-hk, html body section#pods-info .crw-hk { font: 700 11.5px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px; opacity: .85; }
+html body section#creatine-info .crw-how ol, html body section#pods-info .crw-how ol { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 14px; padding: 0; }
+html body section#creatine-info .crw-how li, html body section#pods-info .crw-how li { counter-increment: s; display: flex; flex-direction: column; gap: 4px; padding-left: 40px; position: relative; }
+html body section#creatine-info .crw-how li::before, html body section#pods-info .crw-how li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #b93a58; font: 700 13px/28px var(--body); text-align: center; }
+html body section#creatine-info .crw-how li b, html body section#pods-info .crw-how li b { font: 700 15.5px/1.25 var(--body); }
+html body section#creatine-info .crw-how li span, html body section#pods-info .crw-how li span { font: 400 14px/1.45 var(--body); opacity: .92; }
+html body section#creatine-info .crw-note, html body section#pods-info .crw-note { margin: 6px 0 0; font: 400 13px/1.5 var(--body); opacity: .85; }
+html body section#creatine-info .ctas .btn, html body section#pods-info .ctas .btn { background: #fff !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; border-color: #fff !important; }
 @media (max-width: 860px) {
-  html body section#creatine-info .crx { grid-template-columns: 1fr; gap: 18px; }
-  html body section#creatine-info .crx.flip .crx-img { order: 0; }
-  html body section#creatine-info .crx-img { aspect-ratio: 1 / 1; border-radius: 24px; }
-  html body section#creatine-info .crx-types button b { font-size: 13.5px; }
-  html body section#creatine-info .crw-tbl .r { grid-template-columns: 1.15fr 1fr 1fr 1fr; }
-  html body section#creatine-info .crw-tbl .r > span { padding: 10px 7px; font-size: 11.5px; }
-  html body section#creatine-info .crw-tbl b { font-size: 15px; }
-  html body section#creatine-info .crw-tbl small { font-size: 9.5px !important; }
-  html body section#creatine-info .crw-why, html body section#creatine-info .crw-how ol { grid-template-columns: 1fr; gap: 10px; }
+  html body section#creatine-info .crx, html body section#pods-info .crx { grid-template-columns: 1fr; gap: 18px; }
+  html body section#creatine-info .crx.flip .crx-img, html body section#pods-info .crx.flip .crx-img { order: 0; }
+  html body section#creatine-info .crx-img, html body section#pods-info .crx-img { aspect-ratio: 1 / 1; border-radius: 24px; }
+  html body section#creatine-info .crx-types button b, html body section#pods-info .crx-types button b { font-size: 13.5px; }
+  html body section#creatine-info .crw-tbl .r, html body section#pods-info .crw-tbl .r { grid-template-columns: 1.15fr 1fr 1fr 1fr; }
+  html body section#creatine-info .crw-tbl .r > span, html body section#pods-info .crw-tbl .r > span { padding: 10px 7px; font-size: 11.5px; }
+  html body section#creatine-info .crw-tbl b, html body section#pods-info .crw-tbl b { font-size: 15px; }
+  html body section#creatine-info .crw-tbl small, html body section#pods-info .crw-tbl small { font-size: 9.5px !important; }
+  html body section#creatine-info .crw-why, html body section#creatine-info .crw-how ol, html body section#pods-info .crw-why, html body section#pods-info .crw-how ol { grid-template-columns: 1fr; gap: 10px; }
 }
 </style>
 <style id="shop-fold">
@@ -402,7 +403,7 @@ html body section#creatine-info .ctas .btn { background: #fff !important; color:
 }
 </style>
 <style id="hash-small">html body footer.site .f-hash .hash, html body footer.site .f-hash .hash * { font-size: clamp(22px, 2vw, 28px) !important; } html body footer.site .f-hash { margin: 14px 0 4px !important; }</style>
-<style id="btn-text-fix">/* white buttons on the satin: fixed text colour that never depends on the colour cycle (Safari sometimes dropped it) */ html body :is(.endcta, .blog-top, #creatine-info, .st-top, .pass-sec, .hstage, .page-h, .topbox, .host) :is(a.btn:not(.alt), button.btn:not(.alt), .st-btn:not(.ghost), .crx-btn) { color: hsl(343 62% 42%) !important; -webkit-text-fill-color: hsl(343 62% 42%) !important; opacity: 1 !important; visibility: visible !important; }</style>
+<style id="btn-text-fix">/* white buttons on the satin: fixed text colour that never depends on the colour cycle (Safari sometimes dropped it) */ html body :is(.endcta, .blog-top, #creatine-info, .st-top, .pass-sec, .hstage, .page-h, .topbox, .host) :is(a.btn:not(.alt), button.btn:not(.alt), .st-btn:not(.ghost), .crx-btn), <style id="btn-text-fix">/* white buttons on the satin: fixed text colour that never depends on the colour cycle (Safari sometimes dropped it) */ html body :is(.endcta, .blog-top, #pods-info, .st-top, .pass-sec, .hstage, .page-h, .topbox, .host) :is(a.btn:not(.alt), button.btn:not(.alt), .st-btn:not(.ghost), .crx-btn) { color: hsl(343 62% 42%) !important; -webkit-text-fill-color: hsl(343 62% 42%) !important; opacity: 1 !important; visibility: visible !important; }</style>
 <style id="ec-mail">html body .endcta .ec-mail { margin-top: clamp(18px, 2.4vw, 28px); padding-top: clamp(16px, 2vw, 22px); border-top: 1px solid rgba(255,255,255,.35); display: grid; grid-template-columns: auto minmax(0, 520px); align-items: center; gap: 10px 22px; }
 html body .endcta .ec-mail .ec-mk { margin: 0; font: 500 15px/1.35 var(--body); color: #fff; -webkit-text-fill-color: #fff; }
 html body .endcta .ec-mail form { display: flex; gap: 8px; margin: 0; }
@@ -419,7 +420,7 @@ html body .st-top.phx .st-sw { display: flex !important; flex-wrap: wrap; gap: 5
 html body .st-top.phx .st-sw button { width: auto !important; height: auto !important; min-width: 0 !important; border-radius: 999px !important; padding: 5px 10px !important; background: transparent !important; border: 1.5px solid rgba(255,255,255,.6) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; font: 600 12px/1.1 var(--body) !important; box-shadow: none !important; outline: 0 !important; }
 html body .st-top.phx .st-sw button::before, html body .st-top.phx .st-sw button::after { display: none !important; }
 html body .st-top.phx .st-sw button[aria-pressed="true"] { background: #fff !important; border-color: #fff !important; color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; }
-html body section#creatine-info .crx-chips button i { display: none !important; }
+html body section#creatine-info .crx-chips button i, html body section#pods-info .crx-chips button i { display: none !important; }
 html body .st-top.phx .st-card h3, html body .st-top.phx .st-card h3 a { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 </style>
 <style id="drawer-fit">html body .drawer nav { grid-template-rows: repeat(4, minmax(78px, 1fr)) !important; max-height: none !important; } html body .drawer nav a.aff { grid-column: 1 / -1; }</style>
@@ -436,6 +437,10 @@ html body .st-top.phx .st-card h3, html body .st-top.phx .st-card h3 a { color: 
   html body .st-top.phx .st-card .st-body .st-btn { grid-column: 1 / -1; margin: 6px 0 0 !important; }
 }
 </style>
+<style id="pods-pink">html body section#pods-info.cr-all{background:url(img/hero_bd_w.webp?v=3) center/cover no-repeat #d9809c !important}
+@media (max-width:760px){html body section#pods-info.cr-all{background-image:url(img/hero_bd_m.webp?v=3) !important}}
+html body section#pods-info.cr-all::after{background:linear-gradient(to bottom,rgba(185,58,88,.30),rgba(185,58,88,.12) 35%,rgba(185,58,88,.26)) !important}
+html body section#pods-info .crx-img{background:#f0b3c4 !important}</style>
 </head>
 <body>
 <style>
@@ -2902,9 +2907,9 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
 </aside><main id="main">
 <section class="st-top phx" aria-labelledby="h-all"><div class="wrap">
   <nav class="st-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Shop all</span></nav>
-  <div class="st-head"><h1 id="h-all">Shop all</h1><p class="st-hash"><span class="lvh">#lifeislovely</span></p><p class="st-count" id="st-count">10 products</p></div>
+  <div class="st-head"><h1 id="h-all">Shop all</h1><p class="st-hash"><span class="lvh">#lifeislovely</span></p><p class="st-count" id="st-count">11 products</p></div>
   <div class="st-bar">
-    <div class="st-cats" role="group" aria-label="Category"><button type="button" data-cat="all" aria-pressed="true">All <small>10</small></button><button type="button" data-cat="shakes" aria-pressed="false">Protein shakes <small>6</small></button><button type="button" data-cat="creatine" aria-pressed="false">Creatine <small>3</small></button><button type="button" data-cat="membership" aria-pressed="false">Membership <small>1</small></button></div>
+    <div class="st-cats" role="group" aria-label="Category"><button type="button" data-cat="all" aria-pressed="true">All <small>11</small></button><button type="button" data-cat="shakes" aria-pressed="false">Protein shakes <small>6</small></button><button type="button" data-cat="pods" aria-pressed="false">Protein pods <small>1</small></button><button type="button" data-cat="creatine" aria-pressed="false">Creatine <small>3</small></button><button type="button" data-cat="membership" aria-pressed="false">Membership <small>1</small></button></div>
     <label class="st-sort"><span>Sort</span><select id="st-sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
   </div>
   <div class="st-grid" id="st-grid">
@@ -2967,6 +2972,15 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     <button type="button" class="st-btn" data-quick>Add to cart</button>
   </div>
 </article>
+<article class="st-card" data-cat="pods" data-price="999" data-order="5.5" data-new="1">
+  <a class="st-img photo" href="#pods-info"><img src="img/pods/van_tile.webp?v=1" alt="Lovely Dissolvable Protein Pods, Vanilla" width="560" height="700" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
+  <div class="st-body">
+    <h3><a href="#pods-info">Dissolvable Protein Pods</a></h3>
+    <p class="st-var"><span data-var>Vanilla</span> · 30g protein</p>
+    <div class="st-sw" role="group" aria-label="Flavor"><button type="button" data-img="img/pods/choc_tile.webp?v=1" data-v="Chocolate" aria-label="Chocolate" aria-pressed="false">Chocolate</button><button type="button" data-img="img/pods/van_tile.webp?v=1" data-v="Vanilla" aria-label="Vanilla" aria-pressed="true">Vanilla</button><button type="button" data-img="img/pods/cbutter_tile.webp?v=1" data-v="Cookie Butter" aria-label="Cookie Butter" aria-pressed="false">Cookie Butter</button><button type="button" data-img="img/pods/matcha_tile.webp?v=1" data-v="Matcha" aria-label="Matcha" aria-pressed="false">Matcha</button><button type="button" data-img="img/pods/pb_tile.webp?v=1" data-v="Peanut Butter" aria-label="Peanut Butter" aria-pressed="false">Peanut Butter</button></div>
+    <a class="st-btn ghost" href="#notify">Notify me</a>
+  </div>
+</article>
 <article class="st-card" data-cat="creatine" data-price="24.99" data-order="6" data-new="0">
   <a class="st-img photo" href="#creatine-info"><img src="img/creatine/elec_flavorless_tile.webp?v=1" alt="Creatine + Electrolytes stick, Flavorless" width="720" height="953" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
   <div class="st-body">
@@ -3008,6 +3022,22 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
 </article>
   </div>
 </div></section>
+<section class="cr-all pd-all" id="pods-info" aria-labelledby="h-pods"><div class="wrap">
+  <div class="cr-top"><span class="soon">Coming soon</span><h2 id="h-pods"><span class="swl"><span>Lovely</span></span> Protein Pods. <em>Drop, shake, sip.</em></h2><p class="lead">Your Lovely shake, in a pod.</p></div>
+  <div class="crx" id="pods-shot">
+    <div class="crx-img"><img id="pd-img" src="img/pods/van.webp?v=1" alt="Lovely Dissolvable Protein Pods, Vanilla" width="1100" height="1375" loading="lazy"></div>
+    <div class="crx-info">
+      <p class="crx-k">Dissolvable Protein Pods</p>
+      <h3>Drop one in. <em>30g protein.</em></h3>
+      <p class="crx-d">Add water or milk, shake, and it tastes like a milkshake. No scoop, no mess.</p>
+      <p class="crx-lbl">Flavor <span id="pd-name">Vanilla</span></p>
+      <div class="crx-chips" id="pd-chips" role="group" aria-label="Pod flavor"><button type="button" data-i="0" data-src="img/pods/choc.webp?v=1" aria-pressed="false">Chocolate</button><button type="button" data-i="1" data-src="img/pods/van.webp?v=1" aria-pressed="true">Vanilla</button><button type="button" data-i="2" data-src="img/pods/cbutter.webp?v=1" aria-pressed="false">Cookie Butter</button><button type="button" data-i="3" data-src="img/pods/matcha.webp?v=1" aria-pressed="false">Matcha</button><button type="button" data-i="4" data-src="img/pods/pb.webp?v=1" aria-pressed="false">Peanut Butter</button></div>
+      <ul class="crx-facts"><li><b>30g</b><span>protein a serving</span></li><li><b>5</b><span>flavors</span></li><li><b>0</b><span>scoops</span></li></ul>
+      <a class="btn crx-btn" href="#notify">Notify me</a>
+    </div>
+  </div>
+</div></section>
+
 <section class="cr-all" id="creatine-info" aria-labelledby="h-crall"><div class="wrap">
   <div class="cr-top"><span class="soon">Coming soon</span><h2 id="h-crall"><span class="swl"><span>Lovely</span></span> Creatine. <em>Chew it or stir it.</em></h2><p class="lead">The most-studied supplement in strength training, made easy to take every day.</p></div>
 
@@ -4036,7 +4066,7 @@ addEventListener("pageshow",function(e){if(e.persisted)go()});document.addEventL
 <script type="module" src="vendor/three/spin.js?v=20"></script>
 <script>/* sidebox: desktop right column = box builder + cart (not on Build a box or the cart page; landing page once past the top) */(function(){var h=document.documentElement;if(h.classList.contains("embed")||document.getElementById("cartpage")||/(blog|about|faq|affiliate|account|cart)\.html/.test(location.pathname))return;var P=/\/creami\//.test(location.pathname)?"../":"";var mq=matchMedia("(min-width: 1180px)"),hero=document.querySelector("main .hstage"),side=null,fr=null;function hh(){var t=document.querySelector("header.top");return t?t.getBoundingClientRect().bottom:66;}function drawer(){return document.getElementById("cdrawer");}function fit(){try{var doc=fr.contentDocument;if(!doc||!doc.body)return;fr.style.height=doc.documentElement.scrollHeight+"px";if(!fr._ro&&window.ResizeObserver){fr._ro=new ResizeObserver(function(){fr.style.height=doc.documentElement.scrollHeight+"px";});fr._ro.observe(doc.body);}}catch(e){}}function build(){if(side)return;side=document.createElement("aside");side.id="sidebox";side.setAttribute("aria-label","Build a box and your cart");fr=document.createElement("iframe");fr.title="Build a box";fr.src=P+"shop.html?embed=1#build";fr.addEventListener("load",function(){fr._ro=null;fit();setTimeout(fit,600);setTimeout(fit,2000);});side.appendChild(fr);document.body.appendChild(side);var last=-1;(function sync(){try{var v=getComputedStyle(h).getPropertyValue("--lv").trim();if(v!==last&&fr.contentDocument&&fr.contentDocument.documentElement){fr.contentDocument.documentElement.style.setProperty("--lv",v);last=v;}}catch(e){}requestAnimationFrame(sync);})();fr.addEventListener("load",function(){last=-1;});}function place(wide){var d=drawer();if(!d)return;if(wide){if(d.parentNode!==side)side.appendChild(d);d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}else if(side&&d.parentNode===side){document.body.appendChild(d);d.classList.remove("on");d.setAttribute("inert","");d.setAttribute("aria-hidden","true");}}function s(){var wide=mq.matches;h.classList.toggle("side-wide",wide);if(window.__fitLovely&&h.dataset.sw!==String(wide)){h.dataset.sw=String(wide);setTimeout(window.__fitLovely,30);}if(wide)build();place(wide);h.style.setProperty("--hh",Math.round(hh())+"px");h.classList.toggle("side-on",wide&&(!hero||hero.getBoundingClientRect().bottom<=hh()+8));}s();mq.addEventListener("change",s);addEventListener("scroll",function(){if(mq.matches)h.classList.toggle("side-on",!hero||hero.getBoundingClientRect().bottom<=hh()+8);},{passive:true});addEventListener("resize",s);var d=drawer();if(d)new MutationObserver(function(){if(mq.matches&&d.hasAttribute("inert")){d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}}).observe(d,{attributes:true,attributeFilter:["inert"]});})();</script>
 <script>/* creatine showcase: flavor + formula pickers swap the big picture */(function(){function pick(box,b){box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))})}
-var gc=document.getElementById("gm-chips"),gi=document.getElementById("gm-img"),gn=document.getElementById("gm-name");if(gc)gc.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(gc,b);gi.src=b.dataset.src;gi.alt="Lovely Creatine Gummies, "+b.textContent;gn.textContent=b.textContent});
+var pc=document.getElementById("pd-chips"),pdi=document.getElementById("pd-img"),pdn=document.getElementById("pd-name");if(pc)pc.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(pc,b);pdi.src=b.dataset.src;pdi.alt="Lovely Dissolvable Protein Pods, "+b.textContent;pdn.textContent=b.textContent});var gc=document.getElementById("gm-chips"),gi=document.getElementById("gm-img"),gn=document.getElementById("gm-name");if(gc)gc.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(gc,b);gi.src=b.dataset.src;gi.alt="Lovely Creatine Gummies, "+b.textContent;gn.textContent=b.textContent});
 var sc=document.getElementById("st-chips"),st=document.getElementById("st-types"),si=document.getElementById("st-img"),sn=document.getElementById("st-name");function sync(){var b=sc.querySelector('[aria-pressed="true"]'),t=st.querySelector('[aria-pressed="true"]').dataset.t;si.src=b.dataset[t];si.alt="Lovely Creatine "+(t==="elec"?"+ Electrolytes ":"Monohydrate ")+"stick, "+b.textContent;sn.textContent=b.textContent;si.parentNode.classList.toggle("mono",t==="mono")}
 if(sc&&st){sc.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(sc,b);sync()});st.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(st,b);sync()})}})();</script>
 <script>/* desktop: size the box pictures so the six shake boxes fill the first screen */(function(){var g=document.getElementById("st-grid");if(!g)return;function f(){if(innerWidth<861){g.style.removeProperty("--imgh");return}var c=g.querySelector(".st-card"),b=c&&c.querySelector(".st-body");if(!b)return;var top=g.getBoundingClientRect().top+scrollY,cs=getComputedStyle(c),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+2,rg=parseFloat(getComputedStyle(g).rowGap)||12,bodies=[].slice.call(g.querySelectorAll(".st-card")).slice(0,6).map(function(x){return x.querySelector(".st-body").offsetHeight}),bh=Math.max.apply(null,bodies),h=(innerHeight-top-2*(bh+pad)-rg-12)/2,w=c.clientWidth-16;h=Math.max(170,Math.min(h,w*685/1100+40));g.style.setProperty("--imgh",Math.round(h)+"px")}var t;function q(){clearTimeout(t);t=setTimeout(f,80)}addEventListener("resize",q);addEventListener("load",f);if(document.fonts)document.fonts.ready.then(f);f()})();</script>
