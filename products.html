@@ -423,6 +423,19 @@ html body section#creatine-info .crx-chips button i { display: none !important; 
 html body .st-top.phx .st-card h3, html body .st-top.phx .st-card h3 a { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 </style>
 <style id="drawer-fit">html body .drawer nav { grid-template-rows: repeat(4, minmax(78px, 1fr)) !important; max-height: none !important; } html body .drawer nav a.aff { grid-column: 1 / -1; }</style>
+<style id="st-one-col">
+/* phone: one product per row, bigger pictures */
+@media (max-width: 860px) {
+  html body .st-top.phx .st-grid, html body main section.st-top.phx div.st-grid#st-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
+  html body .st-top.phx .st-card .st-body { display: grid !important; grid-template-columns: 1fr auto; column-gap: 10px; row-gap: 4px; align-items: center; padding: 10px 6px 2px !important; }
+  html body .st-top.phx .st-card .st-body h3 { grid-column: 1; margin: 0 !important; font-size: 19px !important; }
+  html body .st-top.phx .st-card .st-body .st-price { grid-column: 2; grid-row: 1; margin: 0 !important; text-align: right; }
+  html body .st-top.phx .st-card .st-body .st-var { grid-column: 1 / -1; margin: 0 !important; font-size: 14px !important; }
+  html body .st-top.phx .st-card .st-body .st-size, html body .st-top.phx .st-card .st-body .st-sw { grid-column: 1 / -1; margin: 4px 0 2px !important; }
+  html body .st-top.phx .st-card .st-body .st-size button { font-size: 13.5px !important; padding: 8px 12px !important; }
+  html body .st-top.phx .st-card .st-body .st-btn { grid-column: 1 / -1; margin: 6px 0 0 !important; }
+}
+</style>
 </head>
 <body>
 <style>
