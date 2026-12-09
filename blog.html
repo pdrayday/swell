@@ -3398,7 +3398,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
   function title(b) { var c = counts(b); return b.size + " bottles · " + (c[0] && c[1] ? "30g + 50g mix" : c[1] ? "50g protein" : "30g protein"); }
   function mix(b) { return Object.keys(b.items).filter(function (k) { return b.items[k]; }).map(function (k) { return NM[bk(k)] + (w(k) ? " 50g" : "") + " × " + b.items[k]; }).join(", "); }
-  function pics(b) { var ks = Object.keys(b.items).filter(function (k) { return b.items[k]; }); if (ks.length === 1) return '<img class="pk" src="' + P + "img/pk_" + (w(ks[0]) ? "50_" : "30_") + bk(ks[0]) + '_sm.webp?v=8" alt="">'; var h5 = ks.some(w), h3 = ks.some(function (k) { return !w(k); }); return '<img class="pk" src="' + P + 'img/pk_mix_both_sm.webp?v=5" alt="">'; }
+  function pics(b) { var ks = Object.keys(b.items).filter(function (k) { return b.items[k]; }); if (ks.length === 1) return '<img class="pk" src="' + P + "img/pk_" + (w(ks[0]) ? "50_" : "30_") + bk(ks[0]) + '_sm.webp?v=8" alt="">'; var h5 = ks.some(w), h3 = ks.some(function (k) { return !w(k); }); return '<img class="pk" src="' + P + 'img/pk_mix_both_sm.webp?v=6" alt="">'; }
   function totals(c) { var s = 0, h = 0, n = 0, save = 0; c.forEach(function (b) { s += price(b) * b.qty; h += ship(b) * b.qty; n += b.qty; if (b.sub) save += (priceAs(b, false) - price(b) + shipAs(b, b.size, false) - ship(b)) * b.qty; }); return { sub: s, ship: h, total: s + h, n: n, save: save }; }
   function planCtl(b, i) {
     var one = priceAs(b, false), sub = priceAs(b, true), pct = Math.round((1 - sub / one) * 100);
