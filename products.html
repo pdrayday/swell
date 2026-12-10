@@ -3990,7 +3990,7 @@ document.querySelectorAll(".gm-flv").forEach(function (g) {
   var g = document.getElementById("st-grid"); if (!g) return;
   var cards = [].slice.call(g.querySelectorAll(".st-card")), sortSel = document.getElementById("st-sort"), cat = "all";
   var PR = { 30: { now: 98, was: 119.99, per: 4.08, save: 18 }, 50: { now: 119.76, was: 167.99, per: 4.99, save: 28 } };
-  function m(v) { return "$" + v.toFixed(2); }
+  function m(v) { return "$" + (v % 1 ? v.toFixed(2) : String(v)); }
   function apply() {
     var n = 0, by = sortSel.value;
     cards.forEach(function (c) { var on = cat === "all" || c.dataset.cat === cat; c.hidden = !on; if (on) n++; });
