@@ -12,11 +12,11 @@
 <meta name="apple-mobile-web-app-title" content="Lovely">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Build a Box | Lovely</title>
-<meta name="description" content="Build a 12- or 24-bottle box of Lovely protein shakes: $4.25 a Lovely and $4.99 a Lovely 50g on subscription, every 2 or 4 weeks, free shipping on 24. Mix any flavors, pay when it ships.">
+<meta name="description" content="Build a 12- or 24-bottle box of Lovely protein shakes: $4.08 a Lovely ($98 a 24-pack) and $4.99 a Lovely 50g on subscription, every 2 or 4 weeks, free shipping on 24. Mix any flavors, pay when it ships.">
 <link rel="canonical" href="https://pdrayday.github.io/swell/shop.html">
 <meta name="theme-color" content="#f4cfd6">
 <meta name="color-scheme" content="light dark">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Lovely"><meta property="og:title" content="Build a Box | Lovely"><meta property="og:description" content="Build a 12- or 24-bottle box of Lovely protein shakes: $4.25 a Lovely and $4.99 a Lovely 50g on subscription, every 2 or 4 weeks, free shipping on 24. Mix any flavors, pay when it ships."><meta property="og:url" content="https://pdrayday.github.io/swell/shop.html"><meta property="og:image" content="https://pdrayday.github.io/swell/img/og-lovely-p19.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Lovely"><meta property="og:title" content="Build a Box | Lovely"><meta property="og:description" content="Build a 12- or 24-bottle box of Lovely protein shakes: $4.08 a Lovely ($98 a 24-pack) and $4.99 a Lovely 50g on subscription, every 2 or 4 weeks, free shipping on 24. Mix any flavors, pay when it ships."><meta property="og:url" content="https://pdrayday.github.io/swell/shop.html"><meta property="og:image" content="https://pdrayday.github.io/swell/img/og-lovely-p19.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -2829,9 +2829,9 @@ html.embed section.pdp { padding-bottom: 0 !important; }
     <form class="summary pdp-form" id="box-form" novalidate>
     
     
-     <div class="bprice"><div><b id="bp-total">$50.99</b><span id="bp-per">$4.25 a 30g</span></div><span id="bp-ship">+ $4.99 shipping</span></div>
+     <div class="bprice"><div><b id="bp-total">$49</b><span id="bp-per">$4.08 a 30g</span></div><span id="bp-ship">+ $4.99 shipping</span></div>
     <div class="pdp-prog"><div><div class="row"><span id="box-count">0 of 12</span><span class="ok" id="box-save">+ $4.99 shipping</span></div><div class="bar" style="margin-top:8px"><span id="box-bar"></span></div></div><div class="links"><button type="button" id="fill">Fill the rest for me</button><button type="button" id="clear">Clear</button></div></div>
-    <label class="subq"><input type="checkbox" id="box-sub" checked><span><b>Subscribe: every <select id="box-every" aria-label="How often"><option value="2">2 weeks</option><option value="4" selected>4 weeks</option></select></b><small>Save 15%. Skip or pause anytime.</small></span></label>
+    <label class="subq"><input type="checkbox" id="box-sub" checked><span><b>Subscribe: every <select id="box-every" aria-label="How often"><option value="2">2 weeks</option><option value="4" selected>4 weeks</option></select></b><small>Save 18%. Skip or pause anytime.</small></span></label>
     <button class="btn" type="submit" id="box-submit" disabled>Add 12 more</button> <ul class="ctrust bx-trust"><li>No charge until your box ships</li><li>Skip, swap or pause anytime</li><li>Free shaker with your first box</li></ul>
     <p id="box-msg" class="assure" aria-live="polite"></p>
     </form>
@@ -2938,10 +2938,10 @@ html.embed section.pdp { padding-bottom: 0 !important; }
   function imgFor(k) { return P + "img/" + (isW(k) ? "sw_" : "b_") + baseK(k) + ".webp?v=46"; }
   function nameFor(k) { return NAMES[baseK(k)]; }
   function count(k) { return (box.items[baseK(k)] || 0) + (box.items[baseK(k) + "~50"] || 0); }
-  // Lovely 30g / 50g: $4.25 / $4.99 a bottle on subscription, $5 / $7 one time; unfilled slots count as the size being added
-  function boxPrice(s, sub, ns, nw) { var u30 = sub ? 4.25 : 5, u50 = sub ? 4.99 : 7, a = ns, b = nw, rest = Math.max(0, s - ns - nw);
+  // Lovely 30g / 50g: $4.08 ($98 a 24-pack) / $4.99 a bottle on subscription, $5 / $7 one time; unfilled slots count as the size being added
+  function boxPrice(s, sub, ns, nw) { var u30 = sub ? 98 / 24 : 5, u50 = sub ? 4.99 : 7, a = ns, b = nw, rest = Math.max(0, s - ns - nw);
     if (box.protein === 50) b += rest; else a += rest;
-    var t = Math.round((a * u30 + b * u50) * 100) / 100; if (Math.abs(t - Math.round(t)) < 0.001) t -= 0.01;
+    var t = Math.round((a * u30 + b * u50) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01;
     return { total: Math.round(t * 100) / 100, u30: u30, u50: u50 }; }
   function money0(v) { return "$" + (v % 1 ? v.toFixed(2) : String(v)); }
   function render() {
@@ -3413,7 +3413,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
   function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function affData(a) {
     var r = seeded(a.code), tier = affTier(a), rate = AFF_TIERS[tier].rate, today = new Date(); today.setHours(12, 0, 0, 0);
-    var BOX = [["12 · Lovely", 50.99], ["24 · Lovely", 101.99], ["12 · 50g", 59.88], ["24 · 50g", 119.76], ["24 · mixed", 110.88]];
+    var BOX = [["12 · Lovely", 49], ["24 · Lovely", 98], ["12 · 50g", 59.88], ["24 · 50g", 119.76], ["24 · mixed", 108.88]];
     var days = [], orders = [];
     for (var i = 149; i >= 0; i--) { var d = new Date(today); d.setDate(d.getDate() - i); var grow = .55 + (149 - i) / 149 * .7;
       var clicks = Math.round((22 + r() * 60) * grow * (d.getDay() === 0 || d.getDay() === 6 ? 1.25 : 1)), n = 0, sales = 0;
@@ -3627,7 +3627,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
   function put(c) { try { localStorage.setItem("swell-cart", JSON.stringify(c)); } catch (e) {} paint(); }
   function w(k) { return /~50$/.test(k); } function bk(k) { return k.replace(/~50$/, ""); }
   function counts(b) { var a = 0, z = 0; for (var k in b.items) { if (w(k)) z += b.items[k]; else a += b.items[k]; } return [a, z]; }
-  function priceAs(b, sub) { var c = counts(b), t = Math.round((c[0] * (sub ? 4.25 : 5) + c[1] * (sub ? 4.99 : 7)) * 100) / 100; if (Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
+  function priceAs(b, sub) { var c = counts(b), t = Math.round((c[0] * (sub ? 98 / 24 : 5) + c[1] * (sub ? 4.99 : 7)) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
   function price(b) { return priceAs(b, b.sub); }
   function shipAs(b, size, sub) { return size === 24 ? 0 : (sub ? 4.99 : 7.99); }
   function ship(b) { return shipAs(b, b.size, b.sub); }
@@ -3709,7 +3709,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
 
 <script src="search.js?v=10" defer></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
-<script>/* builder: clear Subscribe vs One-time choice, like the big DTC shops */(function(){var cb=document.getElementById("box-sub");if(!cb)return;var lab=cb.closest("label");var g=document.createElement("div");g.className="bx-plan";g.setAttribute("role","group");g.setAttribute("aria-label","Purchase type");g.innerHTML='<button type="button" data-bx="sub"><b>Subscribe &amp; save 15%</b><small>Every 4 weeks. Pause anytime.</small></button><button type="button" data-bx="one"><b>One-time purchase</b><small>Full price, no plan</small></button>';lab.parentNode.insertBefore(g,lab);function sync(){g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.bx==="sub")===cb.checked?"true":"false")});lab.classList.toggle("bx-off",!cb.checked)}g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var want=b.dataset.bx==="sub";if(cb.checked!==want){cb.checked=want;cb.dispatchEvent(new Event("change",{bubbles:true}));cb.dispatchEvent(new Event("input",{bubbles:true}))}sync()});cb.addEventListener("change",sync);sync()})();</script>
+<script>/* builder: clear Subscribe vs One-time choice, like the big DTC shops */(function(){var cb=document.getElementById("box-sub");if(!cb)return;var lab=cb.closest("label");var g=document.createElement("div");g.className="bx-plan";g.setAttribute("role","group");g.setAttribute("aria-label","Purchase type");g.innerHTML='<button type="button" data-bx="sub"><b>Subscribe &amp; save 18%</b><small>Every 4 weeks. Pause anytime.</small></button><button type="button" data-bx="one"><b>One-time purchase</b><small>Full price, no plan</small></button>';lab.parentNode.insertBefore(g,lab);function sync(){g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.bx==="sub")===cb.checked?"true":"false")});lab.classList.toggle("bx-off",!cb.checked)}g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var want=b.dataset.bx==="sub";if(cb.checked!==want){cb.checked=want;cb.dispatchEvent(new Event("change",{bubbles:true}));cb.dispatchEvent(new Event("input",{bubbles:true}))}sync()});cb.addEventListener("change",sync);sync()})();</script>
 <script>/* per-flavor 30g / 50g tabs on each shelf card */(function(){var cards=document.querySelectorAll("section.shelf .fl[id^='flavor-']");if(!cards.length)return;var L='<span class="swl"><span>Lovely</span></span>';
 cards.forEach(function(fl){fl.dataset.p=fl.dataset.p||"30";var t=document.createElement("div");t.className="fl-size";t.setAttribute("role","tablist");t.setAttribute("aria-label","Bottle size");t.innerHTML='<button type="button" role="tab" data-fp="30">'+L+'<span class="fsep"> · </span>30g</button><button type="button" role="tab" data-fp="50">'+L+'<span class="fsep"> · </span>50g</button>';var h=fl.querySelector("h3");fl.insertBefore(t,h);
 function sync(){t.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.fp===fl.dataset.p?"true":"false")});var id=fl.id.slice(7),im=fl.querySelector(".pic img");if(im){var w="img/"+(fl.dataset.p==="50"?"sw_":"b_")+id+".webp?v=46";if(im.getAttribute("src")!==w){im.setAttribute("src",w);im.alt="Lovely "+(fl.dataset.p==="50"?"50g ":"")+(h?h.textContent.trim():"")+" protein shake"}}fl.classList.toggle("is50",fl.dataset.p==="50")}

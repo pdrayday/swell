@@ -2655,10 +2655,10 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   function imgFor(k) { return P + "img/" + (isW(k) ? "sw_" : "b_") + baseK(k) + ".webp?v=46"; }
   function nameFor(k) { return NAMES[baseK(k)]; }
   function count(k) { return (box.items[baseK(k)] || 0) + (box.items[baseK(k) + "~50"] || 0); }
-  // Lovely 30g / 50g: $4.25 / $4.99 a bottle on subscription, $5 / $7 one time; unfilled slots count as the size being added
-  function boxPrice(s, sub, ns, nw) { var u30 = sub ? 4.25 : 5, u50 = sub ? 4.99 : 7, a = ns, b = nw, rest = Math.max(0, s - ns - nw);
+  // Lovely 30g / 50g: $4.08 ($98 a 24-pack) / $4.99 a bottle on subscription, $5 / $7 one time; unfilled slots count as the size being added
+  function boxPrice(s, sub, ns, nw) { var u30 = sub ? 98 / 24 : 5, u50 = sub ? 4.99 : 7, a = ns, b = nw, rest = Math.max(0, s - ns - nw);
     if (box.protein === 50) b += rest; else a += rest;
-    var t = Math.round((a * u30 + b * u50) * 100) / 100; if (Math.abs(t - Math.round(t)) < 0.001) t -= 0.01;
+    var t = Math.round((a * u30 + b * u50) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01;
     return { total: Math.round(t * 100) / 100, u30: u30, u50: u50 }; }
   function money0(v) { return "$" + (v % 1 ? v.toFixed(2) : String(v)); }
   function render() {
@@ -3128,7 +3128,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function affData(a) {
     var r = seeded(a.code), tier = affTier(a), rate = AFF_TIERS[tier].rate, today = new Date(); today.setHours(12, 0, 0, 0);
-    var BOX = [["12 · Lovely", 50.99], ["24 · Lovely", 101.99], ["12 · 50g", 59.88], ["24 · 50g", 119.76], ["24 · mixed", 110.88]];
+    var BOX = [["12 · Lovely", 49], ["24 · Lovely", 98], ["12 · 50g", 59.88], ["24 · 50g", 119.76], ["24 · mixed", 108.88]];
     var days = [], orders = [];
     for (var i = 149; i >= 0; i--) { var d = new Date(today); d.setDate(d.getDate() - i); var grow = .55 + (149 - i) / 149 * .7;
       var clicks = Math.round((22 + r() * 60) * grow * (d.getDay() === 0 || d.getDay() === 6 ? 1.25 : 1)), n = 0, sales = 0;
@@ -3346,7 +3346,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   function put(c) { try { localStorage.setItem("swell-cart", JSON.stringify(c)); } catch (e) {} paint(); }
   function w(k) { return /~50$/.test(k); } function bk(k) { return k.replace(/~50$/, ""); }
   function counts(b) { var a = 0, z = 0; for (var k in b.items) { if (w(k)) z += b.items[k]; else a += b.items[k]; } return [a, z]; }
-  function priceAs(b, sub) { var c = counts(b), t = Math.round((c[0] * (sub ? 4.25 : 5) + c[1] * (sub ? 4.99 : 7)) * 100) / 100; if (Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
+  function priceAs(b, sub) { var c = counts(b), t = Math.round((c[0] * (sub ? 98 / 24 : 5) + c[1] * (sub ? 4.99 : 7)) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
   function price(b) { return priceAs(b, b.sub); }
   function shipAs(b, size, sub) { return size === 24 ? 0 : (sub ? 4.99 : 7.99); }
   function ship(b) { return shipAs(b, b.size, b.sub); }
