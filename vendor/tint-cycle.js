@@ -18,6 +18,11 @@
 /* Lovely color cycle: every pink in the site's own styling slowly shifts to the 50g rose and back.
    Product photos and bottles are images, so they keep their real colors. Respects reduced motion. */
 (function () {
+  /* turned off: the site stays the original pink, whichever bottle is on show */
+  var lk = document.createElement("style");
+  lk.textContent = "html{--lv:0 !important;animation:none !important}.lv-red,.lv-red-img{display:none !important}";
+  document.head.appendChild(lk);
+  return;
   if (!(window.CSS && CSS.supports && CSS.supports("color", "color-mix(in srgb, red, blue 50%)") && CSS.registerProperty)) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try { CSS.registerProperty({ name: "--lv", syntax: "<number>", inherits: true, initialValue: "0" }); } catch (e) {}
