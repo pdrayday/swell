@@ -10,7 +10,7 @@
     ".lfloat i{position:absolute;display:block;aspect-ratio:1110/456;-webkit-mask:url(" + P + "img/icons/logo.svg) center/contain no-repeat;mask:url(" + P + "img/icons/logo.svg) center/contain no-repeat;" +
     "animation:lf-drift var(--d,14s) ease-in-out var(--dl,0s) infinite;will-change:transform}" +
     ".lfloat i.w{background:#fff;filter:drop-shadow(0 2px 10px rgba(120,20,50,.18))}" +
-    ".lfloat i.p{background:color-mix(in srgb,#b3264f,#8f1424 calc(var(--lv,0)*100%))}" +
+    ".lfloat i.p{background:color-mix(in srgb,#b3264f,#7f2843 calc(var(--lv,0)*100%))}" +
     "@keyframes lf-drift{0%,100%{transform:translate(0,0) rotate(var(--r0,0deg))}25%{transform:translate(var(--ax),var(--ay)) rotate(var(--r1,0deg))}50%{transform:translate(var(--bx),var(--by)) rotate(var(--r0,0deg))}75%{transform:translate(var(--cx),var(--cy)) rotate(var(--r1,0deg))}}" +
     ".lfloat i.t{left:0;top:0;animation:lf-travel var(--d,24s) linear var(--dl,0s) infinite}" +
     "@keyframes lf-travel{0%{transform:translate(var(--sx),var(--sy)) rotate(var(--r0,0deg))}100%{transform:translate(var(--ex),var(--ey)) rotate(var(--r1,0deg))}}" +
