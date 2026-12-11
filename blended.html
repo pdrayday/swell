@@ -3,7 +3,7 @@
 <style id="hash-small">html body footer.site .f-hash .hash, html body footer.site .f-hash .hash * { font-size: clamp(22px, 2vw, 28px) !important; } html body footer.site .f-hash { margin: 14px 0 4px !important; }</style>
 <style id="btn-text-fix">/* white buttons on the satin: fixed text colour that never depends on the colour cycle (Safari sometimes dropped it) */ html body :is(.endcta, .blog-top, #creatine-info, .st-top, .pass-sec, .hstage, .page-h, .topbox, .host) :is(a.btn:not(.alt), button.btn:not(.alt), .st-btn:not(.ghost), .crx-btn) { color: hsl(343 62% 42%) !important; -webkit-text-fill-color: hsl(343 62% 42%) !important; opacity: 1 !important; visibility: visible !important; }</style>
 </head><body>
-<script>/* site shade: start on the shade the clock says (theme.js does the rotating) */(function(){var R=document.documentElement,S=["n","dk","lt"],t=S[Math.floor(Date.now()/9000)%3];if(matchMedia("(prefers-reduced-motion: reduce)").matches)t="n";R.classList.remove("th-n");R.classList.add("th-"+t)})();</script><a href="index.html">Lovely</a><script src="vendor/tint-cycle.js?v=17"></script><script src="vendor/hashfix.js?v=4"></script>
+<script>/* site shade: start on the shade the clock says (theme.js does the rotating) */(function(){var R=document.documentElement,S=["n","dk","lt"],t=S[Math.floor(Date.now()/7000)%3];if(matchMedia("(prefers-reduced-motion: reduce)").matches)t="n";R.classList.remove("th-n");R.classList.add("th-"+t)})();</script><a href="index.html">Lovely</a><script src="vendor/tint-cycle.js?v=17"></script><script src="vendor/hashfix.js?v=4"></script>
 <script src="vendor/hash-type.js?v=4"></script>
 <style id="th-auto">
 
@@ -20,7 +20,7 @@ html.th-lt body section.shelf .fl.fl.fl.fl#flavor-van h3 .nlink,html.th-lt body 
 @property --wlt{syntax:"<number>";inherits:true;initial-value:0}
 @property --ovl{syntax:"<number>";inherits:true;initial-value:1}
 html:root,html.lv-sync{--wdk:0;--wlt:0;--ovl:1;transition:--lv 1.4s cubic-bezier(.45,0,.25,1),--wdk 4s cubic-bezier(.45,.05,.55,.95),--wlt 5.6s cubic-bezier(.45,.05,.55,.95),--ovl 5.6s cubic-bezier(.45,.05,.55,.95),background-color 5s cubic-bezier(.45,.05,.55,.95)}
-html.th-dk{--wdk:1}
+html.th-dk{--wdk:1;--wk:#ffd6e5;--wkr:255,214,229}
 html.th-lt{--wlt:1;--ovl:.18}
 html body{transition:background-color 5s cubic-bezier(.45,.05,.55,.95)}
 .thbg{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden;border-radius:inherit}
@@ -31,8 +31,8 @@ html body .hstage::after,html body .page-h.phx::after,html body .st-top.phx::aft
 html.th-lt body .hs-draw path,html.th-lt body .shelf-word path{fill:#b9557f!important;stroke:#b9557f!important}
 </style>
 <style id="lt-theme">
-html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) button[aria-pressed="true"]:not(.hs-chip):not(.press):not([data-nfp]):not([data-k]){background:var(--pr-grad-soft)!important;border-color:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) button[aria-pressed="true"]:not(.hs-chip):not(.press):not([data-nfp]):not([data-k]) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) button[aria-pressed="true"]:not(.hs-chip):not(.press):not([data-nfp]):not([data-k]){background:var(--pr-grad-soft)!important;border-color:transparent!important;color:var(--wk,#fff)!important;-webkit-text-fill-color:var(--wk,#fff)!important}
+html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) button[aria-pressed="true"]:not(.hs-chip):not(.press):not([data-nfp]):not([data-k]) *{color:var(--wk,#fff)!important;-webkit-text-fill-color:var(--wk,#fff)!important}
 html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) button[aria-pressed="true"]:not(.hs-chip):not(.press):not([data-nfp]):not([data-k]) .swl,html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) button[aria-pressed="true"]:not(.hs-chip):not(.press):not([data-nfp]):not([data-k]) .swl>span{background-color:#fff!important}
 html.th-lt body [id="flavor-van"] h3 *,html.th-lt body [data-spin="van"] h3 *,html.th-lt body .fl[data-k="van"] h3 *{color:var(--lt-ink)!important;-webkit-text-fill-color:var(--lt-ink)!important}
 
@@ -71,15 +71,15 @@ html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop
 html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) :where(button,a,.chip,.pill,.tag,input){border-color:var(--lt-line)!important}
 html.th-lt body .hstage h1::before{color:var(--lt-ink)!important;-webkit-text-fill-color:var(--lt-ink)!important;border-color:var(--lt-line)!important;background:rgba(255,255,255,.5)!important}
 /* filled buttons keep white type on the pink gradient */
-html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) :is(.btn:not(.alt),.add,.wc-go,.go,button[type=submit]){background:var(--pr-grad-soft)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:transparent!important}
-html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) :is(.btn:not(.alt),.add,.wc-go,.go,button[type=submit]) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) :is(.btn:not(.alt),.add,.wc-go,.go,button[type=submit]){background:var(--pr-grad-soft)!important;color:var(--wk,#fff)!important;-webkit-text-fill-color:var(--wk,#fff)!important;border-color:transparent!important}
+html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) :is(.btn:not(.alt),.add,.wc-go,.go,button[type=submit]) *{color:var(--wk,#fff)!important;-webkit-text-fill-color:var(--wk,#fff)!important}
 html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) :is(.btn:not(.alt),.add,.wc-go,.go) .swl,html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) :is(.btn:not(.alt),.add,.wc-go,.go) .swl>span{background-color:#fff!important}
 /* script "Lovely" marks (.swl masks) inside the bands */
 html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick) .swl,html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick) .swl>span{background-color:var(--lt-ink)!important}
 /* size toggle on the shelf */
 html.th-lt body .segline button{background:rgba(255,255,255,.45)!important;border:1px solid var(--lt-line)!important;color:var(--lt-ink)!important;-webkit-text-fill-color:var(--lt-ink)!important}
 html.th-lt body .segline button .swl,html.th-lt body .segline button .swl>span{background-color:var(--lt-ink)!important}
-html.th-lt body .segline button[aria-pressed="true"]{background:var(--pr-grad-soft)!important;border-color:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.th-lt body .segline button[aria-pressed="true"]{background:var(--pr-grad-soft)!important;border-color:transparent!important;color:var(--wk,#fff)!important;-webkit-text-fill-color:var(--wk,#fff)!important}
 html.th-lt body .segline button[aria-pressed="true"] .swl,html.th-lt body .segline button[aria-pressed="true"] .swl>span{background-color:#fff!important}
 /* frosted cards inside the bands */
 html.th-lt body :is(section.shelf,.shop-stage,#build.pdp-build,.pass-sec) :is(.fl,.card,.pcard,.st-card,.pass-step,.ps){background:rgba(255,255,255,.42)!important;border-color:rgba(255,255,255,.85)!important}
@@ -89,10 +89,10 @@ html.th-lt body .tick{background:linear-gradient(90deg,#f9e3ec,#f3d0de,#f9e3ec)!
 html.th-lt body header.top.over.solid,html.th-lt body header.top:not(.over){background:linear-gradient(180deg,rgba(251,236,242,.94),rgba(247,221,232,.9))!important;border-bottom-color:var(--lt-line)!important;box-shadow:0 8px 24px -18px rgba(169,70,111,.45)!important}
 html.th-lt body header.top :where(a,button,span,svg){color:var(--lt-ink)!important;-webkit-text-fill-color:var(--lt-ink)!important}
 html.th-lt body header.top .logo img,html.th-lt body header.top img.logo{filter:none!important}
-html.th-lt body header.top .tabs a[aria-current="page"],html.th-lt body header.top .tabs a[aria-current="location"]{background:var(--pr-grad-soft)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.th-lt body header.top .tabs a[aria-current="page"],html.th-lt body header.top .tabs a[aria-current="location"]{background:var(--pr-grad-soft)!important;color:var(--wk,#fff)!important;-webkit-text-fill-color:var(--wk,#fff)!important}
 
 html.th-lt body .burger span{background:var(--lt-ink)!important}
 
 
-</style><script src="theme.js?v=1" defer></script>
+</style><script src="theme.js?v=2" defer></script>
 </body></html>

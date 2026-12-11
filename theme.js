@@ -3,7 +3,7 @@
    Each change is gradual: the satin photos cross-fade (theme CSS), every colour on screen eases,
    gradients that can't ease are cross-faded with a short-lived copy, and the logo cross-fades. */
 (function () {
-  var R = document.documentElement, SEQ = ["n", "dk", "lt"], P = 9000;
+  var R = document.documentElement, SEQ = ["n", "dk", "lt"], P = 7000;
   var META = { n: "#f4cfd6", dk: "#d98aa6", lt: "#f8dee9" };
   var EZ = "cubic-bezier(.25,.5,.4,1)", EZB = "cubic-bezier(.45,.05,.55,.95)";
   var COLP = ["color", "-webkit-text-fill-color", "fill", "stroke"];
@@ -28,7 +28,7 @@
     clearTimeout(clearT); finish();
     var toLt = t === "lt";
     /* type waits for the satin when it goes light, so it never sits pale-on-pale */
-    var tc = toLt ? "1.3s " + EZ + " 2.8s" : from === "lt" ? "1.3s " + EZ + " 2.9s" : "2.4s " + EZ + " 0s";
+    var tc = toLt ? "1.3s " + EZ + " 2.8s" : from === "lt" ? "2.2s " + EZ + " 1.1s" : "2.4s " + EZ + " 0s";
     var tb = toLt ? "3.6s " + EZB + " .8s" : "3s " + EZB + " 0s";
     var gl = toLt ? { d: 3.6, w: 0.8 } : { d: 3, w: 0 };
     R.style.setProperty("--thc", tc); R.style.setProperty("--thb", tb);
