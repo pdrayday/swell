@@ -1579,8 +1579,8 @@ html body .hstage .hs-b.hpk { width: 100% !important; height: 100% !important; m
 html body .hstage .hs-stage, html body .hstage h1, html body .hstage .lead, html body .hstage .ctas, html body .hstage .hx-card { position: relative; z-index: 2; }
 html body .hstage .hs-word.hs-draw { font: 0/0 a !important; width: min(96vw, 1340px); left: 50% !important; top: 47% !important; transform: translate(-50%, -50%) !important; opacity: .55 !important; text-shadow: none !important; }
 html body .hs-draw svg { display: block; width: 100%; height: auto; overflow: visible; }
-html body .hs-draw path { fill: #fff; fill-opacity: 0; fill-rule: evenodd; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: lv-write 10s cubic-bezier(.55,.1,.35,1) infinite; animation-delay: calc(var(--i) * .45s); vector-effect: non-scaling-stroke; }
-@keyframes lv-write { 0% { stroke-dashoffset: 1; fill-opacity: 0; opacity: 1; } 26% { stroke-dashoffset: 0; fill-opacity: 0; } 38% { fill-opacity: 1; } 78% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 0; } }
+html body .hs-draw path { fill: #fff; fill-opacity: 0; fill-rule: evenodd; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: lv-write 10s cubic-bezier(.55,.1,.35,1) infinite; animation-delay: calc(var(--i) * .18s); vector-effect: non-scaling-stroke; }
+@keyframes lv-write { 0% { stroke-dashoffset: 1; fill-opacity: 0; opacity: 1; } 11% { stroke-dashoffset: 0; fill-opacity: 0; } 19% { fill-opacity: 1; } 78% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html body .hs-draw path { animation: none; stroke-dashoffset: 0; fill-opacity: 1; } }
 /* more of the hero architecture: thin headlines with a serif-italic accent */
 html body main section:not(.hstage) h2:not(.eyebrow):not(.cat *) { font-family: var(--body) !important; font-weight: 400 !important; letter-spacing: -.035em !important; }
@@ -1871,7 +1871,7 @@ html body section.shelf::after { content: ""; position: absolute; inset: 0; z-in
 html body section.shelf > .wrap { position: relative; z-index: 1; }
 html body .shelf-word { position: absolute; z-index: -1; left: 50%; top: 52%; width: min(104vw, 1500px); transform: translate(-50%, -50%); opacity: .42; pointer-events: none; }
 html body .shelf-word svg { display: block; width: 100%; height: auto; overflow: visible; }
-html body .shelf-word path { fill: #fff; fill-opacity: 0; fill-rule: evenodd; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; animation: lv-write 10s cubic-bezier(.55,.1,.35,1) infinite; animation-delay: calc(var(--i) * .45s + 1.2s); }
+html body .shelf-word path { fill: #fff; fill-opacity: 0; fill-rule: evenodd; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; animation: lv-write 10s cubic-bezier(.55,.1,.35,1) infinite; animation-delay: calc(var(--i) * .18s + .5s); }
 @media (prefers-reduced-motion: reduce) { html body .shelf-word path { animation: none; stroke-dashoffset: 0; fill-opacity: 1; } }
 html body section.shelf .shelf-top h2, html body section.shelf .shelf-top h2 * { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 2px 24px rgba(130,34,63,.2) !important; }
 html body section.shelf .shelf-top h2 { font-family: var(--body) !important; font-weight: 400 !important; letter-spacing: -.045em !important; }
