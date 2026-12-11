@@ -95,7 +95,7 @@ html.cart-open, html.cart-open body { overflow: hidden; }
 .ckeep { text-align: center; color: var(--pink); font: 600 14px var(--body); }
 @media (max-width: 860px) { #cartpage { grid-template-columns: minmax(0, 1fr); } #cartpage .cside { position: static; } }
 /* end cart */
-/* Lovely 50g: red like the bottle */
+/* Lovely 45g: red like the bottle */
 .pkmix .w { color: #d25177 !important; }
 .bottle-view button.w[aria-pressed="true"] { background: #df5e82 !important; color: #fff !important; text-shadow: 0 1px 2px rgba(186,72,105,.35); }
 .bottle-view button.w[aria-pressed="true"] * { color: #fff !important; }
@@ -188,6 +188,7 @@ body { padding-bottom: env(safe-area-inset-bottom, 0px) !important; }
 <style id="hash-small">html body footer.site .f-hash .hash, html body footer.site .f-hash .hash * { font-size: clamp(22px, 2vw, 28px) !important; } html body footer.site .f-hash { margin: 14px 0 4px !important; }</style>
 <style id="btn-text-fix">/* white buttons on the satin: fixed text colour that never depends on the colour cycle (Safari sometimes dropped it) */ html body :is(.endcta, .blog-top, #creatine-info, .st-top, .pass-sec, .hstage, .page-h, .topbox, .host) :is(a.btn:not(.alt), button.btn:not(.alt), .st-btn:not(.ghost), .crx-btn) { color: hsl(343 62% 42%) !important; -webkit-text-fill-color: hsl(343 62% 42%) !important; opacity: 1 !important; visibility: visible !important; }</style>
 <style id="drawer-fit">html body .drawer nav { grid-template-rows: repeat(4, minmax(78px, 1fr)) !important; max-height: none !important; } html body .drawer nav a.aff { grid-column: 1 / -1; }</style>
+<style id="mini15-sheet">html body .sh-size.three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } html body .sh-size.three button { min-width: 0 !important; } html body .sh-size.three button b { white-space: nowrap; } html body .sh-size button.m[aria-pressed="true"] { background: #fff !important; }</style>
 </head>
 <body>
 <style>
@@ -650,7 +651,7 @@ footer.site ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8p
 .icdiy h2 { font-size: clamp(32px, 4vw, 52px); } .icdiy .lead { margin-top: 12px; }
 @media (max-width: 860px) { .icwhy, .icdiy { grid-template-columns: 1fr; } .icwhy-img img { max-height: 420px; } }
 
-/* ---------- shelf 30g/50g toggle ---------- */
+/* ---------- shelf 30g/45g toggle ---------- */
 .bottle-view { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: -2px 0 16px; padding: 10px 12px 10px 16px; border-radius: 16px; background: color-mix(in srgb, var(--surface) 78%, white); }
 .bottle-view p { color: var(--muted); font-size: 14px; } .bottle-view p b { color: var(--fg); }
 .bottle-view .segline { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--bg); flex: none; }
@@ -1395,7 +1396,7 @@ html, html body, html body * { touch-action: manipulation; }
 /* little red pops */
 html body .tag.new { background: var(--tomato) !important; color: #fff !important; }
 html body :focus-visible { outline-color: #b93a58 !important; }
-/* the 30g + 50g photo sits on its own red card */
+/* the 30g + 45g photo sits on its own red card */
 html body .every-pic img[src*="size_compare"] { filter: none !important; border-radius: 22px; }
 html body .pdp-main:has(img[src*="size_compare"]) { background: linear-gradient(140deg, #f8dbe0 0%, #f0bcc6 42%, #e4a1ae 78%, #d98b9b 100%) !important; }
 html body .pdp-main img[src*="size_compare"], html body #pdp-thumbs img[src*="size_compare"] { object-fit: cover !important; padding: 0 !important; filter: none !important; background: transparent; }
@@ -1699,7 +1700,7 @@ html body .pzoom.nfz { overflow-y: auto; place-items: start center; }
 html body .pzoom .nfz-in { position: relative; width: min(94vw, 620px); margin: 24px auto; cursor: default; }
 html body .pzoom .nfz-in img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 60px rgba(80,13,35,.4)); }
 html body .pzoom .nfz-in .pz-x { top: 6px; right: 6px; }
-/* hero: single bottles rotate (30g pink, then 50g red) */
+/* hero: single bottles rotate (30g pink, then 45g red) */
 html body .hstage .hs-b.hpk.hbot { object-position: center bottom !important; }
 @media (min-width: 861px) {
   html body .hstage .hs-bottles:has(.hbot) { height: min(calc(100svh - 300px), 600px) !important; min-height: 300px; }
@@ -1978,7 +1979,7 @@ html body section.shelf .rail-nav { display: none; }
   .rail-hint.end svg { animation: none; transform: scaleX(-1); }
   @keyframes rail-nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
 }
-/* per-flavor 30g / 50g tabs on the shelf cards */
+/* per-flavor 30g / 45g tabs on the shelf cards */
 html body section.shelf .fl .fl-size { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; margin: 6px 0 8px; border-radius: 999px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.6); justify-self: center; }
 html body section.shelf .fl .fl-size button { display: inline-flex; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; padding: 7px 12px; border: 0; border-radius: 999px; background: transparent; color: #fff; -webkit-text-fill-color: #fff; font: 700 13px/1 var(--body); cursor: pointer; }
 html body section.shelf .fl .fl-size button .swl, html body section.shelf .fl .fl-size button .swl > span { background-color: #fff !important; }
@@ -2254,7 +2255,7 @@ html body .st-top .st-hash { font-size: clamp(22px, 2.4vw, 30px); color: #fff; m
 /* typed #lifeislovely (home) uses the deck hashtag style */
 html body .ds-sec h2 .hash, html body .ds-sec h2 .hash * { font-family: var(--body) !important; font-style: italic !important; font-weight: 500 !important; letter-spacing: -.03em !important; }
 html body .ds-sec h2 .hash { color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; text-shadow: none !important; padding-right: .08em; }
-/* nutrition cards swap with the 30g / 50g bottle toggle */
+/* nutrition cards swap with the 30g / 45g bottle toggle */
 @keyframes eb-pop { 0% { transform: scale(.97); opacity: .55; } 100% { transform: none; opacity: 1; } }
 html body .eben > div.eb-pop { animation: eb-pop .35s ease-out; }
 @media (prefers-reduced-motion: reduce) { html body .eben > div.eb-pop { animation: none; } }
@@ -2376,7 +2377,7 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
   html body .every-pic.nf-pic[data-nfspin] .nfs-hint { justify-self: center; margin-left: 4px; font-size: 9px !important; }
   html body .every-sec .every-in #h-every { right: 14px !important; width: calc(var(--ctl) - 4px) !important; padding-left: 6px !important; padding-right: 0 !important; font-size: calc(var(--ctl) * .232) !important; }
 }
-/* phones: the 50g bottle is a bigger bottle; scale it so its label prints at the same size as the 30g and still fits one screen */
+/* phones: the 45g bottle is a bigger bottle; scale it so its label prints at the same size as the 30g and still fits one screen */
 @media (max-width: 600px) {
 }
 /* phones: both bottle cards fit one screen; compact text row, packaging is the hero of each card */
@@ -2449,9 +2450,9 @@ html body .sh-add:has(.qb) .qb { color: currentColor; -webkit-text-fill-color: c
 /* home: the site color follows the hero bottle (set by the hero script) instead of running on its own clock */
 html.lv-sync { animation: none !important; transition: --lv 1.4s cubic-bezier(.45,0,.25,1); }
 @media (prefers-reduced-motion: reduce) { html.lv-sync { transition: none; } }
-/* label bottle a little smaller on desktop (pink 30g and rose 50g the same size) */
+/* label bottle a little smaller on desktop (pink 30g and rose 45g the same size) */
 @media (min-width: 861px) { html body .every-pic.nf-pic[data-nfspin] .nfs-stage { width: 360px !important; } }
-/* Pick your bottle: packs fill the screen, 30g / 50g small up top */
+/* Pick your bottle: packs fill the screen, 30g / 45g small up top */
 @media (min-width: 861px) {
   html body section.wclass .wrap { max-width: min(1500px, 96vw) !important; }
   html body .wclass .wc-grid { gap: 16px !important; }
@@ -2616,44 +2617,47 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     }); });
   });
 
-  // ---------- box (shared across pages): keys "choc" = Lovely 30g, "choc~50" = Lovely 50g ----------
+  // ---------- box (shared across pages): keys "choc" = Lovely 30g, "choc~50" = Lovely 45g ----------
   var box = store("swell-box") || { size: 24, protein: 30, sub: true, every: 4, items: {} };
-  for (var bk in box.items) if (!NAMES[bk.replace(/~50$/, "")]) delete box.items[bk];
+  for (var bk in box.items) if (!NAMES[bk.replace(/~(15|50)$/, "")]) delete box.items[bk];
   if (box.sub === undefined) box.sub = true;
   function total() { var n = 0; for (var k in box.items) n += box.items[k]; return n; }
   function $(id) { return document.getElementById(id); }
   function isW(k) { return /~50$/.test(k); }
-  function baseK(k) { return k.replace(/~50$/, ""); }
-  function keyFor(k, p) { return (p || box.protein) === 50 && !ONLY30[baseK(k)] ? baseK(k) + "~50" : baseK(k); }
-  function imgFor(k) { return P + "img/" + (isW(k) ? "sw_" : "b_") + baseK(k) + ".webp?v=46"; }
+  function isM(k) { return /~15$/.test(k); }
+  function lbl(k) { return isW(k) ? "Lovely 45g " : isM(k) ? "Lovely Mini " : ""; }
+  function mixTxt(ns, nw, nm) { var c = [nm ? "15g" : "", ns ? "30g" : "", nw ? "45g" : ""].filter(Boolean); return c.length > 1 ? c.join(" + ") + " mix" : "Lovely · " + (c[0] || (box.protein === 15 ? "15g" : box.protein === 50 ? "45g" : "30g")); }
+  function baseK(k) { return k.replace(/~(15|50)$/, ""); }
+  function keyFor(k, p) { p = p || box.protein; return (p === 50 || p === 15) && !ONLY30[baseK(k)] ? baseK(k) + "~" + p : baseK(k); }
+  function imgFor(k) { return P + "img/" + (isW(k) ? "sw_" : isM(k) ? "mb_" : "b_") + baseK(k) + ".webp?v=146"; }
   function nameFor(k) { return NAMES[baseK(k)]; }
-  function count(k) { return (box.items[baseK(k)] || 0) + (box.items[baseK(k) + "~50"] || 0); }
-  // Lovely 30g / 50g: $4.08 ($98 a 24-pack) / $4.99 a bottle on subscription, $5 / $7 one time; unfilled slots count as the size being added
-  function boxPrice(s, sub, ns, nw) { var u30 = sub ? 98 / 24 : 5, u50 = sub ? 4.99 : 7, a = ns, b = nw, rest = Math.max(0, s - ns - nw);
-    if (box.protein === 50) b += rest; else a += rest;
-    var t = Math.round((a * u30 + b * u50) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01;
-    return { total: Math.round(t * 100) / 100, u30: u30, u50: u50 }; }
+  function count(k) { return (box.items[baseK(k)] || 0) + (box.items[baseK(k) + "~50"] || 0) + (box.items[baseK(k) + "~15"] || 0); }
+  // Lovely Mini 15g / 30g / 45g: $2.75 / $4.08 ($98 a 24-pack) / $4.99 a bottle on subscription, $3.50 / $5 / $7 one time; unfilled slots count as the size being added
+  function boxPrice(s, sub, ns, nw, nm) { nm = nm || 0; var u30 = sub ? 98 / 24 : 5, u50 = sub ? 4.99 : 7, u15 = sub ? 2.75 : 3.5, a = ns, b = nw, c = nm, rest = Math.max(0, s - ns - nw - nm);
+    if (box.protein === 50) b += rest; else if (box.protein === 15) c += rest; else a += rest;
+    var t = Math.round((a * u30 + b * u50 + c * u15) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01;
+    return { total: Math.round(t * 100) / 100, u30: u30, u50: u50, u15: u15 }; }
   function money0(v) { return "$" + (v % 1 ? v.toFixed(2) : String(v)); }
   function render() {
     var n = total(), s = box.size, pct = Math.min(100, n / s * 100), ship = s === 24 ? 0 : (box.sub ? 4.99 : 7.99), save = s === 24 ? "Free shipping" : "+ $" + ship.toFixed(2) + " shipping";
-    var nw = 0; for (var kk in box.items) if (isW(kk)) nw += box.items[kk]; var ns = n - nw;
+    var nw = 0, nm = 0; for (var kk in box.items) { if (isW(kk)) nw += box.items[kk]; else if (isM(kk)) nm += box.items[kk]; } var ns = n - nw - nm;
     document.querySelectorAll(".boxcount").forEach(function (c) { c.hidden = !n; c.textContent = n; });
     document.querySelectorAll("button[data-protein]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.protein === box.protein)); });
-    document.querySelectorAll("img[data-p30]").forEach(function (im) { var b = P + "img/" + (box.protein === 50 ? im.dataset.p50 : im.dataset.p30); if (im.getAttribute("src") !== b + ".webp") { im.setAttribute("src", b + ".webp"); im.setAttribute("srcset", b + "_sm.webp 768w, " + b + ".webp 1536w"); } });
-    document.querySelectorAll(".fl[id^='flavor-'] .pic img").forEach(function (im) { var id = im.closest(".fl").id.slice(7), w = P + "img/" + (box.protein === 50 ? "sw_" : "b_") + id + ".webp?v=46"; if (im.getAttribute("src") !== w) im.setAttribute("src", w); });
+    document.querySelectorAll("img[data-p30]").forEach(function (im) { var b = P + "img/" + (box.protein === 50 ? im.dataset.p50 : box.protein === 15 && im.dataset.p15 ? im.dataset.p15 : im.dataset.p30); if (im.getAttribute("src") !== b + ".webp") { im.setAttribute("src", b + ".webp"); im.setAttribute("srcset", b + "_sm.webp 768w, " + b + ".webp 1536w"); } });
+    document.querySelectorAll(".fl[id^='flavor-'] .pic img").forEach(function (im) { var id = im.closest(".fl").id.slice(7), w = P + "img/" + (box.protein === 50 ? "sw_" : box.protein === 15 ? "mb_" : "b_") + id + ".webp?v=146"; if (im.getAttribute("src") !== w) im.setAttribute("src", w); });
     document.querySelectorAll("[data-add]").forEach(function (b) { var q = count(b.dataset.add); b.classList.toggle("in", q > 0);
       if (!b.dataset.busy) b.innerHTML = q ? '<span class="qb qm" data-q="-1" role="button" aria-label="Remove one">\u2212</span><span class="qt">' + CHECK + " " + q + " in box</span>" + '<span class="qb qp" data-q="1" role="button" aria-label="Add one">+</span>' : (b.dataset.label || "Add to box"); });
     if (!$("box-form")) { store("swell-box", box); return; }
     document.querySelectorAll("[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.size === s)); });
     document.querySelectorAll("button[data-protein]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.protein === box.protein)); });
-    $("box-title").textContent = s + " bottles" + (n ? " · " + (ns ? ns + " × 30g" : "") + (ns && nw ? " + " : "") + (nw ? nw + " × 50g" : "") : "");
+    $("box-title").textContent = s + " bottles" + (n ? " · " + [nm ? nm + " × 15g" : "", ns ? ns + " × 30g" : "", nw ? nw + " × 45g" : ""].filter(Boolean).join(" + ") : "");
     $("box-count").textContent = n + " of " + s; $("box-save").textContent = save; $("box-bar").style.width = pct + "%";
     var bw = 0; for (var kw in box.items) if (isW(kw)) bw += box.items[kw];
-    var bp = boxPrice(s, box.sub, ns, bw), u30 = bp.u30, u50 = bp.u50;
+    var bp = boxPrice(s, box.sub, ns, bw, nm), u30 = bp.u30, u50 = bp.u50, u15 = bp.u15;
     $("bp-total").textContent = "$" + bp.total.toFixed(2);
-    $("bp-per").textContent = (ns ? money0(u30) + " a 30g" : "") + (ns && bw ? " · " : "") + (bw ? money0(u50) + " a 50g" : "") || money0(u30) + " a 30g · " + money0(u50) + " a 50g";
-    document.querySelectorAll("button[data-size] > span").forEach(function (sp) { var z = +sp.parentNode.dataset.size, t = boxPrice(z, box.sub, box.protein === 50 ? 0 : z, box.protein === 50 ? z : 0).total; sp.textContent = "$" + t.toFixed(2) + (z === 24 ? " · free shipping" : " + shipping"); });
-    document.querySelectorAll("button[data-protein]:not(.opt) > b + span").forEach(function (sp) { var p = +sp.parentNode.dataset.protein; sp.textContent = (p === 50 ? "Rose bottle · " : "Pink bottle · ") + money0(p === 50 ? u50 : u30); });
+    $("bp-per").textContent = [nm ? money0(u15) + " a 15g" : "", ns ? money0(u30) + " a 30g" : "", bw ? money0(u50) + " a 45g" : ""].filter(Boolean).join(" · ") || money0(u15) + " a 15g · " + money0(u30) + " a 30g · " + money0(u50) + " a 45g";
+    document.querySelectorAll("button[data-size] > span").forEach(function (sp) { var z = +sp.parentNode.dataset.size, t = boxPrice(z, box.sub, box.protein === 50 || box.protein === 15 ? 0 : z, box.protein === 50 ? z : 0, box.protein === 15 ? z : 0).total; sp.textContent = "$" + t.toFixed(2) + (z === 24 ? " · free shipping" : " + shipping"); });
+    document.querySelectorAll("button[data-protein]:not(.opt) > b + span").forEach(function (sp) { var p = +sp.parentNode.dataset.protein; sp.textContent = (p === 50 ? "Rose bottle · " : p === 15 ? "Mini bottle · " : "Pink bottle · ") + money0(p === 50 ? u50 : p === 15 ? u15 : u30); });
     if ($("box-every")) $("box-every").value = String(box.every || 4);
     $("bp-ship").textContent = s === 24 ? "Free shipping" + (box.sub ? " · double points" : "") : "+ $" + ship.toFixed(2) + " shipping" + (box.sub ? " · subscriber rate" : "");
     $("box-sub").checked = !!box.sub;
@@ -2662,16 +2666,16 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     var list = []; Object.keys(box.items).forEach(function (k) { for (var i = 0; i < box.items[k]; i++) list.push(k); });
     var slots = $("slots"), prev = slots.querySelectorAll("i.f").length, h = "";
     for (var i = 0; i < s; i++) h += list[i]
-      ? '<i class="f' + (isW(list[i]) ? " w" : "") + '"><span class="b"><img src="' + imgFor(list[i]) + '" alt="' + (isW(list[i]) ? "Lovely 50g " : "Lovely ") + nameFor(list[i]) + '"' + (i < prev ? ' style="animation:none"' : "") + '></span><small>' + nameFor(list[i]) + "</small></i>"
+      ? '<i class="f' + (isW(list[i]) ? " w" : isM(list[i]) ? " m" : "") + '"><span class="b"><img src="' + imgFor(list[i]) + '" alt="' + (lbl(list[i]) || "Lovely ") + nameFor(list[i]) + '"' + (i < prev ? ' style="animation:none"' : "") + '></span><small>' + nameFor(list[i]) + "</small></i>"
       : '<i><span class="b"></span><small></small></i>';
     slots.innerHTML = h; slots.classList.toggle("s24", s === 24); slots.style.gridTemplateColumns = "";
-    $("packtxt").textContent = s + " bottles · " + (ns && nw ? "30g + 50g mix" : nw ? "Lovely · 50g" : "Lovely · 30g");
-    $("tally").innerHTML = s !== 24 ? "" : Object.keys(box.items).map(function (k) { return '<span class="' + (isW(k) ? "w" : "") + '"><img src="' + imgFor(k) + '" alt="">' + (isW(k) ? "Lovely 50g " : "") + nameFor(k) + " × " + box.items[k] + "</span>"; }).join("");
+    $("packtxt").textContent = s + " bottles · " + mixTxt(ns, nw, nm);
+    $("tally").innerHTML = s !== 24 ? "" : Object.keys(box.items).map(function (k) { return '<span class="' + (isW(k) ? "w" : isM(k) ? "m" : "") + '"><img src="' + imgFor(k) + '" alt="">' + lbl(k) + nameFor(k) + " × " + box.items[k] + "</span>"; }).join("");
     document.querySelectorAll(".pk").forEach(function (r) {
-      var id = r.dataset.id, a = box.items[id] || 0, b = box.items[id + "~50"] || 0;
-      r.classList.toggle("on", a + b > 0); $("q-" + id).textContent = box.protein === 50 && !ONLY30[id] ? b : a;
-      var im = r.querySelector("img"), want = P + "img/" + (box.protein === 50 && !ONLY30[id] ? "sw_" : "b_") + id + ".webp?v=46"; if (im.getAttribute("src") !== want) im.setAttribute("src", want);
-      $("mix-" + id).innerHTML = (a ? "<i>" + a + " × 30g</i>" : "") + (b ? '<i class="w">' + b + " × 50g</i>" : "");
+      var id = r.dataset.id, a = box.items[id] || 0, b = box.items[id + "~50"] || 0, m = box.items[id + "~15"] || 0, pp = ONLY30[id] ? 30 : box.protein;
+      r.classList.toggle("on", a + b + m > 0); $("q-" + id).textContent = pp === 50 ? b : pp === 15 ? m : a;
+      var im = r.querySelector("img"), want = P + "img/" + (pp === 50 ? "sw_" : pp === 15 ? "mb_" : "b_") + id + ".webp?v=146"; if (im.getAttribute("src") !== want) im.setAttribute("src", want);
+      $("mix-" + id).innerHTML = (m ? '<i class="m">' + m + " × 15g</i>" : "") + (a ? "<i>" + a + " × 30g</i>" : "") + (b ? '<i class="w">' + b + " × 45g</i>" : "");
     });
     store("swell-box", box);
   }
@@ -2685,7 +2689,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     if (n > 0) {
       document.querySelectorAll(".boxcount").forEach(pop); if (src) burst(src);
       var q = $("q-" + baseK(k)); if (q) pop(q);
-      if (!$("box-form")) toast((isW(k) ? "Lovely 50g " : "") + nameFor(k) + " added · <a href='" + P + "shop.html'>View box</a>");
+      if (!$("box-form")) toast(lbl(k) + nameFor(k) + " added · <a href='" + P + "shop.html'>View box</a>");
     }
     return true;
   }
@@ -2697,7 +2701,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
       if (add(keyFor(b.dataset.add), 1, b)) { b.dataset.busy = 1; b.innerHTML = CHECK + " Added"; setTimeout(function () { delete b.dataset.busy; render(); }, 900); }
     });
   });
-  function takeOne(k, p) { var a = keyFor(k, p), o = a === baseK(k) ? baseK(k) + "~50" : baseK(k); if (box.items[a]) add(a, -1); else if (box.items[o]) add(o, -1); }
+  function takeOne(k, p) { var a = keyFor(k, p), os = [baseK(k), baseK(k) + "~50", baseK(k) + "~15"]; if (box.items[a]) add(a, -1); else for (var oi = 0; oi < 3; oi++) if (box.items[os[oi]]) { add(os[oi], -1); break; } }
   document.querySelectorAll("[data-inc]").forEach(function (b) { b.addEventListener("click", function () { add(keyFor(b.dataset.inc), 1, b); }); });
   document.querySelectorAll("[data-dec]").forEach(function (b) { b.addEventListener("click", function () { add(keyFor(b.dataset.dec), -1); }); });
   document.querySelectorAll("[data-size]").forEach(function (b) { b.addEventListener("click", function () {
@@ -2716,7 +2720,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   if ($("box-sub")) $("box-sub").addEventListener("change", function (e) { box.sub = e.target.checked; render(); });
   if ($("box-every")) { $("box-every").addEventListener("change", function (e) { box.every = +e.target.value; box.sub = true; render(); }); }
   document.querySelectorAll("[data-protein]").forEach(function (b) { b.addEventListener("click", function () { box.protein = +b.dataset.protein; render();
-    if ($("box-form")) toast(box.protein === 50 ? "Adding rose <b>50g</b> bottles now. Your 30g picks stay in the box." : "Adding pink <b>30g</b> bottles now. Your 50g picks stay in the box."); }); });
+    if ($("box-form")) toast("Adding " + (box.protein === 50 ? "rose <b>45g</b>" : box.protein === 15 ? "mini <b>15g</b>" : "pink <b>30g</b>") + " bottles now. Your other picks stay in the box."); }); });
   function btab(line) {
     document.querySelectorAll("[data-btab]").forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.btab === line)); });
     document.querySelectorAll("[data-bpanel]").forEach(function (p) { p.hidden = p.dataset.bpanel !== line; });
@@ -2916,15 +2920,16 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
 
   // ---------- drink detail sheet (nutrition facts) ----------
   var sheet = $("sheet"), shScrim = $("sheet-scrim"), shBody = $("sh-body"), shK = null, shP = 30, lastFocus = null;
-  var NUT = { // target formula from the pitch deck (Lovely 30g Chocolate panel; Lovely 50g is a target until its label is set). Protein %DV is PDCAAS-corrected for collagen
+  var NUT = { // target formula from the pitch deck (Lovely 30g Chocolate panel; Lovely 45g is a target until its label is set). Protein %DV is PDCAAS-corrected for collagen
     30: [170, "2.5g", 3, "1.5g", 8, "25mg", 8, "230mg", 10, "13g", 5, "6g", 21, "4g", "0g", 0, "30g", 55, ["5mcg", 25], ["650mg", 50], ["4.5mg", 25], ["470mg", 10], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]],
-    50: [250, "3g", 4, "2g", 10, "40mg", 13, "320mg", 14, "14g", 5, "6g", 21, "5g", "0g", 0, "50g", 95, ["5mcg", 25], ["1000mg", 77], ["4.5mg", 25], ["650mg", 14], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]] };
+    50: [230, "3g", 4, "2g", 10, "35mg", 12, "300mg", 13, "14g", 5, "6g", 21, "5g", "0g", 0, "45g", 85, ["5mcg", 25], ["900mg", 69], ["4.5mg", 25], ["600mg", 13], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]],
+    15: [90, "1.5g", 2, "1g", 5, "15mg", 5, "120mg", 5, "7g", 3, "3g", 11, "2g", "0g", 0, "15g", 27, ["2.5mcg", 13], ["330mg", 25], ["2.3mg", 13], ["240mg", 5], ["30mg", 33], null, ["0.6mcg", 25], ["68mcg", 8]] };
   var ING = { choc: "cocoa (processed with alkali)", cbutter: "cinnamon", matcha: "matcha green tea powder", pb: "peanut flour", van: "" };
   var CAF = { matcha: "Contains about 50mg of naturally occurring caffeine from matcha. Best as a morning or afternoon drink.", choc: "Contains a small amount of naturally occurring caffeine from cocoa." };
   function ingText(k) { return "Ultra-filtered nonfat milk, milk protein concentrate, cream, " + (ING[k] ? ING[k] + ", " : "") + "hydrolyzed bovine collagen peptides (VERISOL®). Contains 2% or less of: sucralose, acacia gum (fiber), allulose, natural flavors, potassium citrate, sea salt, gellan gum, monk fruit extract, stevia leaf extract (Reb M), lactase enzyme, ascorbic acid (vitamin C), ferric pyrophosphate (iron), vitamin A palmitate, vitamin D3, vitamin B12."; }
   function nfHtml(v, sw) {
     function r(lbl, amt, dv, cls) { return '<div class="r ' + (cls || "") + '"><span>' + lbl + " " + amt + "</span><b>" + (dv === null ? "" : dv + "%") + "</b></div>"; }
-    return '<section class="nf" aria-label="Nutrition Facts"><h3>Nutrition Facts</h3><div class="srv">1 serving per container<br><b>Serving size</b> <b style="float:right">1 bottle (' + (sw ? "473" : "414") + ' mL)</b></div>' +
+    return '<section class="nf" aria-label="Nutrition Facts"><h3>Nutrition Facts</h3><div class="srv">1 serving per container<br><b>Serving size</b> <b style="float:right">1 bottle (' + (sw === 15 ? "237" : sw ? "473" : "414") + ' mL)</b></div>' +
       '<div class="cal"><span>Calories</span><span>' + v[0] + "</span></div>" + '<div class="dvh">% Daily Value*</div>' +
       r("<b>Total Fat</b>", v[1], v[2]) + r("Saturated Fat", v[3], v[4], "i1") + r("<i>Trans</i> Fat", "0g", null, "i1") + r("<b>Cholesterol</b>", v[5], v[6]) + r("<b>Sodium</b>", v[7], v[8]) +
       r("<b>Total Carbohydrate</b>", v[9], v[10]) + r("Dietary Fiber", v[11], v[12], "i1") + r("Total Sugars", v[13], null, "i1") + r("Includes " + v[14] + " Added Sugars", "", v[15], "i2") +
@@ -2934,22 +2939,22 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
       '<p class="foot">*The % Daily Value tells you how much a nutrient in a serving of food contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.</p></section>';
   }
   function drawSheet() {
-    var d = DRINKS[shK], sw = shP === 50, kind = "protein shake", key = sw ? shK + "~50" : shK, q = box.items[key] || 0;
-    shBody.innerHTML = '<div class="sh-top"><div class="bimg' + (sw ? " w" : "") + '"><img src="' + P + "img/" + (sw ? "sw_" + shK + "_lg" : "b_" + shK) + '.webp?v=68" alt="' + (sw ? "Lovely 50g " : "Lovely ") + d.n + '"></div>' +
-      '<div><h2 id="sh-name">' + d.n + '</h2><p class="kind">' + (sw ? "Lovely 50g" : "Lovely") + " " + kind + " · " + (sw ? "50g" : "30g") + " protein</p>" + '<p class="d">' + d.d + "</p></div></div>" +
-      '<div class="sh-size" role="group" aria-label="Bottle"><button type="button" data-shp="30" aria-pressed="' + !sw + '"><b>Lovely · 30g</b><span>Pink bottle</span></button>' +
-      (ONLY30[shK] ? '</div>' : '<button type="button" class="w" data-shp="50" aria-pressed="' + sw + '"><b>Lovely · 50g</b><span>Rose bottle</span></button></div>') +
-      '<button type="button" class="btn sh-add" id="sh-add">' + (q ? '<span class="qb qm" data-q="-1" role="button" aria-label="Remove one">\u2212</span><span class="qt">' + CHECK + " " + q + " in box</span>" + '<span class="qb qp" data-q="1" role="button" aria-label="Add one">+</span>' : "Add " + (sw ? "Lovely 50g " : "Lovely ") + d.n + " to box") + "</button>" +
-      '<div class="sh-ben"><b>In every bottle</b><ul><li><i>' + (sw ? "50g" : "30g") + '</i>protein</li><li><i>25%</i>iron + vitamin C</li><li><i>2.5g</i>collagen</li><li><i>0g</i>added sugar</li><li><i>0</i>lactose</li></ul><a href="' + P + 'index.html#every">Why it matters →</a></div>' +
-      nfHtml(NUT[shP], sw) +
+    var d = DRINKS[shK], sw = shP === 50, sm = shP === 15, kind = "protein shake", key = sw ? shK + "~50" : sm ? shK + "~15" : shK, q = box.items[key] || 0, GN = sw ? "45g" : sm ? "15g" : "30g";
+    shBody.innerHTML = '<div class="sh-top"><div class="bimg' + (sw ? " w" : sm ? " m" : "") + '"><img src="' + P + "img/" + (sw ? "sw_" + shK + "_lg" : sm ? "mb_" + shK : "b_" + shK) + '.webp?v=168" alt="' + (sw ? "Lovely 45g " : sm ? "Lovely Mini " : "Lovely ") + d.n + '"></div>' +
+      '<div><h2 id="sh-name">' + d.n + '</h2><p class="kind">' + (sw ? "Lovely 45g" : sm ? "Lovely Mini" : "Lovely") + " " + kind + " · " + GN + " protein</p>" + '<p class="d">' + d.d + "</p></div></div>" +
+      '<div class="sh-size' + (ONLY30[shK] ? "" : " three") + '" role="group" aria-label="Bottle">' + (ONLY30[shK] ? "" : '<button type="button" class="m" data-shp="15" aria-pressed="' + sm + '"><b>Mini · 15g</b><span>Mini bottle</span></button>') + '<button type="button" data-shp="30" aria-pressed="' + (!sw && !sm) + '"><b>Lovely · 30g</b><span>Pink bottle</span></button>' +
+      (ONLY30[shK] ? '</div>' : '<button type="button" class="w" data-shp="50" aria-pressed="' + sw + '"><b>Lovely · 45g</b><span>Rose bottle</span></button></div>') +
+      '<button type="button" class="btn sh-add" id="sh-add">' + (q ? '<span class="qb qm" data-q="-1" role="button" aria-label="Remove one">\u2212</span><span class="qt">' + CHECK + " " + q + " in box</span>" + '<span class="qb qp" data-q="1" role="button" aria-label="Add one">+</span>' : "Add " + (sw ? "Lovely 45g " : sm ? "Lovely Mini " : "Lovely ") + d.n + " to box") + "</button>" +
+      '<div class="sh-ben"><b>In every bottle</b><ul><li><i>' + GN + '</i>protein</li><li><i>' + (sm ? "13%" : "25%") + '</i>iron + vitamin C</li><li><i>' + (sm ? "1.2g" : "2.5g") + '</i>collagen</li><li><i>0g</i>added sugar</li><li><i>0</i>lactose</li></ul><a href="' + P + 'index.html#every">Why it matters →</a></div>' +
+      nfHtml(NUT[shP], sm ? 15 : sw) +
       '<div class="sh-extra"><p><b>Ingredients:</b> ' + ingText(shK) + '</p><p><b>Contains:</b> milk.</p>' +
-      '<p>Total carbohydrate includes 3g allulose (not counted as sugar). Sweetened with sucralose, a little allulose, monk fruit and stevia. Lactose-free. 2.5g collagen peptides per bottle. Shelf stable. Refrigerate after opening. Shake well, serve cold.</p>' +
+      '<p>Total carbohydrate includes ' + (sm ? "1.5g" : "3g") + ' allulose (not counted as sugar). Sweetened with sucralose, a little allulose, monk fruit and stevia. Lactose-free. ' + (sm ? "1.2g" : "2.5g") + ' collagen peptides per bottle. Shelf stable. Refrigerate after opening. Shake well, serve cold.</p>' +
       (CAF[shK] ? "<p><b>" + CAF[shK] + "</b></p>" : "") + '</div>';
     shBody.querySelectorAll("[data-shp]").forEach(function (b) { b.addEventListener("click", function () { shP = +b.dataset.shp; drawSheet(); }); });
     $("sh-add").addEventListener("click", function (e) { var qb = e.target.closest && e.target.closest("[data-q]"); if (qb && +qb.dataset.q < 0) { takeOne(key, shP); drawSheet(); return; } if (add(key, 1, e.currentTarget)) drawSheet(); });
   }
   function openSheet(k) {
-    shK = k; shP = box.protein === 50 && !ONLY30[k] ? 50 : 30; lastFocus = document.activeElement; drawSheet();
+    shK = k; shP = ONLY30[k] ? 30 : box.protein === 50 || box.protein === 15 ? box.protein : 30; lastFocus = document.activeElement; drawSheet();
     sheet.hidden = false; shScrim.hidden = false; sheet.scrollTop = 0; sheet.style.transform = ""; root.classList.add("sheet-open"); $("sh-x").focus({ preventScroll: true });
   }
   function closeSheet() { if (sheet.hidden) return; sheet.hidden = true; shScrim.hidden = true; root.classList.remove("sheet-open"); if (lastFocus) lastFocus.focus({ preventScroll: true }); }
@@ -2999,10 +3004,10 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     var m = me(); if (!m) return;
     m.card = { brand: "Visa", last4: "4242", demo: true }; saveMe(m); toast("Demo card attached. Real cards connect through a secure payment processor."); drawPass(); paintAccount();
   }
-  var PRICE = { 30: 5, 50: 7 }, MPRICE = { 30: 4.25, 50: 4.99 }; // fridge prices: everyone / Lovely Pass members
+  var PRICE = { 15: 3.5, 30: 5, 50: 7 }, MPRICE = { 15: 2.75, 30: 4.25, 50: 4.99 }; // fridge prices: everyone / Lovely Pass members
   var PLANS = {
-    pass: { name: "Lovely Pass", price: 19, incl: 5, badge: "Best for regulars", line: "5 fridge shakes a month included, then $4.25 a Lovely and $4.99 a Lovely 50g" },
-    payg: { name: "Pay as you go", price: 0, incl: 0, line: "No membership: $5 a Lovely, $7 a Lovely 50g at the fridge" } };
+    pass: { name: "Lovely Pass", price: 19, incl: 5, badge: "Best for regulars", line: "5 fridge shakes a month included, then $4.25 a Lovely and $4.99 a Lovely 45g" },
+    payg: { name: "Pay as you go", price: 0, incl: 0, line: "No membership: $5 a Lovely, $7 a Lovely 45g at the fridge" } };
   function homeOf(m) { return MACHS.filter(function (x) { return x.id === m.home; })[0] || MACHS[0]; }
   function planOf(m) { return m && m.plan === "payg" ? "payg" : "pass"; }
   function pts(m) { return (m && m.points) || 0; }
@@ -3018,7 +3023,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     m.points = pts(m) + earned;
     m.pulls = [{ k: k, p: p, at: new Date().toISOString(), inc: inc, amt: amt, where: where }].concat(m.pulls || []).slice(0, 30);
     saveMe(m); burst($("scanfab"));
-    toast("Scanned: " + (p === 50 ? "Lovely 50g " : "Lovely ") + DRINKS[k].n + " · " + (inc ? (usedMonth + 1) + " of " + pl.incl + " included this month" : "$" + amt.toFixed(2) + " charged to " + m.card.brand + " •••• " + m.card.last4 + " · +" + earned + " points") + " (demo)");
+    toast("Scanned: " + (p === 50 ? "Lovely 45g " : "Lovely ") + DRINKS[k].n + " · " + (inc ? (usedMonth + 1) + " of " + pl.incl + " included this month" : "$" + amt.toFixed(2) + " charged to " + m.card.brand + " •••• " + m.card.last4 + " · +" + earned + " points") + " (demo)");
     paintAccount();
   }
   function avatar(m) { return m && m.photo ? '<img src="' + m.photo + '" alt="">' : initials(m && m.name); }
@@ -3100,7 +3105,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function affData(a) {
     var r = seeded(a.code), tier = affTier(a), rate = AFF_TIERS[tier].rate, today = new Date(); today.setHours(12, 0, 0, 0);
-    var BOX = [["12 · Lovely", 49], ["24 · Lovely", 98], ["12 · 50g", 59.88], ["24 · 50g", 119.76], ["24 · mixed", 108.88]];
+    var BOX = [["12 · Lovely", 49], ["24 · Lovely", 98], ["12 · 45g", 59.88], ["24 · 45g", 119.76], ["24 · mixed", 108.88]];
     var days = [], orders = [];
     for (var i = 149; i >= 0; i--) { var d = new Date(today); d.setDate(d.getDate() - i); var grow = .55 + (149 - i) / 149 * .7;
       var clicks = Math.round((22 + r() * 60) * grow * (d.getDay() === 0 || d.getDay() === 6 ? 1.25 : 1)), n = 0, sales = 0;
@@ -3192,8 +3197,8 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     try { var o = JSON.parse(localStorage.getItem("swell-orders")) || []; for (var i = o.length - 1; i >= 0 && !items; i--) (o[i].cart || []).forEach(function (b) { if (!items && b.sub) { items = b.items; } }); } catch (e) {}
     if (!items) items = bs.size === 24 ? { choc: 5, van: 5, pb: 5, matcha: 5, cbutter: 4 } : { choc: 3, van: 3, pb: 2, matcha: 2, cbutter: 2 };
     var ks = Object.keys(items).filter(function (k) { return items[k]; });
-    var pics = ks.slice(0, 5).map(function (k) { var b = k.replace(/~50$/, ""); return '<img src="' + P + "img/" + (/~50$/.test(k) ? "sw_" : "b_") + b + '.webp?v=47" alt="">'; }).join("");
-    var list = ks.map(function (k) { return NMx[k.replace(/~50$/, "")] + (/~50$/.test(k) ? " 50g" : "") + " × " + items[k]; }).join(" · ");
+    var pics = ks.slice(0, 5).map(function (k) { var b = k.replace(/~(15|50)$/, ""); return '<img src="' + P + "img/" + (/~50$/.test(k) ? "sw_" : /~15$/.test(k) ? "mb_" : "b_") + b + '.webp?v=147" alt="">'; }).join("");
+    var list = ks.map(function (k) { return NMx[k.replace(/~(15|50)$/, "")] + (/~50$/.test(k) ? " 45g" : /~15$/.test(k) ? " Mini" : "") + " × " + items[k]; }).join(" · ");
     var days = Math.max(0, Math.round((new Date(bs.next + "T12:00") - new Date()) / 864e5));
     return '<div class="acard nextbox"><div class="nb-top"><div><span class="tagp">Next box</span><h2>' + nice(bs.next) + '</h2><small>' + (days === 0 ? "Ships today" : "Ships in " + days + " day" + (days === 1 ? "" : "s")) + " · " + (bs.size || 12) + ' bottles · double points</small></div><div class="nb-pics">' + pics + '</div></div>' +
       '<p class="nb-list">' + list + '</p>' +
@@ -3211,7 +3216,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   function paintAccount() {
     var host = $("acct"); if (!host) return; var m = me();
     if (!m) { host.innerHTML = '<div class="acard">' + signinHtml("acct") + "</div>"; wireSignin(host); return; }
-    var pulls = (m.pulls || []).map(function (x) { var d = DRINKS[x.k] || { n: x.k }; return '<li><img src="' + P + "img/" + (x.p === 50 ? "sw_" : "b_") + x.k + '.webp?v=47" alt=""><div><b>' + (x.p === 50 ? "Lovely 50g " : "Lovely ") + d.n + "</b><small>" + x.where + " · " + new Date(x.at).toLocaleString() + "</small></div><b>" + (x.inc ? "Included" : "$" + (x.amt === undefined ? PRICE[x.p] : x.amt).toFixed(2)) + "</b></li>"; }).join("");
+    var pulls = (m.pulls || []).map(function (x) { var d = DRINKS[x.k] || { n: x.k }; return '<li><img src="' + P + "img/" + (x.p === 50 ? "sw_" : "b_") + x.k + '.webp?v=147" alt=""><div><b>' + (x.p === 50 ? "Lovely 45g " : "Lovely ") + d.n + "</b><small>" + x.where + " · " + new Date(x.at).toLocaleString() + "</small></div><b>" + (x.inc ? "Included" : "$" + (x.amt === undefined ? PRICE[x.p] : x.amt).toFixed(2)) + "</b></li>"; }).join("");
     var spent = (m.pulls || []).reduce(function (a, x) { return a + (x.amt === undefined ? PRICE[x.p] : x.amt); }, 0);
     var pk = planOf(m), pl = PLANS[pk], mp = monthPulls(m), incN = mp.filter(function (x) { return x.inc; }).length,
         value = mp.filter(function (x) { return x.inc; }).reduce(function (a, x) { return a + PRICE[x.p]; }, 0), start = m.planStart || m.since, renew = start;
@@ -3238,7 +3243,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
                                                      : '<p style="color:var(--muted);font-size:15px">Attach a card for your box and for Lovely fridges.</p><button type="button" class="btn" data-addcard>Add card</button>') +
       '<p class="small" style="margin-top:12px"><span class="ph">Demo: no real card is collected. Live cards connect through a secure payment processor (for example Stripe, Apple Pay or Google Pay).</span></p></div>' +
       '<div class="acard"><h2>Settings</h2><div class="arow"><span>Member ID</span><b style="font-family:ui-monospace,Menlo,monospace">' + m.id + '</b></div><div class="arow"><span>Member since</span><b>' + m.since + '</b></div>' +
-      '<div class="arow"><span>Favorite bottle</span><b>' + (box.protein === 50 ? "Lovely · 50g" : "Lovely · 30g") + '</b></div><div class="arow"><button type="button" class="btn sm alt" data-signout>Sign out</button></div></div></div>' +
+      '<div class="arow"><span>Favorite bottle</span><b>' + (box.protein === 50 ? "Lovely · 45g" : box.protein === 15 ? "Lovely Mini · 15g" : "Lovely · 30g") + '</b></div><div class="arow"><button type="button" class="btn sm alt" data-signout>Sign out</button></div></div></div>' +
       '<div>' + nextBoxCard(m) + subCard + ordersCard() + '<div class="acard" id="points"><h2>Points</h2><div class="arow"><span>Balance</span><b>' + pts(m) + ' points</b></div><div class="pbar" aria-hidden="true"><i style="width:' + (pts(m) % 50 / 50 * 100) + '%"></i></div>' +
       '<p class="small" style="margin-top:6px;color:var(--muted)">' + (50 - pts(m) % 50) + ' more to a free Lovely. 1 point per $1 at home or at the fridge; box subscribers earn double.</p></div>' +
       '<div class="acard"><h2>Fridge history</h2><div class="arow"><span>Bottles from fridges</span><b>' + (m.pulls || []).length + '</b></div><div class="arow"><span>Total charged</span><b>$' + spent.toFixed(2) + '</b></div>' +
@@ -3312,17 +3317,17 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   var P = document.documentElement.getAttribute("data-prefix") || "", NM = { choc: "Chocolate", van: "Vanilla", cbutter: "Cookie Butter", matcha: "Matcha", pb: "Peanut Butter" };
   function get() { try { return JSON.parse(localStorage.getItem("swell-cart")) || []; } catch (e) { return []; } }
   function put(c) { try { localStorage.setItem("swell-cart", JSON.stringify(c)); } catch (e) {} paint(); }
-  function w(k) { return /~50$/.test(k); } function bk(k) { return k.replace(/~50$/, ""); }
-  function counts(b) { var a = 0, z = 0; for (var k in b.items) { if (w(k)) z += b.items[k]; else a += b.items[k]; } return [a, z]; }
-  function priceAs(b, sub) { var c = counts(b), t = Math.round((c[0] * (sub ? 98 / 24 : 5) + c[1] * (sub ? 4.99 : 7)) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
+  function w(k) { return /~50$/.test(k); } function mk(k) { return /~15$/.test(k); } function bk(k) { return k.replace(/~(15|50)$/, ""); }
+  function counts(b) { var a = 0, z = 0, m = 0; for (var k in b.items) { if (w(k)) z += b.items[k]; else if (mk(k)) m += b.items[k]; else a += b.items[k]; } return [a, z, m]; }
+  function priceAs(b, sub) { var c = counts(b), t = Math.round((c[0] * (sub ? 98 / 24 : 5) + c[1] * (sub ? 4.99 : 7) + c[2] * (sub ? 2.75 : 3.5)) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
   function price(b) { return priceAs(b, b.sub); }
   function shipAs(b, size, sub) { return size === 24 ? 0 : (sub ? 4.99 : 7.99); }
   function ship(b) { return shipAs(b, b.size, b.sub); }
   function money(v) { return "$" + v.toFixed(2); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
-  function title(b) { var c = counts(b); return b.size + " bottles · " + (c[0] && c[1] ? "30g + 50g mix" : c[1] ? "50g protein" : "30g protein"); }
-  function mix(b) { return Object.keys(b.items).filter(function (k) { return b.items[k]; }).map(function (k) { return NM[bk(k)] + (w(k) ? " 50g" : "") + " × " + b.items[k]; }).join(", "); }
-  function pics(b) { var ks = Object.keys(b.items).filter(function (k) { return b.items[k]; }); if (ks.length === 1) return '<img class="pk" src="' + P + "img/pk_" + (w(ks[0]) ? "50_" : "30_") + bk(ks[0]) + '_sm.webp?v=8" alt="">'; var h5 = ks.some(w), h3 = ks.some(function (k) { return !w(k); }); return '<img class="pk" src="' + P + 'img/pk_mix_both_sm.webp?v=7" alt="">'; }
+  function title(b) { var c = counts(b), g = [c[2] ? "15g" : "", c[0] ? "30g" : "", c[1] ? "45g" : ""].filter(Boolean); return b.size + " bottles · " + (g.length > 1 ? g.join(" + ") + " mix" : c[2] ? "Lovely Mini · 15g protein" : c[1] ? "45g protein" : "30g protein"); }
+  function mix(b) { return Object.keys(b.items).filter(function (k) { return b.items[k]; }).map(function (k) { return NM[bk(k)] + (w(k) ? " 45g" : mk(k) ? " Mini" : "") + " × " + b.items[k]; }).join(", "); }
+  function pics(b) { var ks = Object.keys(b.items).filter(function (k) { return b.items[k]; }); if (ks.length === 1) return '<img class="pk" src="' + P + "img/pk_" + (w(ks[0]) ? "50_" : mk(ks[0]) ? "15_" : "30_") + bk(ks[0]) + '_sm.webp?v=9" alt="">'; var h5 = ks.some(w), h3 = ks.some(function (k) { return !w(k); }); return '<img class="pk" src="' + P + 'img/pk_mix_both_sm.webp?v=8" alt="">'; }
   function totals(c) { var s = 0, h = 0, n = 0, save = 0; c.forEach(function (b) { s += price(b) * b.qty; h += ship(b) * b.qty; n += b.qty; if (b.sub) save += (priceAs(b, false) - price(b) + shipAs(b, b.size, false) - ship(b)) * b.qty; }); return { sub: s, ship: h, total: s + h, n: n, save: save }; }
   function planCtl(b, i) {
     var one = priceAs(b, false), sub = priceAs(b, true), pct = Math.round((1 - sub / one) * 100);

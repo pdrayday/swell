@@ -7,18 +7,18 @@
   var u = function (p) { return BASE + p; };
 
   var ITEMS = [
-    { t: "Lovely Chocolate", d: "Like a chocolate milkshake. 30g or 50g protein.", url: "shop.html", img: "img/b_choc.webp?v=55", k: "shake chocolate cocoa milkshake flavor 30g 50g protein bottle" },
-    { t: "Lovely Vanilla", d: "The everyday base. Great in coffee or a Ninja Creami.", url: "shop.html", img: "img/b_van.webp?v=55", k: "shake vanilla flavor coffee creami 30g 50g protein bottle" },
-    { t: "Lovely Cookie Butter", d: "Spiced speculoos cookie butter in a sweet cream base.", url: "shop.html", img: "img/b_cbutter.webp?v=55", k: "shake cookie butter biscoff speculoos dessert flavor 30g 50g protein bottle" },
-    { t: "Lovely Matcha", d: "The coffee-shop order with 30g protein. Natural caffeine from matcha.", url: "shop.html", img: "img/b_matcha.webp?v=55", k: "shake matcha green tea latte flavor caffeine 30g 50g protein bottle" },
-    { t: "Lovely Peanut Butter", d: "Salty-sweet, like a peanut butter milkshake. Contains peanuts.", url: "shop.html", img: "img/b_pb.webp?v=55", k: "shake peanut butter pb nut allergy flavor 30g 50g protein bottle" },
-    { t: "Lovely 50g", d: "The bigger coral 16oz bottle with 50g protein.", url: "shop.html", img: "img/b_choc.webp?v=55", k: "50g fifty big bigger coral bottle 16oz more protein bulk gym" },
+    { t: "Lovely Chocolate", d: "Like a chocolate milkshake. 15g, 30g or 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=55", k: "shake chocolate cocoa milkshake flavor 30g 45g protein bottle" },
+    { t: "Lovely Vanilla", d: "The everyday base. Great in coffee or a Ninja Creami.", url: "shop.html", img: "img/b_van.webp?v=55", k: "shake vanilla flavor coffee creami 30g 45g protein bottle" },
+    { t: "Lovely Cookie Butter", d: "Spiced speculoos cookie butter in a sweet cream base.", url: "shop.html", img: "img/b_cbutter.webp?v=55", k: "shake cookie butter biscoff speculoos dessert flavor 30g 45g protein bottle" },
+    { t: "Lovely Matcha", d: "The coffee-shop order with 30g protein. Natural caffeine from matcha.", url: "shop.html", img: "img/b_matcha.webp?v=55", k: "shake matcha green tea latte flavor caffeine 30g 45g protein bottle" },
+    { t: "Lovely Peanut Butter", d: "Salty-sweet, like a peanut butter milkshake. Contains peanuts.", url: "shop.html", img: "img/b_pb.webp?v=55", k: "shake peanut butter pb nut allergy flavor 30g 45g protein bottle" },
+    { t: "Lovely 45g", d: "The bigger coral 16oz bottle with 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=55", k: "45g fifty big bigger coral bottle 16oz more protein bulk gym" },
     { t: "Build a box", d: "Mix flavors and sizes in a 24-pack. Subscribe and save, skip anytime.", url: "shop.html", k: "shop buy order box 24 pack 12 pack subscribe subscription price cost save delivery shipping" },
     { t: "Lovely Creatine sticks", d: "Flavorless stirs into any shake. Four flavors for water.", url: "products.html#creatine-info", img: "img/creatine/elec_lineup_sm.webp?v=24", k: "creatine stick packet electrolytes monohydrate magnesium potassium flavorless blue raspberry pina colada sour apple watermelon water" },
     { t: "Lovely Creatine Gummies", d: "Heart-shaped creatine gummies, 3g creatine in each, 60 a jar, in five flavors.", url: "products.html#gummies-info", img: "img/gummies/strawberry_sm.webp?v=42", k: "creatine gummies gummy candy chew strawberry blue raspberry watermelon pina colada sour apple jar" },
     { t: "Ninja Creami recipes", d: "Turn a Lovely into protein ice cream at home.", url: "products.html#creami", k: "ninja creami recipe ice cream homemade freeze pint milkshake sorbet" },
-    { t: "Lovely Protein Pods", d: "Dissolvable protein pods, 30g or 50g protein in each pod, 14 pods a bag, in five flavors.", url: "products.html#pods-info", img: "img/pods/van_tile.webp?v=5", k: "protein pods pod dissolvable powder packet travel vanilla chocolate peanut butter cookie butter matcha" },
-    { t: "Lovely Mini", d: "A little 8 fl oz bottle with 15g protein, in five flavors. Coming soon.", url: "products.html#mini-info", img: "img/mini/van_tile.webp?v=2", k: "mini small little bottle 15g 8 oz kids snack lunchbox vanilla chocolate peanut butter cookie butter matcha" },
+    { t: "Lovely Protein Pods", d: "Dissolvable protein pods, 30g or 45g protein in each pod, 14 pods a bag, in five flavors.", url: "products.html#pods-info", img: "img/pods/van_tile.webp?v=5", k: "protein pods pod dissolvable powder packet travel vanilla chocolate peanut butter cookie butter matcha" },
+    { t: "Lovely Mini", d: "Lovely Mini: a little 8 fl oz bottle with 15g protein, in all five flavors.", url: "products.html#mini-info", img: "img/mini/van_tile.webp?v=2", k: "mini small little bottle 15g 8 oz kids snack lunchbox vanilla chocolate peanut butter cookie butter matcha" },
     { t: "All products", d: "Shakes, protein pods, creatine and gummies.", url: "products.html", k: "products everything catalog" },
     { t: "Lovely Pass", d: "One membership for your box and the Lovely fridge. Member prices and points.", url: "index.html#lovelypass", img: "img/shot_pass.webp?v=20", k: "pass membership member points rewards free shake qr code app" },
     { t: "Find a Lovely fridge", d: "Grab a cold Lovely at studios, gyms and campuses.", url: "index.html#find", img: "img/shot_map.webp?v=20", k: "fridge find near me location map store where buy cold studio gym campus" },
@@ -65,7 +65,7 @@
   // extra words people use for each FAQ question, so plain-language questions find the right answer
   var FAQ_K = [
     ["What is Lovely?", "protein grams calories nutrition healthy iron collagen"],
-    ["What is Lovely 50g?", "50g protein more bigger coral gym"],
+    ["What is Lovely 45g?", "45g protein more bigger coral gym"],
     ["Is Lovely lactose-free?", "lactose bloating stomach digest"],
     ["What else is in it", "vitamins iron collagen ingredients nutrition"],
     ["How much does it cost?", "price buy order single bottle box"],
@@ -177,7 +177,7 @@
     var q = words(raw); if (!q.length) q = [raw.toLowerCase()];
     var prods = ITEMS.map(function (it) { return { it: it, s: score(it, q) }; }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 5);
     var faqs = (FAQ || []).map(function (it) { var s = score(it, q); return { it: it, s: s }; }).filter(function (x) { return x.s > 0.9; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 4);
-    // "how much protein" should answer with the basics (30g / 50g), not the vitamins question
+    // "how much protein" should answer with the basics (30g / 45g), not the vitamins question
     if (/protein/i.test(raw) && /(how much|how many|grams|\bg\b)/i.test(raw) && FAQ) {
       var basics = FAQ.filter(function (f) { return f.t.indexOf("What is Lovely?") === 0; })[0];
       if (basics) faqs = [{ it: basics, s: 99 }].concat(faqs.filter(function (x) { return x.it !== basics; }));

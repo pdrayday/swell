@@ -104,7 +104,7 @@ html.cart-open, html.cart-open body { overflow: hidden; }
 .ckeep { text-align: center; color: var(--pink); font: 600 14px var(--body); }
 @media (max-width: 860px) { #cartpage { grid-template-columns: minmax(0, 1fr); } #cartpage .cside { position: static; } }
 /* end cart */
-/* Lovely 50g: red like the bottle */
+/* Lovely 45g: red like the bottle */
 .pkmix .w { color: #d25177 !important; }
 .bottle-view button.w[aria-pressed="true"] { background: #df5e82 !important; color: #fff !important; text-shadow: 0 1px 2px rgba(186,72,105,.35); }
 .bottle-view button.w[aria-pressed="true"] * { color: #fff !important; }
@@ -445,6 +445,8 @@ html body section#pods-info .crx-img, html body section#mini-info .crx-img {back
 <style id="pods-50">html body section#pods-info.cr-all.is50, html body section#mini-info.cr-all.is50 {background-image:url(img/hero_bd_w_red.webp?v=5) !important}
 @media (max-width:760px){html body section#pods-info.cr-all.is50, html body section#mini-info.cr-all.is50 {background-image:url(img/hero_bd_m_red.webp?v=5) !important}}
 html body section#pods-info.cr-all.is50::after, html body section#mini-info.cr-all.is50::after {background:linear-gradient(to bottom,rgba(168,59,91,.42),rgba(168,59,91,.2) 30%,rgba(168,59,91,.32)) !important}</style>
+<style id="mini15-tabs">html body section.shelf .fl .fl-size.three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px !important; flex-wrap: nowrap !important; } html body section.shelf .fl .fl-size.three button { min-width: 0 !important; width: auto !important; white-space: nowrap !important; padding-left: 2px !important; padding-right: 2px !important; justify-content: center !important; text-align: center !important; }</style>
+<style id="mini15-sheet">html body .sh-size.three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } html body .sh-size.three button { min-width: 0 !important; } html body .sh-size.three button b { white-space: nowrap; } html body .sh-size button.m[aria-pressed="true"] { background: #fff !important; }</style>
 </head>
 <body>
 <style>
@@ -907,7 +909,7 @@ footer.site ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8p
 .icdiy h2 { font-size: clamp(32px, 4vw, 52px); } .icdiy .lead { margin-top: 12px; }
 @media (max-width: 860px) { .icwhy, .icdiy { grid-template-columns: 1fr; } .icwhy-img img { max-height: 420px; } }
 
-/* ---------- shelf 30g/50g toggle ---------- */
+/* ---------- shelf 30g/45g toggle ---------- */
 .bottle-view { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: -2px 0 16px; padding: 10px 12px 10px 16px; border-radius: 16px; background: color-mix(in srgb, var(--surface) 78%, white); }
 .bottle-view p { color: var(--muted); font-size: 14px; } .bottle-view p b { color: var(--fg); }
 .bottle-view .segline { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--bg); flex: none; }
@@ -1775,7 +1777,7 @@ html, html body, html body * { touch-action: manipulation; }
 /* little red pops */
 html body .tag.new { background: var(--tomato) !important; color: #fff !important; }
 html body :focus-visible { outline-color: #b93a58 !important; }
-/* the 30g + 50g photo sits on its own red card */
+/* the 30g + 45g photo sits on its own red card */
 html body .every-pic img[src*="size_compare"] { filter: none !important; border-radius: 22px; }
 html body .pdp-main:has(img[src*="size_compare"]) { background: linear-gradient(140deg, #f8dbe0 0%, #f0bcc6 42%, #e4a1ae 78%, #d98b9b 100%) !important; }
 html body .pdp-main img[src*="size_compare"], html body #pdp-thumbs img[src*="size_compare"] { object-fit: cover !important; padding: 0 !important; filter: none !important; background: transparent; }
@@ -2079,7 +2081,7 @@ html body .pzoom.nfz { overflow-y: auto; place-items: start center; }
 html body .pzoom .nfz-in { position: relative; width: min(94vw, 620px); margin: 24px auto; cursor: default; }
 html body .pzoom .nfz-in img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 60px rgba(80,13,35,.4)); }
 html body .pzoom .nfz-in .pz-x { top: 6px; right: 6px; }
-/* hero: single bottles rotate (30g pink, then 50g red) */
+/* hero: single bottles rotate (30g pink, then 45g red) */
 html body .hstage .hs-b.hpk.hbot { object-position: center bottom !important; }
 @media (min-width: 861px) {
   html body .hstage .hs-bottles:has(.hbot) { height: min(calc(100svh - 300px), 600px) !important; min-height: 300px; }
@@ -2358,7 +2360,7 @@ html body section.shelf .rail-nav { display: none; }
   .rail-hint.end svg { animation: none; transform: scaleX(-1); }
   @keyframes rail-nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
 }
-/* per-flavor 30g / 50g tabs on the shelf cards */
+/* per-flavor 30g / 45g tabs on the shelf cards */
 html body section.shelf .fl .fl-size { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; margin: 6px 0 8px; border-radius: 999px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.6); justify-self: center; }
 html body section.shelf .fl .fl-size button { display: inline-flex; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; padding: 7px 12px; border: 0; border-radius: 999px; background: transparent; color: #fff; -webkit-text-fill-color: #fff; font: 700 13px/1 var(--body); cursor: pointer; }
 html body section.shelf .fl .fl-size button .swl, html body section.shelf .fl .fl-size button .swl > span { background-color: #fff !important; }
@@ -2634,7 +2636,7 @@ html body .st-top .st-hash { font-size: clamp(22px, 2.4vw, 30px); color: #fff; m
 /* typed #lifeislovely (home) uses the deck hashtag style */
 html body .ds-sec h2 .hash, html body .ds-sec h2 .hash * { font-family: var(--body) !important; font-style: italic !important; font-weight: 500 !important; letter-spacing: -.03em !important; }
 html body .ds-sec h2 .hash { color: #b93a58 !important; -webkit-text-fill-color: #b93a58 !important; text-shadow: none !important; padding-right: .08em; }
-/* nutrition cards swap with the 30g / 50g bottle toggle */
+/* nutrition cards swap with the 30g / 45g bottle toggle */
 @keyframes eb-pop { 0% { transform: scale(.97); opacity: .55; } 100% { transform: none; opacity: 1; } }
 html body .eben > div.eb-pop { animation: eb-pop .35s ease-out; }
 @media (prefers-reduced-motion: reduce) { html body .eben > div.eb-pop { animation: none; } }
@@ -2756,7 +2758,7 @@ html body .tick .tk-ll .ll-w { text-transform: none !important; letter-spacing: 
   html body .every-pic.nf-pic[data-nfspin] .nfs-hint { justify-self: center; margin-left: 4px; font-size: 9px !important; }
   html body .every-sec .every-in #h-every { right: 14px !important; width: calc(var(--ctl) - 4px) !important; padding-left: 6px !important; padding-right: 0 !important; font-size: calc(var(--ctl) * .232) !important; }
 }
-/* phones: the 50g bottle is a bigger bottle; scale it so its label prints at the same size as the 30g and still fits one screen */
+/* phones: the 45g bottle is a bigger bottle; scale it so its label prints at the same size as the 30g and still fits one screen */
 @media (max-width: 600px) {
 }
 /* phones: both bottle cards fit one screen; compact text row, packaging is the hero of each card */
@@ -2829,9 +2831,9 @@ html body .sh-add:has(.qb) .qb { color: currentColor; -webkit-text-fill-color: c
 /* home: the site color follows the hero bottle (set by the hero script) instead of running on its own clock */
 html.lv-sync { animation: none !important; transition: --lv 1.4s cubic-bezier(.45,0,.25,1); }
 @media (prefers-reduced-motion: reduce) { html.lv-sync { transition: none; } }
-/* label bottle a little smaller on desktop (pink 30g and rose 50g the same size) */
+/* label bottle a little smaller on desktop (pink 30g and rose 45g the same size) */
 @media (min-width: 861px) { html body .every-pic.nf-pic[data-nfspin] .nfs-stage { width: 360px !important; } }
-/* Pick your bottle: packs fill the screen, 30g / 50g small up top */
+/* Pick your bottle: packs fill the screen, 30g / 45g small up top */
 @media (min-width: 861px) {
   html body section.wclass .wrap { max-width: min(1500px, 96vw) !important; }
   html body .wclass .wc-grid { gap: 16px !important; }
@@ -2911,78 +2913,69 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
 </aside><main id="main">
 <section class="st-top phx" aria-labelledby="h-all"><div class="wrap">
   <nav class="st-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Shop all</span></nav>
-  <div class="st-head"><h1 id="h-all">Shop all</h1><p class="st-hash"><span class="lvh">#lifeislovely</span></p><p class="st-count" id="st-count">12 products</p></div>
+  <div class="st-head"><h1 id="h-all">Shop all</h1><p class="st-hash"><span class="lvh">#lifeislovely</span></p><p class="st-count" id="st-count">11 products</p></div>
   <div class="st-bar">
-    <div class="st-cats" role="group" aria-label="Category"><button type="button" data-cat="all" aria-pressed="true">All <small>12</small></button><button type="button" data-cat="shakes" aria-pressed="false">Protein shakes <small>7</small></button><button type="button" data-cat="pods" aria-pressed="false">Protein pods <small>1</small></button><button type="button" data-cat="creatine" aria-pressed="false">Creatine <small>3</small></button><button type="button" data-cat="membership" aria-pressed="false">Membership <small>1</small></button></div>
+    <div class="st-cats" role="group" aria-label="Category"><button type="button" data-cat="all" aria-pressed="true">All <small>11</small></button><button type="button" data-cat="shakes" aria-pressed="false">Protein shakes <small>6</small></button><button type="button" data-cat="pods" aria-pressed="false">Protein pods <small>1</small></button><button type="button" data-cat="creatine" aria-pressed="false">Creatine <small>3</small></button><button type="button" data-cat="membership" aria-pressed="false">Membership <small>1</small></button></div>
     <label class="st-sort"><span>Sort</span><select id="st-sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
   </div>
   <div class="st-grid" id="st-grid">
 <article class="st-card st-mix" data-cat="shakes" data-price="98" data-order="-1" data-new="0">
-  <a class="st-img box" href="shop.html#build"><img src="img/pk_mix_both.webp?v=7" alt="Lovely Mix &amp; Match 12-pack, pink satin blending into rose" width="900" height="651" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img box" href="shop.html#build"><img src="img/pk_mix_both.webp?v=8" alt="Lovely Mix &amp; Match 12-pack, pink satin blending into rose" width="900" height="651" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html#build">Build a box · Mix &amp; Match</a></h3>
-    <p class="st-var">12 or 24 bottles · any flavors · 30g, 50g or both</p>
+    <p class="st-var">12 or 24 bottles · any flavors · 15g, 30g, 45g or a mix</p>
     <p class="st-price"><span class="from">From</span> <b>$49</b></p>
     <a class="st-btn" href="shop.html#build">Build a box</a>
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="98" data-order="0" data-new="0" data-k="choc" data-p="30">
-  <a class="st-img box" href="shop.html?f=choc" aria-label="Chocolate full box, 24 bottles"><img class="main" src="img/hp30_choc.webp?v=82" data-30="img/hp30_choc.webp?v=82" data-50="img/hp50_choc.webp?v=83" alt="Two 12-packs of Chocolate protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img box" href="shop.html?f=choc" aria-label="Chocolate full box, 24 bottles"><img class="main" src="img/hp30_choc.webp?v=82" data-30="img/hp30_choc.webp?v=82" data-15="img/hp15_choc.webp?v=1" data-50="img/hp50_choc.webp?v=84" alt="Two 12-packs of Chocolate protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=choc">Chocolate Full Box</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g pink</span></p>
-    <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="30" aria-pressed="true">30g Pink</button><button type="button" data-p="50" aria-pressed="false">50g Rose</button></div>
+    <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="15" aria-pressed="false">15g Mini</button><button type="button" data-p="30" aria-pressed="true">30g Pink</button><button type="button" data-p="50" aria-pressed="false">45g Rose</button></div>
     <p class="st-price"><b data-now>$98</b></p>
     <button type="button" class="st-btn" data-quick>Add to cart</button>
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="98" data-order="1" data-new="0" data-k="van" data-p="30">
-  <a class="st-img box" href="shop.html?f=van" aria-label="Vanilla full box, 24 bottles"><img class="main" src="img/hp30_van.webp?v=82" data-30="img/hp30_van.webp?v=82" data-50="img/hp50_van.webp?v=83" alt="Two 12-packs of Vanilla protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img box" href="shop.html?f=van" aria-label="Vanilla full box, 24 bottles"><img class="main" src="img/hp30_van.webp?v=82" data-30="img/hp30_van.webp?v=82" data-15="img/hp15_van.webp?v=1" data-50="img/hp50_van.webp?v=84" alt="Two 12-packs of Vanilla protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=van">Vanilla Full Box</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g pink</span></p>
-    <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="30" aria-pressed="true">30g Pink</button><button type="button" data-p="50" aria-pressed="false">50g Rose</button></div>
+    <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="15" aria-pressed="false">15g Mini</button><button type="button" data-p="30" aria-pressed="true">30g Pink</button><button type="button" data-p="50" aria-pressed="false">45g Rose</button></div>
     <p class="st-price"><b data-now>$98</b></p>
     <button type="button" class="st-btn" data-quick>Add to cart</button>
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="98" data-order="2" data-new="0" data-k="pb" data-p="30">
-  <a class="st-img box" href="shop.html?f=pb" aria-label="Peanut Butter full box, 24 bottles"><img class="main" src="img/hp30_pb.webp?v=82" data-30="img/hp30_pb.webp?v=82" data-50="img/hp50_pb.webp?v=83" alt="Two 12-packs of Peanut Butter protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img box" href="shop.html?f=pb" aria-label="Peanut Butter full box, 24 bottles"><img class="main" src="img/hp30_pb.webp?v=82" data-30="img/hp30_pb.webp?v=82" data-15="img/hp15_pb.webp?v=1" data-50="img/hp50_pb.webp?v=84" alt="Two 12-packs of Peanut Butter protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=pb">Peanut Butter Full Box</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g pink</span></p>
-    <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="30" aria-pressed="true">30g Pink</button><button type="button" data-p="50" aria-pressed="false">50g Rose</button></div>
+    <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="15" aria-pressed="false">15g Mini</button><button type="button" data-p="30" aria-pressed="true">30g Pink</button><button type="button" data-p="50" aria-pressed="false">45g Rose</button></div>
     <p class="st-price"><b data-now>$98</b></p>
     <button type="button" class="st-btn" data-quick>Add to cart</button>
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="98" data-order="3" data-new="0" data-k="matcha" data-p="30">
-  <a class="st-img box" href="shop.html?f=matcha" aria-label="Matcha full box, 24 bottles"><img class="main" src="img/hp30_matcha.webp?v=82" data-30="img/hp30_matcha.webp?v=82" data-50="img/hp50_matcha.webp?v=83" alt="Two 12-packs of Matcha protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img box" href="shop.html?f=matcha" aria-label="Matcha full box, 24 bottles"><img class="main" src="img/hp30_matcha.webp?v=82" data-30="img/hp30_matcha.webp?v=82" data-15="img/hp15_matcha.webp?v=1" data-50="img/hp50_matcha.webp?v=84" alt="Two 12-packs of Matcha protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=matcha">Matcha Full Box</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g pink</span></p>
-    <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="30" aria-pressed="true">30g Pink</button><button type="button" data-p="50" aria-pressed="false">50g Rose</button></div>
+    <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="15" aria-pressed="false">15g Mini</button><button type="button" data-p="30" aria-pressed="true">30g Pink</button><button type="button" data-p="50" aria-pressed="false">45g Rose</button></div>
     <p class="st-price"><b data-now>$98</b></p>
     <button type="button" class="st-btn" data-quick>Add to cart</button>
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="98" data-order="4" data-new="0" data-k="cbutter" data-p="30">
-  <a class="st-img box" href="shop.html?f=cbutter" aria-label="Cookie Butter full box, 24 bottles"><img class="main" src="img/hp30_cbutter.webp?v=82" data-30="img/hp30_cbutter.webp?v=82" data-50="img/hp50_cbutter.webp?v=83" alt="Two 12-packs of Cookie Butter protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
+  <a class="st-img box" href="shop.html?f=cbutter" aria-label="Cookie Butter full box, 24 bottles"><img class="main" src="img/hp30_cbutter.webp?v=82" data-30="img/hp30_cbutter.webp?v=82" data-15="img/hp15_cbutter.webp?v=1" data-50="img/hp50_cbutter.webp?v=84" alt="Two 12-packs of Cookie Butter protein shakes, 30g protein" width="1100" height="685" loading="lazy"><span class="st-badges"></span></a>
   <div class="st-body">
     <h3><a href="shop.html?f=cbutter">Cookie Butter Full Box</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g pink</span></p>
-    <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="30" aria-pressed="true">30g Pink</button><button type="button" data-p="50" aria-pressed="false">50g Rose</button></div>
+    <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="15" aria-pressed="false">15g Mini</button><button type="button" data-p="30" aria-pressed="true">30g Pink</button><button type="button" data-p="50" aria-pressed="false">45g Rose</button></div>
     <p class="st-price"><b data-now>$98</b></p>
     <button type="button" class="st-btn" data-quick>Add to cart</button>
-  </div>
-</article>
-<article class="st-card" id="mini-card" data-cat="shakes" data-price="0" data-order="5.2" data-new="1">
-  <a class="st-img photo" href="#mini-info"><img src="img/mini/van_tile.webp?v=2" alt="Lovely Mini 15g shake, Vanilla" width="560" height="700" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
-  <div class="st-body">
-    <h3><a href="#mini-info">Lovely Mini</a></h3>
-    <p class="st-var"><span data-var>Vanilla</span> · 15g · 8 fl oz</p>
-    <div class="st-sw" role="group" aria-label="Flavor"><button type="button" data-k="choc" data-img="img/mini/choc_tile.webp?v=2" data-v="Chocolate" aria-label="Chocolate" aria-pressed="false">Chocolate</button><button type="button" data-k="van" data-img="img/mini/van_tile.webp?v=2" data-v="Vanilla" aria-label="Vanilla" aria-pressed="true">Vanilla</button><button type="button" data-k="cbutter" data-img="img/mini/cbutter_tile.webp?v=2" data-v="Cookie Butter" aria-label="Cookie Butter" aria-pressed="false">Cookie Butter</button><button type="button" data-k="matcha" data-img="img/mini/matcha_tile.webp?v=2" data-v="Matcha" aria-label="Matcha" aria-pressed="false">Matcha</button><button type="button" data-k="pb" data-img="img/mini/pb_tile.webp?v=2" data-v="Peanut Butter" aria-label="Peanut Butter" aria-pressed="false">Peanut Butter</button></div>
-    <a class="st-btn ghost" href="#notify" data-notify>Notify me</a>
   </div>
 </article>
 <article class="st-card" id="pd-card" data-cat="pods" data-price="46.99" data-order="5.5" data-new="1">
@@ -2990,7 +2983,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   <div class="st-body">
     <h3><a href="#pods-info">Dissolvable Protein Pods</a></h3>
     <p class="st-var"><span data-var>Vanilla</span> · <span data-pdg>30g pink</span> · 14 pods</p>
-    <div class="st-size pd-size" role="group" aria-label="Protein per pod"><button type="button" data-p="30" aria-pressed="true">30g Pink</button><button type="button" data-p="50" aria-pressed="false">50g White</button></div>
+    <div class="st-size pd-size" role="group" aria-label="Protein per pod"><button type="button" data-p="30" aria-pressed="true">30g Pink</button><button type="button" data-p="50" aria-pressed="false">45g White</button></div>
     <div class="st-sw" role="group" aria-label="Flavor"><button type="button" data-k="choc" data-img="img/pods/choc_tile.webp?v=5" data-v="Chocolate" aria-label="Chocolate" aria-pressed="false">Chocolate</button><button type="button" data-k="van" data-img="img/pods/van_tile.webp?v=5" data-v="Vanilla" aria-label="Vanilla" aria-pressed="true">Vanilla</button><button type="button" data-k="cbutter" data-img="img/pods/cbutter_tile.webp?v=5" data-v="Cookie Butter" aria-label="Cookie Butter" aria-pressed="false">Cookie Butter</button><button type="button" data-k="matcha" data-img="img/pods/matcha_tile.webp?v=5" data-v="Matcha" aria-label="Matcha" aria-pressed="false">Matcha</button><button type="button" data-k="pb" data-img="img/pods/pb_tile.webp?v=5" data-v="Peanut Butter" aria-label="Peanut Butter" aria-pressed="false">Peanut Butter</button></div>
     <p class="st-price"><b data-pdpr>$46.99</b> <span>subscribed</span></p>
     <a class="st-btn ghost" href="#notify">Notify me</a>
@@ -3038,7 +3031,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   </div>
 </div></section>
 <section class="cr-all pd-all" id="mini-info" aria-labelledby="h-mini"><div class="wrap">
-  <div class="cr-top"><span class="soon">Coming soon</span><h2 id="h-mini"><span class="swl"><span>Lovely</span></span> Mini. <em>Same shake, smaller sip.</em></h2><p class="lead">All the Lovely taste in a little bottle.</p></div>
+  <div class="cr-top"><span class="soon">New size</span><h2 id="h-mini"><span class="swl"><span>Lovely</span></span> Mini. <em>Same shake, smaller sip.</em></h2><p class="lead">All the Lovely taste in a little bottle.</p></div>
   <div class="crx" id="mini-shot">
     <div class="crx-img"><img id="mn-img" src="img/mini/van.webp?v=1" alt="Lovely Mini 15g shake, Vanilla" width="1100" height="1375" loading="lazy"></div>
     <div class="crx-info">
@@ -3047,8 +3040,8 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
       <p class="crx-d">The same milkshake taste, sized for an afternoon snack, a lunchbox or a light day.</p>
       <p class="crx-lbl">Flavor <span id="mn-name">Vanilla</span></p>
       <div class="crx-chips" id="mn-chips" role="group" aria-label="Mini flavor"><button type="button" data-k="choc" data-v="Chocolate" aria-pressed="false">Chocolate</button><button type="button" data-k="van" data-v="Vanilla" aria-pressed="true">Vanilla</button><button type="button" data-k="cbutter" data-v="Cookie Butter" aria-pressed="false">Cookie Butter</button><button type="button" data-k="matcha" data-v="Matcha" aria-pressed="false">Matcha</button><button type="button" data-k="pb" data-v="Peanut Butter" aria-pressed="false">Peanut Butter</button></div>
-      <ul class="crx-facts"><li><b>15g</b><span>protein in each bottle</span></li><li><b>8</b><span>fl oz bottle</span></li><li><b>5</b><span>flavors</span></li></ul>
-      <a class="btn crx-btn" href="#notify">Notify me</a>
+      <ul class="crx-facts"><li><b>15g</b><span>protein in each bottle</span></li><li><b>90</b><span>calories</span></li><li><b>5</b><span>flavors</span></li></ul>
+      <a class="btn crx-btn" href="shop.html?p=15">Build a Mini box</a>
     </div>
   </div>
 </div></section>
@@ -3061,7 +3054,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
       <h3>Drop one in. <em><span id="pd-g">30g</span> protein.</em></h3>
       <p class="crx-d">Drop one pod in water or milk, shake, and it tastes like a milkshake. No scoop, no mess.</p>
       <p class="crx-lbl">Size</p>
-      <div class="crx-types" id="pd-types" role="group" aria-label="Protein per pod"><button type="button" data-p="30" aria-pressed="true"><b>30g · Pink</b><span>The everyday pod.</span></button><button type="button" data-p="50" aria-pressed="false"><b>50g · White</b><span>Leg day's best friend.</span></button></div>
+      <div class="crx-types" id="pd-types" role="group" aria-label="Protein per pod"><button type="button" data-p="30" aria-pressed="true"><b>30g · Pink</b><span>The everyday pod.</span></button><button type="button" data-p="50" aria-pressed="false"><b>45g · White</b><span>Leg day's best friend.</span></button></div>
       <p class="crx-lbl">Flavor <span id="pd-name">Vanilla</span></p>
       <div class="crx-chips" id="pd-chips" role="group" aria-label="Pod flavor"><button type="button" data-i="0" data-k="choc" data-src="img/pods/choc.webp?v=5" aria-pressed="false">Chocolate</button><button type="button" data-i="1" data-k="van" data-src="img/pods/van.webp?v=5" aria-pressed="true">Vanilla</button><button type="button" data-i="2" data-k="cbutter" data-src="img/pods/cbutter.webp?v=5" aria-pressed="false">Cookie Butter</button><button type="button" data-i="3" data-k="matcha" data-src="img/pods/matcha.webp?v=5" aria-pressed="false">Matcha</button><button type="button" data-i="4" data-k="pb" data-src="img/pods/pb.webp?v=5" aria-pressed="false">Peanut Butter</button></div>
       <ul class="crx-facts"><li><b id="pd-g2">30g</b><span>protein in each pod</span></li><li><b>1</b><span>pod a shake</span></li><li><b>14</b><span>pods a bag</span></li></ul>
@@ -3126,7 +3119,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
 
 
 
-<section class="endcta" data-lfloat aria-labelledby="h-end"><div class="wrap"><h2 id="h-end">Your first box is <em>one tap away.</em></h2><div class="ec-row"><p>12 or 24 bottles. Any flavors, 30g or 50g. Skip or pause anytime.</p><div class="ec-ctas"><a class="btn" href="shop.html">Build a box</a><a class="btn alt" href="index.html#find">Find a fridge</a></div></div><div class="ec-mail" id="notify"><p class="ec-mk">Be first in line for new flavors and creatine.</p><form data-simple="You're on the list. We'll email you when new things drop." novalidate><label class="sr" for="ec-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email</label><input type="email" id="ec-email" placeholder="you@email.com" autocomplete="email"><button class="btn" type="submit">Be first in line</button></form><p class="fmsg small" aria-live="polite"></p></div></div></section>
+<section class="endcta" data-lfloat aria-labelledby="h-end"><div class="wrap"><h2 id="h-end">Your first box is <em>one tap away.</em></h2><div class="ec-row"><p>12 or 24 bottles. Any flavors, 15g, 30g or 45g. Skip or pause anytime.</p><div class="ec-ctas"><a class="btn" href="shop.html">Build a box</a><a class="btn alt" href="index.html#find">Find a fridge</a></div></div><div class="ec-mail" id="notify"><p class="ec-mk">Be first in line for new flavors and creatine.</p><form data-simple="You're on the list. We'll email you when new things drop." novalidate><label class="sr" for="ec-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email</label><input type="email" id="ec-email" placeholder="you@email.com" autocomplete="email"><button class="btn" type="submit">Be first in line</button></form><p class="fmsg small" aria-live="polite"></p></div></div></section>
 </main>
 <footer class="site"><div class="wrap">
   <div class="cols">
@@ -3215,44 +3208,47 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     }); });
   });
 
-  // ---------- box (shared across pages): keys "choc" = Lovely 30g, "choc~50" = Lovely 50g ----------
+  // ---------- box (shared across pages): keys "choc" = Lovely 30g, "choc~50" = Lovely 45g ----------
   var box = store("swell-box") || { size: 24, protein: 30, sub: true, every: 4, items: {} };
-  for (var bk in box.items) if (!NAMES[bk.replace(/~50$/, "")]) delete box.items[bk];
+  for (var bk in box.items) if (!NAMES[bk.replace(/~(15|50)$/, "")]) delete box.items[bk];
   if (box.sub === undefined) box.sub = true;
   function total() { var n = 0; for (var k in box.items) n += box.items[k]; return n; }
   function $(id) { return document.getElementById(id); }
   function isW(k) { return /~50$/.test(k); }
-  function baseK(k) { return k.replace(/~50$/, ""); }
-  function keyFor(k, p) { return (p || box.protein) === 50 && !ONLY30[baseK(k)] ? baseK(k) + "~50" : baseK(k); }
-  function imgFor(k) { return P + "img/" + (isW(k) ? "sw_" : "b_") + baseK(k) + ".webp?v=46"; }
+  function isM(k) { return /~15$/.test(k); }
+  function lbl(k) { return isW(k) ? "Lovely 45g " : isM(k) ? "Lovely Mini " : ""; }
+  function mixTxt(ns, nw, nm) { var c = [nm ? "15g" : "", ns ? "30g" : "", nw ? "45g" : ""].filter(Boolean); return c.length > 1 ? c.join(" + ") + " mix" : "Lovely · " + (c[0] || (box.protein === 15 ? "15g" : box.protein === 50 ? "45g" : "30g")); }
+  function baseK(k) { return k.replace(/~(15|50)$/, ""); }
+  function keyFor(k, p) { p = p || box.protein; return (p === 50 || p === 15) && !ONLY30[baseK(k)] ? baseK(k) + "~" + p : baseK(k); }
+  function imgFor(k) { return P + "img/" + (isW(k) ? "sw_" : isM(k) ? "mb_" : "b_") + baseK(k) + ".webp?v=146"; }
   function nameFor(k) { return NAMES[baseK(k)]; }
-  function count(k) { return (box.items[baseK(k)] || 0) + (box.items[baseK(k) + "~50"] || 0); }
-  // Lovely 30g / 50g: $4.08 ($98 a 24-pack) / $4.99 a bottle on subscription, $5 / $7 one time; unfilled slots count as the size being added
-  function boxPrice(s, sub, ns, nw) { var u30 = sub ? 98 / 24 : 5, u50 = sub ? 4.99 : 7, a = ns, b = nw, rest = Math.max(0, s - ns - nw);
-    if (box.protein === 50) b += rest; else a += rest;
-    var t = Math.round((a * u30 + b * u50) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01;
-    return { total: Math.round(t * 100) / 100, u30: u30, u50: u50 }; }
+  function count(k) { return (box.items[baseK(k)] || 0) + (box.items[baseK(k) + "~50"] || 0) + (box.items[baseK(k) + "~15"] || 0); }
+  // Lovely Mini 15g / 30g / 45g: $2.75 / $4.08 ($98 a 24-pack) / $4.99 a bottle on subscription, $3.50 / $5 / $7 one time; unfilled slots count as the size being added
+  function boxPrice(s, sub, ns, nw, nm) { nm = nm || 0; var u30 = sub ? 98 / 24 : 5, u50 = sub ? 4.99 : 7, u15 = sub ? 2.75 : 3.5, a = ns, b = nw, c = nm, rest = Math.max(0, s - ns - nw - nm);
+    if (box.protein === 50) b += rest; else if (box.protein === 15) c += rest; else a += rest;
+    var t = Math.round((a * u30 + b * u50 + c * u15) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01;
+    return { total: Math.round(t * 100) / 100, u30: u30, u50: u50, u15: u15 }; }
   function money0(v) { return "$" + (v % 1 ? v.toFixed(2) : String(v)); }
   function render() {
     var n = total(), s = box.size, pct = Math.min(100, n / s * 100), ship = s === 24 ? 0 : (box.sub ? 4.99 : 7.99), save = s === 24 ? "Free shipping" : "+ $" + ship.toFixed(2) + " shipping";
-    var nw = 0; for (var kk in box.items) if (isW(kk)) nw += box.items[kk]; var ns = n - nw;
+    var nw = 0, nm = 0; for (var kk in box.items) { if (isW(kk)) nw += box.items[kk]; else if (isM(kk)) nm += box.items[kk]; } var ns = n - nw - nm;
     document.querySelectorAll(".boxcount").forEach(function (c) { c.hidden = !n; c.textContent = n; });
     document.querySelectorAll("button[data-protein]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.protein === box.protein)); });
-    document.querySelectorAll("img[data-p30]").forEach(function (im) { var b = P + "img/" + (box.protein === 50 ? im.dataset.p50 : im.dataset.p30); if (im.getAttribute("src") !== b + ".webp") { im.setAttribute("src", b + ".webp"); im.setAttribute("srcset", b + "_sm.webp 768w, " + b + ".webp 1536w"); } });
-    document.querySelectorAll(".fl[id^='flavor-'] .pic img").forEach(function (im) { var id = im.closest(".fl").id.slice(7), w = P + "img/" + (box.protein === 50 ? "sw_" : "b_") + id + ".webp?v=46"; if (im.getAttribute("src") !== w) im.setAttribute("src", w); });
+    document.querySelectorAll("img[data-p30]").forEach(function (im) { var b = P + "img/" + (box.protein === 50 ? im.dataset.p50 : box.protein === 15 && im.dataset.p15 ? im.dataset.p15 : im.dataset.p30); if (im.getAttribute("src") !== b + ".webp") { im.setAttribute("src", b + ".webp"); im.setAttribute("srcset", b + "_sm.webp 768w, " + b + ".webp 1536w"); } });
+    document.querySelectorAll(".fl[id^='flavor-'] .pic img").forEach(function (im) { var id = im.closest(".fl").id.slice(7), w = P + "img/" + (box.protein === 50 ? "sw_" : box.protein === 15 ? "mb_" : "b_") + id + ".webp?v=146"; if (im.getAttribute("src") !== w) im.setAttribute("src", w); });
     document.querySelectorAll("[data-add]").forEach(function (b) { var q = count(b.dataset.add); b.classList.toggle("in", q > 0);
       if (!b.dataset.busy) b.innerHTML = q ? '<span class="qb qm" data-q="-1" role="button" aria-label="Remove one">\u2212</span><span class="qt">' + CHECK + " " + q + " in box</span>" + '<span class="qb qp" data-q="1" role="button" aria-label="Add one">+</span>' : (b.dataset.label || "Add to box"); });
     if (!$("box-form")) { store("swell-box", box); return; }
     document.querySelectorAll("[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.size === s)); });
     document.querySelectorAll("button[data-protein]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.protein === box.protein)); });
-    $("box-title").textContent = s + " bottles" + (n ? " · " + (ns ? ns + " × 30g" : "") + (ns && nw ? " + " : "") + (nw ? nw + " × 50g" : "") : "");
+    $("box-title").textContent = s + " bottles" + (n ? " · " + [nm ? nm + " × 15g" : "", ns ? ns + " × 30g" : "", nw ? nw + " × 45g" : ""].filter(Boolean).join(" + ") : "");
     $("box-count").textContent = n + " of " + s; $("box-save").textContent = save; $("box-bar").style.width = pct + "%";
     var bw = 0; for (var kw in box.items) if (isW(kw)) bw += box.items[kw];
-    var bp = boxPrice(s, box.sub, ns, bw), u30 = bp.u30, u50 = bp.u50;
+    var bp = boxPrice(s, box.sub, ns, bw, nm), u30 = bp.u30, u50 = bp.u50, u15 = bp.u15;
     $("bp-total").textContent = "$" + bp.total.toFixed(2);
-    $("bp-per").textContent = (ns ? money0(u30) + " a 30g" : "") + (ns && bw ? " · " : "") + (bw ? money0(u50) + " a 50g" : "") || money0(u30) + " a 30g · " + money0(u50) + " a 50g";
-    document.querySelectorAll("button[data-size] > span").forEach(function (sp) { var z = +sp.parentNode.dataset.size, t = boxPrice(z, box.sub, box.protein === 50 ? 0 : z, box.protein === 50 ? z : 0).total; sp.textContent = "$" + t.toFixed(2) + (z === 24 ? " · free shipping" : " + shipping"); });
-    document.querySelectorAll("button[data-protein]:not(.opt) > b + span").forEach(function (sp) { var p = +sp.parentNode.dataset.protein; sp.textContent = (p === 50 ? "Rose bottle · " : "Pink bottle · ") + money0(p === 50 ? u50 : u30); });
+    $("bp-per").textContent = [nm ? money0(u15) + " a 15g" : "", ns ? money0(u30) + " a 30g" : "", bw ? money0(u50) + " a 45g" : ""].filter(Boolean).join(" · ") || money0(u15) + " a 15g · " + money0(u30) + " a 30g · " + money0(u50) + " a 45g";
+    document.querySelectorAll("button[data-size] > span").forEach(function (sp) { var z = +sp.parentNode.dataset.size, t = boxPrice(z, box.sub, box.protein === 50 || box.protein === 15 ? 0 : z, box.protein === 50 ? z : 0, box.protein === 15 ? z : 0).total; sp.textContent = "$" + t.toFixed(2) + (z === 24 ? " · free shipping" : " + shipping"); });
+    document.querySelectorAll("button[data-protein]:not(.opt) > b + span").forEach(function (sp) { var p = +sp.parentNode.dataset.protein; sp.textContent = (p === 50 ? "Rose bottle · " : p === 15 ? "Mini bottle · " : "Pink bottle · ") + money0(p === 50 ? u50 : p === 15 ? u15 : u30); });
     if ($("box-every")) $("box-every").value = String(box.every || 4);
     $("bp-ship").textContent = s === 24 ? "Free shipping" + (box.sub ? " · double points" : "") : "+ $" + ship.toFixed(2) + " shipping" + (box.sub ? " · subscriber rate" : "");
     $("box-sub").checked = !!box.sub;
@@ -3261,16 +3257,16 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     var list = []; Object.keys(box.items).forEach(function (k) { for (var i = 0; i < box.items[k]; i++) list.push(k); });
     var slots = $("slots"), prev = slots.querySelectorAll("i.f").length, h = "";
     for (var i = 0; i < s; i++) h += list[i]
-      ? '<i class="f' + (isW(list[i]) ? " w" : "") + '"><span class="b"><img src="' + imgFor(list[i]) + '" alt="' + (isW(list[i]) ? "Lovely 50g " : "Lovely ") + nameFor(list[i]) + '"' + (i < prev ? ' style="animation:none"' : "") + '></span><small>' + nameFor(list[i]) + "</small></i>"
+      ? '<i class="f' + (isW(list[i]) ? " w" : isM(list[i]) ? " m" : "") + '"><span class="b"><img src="' + imgFor(list[i]) + '" alt="' + (lbl(list[i]) || "Lovely ") + nameFor(list[i]) + '"' + (i < prev ? ' style="animation:none"' : "") + '></span><small>' + nameFor(list[i]) + "</small></i>"
       : '<i><span class="b"></span><small></small></i>';
     slots.innerHTML = h; slots.classList.toggle("s24", s === 24); slots.style.gridTemplateColumns = "";
-    $("packtxt").textContent = s + " bottles · " + (ns && nw ? "30g + 50g mix" : nw ? "Lovely · 50g" : "Lovely · 30g");
-    $("tally").innerHTML = s !== 24 ? "" : Object.keys(box.items).map(function (k) { return '<span class="' + (isW(k) ? "w" : "") + '"><img src="' + imgFor(k) + '" alt="">' + (isW(k) ? "Lovely 50g " : "") + nameFor(k) + " × " + box.items[k] + "</span>"; }).join("");
+    $("packtxt").textContent = s + " bottles · " + mixTxt(ns, nw, nm);
+    $("tally").innerHTML = s !== 24 ? "" : Object.keys(box.items).map(function (k) { return '<span class="' + (isW(k) ? "w" : isM(k) ? "m" : "") + '"><img src="' + imgFor(k) + '" alt="">' + lbl(k) + nameFor(k) + " × " + box.items[k] + "</span>"; }).join("");
     document.querySelectorAll(".pk").forEach(function (r) {
-      var id = r.dataset.id, a = box.items[id] || 0, b = box.items[id + "~50"] || 0;
-      r.classList.toggle("on", a + b > 0); $("q-" + id).textContent = box.protein === 50 && !ONLY30[id] ? b : a;
-      var im = r.querySelector("img"), want = P + "img/" + (box.protein === 50 && !ONLY30[id] ? "sw_" : "b_") + id + ".webp?v=46"; if (im.getAttribute("src") !== want) im.setAttribute("src", want);
-      $("mix-" + id).innerHTML = (a ? "<i>" + a + " × 30g</i>" : "") + (b ? '<i class="w">' + b + " × 50g</i>" : "");
+      var id = r.dataset.id, a = box.items[id] || 0, b = box.items[id + "~50"] || 0, m = box.items[id + "~15"] || 0, pp = ONLY30[id] ? 30 : box.protein;
+      r.classList.toggle("on", a + b + m > 0); $("q-" + id).textContent = pp === 50 ? b : pp === 15 ? m : a;
+      var im = r.querySelector("img"), want = P + "img/" + (pp === 50 ? "sw_" : pp === 15 ? "mb_" : "b_") + id + ".webp?v=146"; if (im.getAttribute("src") !== want) im.setAttribute("src", want);
+      $("mix-" + id).innerHTML = (m ? '<i class="m">' + m + " × 15g</i>" : "") + (a ? "<i>" + a + " × 30g</i>" : "") + (b ? '<i class="w">' + b + " × 45g</i>" : "");
     });
     store("swell-box", box);
   }
@@ -3284,7 +3280,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     if (n > 0) {
       document.querySelectorAll(".boxcount").forEach(pop); if (src) burst(src);
       var q = $("q-" + baseK(k)); if (q) pop(q);
-      if (!$("box-form")) toast((isW(k) ? "Lovely 50g " : "") + nameFor(k) + " added · <a href='" + P + "shop.html'>View box</a>");
+      if (!$("box-form")) toast(lbl(k) + nameFor(k) + " added · <a href='" + P + "shop.html'>View box</a>");
     }
     return true;
   }
@@ -3296,7 +3292,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
       if (add(keyFor(b.dataset.add), 1, b)) { b.dataset.busy = 1; b.innerHTML = CHECK + " Added"; setTimeout(function () { delete b.dataset.busy; render(); }, 900); }
     });
   });
-  function takeOne(k, p) { var a = keyFor(k, p), o = a === baseK(k) ? baseK(k) + "~50" : baseK(k); if (box.items[a]) add(a, -1); else if (box.items[o]) add(o, -1); }
+  function takeOne(k, p) { var a = keyFor(k, p), os = [baseK(k), baseK(k) + "~50", baseK(k) + "~15"]; if (box.items[a]) add(a, -1); else for (var oi = 0; oi < 3; oi++) if (box.items[os[oi]]) { add(os[oi], -1); break; } }
   document.querySelectorAll("[data-inc]").forEach(function (b) { b.addEventListener("click", function () { add(keyFor(b.dataset.inc), 1, b); }); });
   document.querySelectorAll("[data-dec]").forEach(function (b) { b.addEventListener("click", function () { add(keyFor(b.dataset.dec), -1); }); });
   document.querySelectorAll("[data-size]").forEach(function (b) { b.addEventListener("click", function () {
@@ -3315,7 +3311,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   if ($("box-sub")) $("box-sub").addEventListener("change", function (e) { box.sub = e.target.checked; render(); });
   if ($("box-every")) { $("box-every").addEventListener("change", function (e) { box.every = +e.target.value; box.sub = true; render(); }); }
   document.querySelectorAll("[data-protein]").forEach(function (b) { b.addEventListener("click", function () { box.protein = +b.dataset.protein; render();
-    if ($("box-form")) toast(box.protein === 50 ? "Adding rose <b>50g</b> bottles now. Your 30g picks stay in the box." : "Adding pink <b>30g</b> bottles now. Your 50g picks stay in the box."); }); });
+    if ($("box-form")) toast("Adding " + (box.protein === 50 ? "rose <b>45g</b>" : box.protein === 15 ? "mini <b>15g</b>" : "pink <b>30g</b>") + " bottles now. Your other picks stay in the box."); }); });
   function btab(line) {
     document.querySelectorAll("[data-btab]").forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.btab === line)); });
     document.querySelectorAll("[data-bpanel]").forEach(function (p) { p.hidden = p.dataset.bpanel !== line; });
@@ -3515,15 +3511,16 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
 
   // ---------- drink detail sheet (nutrition facts) ----------
   var sheet = $("sheet"), shScrim = $("sheet-scrim"), shBody = $("sh-body"), shK = null, shP = 30, lastFocus = null;
-  var NUT = { // target formula from the pitch deck (Lovely 30g Chocolate panel; Lovely 50g is a target until its label is set). Protein %DV is PDCAAS-corrected for collagen
+  var NUT = { // target formula from the pitch deck (Lovely 30g Chocolate panel; Lovely 45g is a target until its label is set). Protein %DV is PDCAAS-corrected for collagen
     30: [170, "2.5g", 3, "1.5g", 8, "25mg", 8, "230mg", 10, "13g", 5, "6g", 21, "4g", "0g", 0, "30g", 55, ["5mcg", 25], ["650mg", 50], ["4.5mg", 25], ["470mg", 10], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]],
-    50: [250, "3g", 4, "2g", 10, "40mg", 13, "320mg", 14, "14g", 5, "6g", 21, "5g", "0g", 0, "50g", 95, ["5mcg", 25], ["1000mg", 77], ["4.5mg", 25], ["650mg", 14], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]] };
+    50: [230, "3g", 4, "2g", 10, "35mg", 12, "300mg", 13, "14g", 5, "6g", 21, "5g", "0g", 0, "45g", 85, ["5mcg", 25], ["900mg", 69], ["4.5mg", 25], ["600mg", 13], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]],
+    15: [90, "1.5g", 2, "1g", 5, "15mg", 5, "120mg", 5, "7g", 3, "3g", 11, "2g", "0g", 0, "15g", 27, ["2.5mcg", 13], ["330mg", 25], ["2.3mg", 13], ["240mg", 5], ["30mg", 33], null, ["0.6mcg", 25], ["68mcg", 8]] };
   var ING = { choc: "cocoa (processed with alkali)", cbutter: "cinnamon", matcha: "matcha green tea powder", pb: "peanut flour", van: "" };
   var CAF = { matcha: "Contains about 50mg of naturally occurring caffeine from matcha. Best as a morning or afternoon drink.", choc: "Contains a small amount of naturally occurring caffeine from cocoa." };
   function ingText(k) { return "Ultra-filtered nonfat milk, milk protein concentrate, cream, " + (ING[k] ? ING[k] + ", " : "") + "hydrolyzed bovine collagen peptides (VERISOL®). Contains 2% or less of: sucralose, acacia gum (fiber), allulose, natural flavors, potassium citrate, sea salt, gellan gum, monk fruit extract, stevia leaf extract (Reb M), lactase enzyme, ascorbic acid (vitamin C), ferric pyrophosphate (iron), vitamin A palmitate, vitamin D3, vitamin B12."; }
   function nfHtml(v, sw) {
     function r(lbl, amt, dv, cls) { return '<div class="r ' + (cls || "") + '"><span>' + lbl + " " + amt + "</span><b>" + (dv === null ? "" : dv + "%") + "</b></div>"; }
-    return '<section class="nf" aria-label="Nutrition Facts"><h3>Nutrition Facts</h3><div class="srv">1 serving per container<br><b>Serving size</b> <b style="float:right">1 bottle (' + (sw ? "473" : "414") + ' mL)</b></div>' +
+    return '<section class="nf" aria-label="Nutrition Facts"><h3>Nutrition Facts</h3><div class="srv">1 serving per container<br><b>Serving size</b> <b style="float:right">1 bottle (' + (sw === 15 ? "237" : sw ? "473" : "414") + ' mL)</b></div>' +
       '<div class="cal"><span>Calories</span><span>' + v[0] + "</span></div>" + '<div class="dvh">% Daily Value*</div>' +
       r("<b>Total Fat</b>", v[1], v[2]) + r("Saturated Fat", v[3], v[4], "i1") + r("<i>Trans</i> Fat", "0g", null, "i1") + r("<b>Cholesterol</b>", v[5], v[6]) + r("<b>Sodium</b>", v[7], v[8]) +
       r("<b>Total Carbohydrate</b>", v[9], v[10]) + r("Dietary Fiber", v[11], v[12], "i1") + r("Total Sugars", v[13], null, "i1") + r("Includes " + v[14] + " Added Sugars", "", v[15], "i2") +
@@ -3533,22 +3530,22 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
       '<p class="foot">*The % Daily Value tells you how much a nutrient in a serving of food contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.</p></section>';
   }
   function drawSheet() {
-    var d = DRINKS[shK], sw = shP === 50, kind = "protein shake", key = sw ? shK + "~50" : shK, q = box.items[key] || 0;
-    shBody.innerHTML = '<div class="sh-top"><div class="bimg' + (sw ? " w" : "") + '"><img src="' + P + "img/" + (sw ? "sw_" + shK + "_lg" : "b_" + shK) + '.webp?v=68" alt="' + (sw ? "Lovely 50g " : "Lovely ") + d.n + '"></div>' +
-      '<div><h2 id="sh-name">' + d.n + '</h2><p class="kind">' + (sw ? "Lovely 50g" : "Lovely") + " " + kind + " · " + (sw ? "50g" : "30g") + " protein</p>" + '<p class="d">' + d.d + "</p></div></div>" +
-      '<div class="sh-size" role="group" aria-label="Bottle"><button type="button" data-shp="30" aria-pressed="' + !sw + '"><b>Lovely · 30g</b><span>Pink bottle</span></button>' +
-      (ONLY30[shK] ? '</div>' : '<button type="button" class="w" data-shp="50" aria-pressed="' + sw + '"><b>Lovely · 50g</b><span>Rose bottle</span></button></div>') +
-      '<button type="button" class="btn sh-add" id="sh-add">' + (q ? '<span class="qb qm" data-q="-1" role="button" aria-label="Remove one">\u2212</span><span class="qt">' + CHECK + " " + q + " in box</span>" + '<span class="qb qp" data-q="1" role="button" aria-label="Add one">+</span>' : "Add " + (sw ? "Lovely 50g " : "Lovely ") + d.n + " to box") + "</button>" +
-      '<div class="sh-ben"><b>In every bottle</b><ul><li><i>' + (sw ? "50g" : "30g") + '</i>protein</li><li><i>25%</i>iron + vitamin C</li><li><i>2.5g</i>collagen</li><li><i>0g</i>added sugar</li><li><i>0</i>lactose</li></ul><a href="' + P + 'index.html#every">Why it matters →</a></div>' +
-      nfHtml(NUT[shP], sw) +
+    var d = DRINKS[shK], sw = shP === 50, sm = shP === 15, kind = "protein shake", key = sw ? shK + "~50" : sm ? shK + "~15" : shK, q = box.items[key] || 0, GN = sw ? "45g" : sm ? "15g" : "30g";
+    shBody.innerHTML = '<div class="sh-top"><div class="bimg' + (sw ? " w" : sm ? " m" : "") + '"><img src="' + P + "img/" + (sw ? "sw_" + shK + "_lg" : sm ? "mb_" + shK : "b_" + shK) + '.webp?v=168" alt="' + (sw ? "Lovely 45g " : sm ? "Lovely Mini " : "Lovely ") + d.n + '"></div>' +
+      '<div><h2 id="sh-name">' + d.n + '</h2><p class="kind">' + (sw ? "Lovely 45g" : sm ? "Lovely Mini" : "Lovely") + " " + kind + " · " + GN + " protein</p>" + '<p class="d">' + d.d + "</p></div></div>" +
+      '<div class="sh-size' + (ONLY30[shK] ? "" : " three") + '" role="group" aria-label="Bottle">' + (ONLY30[shK] ? "" : '<button type="button" class="m" data-shp="15" aria-pressed="' + sm + '"><b>Mini · 15g</b><span>Mini bottle</span></button>') + '<button type="button" data-shp="30" aria-pressed="' + (!sw && !sm) + '"><b>Lovely · 30g</b><span>Pink bottle</span></button>' +
+      (ONLY30[shK] ? '</div>' : '<button type="button" class="w" data-shp="50" aria-pressed="' + sw + '"><b>Lovely · 45g</b><span>Rose bottle</span></button></div>') +
+      '<button type="button" class="btn sh-add" id="sh-add">' + (q ? '<span class="qb qm" data-q="-1" role="button" aria-label="Remove one">\u2212</span><span class="qt">' + CHECK + " " + q + " in box</span>" + '<span class="qb qp" data-q="1" role="button" aria-label="Add one">+</span>' : "Add " + (sw ? "Lovely 45g " : sm ? "Lovely Mini " : "Lovely ") + d.n + " to box") + "</button>" +
+      '<div class="sh-ben"><b>In every bottle</b><ul><li><i>' + GN + '</i>protein</li><li><i>' + (sm ? "13%" : "25%") + '</i>iron + vitamin C</li><li><i>' + (sm ? "1.2g" : "2.5g") + '</i>collagen</li><li><i>0g</i>added sugar</li><li><i>0</i>lactose</li></ul><a href="' + P + 'index.html#every">Why it matters →</a></div>' +
+      nfHtml(NUT[shP], sm ? 15 : sw) +
       '<div class="sh-extra"><p><b>Ingredients:</b> ' + ingText(shK) + '</p><p><b>Contains:</b> milk.</p>' +
-      '<p>Total carbohydrate includes 3g allulose (not counted as sugar). Sweetened with sucralose, a little allulose, monk fruit and stevia. Lactose-free. 2.5g collagen peptides per bottle. Shelf stable. Refrigerate after opening. Shake well, serve cold.</p>' +
+      '<p>Total carbohydrate includes ' + (sm ? "1.5g" : "3g") + ' allulose (not counted as sugar). Sweetened with sucralose, a little allulose, monk fruit and stevia. Lactose-free. ' + (sm ? "1.2g" : "2.5g") + ' collagen peptides per bottle. Shelf stable. Refrigerate after opening. Shake well, serve cold.</p>' +
       (CAF[shK] ? "<p><b>" + CAF[shK] + "</b></p>" : "") + '</div>';
     shBody.querySelectorAll("[data-shp]").forEach(function (b) { b.addEventListener("click", function () { shP = +b.dataset.shp; drawSheet(); }); });
     $("sh-add").addEventListener("click", function (e) { var qb = e.target.closest && e.target.closest("[data-q]"); if (qb && +qb.dataset.q < 0) { takeOne(key, shP); drawSheet(); return; } if (add(key, 1, e.currentTarget)) drawSheet(); });
   }
   function openSheet(k) {
-    shK = k; shP = box.protein === 50 && !ONLY30[k] ? 50 : 30; lastFocus = document.activeElement; drawSheet();
+    shK = k; shP = ONLY30[k] ? 30 : box.protein === 50 || box.protein === 15 ? box.protein : 30; lastFocus = document.activeElement; drawSheet();
     sheet.hidden = false; shScrim.hidden = false; sheet.scrollTop = 0; sheet.style.transform = ""; root.classList.add("sheet-open"); $("sh-x").focus({ preventScroll: true });
   }
   function closeSheet() { if (sheet.hidden) return; sheet.hidden = true; shScrim.hidden = true; root.classList.remove("sheet-open"); if (lastFocus) lastFocus.focus({ preventScroll: true }); }
@@ -3598,10 +3595,10 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     var m = me(); if (!m) return;
     m.card = { brand: "Visa", last4: "4242", demo: true }; saveMe(m); toast("Demo card attached. Real cards connect through a secure payment processor."); drawPass(); paintAccount();
   }
-  var PRICE = { 30: 5, 50: 7 }, MPRICE = { 30: 4.25, 50: 4.99 }; // fridge prices: everyone / Lovely Pass members
+  var PRICE = { 15: 3.5, 30: 5, 50: 7 }, MPRICE = { 15: 2.75, 30: 4.25, 50: 4.99 }; // fridge prices: everyone / Lovely Pass members
   var PLANS = {
-    pass: { name: "Lovely Pass", price: 19, incl: 5, badge: "Best for regulars", line: "5 fridge shakes a month included, then $4.25 a Lovely and $4.99 a Lovely 50g" },
-    payg: { name: "Pay as you go", price: 0, incl: 0, line: "No membership: $5 a Lovely, $7 a Lovely 50g at the fridge" } };
+    pass: { name: "Lovely Pass", price: 19, incl: 5, badge: "Best for regulars", line: "5 fridge shakes a month included, then $4.25 a Lovely and $4.99 a Lovely 45g" },
+    payg: { name: "Pay as you go", price: 0, incl: 0, line: "No membership: $5 a Lovely, $7 a Lovely 45g at the fridge" } };
   function homeOf(m) { return MACHS.filter(function (x) { return x.id === m.home; })[0] || MACHS[0]; }
   function planOf(m) { return m && m.plan === "payg" ? "payg" : "pass"; }
   function pts(m) { return (m && m.points) || 0; }
@@ -3617,7 +3614,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     m.points = pts(m) + earned;
     m.pulls = [{ k: k, p: p, at: new Date().toISOString(), inc: inc, amt: amt, where: where }].concat(m.pulls || []).slice(0, 30);
     saveMe(m); burst($("scanfab"));
-    toast("Scanned: " + (p === 50 ? "Lovely 50g " : "Lovely ") + DRINKS[k].n + " · " + (inc ? (usedMonth + 1) + " of " + pl.incl + " included this month" : "$" + amt.toFixed(2) + " charged to " + m.card.brand + " •••• " + m.card.last4 + " · +" + earned + " points") + " (demo)");
+    toast("Scanned: " + (p === 50 ? "Lovely 45g " : "Lovely ") + DRINKS[k].n + " · " + (inc ? (usedMonth + 1) + " of " + pl.incl + " included this month" : "$" + amt.toFixed(2) + " charged to " + m.card.brand + " •••• " + m.card.last4 + " · +" + earned + " points") + " (demo)");
     paintAccount();
   }
   function avatar(m) { return m && m.photo ? '<img src="' + m.photo + '" alt="">' : initials(m && m.name); }
@@ -3699,7 +3696,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function affData(a) {
     var r = seeded(a.code), tier = affTier(a), rate = AFF_TIERS[tier].rate, today = new Date(); today.setHours(12, 0, 0, 0);
-    var BOX = [["12 · Lovely", 49], ["24 · Lovely", 98], ["12 · 50g", 59.88], ["24 · 50g", 119.76], ["24 · mixed", 108.88]];
+    var BOX = [["12 · Lovely", 49], ["24 · Lovely", 98], ["12 · 45g", 59.88], ["24 · 45g", 119.76], ["24 · mixed", 108.88]];
     var days = [], orders = [];
     for (var i = 149; i >= 0; i--) { var d = new Date(today); d.setDate(d.getDate() - i); var grow = .55 + (149 - i) / 149 * .7;
       var clicks = Math.round((22 + r() * 60) * grow * (d.getDay() === 0 || d.getDay() === 6 ? 1.25 : 1)), n = 0, sales = 0;
@@ -3791,8 +3788,8 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     try { var o = JSON.parse(localStorage.getItem("swell-orders")) || []; for (var i = o.length - 1; i >= 0 && !items; i--) (o[i].cart || []).forEach(function (b) { if (!items && b.sub) { items = b.items; } }); } catch (e) {}
     if (!items) items = bs.size === 24 ? { choc: 5, van: 5, pb: 5, matcha: 5, cbutter: 4 } : { choc: 3, van: 3, pb: 2, matcha: 2, cbutter: 2 };
     var ks = Object.keys(items).filter(function (k) { return items[k]; });
-    var pics = ks.slice(0, 5).map(function (k) { var b = k.replace(/~50$/, ""); return '<img src="' + P + "img/" + (/~50$/.test(k) ? "sw_" : "b_") + b + '.webp?v=47" alt="">'; }).join("");
-    var list = ks.map(function (k) { return NMx[k.replace(/~50$/, "")] + (/~50$/.test(k) ? " 50g" : "") + " × " + items[k]; }).join(" · ");
+    var pics = ks.slice(0, 5).map(function (k) { var b = k.replace(/~(15|50)$/, ""); return '<img src="' + P + "img/" + (/~50$/.test(k) ? "sw_" : /~15$/.test(k) ? "mb_" : "b_") + b + '.webp?v=147" alt="">'; }).join("");
+    var list = ks.map(function (k) { return NMx[k.replace(/~(15|50)$/, "")] + (/~50$/.test(k) ? " 45g" : /~15$/.test(k) ? " Mini" : "") + " × " + items[k]; }).join(" · ");
     var days = Math.max(0, Math.round((new Date(bs.next + "T12:00") - new Date()) / 864e5));
     return '<div class="acard nextbox"><div class="nb-top"><div><span class="tagp">Next box</span><h2>' + nice(bs.next) + '</h2><small>' + (days === 0 ? "Ships today" : "Ships in " + days + " day" + (days === 1 ? "" : "s")) + " · " + (bs.size || 12) + ' bottles · double points</small></div><div class="nb-pics">' + pics + '</div></div>' +
       '<p class="nb-list">' + list + '</p>' +
@@ -3810,7 +3807,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   function paintAccount() {
     var host = $("acct"); if (!host) return; var m = me();
     if (!m) { host.innerHTML = '<div class="acard">' + signinHtml("acct") + "</div>"; wireSignin(host); return; }
-    var pulls = (m.pulls || []).map(function (x) { var d = DRINKS[x.k] || { n: x.k }; return '<li><img src="' + P + "img/" + (x.p === 50 ? "sw_" : "b_") + x.k + '.webp?v=47" alt=""><div><b>' + (x.p === 50 ? "Lovely 50g " : "Lovely ") + d.n + "</b><small>" + x.where + " · " + new Date(x.at).toLocaleString() + "</small></div><b>" + (x.inc ? "Included" : "$" + (x.amt === undefined ? PRICE[x.p] : x.amt).toFixed(2)) + "</b></li>"; }).join("");
+    var pulls = (m.pulls || []).map(function (x) { var d = DRINKS[x.k] || { n: x.k }; return '<li><img src="' + P + "img/" + (x.p === 50 ? "sw_" : "b_") + x.k + '.webp?v=147" alt=""><div><b>' + (x.p === 50 ? "Lovely 45g " : "Lovely ") + d.n + "</b><small>" + x.where + " · " + new Date(x.at).toLocaleString() + "</small></div><b>" + (x.inc ? "Included" : "$" + (x.amt === undefined ? PRICE[x.p] : x.amt).toFixed(2)) + "</b></li>"; }).join("");
     var spent = (m.pulls || []).reduce(function (a, x) { return a + (x.amt === undefined ? PRICE[x.p] : x.amt); }, 0);
     var pk = planOf(m), pl = PLANS[pk], mp = monthPulls(m), incN = mp.filter(function (x) { return x.inc; }).length,
         value = mp.filter(function (x) { return x.inc; }).reduce(function (a, x) { return a + PRICE[x.p]; }, 0), start = m.planStart || m.since, renew = start;
@@ -3837,7 +3834,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
                                                      : '<p style="color:var(--muted);font-size:15px">Attach a card for your box and for Lovely fridges.</p><button type="button" class="btn" data-addcard>Add card</button>') +
       '<p class="small" style="margin-top:12px"><span class="ph">Demo: no real card is collected. Live cards connect through a secure payment processor (for example Stripe, Apple Pay or Google Pay).</span></p></div>' +
       '<div class="acard"><h2>Settings</h2><div class="arow"><span>Member ID</span><b style="font-family:ui-monospace,Menlo,monospace">' + m.id + '</b></div><div class="arow"><span>Member since</span><b>' + m.since + '</b></div>' +
-      '<div class="arow"><span>Favorite bottle</span><b>' + (box.protein === 50 ? "Lovely · 50g" : "Lovely · 30g") + '</b></div><div class="arow"><button type="button" class="btn sm alt" data-signout>Sign out</button></div></div></div>' +
+      '<div class="arow"><span>Favorite bottle</span><b>' + (box.protein === 50 ? "Lovely · 45g" : box.protein === 15 ? "Lovely Mini · 15g" : "Lovely · 30g") + '</b></div><div class="arow"><button type="button" class="btn sm alt" data-signout>Sign out</button></div></div></div>' +
       '<div>' + nextBoxCard(m) + subCard + ordersCard() + '<div class="acard" id="points"><h2>Points</h2><div class="arow"><span>Balance</span><b>' + pts(m) + ' points</b></div><div class="pbar" aria-hidden="true"><i style="width:' + (pts(m) % 50 / 50 * 100) + '%"></i></div>' +
       '<p class="small" style="margin-top:6px;color:var(--muted)">' + (50 - pts(m) % 50) + ' more to a free Lovely. 1 point per $1 at home or at the fridge; box subscribers earn double.</p></div>' +
       '<div class="acard"><h2>Fridge history</h2><div class="arow"><span>Bottles from fridges</span><b>' + (m.pulls || []).length + '</b></div><div class="arow"><span>Total charged</span><b>$' + spent.toFixed(2) + '</b></div>' +
@@ -3911,17 +3908,17 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   var P = document.documentElement.getAttribute("data-prefix") || "", NM = { choc: "Chocolate", van: "Vanilla", cbutter: "Cookie Butter", matcha: "Matcha", pb: "Peanut Butter" };
   function get() { try { return JSON.parse(localStorage.getItem("swell-cart")) || []; } catch (e) { return []; } }
   function put(c) { try { localStorage.setItem("swell-cart", JSON.stringify(c)); } catch (e) {} paint(); }
-  function w(k) { return /~50$/.test(k); } function bk(k) { return k.replace(/~50$/, ""); }
-  function counts(b) { var a = 0, z = 0; for (var k in b.items) { if (w(k)) z += b.items[k]; else a += b.items[k]; } return [a, z]; }
-  function priceAs(b, sub) { var c = counts(b), t = Math.round((c[0] * (sub ? 98 / 24 : 5) + c[1] * (sub ? 4.99 : 7)) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
+  function w(k) { return /~50$/.test(k); } function mk(k) { return /~15$/.test(k); } function bk(k) { return k.replace(/~(15|50)$/, ""); }
+  function counts(b) { var a = 0, z = 0, m = 0; for (var k in b.items) { if (w(k)) z += b.items[k]; else if (mk(k)) m += b.items[k]; else a += b.items[k]; } return [a, z, m]; }
+  function priceAs(b, sub) { var c = counts(b), t = Math.round((c[0] * (sub ? 98 / 24 : 5) + c[1] * (sub ? 4.99 : 7) + c[2] * (sub ? 2.75 : 3.5)) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
   function price(b) { return priceAs(b, b.sub); }
   function shipAs(b, size, sub) { return size === 24 ? 0 : (sub ? 4.99 : 7.99); }
   function ship(b) { return shipAs(b, b.size, b.sub); }
   function money(v) { return "$" + v.toFixed(2); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
-  function title(b) { var c = counts(b); return b.size + " bottles · " + (c[0] && c[1] ? "30g + 50g mix" : c[1] ? "50g protein" : "30g protein"); }
-  function mix(b) { return Object.keys(b.items).filter(function (k) { return b.items[k]; }).map(function (k) { return NM[bk(k)] + (w(k) ? " 50g" : "") + " × " + b.items[k]; }).join(", "); }
-  function pics(b) { var ks = Object.keys(b.items).filter(function (k) { return b.items[k]; }); if (ks.length === 1) return '<img class="pk" src="' + P + "img/pk_" + (w(ks[0]) ? "50_" : "30_") + bk(ks[0]) + '_sm.webp?v=8" alt="">'; var h5 = ks.some(w), h3 = ks.some(function (k) { return !w(k); }); return '<img class="pk" src="' + P + 'img/pk_mix_both_sm.webp?v=7" alt="">'; }
+  function title(b) { var c = counts(b), g = [c[2] ? "15g" : "", c[0] ? "30g" : "", c[1] ? "45g" : ""].filter(Boolean); return b.size + " bottles · " + (g.length > 1 ? g.join(" + ") + " mix" : c[2] ? "Lovely Mini · 15g protein" : c[1] ? "45g protein" : "30g protein"); }
+  function mix(b) { return Object.keys(b.items).filter(function (k) { return b.items[k]; }).map(function (k) { return NM[bk(k)] + (w(k) ? " 45g" : mk(k) ? " Mini" : "") + " × " + b.items[k]; }).join(", "); }
+  function pics(b) { var ks = Object.keys(b.items).filter(function (k) { return b.items[k]; }); if (ks.length === 1) return '<img class="pk" src="' + P + "img/pk_" + (w(ks[0]) ? "50_" : mk(ks[0]) ? "15_" : "30_") + bk(ks[0]) + '_sm.webp?v=9" alt="">'; var h5 = ks.some(w), h3 = ks.some(function (k) { return !w(k); }); return '<img class="pk" src="' + P + 'img/pk_mix_both_sm.webp?v=8" alt="">'; }
   function totals(c) { var s = 0, h = 0, n = 0, save = 0; c.forEach(function (b) { s += price(b) * b.qty; h += ship(b) * b.qty; n += b.qty; if (b.sub) save += (priceAs(b, false) - price(b) + shipAs(b, b.size, false) - ship(b)) * b.qty; }); return { sub: s, ship: h, total: s + h, n: n, save: save }; }
   function planCtl(b, i) {
     var one = priceAs(b, false), sub = priceAs(b, true), pct = Math.round((1 - sub / one) * 100);
@@ -4014,7 +4011,7 @@ document.querySelectorAll(".gm-flv").forEach(function (g) {
 (function () {
   var g = document.getElementById("st-grid"); if (!g) return;
   var cards = [].slice.call(g.querySelectorAll(".st-card")), sortSel = document.getElementById("st-sort"), cat = "all";
-  var PR = { 30: { now: 98, was: 119.99, per: 4.08, save: 18 }, 50: { now: 119.76, was: 167.99, per: 4.99, save: 28 } };
+  var PR = { 15: { now: 66, was: 84, per: 2.75, save: 21 }, 30: { now: 98, was: 119.99, per: 4.08, save: 18 }, 50: { now: 119.76, was: 167.99, per: 4.99, save: 28 } }, GLP = { 15: "15g mini", 30: "30g pink", 50: "45g rose" }, GN = { 15: "15g", 30: "30g", 50: "45g" };
   function m(v) { return "$" + (v % 1 ? v.toFixed(2) : String(v)); }
   function apply() {
     var n = 0, by = sortSel.value;
@@ -4042,13 +4039,13 @@ document.querySelectorAll(".gm-flv").forEach(function (g) {
     if (t.parentNode.classList.contains("st-size")) {
       var p = +t.dataset.p, r = PR[p], img = c.querySelector(".st-img img.main"), alt = c.querySelector(".st-img img.alt"); c.dataset.p = p; if (alt) alt.src = alt.dataset[p];
       t.parentNode.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === t)); });
-      img.src = img.dataset[p]; img.alt = img.alt.replace(/\d+g protein/, p + "g protein");
+      img.src = img.dataset[p]; img.alt = img.alt.replace(/\d+g protein/, GN[p] + " protein");
       c.dataset.price = r.now;
       c.querySelector("[data-now]").textContent = m(r.now); 
-      c.querySelector("[data-var]").textContent = "24 bottles, all one flavor · " + p + (p === 50 ? "g red" : "g pink");
+      c.querySelector("[data-var]").textContent = "24 bottles, all one flavor · " + GLP[p];
       var sv = c.querySelector(".sv"); if (sv) sv.textContent = "Save " + r.save + "%"; return; }
     if (t.hasAttribute("data-quick")) {
-      var k = c.dataset.k + (c.dataset.p === "50" ? "~50" : ""), it = {}; it[k] = 24;
+      var k = c.dataset.k + (c.dataset.p === "50" ? "~50" : c.dataset.p === "15" ? "~15" : ""), it = {}; it[k] = 24;
       if (window.SwellCart) window.SwellCart.add({ size: 24, sub: true, every: 4, items: it }); else location.href = "shop.html?f=" + c.dataset.k;
       t.classList.add("done"); t.textContent = "Added"; setTimeout(function () { t.classList.remove("done"); t.textContent = "Add to cart"; }, 1800); }
   });
@@ -4069,9 +4066,9 @@ var t;rail.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(upd
 document.querySelectorAll("section.shelf .filters button").forEach(function(b){b.addEventListener("click",function(){setTimeout(function(){rail.scrollLeft=0;build()},60)})});
 addEventListener("resize",upd);build();
 var peeked=false;if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!peeked&&innerWidth<=860){peeked=true;rail.style.scrollSnapType="none";rail.scrollTo({left:70,behavior:"smooth"});setTimeout(function(){rail.scrollTo({left:0,behavior:"smooth"});setTimeout(function(){rail.style.scrollSnapType=""},450)},650)}})},{threshold:.6});o.observe(rail)}})();</script>
-<script>/* per-flavor 30g / 50g tabs on each shelf card */(function(){var cards=document.querySelectorAll("section.shelf .fl[id^='flavor-']");if(!cards.length)return;var L='<span class="swl"><span>Lovely</span></span>';
-cards.forEach(function(fl){fl.dataset.p=fl.dataset.p||"30";var t=document.createElement("div");t.className="fl-size";t.setAttribute("role","tablist");t.setAttribute("aria-label","Bottle size");t.innerHTML='<button type="button" role="tab" data-fp="30">'+L+' · 30g</button><button type="button" role="tab" data-fp="50">'+L+' · 50g</button>';var h=fl.querySelector("h3");fl.insertBefore(t,h);
-function sync(){t.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.fp===fl.dataset.p?"true":"false")});var id=fl.id.slice(7),im=fl.querySelector(".pic img");if(im){var w="img/"+(fl.dataset.p==="50"?"sw_":"b_")+id+".webp?v=47";if(im.getAttribute("src")!==w){im.setAttribute("src",w);im.alt="Lovely "+(fl.dataset.p==="50"?"50g ":"")+(h?h.textContent.trim():"")+" protein shake"}}fl.classList.toggle("is50",fl.dataset.p==="50")}
+<script>/* per-flavor 30g / 45g tabs on each shelf card */(function(){var cards=document.querySelectorAll("section.shelf .fl[id^='flavor-']");if(!cards.length)return;var L='<span class="swl"><span>Lovely</span></span>';
+cards.forEach(function(fl){fl.dataset.p=fl.dataset.p||"30";var t=document.createElement("div");t.className="fl-size";t.setAttribute("role","tablist");t.setAttribute("aria-label","Bottle size");t.innerHTML='<button type="button" role="tab" data-fp="15" class="m" aria-label="Lovely Mini 15g">15g</button><button type="button" role="tab" data-fp="30" aria-label="Lovely 30g">30g</button><button type="button" role="tab" data-fp="50" aria-label="Lovely 45g">45g</button>';t.classList.add("three");var h=fl.querySelector("h3");fl.insertBefore(t,h);
+function sync(){t.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.fp===fl.dataset.p?"true":"false")});var id=fl.id.slice(7),im=fl.querySelector(".pic img");if(im){var w="img/"+(fl.dataset.p==="50"?"sw_":fl.dataset.p==="15"?"mb_":"b_")+id+".webp?v=147";if(im.getAttribute("src")!==w){im.setAttribute("src",w);im.alt="Lovely "+(fl.dataset.p==="50"?"45g ":fl.dataset.p==="15"?"Mini ":"")+(h?h.textContent.trim():"")+" protein shake"}}fl.classList.toggle("is50",fl.dataset.p==="50");fl.classList.toggle("is15",fl.dataset.p==="15")}
 t.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;fl.dataset.p=b.dataset.fp;sync()});sync()});
 var bv=document.querySelector("section.shelf .bottle-view");if(bv)bv.style.display="none"})();</script>
 <script>/* center the flavor-section Lovely on the bottles; on phones keep the whole word just inside the card */(function(){var s=document.querySelector("section.shelf"),w=s&&s.querySelector(".shelf-word");if(!w)return;
@@ -4095,11 +4092,11 @@ window.__fitLovely=fit;addEventListener("load",fit);addEventListener("resize",fu
 <script>/* flavor-row Lovely: restart the hand-writing whenever the row comes into view, and after back/forward or returning to the tab (iOS can freeze it) */(function(){var w=document.querySelector("section.shelf .shelf-word");if(!w)return;var ps=w.querySelectorAll("path"),seen=false;function go(){ps.forEach(function(p){p.style.animation="none"});void w.offsetWidth;ps.forEach(function(p){p.style.animation=""})}
 if("IntersectionObserver"in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;go()}else if(!e.isIntersecting)seen=false})},{threshold:.15}).observe(w.closest("section"))}
 addEventListener("pageshow",function(e){if(e.persisted)go()});document.addEventListener("visibilitychange",function(){if(!document.hidden)go()})})();</script>
-<script type="module" src="vendor/three/spin.js?v=24"></script>
+<script type="module" src="vendor/three/spin.js?v=25"></script>
 <script>/* sidebox: desktop right column = box builder + cart (not on Build a box or the cart page; landing page once past the top) */(function(){var h=document.documentElement;if(h.classList.contains("embed")||document.getElementById("cartpage")||/(blog|about|faq|affiliate|account|cart)\.html/.test(location.pathname))return;var P=/\/creami\//.test(location.pathname)?"../":"";var mq=matchMedia("(min-width: 1180px)"),hero=document.querySelector("main .hstage"),side=null,fr=null;function hh(){var t=document.querySelector("header.top");return t?t.getBoundingClientRect().bottom:66;}function drawer(){return document.getElementById("cdrawer");}function fit(){try{var doc=fr.contentDocument;if(!doc||!doc.body)return;fr.style.height=doc.documentElement.scrollHeight+"px";if(!fr._ro&&window.ResizeObserver){fr._ro=new ResizeObserver(function(){fr.style.height=doc.documentElement.scrollHeight+"px";});fr._ro.observe(doc.body);}}catch(e){}}function build(){if(side)return;side=document.createElement("aside");side.id="sidebox";side.setAttribute("aria-label","Build a box and your cart");fr=document.createElement("iframe");fr.title="Build a box";fr.src=P+"shop.html?embed=1#build";fr.addEventListener("load",function(){fr._ro=null;fit();setTimeout(fit,600);setTimeout(fit,2000);});side.appendChild(fr);document.body.appendChild(side);var last=-1;(function sync(){try{var v=getComputedStyle(h).getPropertyValue("--lv").trim();if(v!==last&&fr.contentDocument&&fr.contentDocument.documentElement){fr.contentDocument.documentElement.style.setProperty("--lv",v);last=v;}}catch(e){}requestAnimationFrame(sync);})();fr.addEventListener("load",function(){last=-1;});}function place(wide){var d=drawer();if(!d)return;if(wide){if(d.parentNode!==side)side.appendChild(d);d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}else if(side&&d.parentNode===side){document.body.appendChild(d);d.classList.remove("on");d.setAttribute("inert","");d.setAttribute("aria-hidden","true");}}function s(){var wide=mq.matches;h.classList.toggle("side-wide",wide);if(window.__fitLovely&&h.dataset.sw!==String(wide)){h.dataset.sw=String(wide);setTimeout(window.__fitLovely,30);}if(wide)build();place(wide);h.style.setProperty("--hh",Math.round(hh())+"px");h.classList.toggle("side-on",wide&&(!hero||hero.getBoundingClientRect().bottom<=hh()+8));}s();mq.addEventListener("change",s);addEventListener("scroll",function(){if(mq.matches)h.classList.toggle("side-on",!hero||hero.getBoundingClientRect().bottom<=hh()+8);},{passive:true});addEventListener("resize",s);var d=drawer();if(d)new MutationObserver(function(){if(mq.matches&&d.hasAttribute("inert")){d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}}).observe(d,{attributes:true,attributeFilter:["inert"]});})();</script>
 <script>/* creatine showcase: flavor + formula pickers swap the big picture */(function(){function pick(box,b){box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))})}
-var pc=document.getElementById("pd-chips"),pt=document.getElementById("pd-types"),pdi=document.getElementById("pd-img"),pdn=document.getElementById("pd-name"),pdk="van",pdp=30;function pdset(){var sfx=pdp==50?"50":"";pdi.src="img/pods/"+pdk+sfx+".webp?v="+(pdp==50?"9":"6");pdi.alt="Lovely Dissolvable Protein Pods, "+pdn.textContent+", "+pdp+"g";document.getElementById("pd-g").textContent=pdp+"g";document.getElementById("pd-g2").textContent=pdp+"g";var sec=document.getElementById("pods-info");if(sec)sec.classList.toggle("is50",pdp==50)}if(pc)pc.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(pc,b);pdk=b.dataset.k;pdn.textContent=b.textContent;pdset()});if(pt)pt.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(pt,b);pdp=+b.dataset.p;pdset()});
-var pcard=document.getElementById("pd-card");if(pcard)pcard.addEventListener("click",function(e){var t=e.target.closest(".st-sw button,.pd-size button");if(!t)return;e.stopPropagation();pick(t.parentNode,t);var k=(pcard.querySelector(".st-sw [aria-pressed=true]")||{}).dataset.k||"van",sb=pcard.querySelector(".pd-size [aria-pressed=true]"),p=sb?+sb.dataset.p:30,fb=pcard.querySelector(".st-sw [aria-pressed=true]"),im=pcard.querySelector(".st-img img");im.src="img/pods/"+k+(p==50?"50":"")+"_tile.webp?v="+(p==50?"9":"6");im.alt="Lovely Dissolvable Protein Pods, "+fb.dataset.v+", "+p+"g";pcard.querySelector("[data-var]").textContent=fb.dataset.v;pcard.querySelector("[data-pdg]").textContent=p==50?"50g white":"30g pink";pcard.querySelector("[data-pdpr]").textContent=p==50?"$59.99":"$46.99";pcard.dataset.price=p==50?"59.99":"46.99"},true);var gc=document.getElementById("gm-chips"),gi=document.getElementById("gm-img"),gn=document.getElementById("gm-name");if(gc)gc.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(gc,b);gi.src=b.dataset.src;gi.alt="Lovely Creatine Gummies, "+b.textContent;gn.textContent=b.textContent});
+var pc=document.getElementById("pd-chips"),pt=document.getElementById("pd-types"),pdi=document.getElementById("pd-img"),pdn=document.getElementById("pd-name"),pdk="van",pdp=30;function pdset(){var sfx=pdp==50?"50":"";pdi.src="img/pods/"+pdk+sfx+".webp?v="+(pdp==50?"10":"6");pdi.alt="Lovely Dissolvable Protein Pods, "+pdn.textContent+", "+pdp+"g";document.getElementById("pd-g").textContent=pdp+"g";document.getElementById("pd-g2").textContent=pdp+"g";var sec=document.getElementById("pods-info");if(sec)sec.classList.toggle("is50",pdp==50)}if(pc)pc.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(pc,b);pdk=b.dataset.k;pdn.textContent=b.textContent;pdset()});if(pt)pt.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(pt,b);pdp=+b.dataset.p;pdset()});
+var pcard=document.getElementById("pd-card");if(pcard)pcard.addEventListener("click",function(e){var t=e.target.closest(".st-sw button,.pd-size button");if(!t)return;e.stopPropagation();pick(t.parentNode,t);var k=(pcard.querySelector(".st-sw [aria-pressed=true]")||{}).dataset.k||"van",sb=pcard.querySelector(".pd-size [aria-pressed=true]"),p=sb?+sb.dataset.p:30,fb=pcard.querySelector(".st-sw [aria-pressed=true]"),im=pcard.querySelector(".st-img img");im.src="img/pods/"+k+(p==50?"50":"")+"_tile.webp?v="+(p==50?"10":"6");im.alt="Lovely Dissolvable Protein Pods, "+fb.dataset.v+", "+p+"g";pcard.querySelector("[data-var]").textContent=fb.dataset.v;pcard.querySelector("[data-pdg]").textContent=p==50?"45g white":"30g pink";pcard.querySelector("[data-pdpr]").textContent=p==50?"$59.99":"$46.99";pcard.dataset.price=p==50?"59.99":"46.99"},true);var gc=document.getElementById("gm-chips"),gi=document.getElementById("gm-img"),gn=document.getElementById("gm-name");if(gc)gc.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(gc,b);gi.src=b.dataset.src;gi.alt="Lovely Creatine Gummies, "+b.textContent;gn.textContent=b.textContent});
 var sc=document.getElementById("st-chips"),st=document.getElementById("st-types"),si=document.getElementById("st-img"),sn=document.getElementById("st-name");function sync(){var b=sc.querySelector('[aria-pressed="true"]'),t=st.querySelector('[aria-pressed="true"]').dataset.t;si.src=b.dataset[t];si.alt="Lovely Creatine "+(t==="elec"?"+ Electrolytes ":"Monohydrate ")+"stick, "+b.textContent;sn.textContent=b.textContent;si.parentNode.classList.toggle("mono",t==="mono")}
 if(sc&&st){sc.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(sc,b);sync()});st.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pick(st,b);sync()})}})();</script>
 <script>/* desktop: size the box pictures so the six shake boxes fill the first screen */(function(){var g=document.getElementById("st-grid");if(!g)return;function f(){if(innerWidth<861){g.style.removeProperty("--imgh");return}var c=g.querySelector(".st-card"),b=c&&c.querySelector(".st-body");if(!b)return;var top=g.getBoundingClientRect().top+scrollY,cs=getComputedStyle(c),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+2,rg=parseFloat(getComputedStyle(g).rowGap)||12,bodies=[].slice.call(g.querySelectorAll(".st-card")).slice(0,6).map(function(x){return x.querySelector(".st-body").offsetHeight}),bh=Math.max.apply(null,bodies),h=(innerHeight-top-2*(bh+pad)-rg-12)/2,w=c.clientWidth-16;h=Math.max(170,Math.min(h,w*685/1100+40));g.style.setProperty("--imgh",Math.round(h)+"px")}var t;function q(){clearTimeout(t);t=setTimeout(f,80)}addEventListener("resize",q);addEventListener("load",f);if(document.fonts)document.fonts.ready.then(f);f()})();</script>

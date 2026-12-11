@@ -3,7 +3,7 @@ const base = new URL('../../', import.meta.url).href;
 const cards = [...document.querySelectorAll('[data-spin]')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Source photos are 408x1400; first/last opaque rows and bottle width per size, so the 3D bottle sits exactly on the photo.
-const FRAME = { 30: [217, 1396], 50: [72, 1397] }, WIDTH = { 30: 340, 50: 370 };
+const FRAME = { 15: [601, 1399], 30: [217, 1396], 50: [72, 1397] }, WIDTH = { 15: 300, 30: 340, 50: 370 };
 const K = 1 / 1000, IW = 408, IH = 1400;
 let libs = null, profP = null;
 function lib() { return libs || (libs = Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=3')])); }
@@ -25,16 +25,16 @@ function setup(fl) {
     const scene = new THREE.Scene();
     const LT = B.bottleLights(THREE, scene, r, RoomEnvironment, [1.0, 0.85, 0.5, 0.35]);
     // 30g: blush-gold soft matte with a fine glimmer; 50g: matte red
-    const LOOK = { 30: { L: [1.35, 0.75, 0.25, 0.7], mat: { metalness: 0.15, roughness: 0.75 }, mm: false }, 50: { L: [1.35, 0.75, 0.25, 0.7], mat: { metalness: 0.15, roughness: 0.75 }, mm: false } };
+    const LOOK = { 15: { L: [1.35, 0.75, 0.25, 0.7], mat: { metalness: 0.15, roughness: 0.75 }, mm: false }, 30: { L: [1.35, 0.75, 0.25, 0.7], mat: { metalness: 0.15, roughness: 0.75 }, mm: false }, 50: { L: [1.35, 0.75, 0.25, 0.7], mat: { metalness: 0.15, roughness: 0.75 }, mm: false } };
     const geo = B.bottleGeometry(THREE, P, { K });
     const mat = new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0 });
     const mesh = new THREE.Mesh(geo, mat); scene.add(mesh);
     const cam = new THREE.OrthographicCamera(-IW / 2 * K, IW / 2 * K, 0, -IH * K, -5, 5); cam.position.set(0, 0, 2);
     const y0 = P.y0, y1 = P.y0 + P.r.length - 1, loader = new THREE.TextureLoader(), texs = {};
-    const size = () => fl.dataset.p === '50' ? 50 : 30;
+    const size = () => fl.dataset.p === '50' ? 50 : fl.dataset.p === '15' ? 15 : 30;
     function frame(p) { const f = FRAME[p], sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30]; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
     async function tex(p) {
-      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=25').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
+      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + (p === 30 ? 25 : 26)).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
       return texs[p];
     }
     const aux = {}; function auxTex(u) { return aux[u] || (aux[u] = loader.loadAsync(base + u).then(t => { t.wrapS = THREE.RepeatWrapping; if (u.indexOf('mm_') > -1) t.offset.x = 0.5; return t; })); }

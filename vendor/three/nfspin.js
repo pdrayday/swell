@@ -1,7 +1,7 @@
 /* "What's in it" bottle: drag to spin, flavor + size tabs. Falls back to the static label image. */
 const root = document.querySelector('[data-nfspin]');
 const base = new URL('../../', import.meta.url).href;
-const FRAME = { 30: [217, 1396], 50: [72, 1397] }, WIDTH = { 30: 340, 50: 370 };
+const FRAME = { 15: [217, 1396], 30: [217, 1396], 50: [72, 1397] }, WIDTH = { 15: 340, 30: 340, 50: 370 }, GL = { 15: '15g', 30: '30g', 50: '45g' }, NMP = { 15: 'Lovely Mini ', 30: 'Lovely ', 50: 'Lovely ' };
 const K = 1 / 1000, IW = 408, IH = 1400, CX = 192, CB = 1402, CTS = { 30: 205, 50: 60 }; let CT = 205;
 const NAMES = { choc: 'Chocolate', van: 'Vanilla', pb: 'Peanut Butter', cbutter: 'Cookie Butter', matcha: 'Matcha' };
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
@@ -13,7 +13,7 @@ if (root) {
   function syncTabs() {
     root.querySelectorAll('[data-nff]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.nff === state.f)));
     root.querySelectorAll('[data-nfp]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.nfp === state.p)));
-    if (cap) cap.textContent = 'Lovely ' + state.p + 'g · ' + NAMES[state.f];
+    if (cap) cap.textContent = NMP[state.p] + GL[state.p] + ' · ' + NAMES[state.f];
   }
   syncTabs();
   let api = null;
@@ -47,10 +47,10 @@ if (root) {
     async function show() {
       const my = ++token, f = state.f, p = state.p;
       stage.classList.add('nfs-loading');
-      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=25', true, true)]), mm = null, rm = null;
+      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=' + (p === 30 ? '25' : '26'), true, true)]), mm = null, rm = null;
       if (my !== token) return;
       mat.map = map; mat.metalnessMap = mm; mat.roughnessMap = rm; mat.needsUpdate = true; frame(p);
-      cv.setAttribute('aria-label', 'Lovely ' + p + 'g ' + NAMES[f] + ' bottle. Drag to turn it and read the Nutrition Facts.');
+      cv.setAttribute('aria-label', NMP[p] + GL[p] + ' ' + NAMES[f] + ' bottle. Drag to turn it and read the Nutrition Facts.');
       stage.classList.remove('nfs-loading'); draw();
     }
     api = { show };
