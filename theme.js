@@ -1,0 +1,142 @@
+/* Lovely site shade rotation: pink -> darker pink -> light pink.
+   Every page reads the same clock, so moving between pages never jumps back to pink.
+   Each change is gradual: the satin photos cross-fade (theme CSS), every colour on screen eases,
+   gradients that can't ease are cross-faded with a short-lived copy, and the logo cross-fades. */
+(function () {
+  var R = document.documentElement, SEQ = ["n", "dk", "lt"], P = 9000;
+  var META = { n: "#f4cfd6", dk: "#d98aa6", lt: "#f8dee9" };
+  var EZ = "cubic-bezier(.25,.5,.4,1)", EZB = "cubic-bezier(.45,.05,.55,.95)";
+  var COLP = ["color", "-webkit-text-fill-color", "fill", "stroke"];
+  var BOXP = ["background-color", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "outline-color", "text-shadow", "box-shadow", "filter"];
+  var VOID = /^(IMG|INPUT|SELECT|TEXTAREA|BR|HR|SVG|PATH|CIRCLE|RECT|LINE|POLYLINE|POLYGON|ELLIPSE|G|USE|VIDEO|CANVAS|IFRAME|PICTURE|SOURCE|OPTION)$/i;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function cur() { return R.classList.contains("th-lt") ? "lt" : R.classList.contains("th-dk") ? "dk" : "n"; }
+  function want() { return SEQ[Math.floor(Date.now() / P) % 3]; }
+  function meta(t) { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", META[t]); }
+  function swap(from, t) { R.classList.remove("th-" + from); R.classList.add("th-" + t); }
+
+  var restore = [], clearT = 0;
+  function finish() {
+    restore.forEach(function (f) { try { f(); } catch (e) {} });
+    restore = []; R.classList.remove("th-go");
+  }
+
+  function set(t, anim) {
+    var from = cur(); if (t === from) return;
+    if (!anim || reduce || !document.body) { swap(from, t); meta(t); return; }
+    clearTimeout(clearT); finish();
+    var toLt = t === "lt";
+    /* type waits for the satin when it goes light, so it never sits pale-on-pale */
+    var tc = toLt ? "1.3s " + EZ + " 2.8s" : from === "lt" ? "1.3s " + EZ + " 2.9s" : "2.4s " + EZ + " 0s";
+    var tb = toLt ? "3.6s " + EZB + " .8s" : "3s " + EZB + " 0s";
+    var gl = toLt ? { d: 3.6, w: 0.8 } : { d: 3, w: 0 };
+    R.style.setProperty("--thc", tc); R.style.setProperty("--thb", tb);
+    var vh = innerHeight, all = [R, document.body].concat([].slice.call(document.body.getElementsByTagName("*"))), info = [], map = new Map();
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (e.tagName === "SCRIPT" || e.tagName === "STYLE" || e.classList.contains("thbg") || e.classList.contains("th-ghost")) continue;
+      var r = e.getBoundingClientRect();
+      if (e !== R && e !== document.body && (r.bottom < -vh || r.top > vh * 2 || (!r.width && !r.height))) continue;
+      var cs = getComputedStyle(e);
+      if (cs.display === "none") continue;
+      var o = { e: e, tr: cs.transition, bi: cs.backgroundImage, bc: cs.backgroundColor, bs: cs.backgroundSize, bp: cs.backgroundPosition, br: cs.backgroundRepeat, a: {}, b: {} };
+      COLP.forEach(function (x) { o.a[x] = cs.getPropertyValue(x); });
+      info.push(o); map.set(e, o);
+    }
+    /* peek at the new shade without animating, and find which colours are inherited
+       (an inherited colour follows its parent; giving it its own transition would make it lag) */
+    var SENT = "rgb(1, 2, 3)";
+    var probe = document.createElement("style");
+    probe.textContent = "*,*::before,*::after{transition:none!important}";
+    var sent = document.createElement("style");
+    sent.textContent = ":where(html,body,body *){color:" + SENT + ";-webkit-text-fill-color:" + SENT + ";fill:" + SENT + ";stroke:" + SENT + "}";
+    document.head.appendChild(probe);
+    function inh(o, k) { var cs = getComputedStyle(o.e); COLP.forEach(function (x) { if (cs.getPropertyValue(x) !== SENT) o[k][x] = 1; }); }
+    info.forEach(function (o) { o.ex = {}; });
+    document.head.appendChild(sent); info.forEach(function (o) { inh(o, "ex"); }); sent.remove();
+    swap(from, t);
+    info.forEach(function (o) { var cs = getComputedStyle(o.e); COLP.forEach(function (x) { o.b[x] = cs.getPropertyValue(x); }); });
+    document.head.appendChild(sent); info.forEach(function (o) { inh(o, "ex"); }); sent.remove();
+    swap(t, from); void getComputedStyle(R).color;
+    info.forEach(function (o) { void getComputedStyle(o.e).color; });
+    probe.remove(); R.classList.add("th-go", "th-anim"); void getComputedStyle(R).color; void getComputedStyle(document.body).color;
+    info.forEach(function (o) {
+      var e = o.e, list = [];
+      COLP.forEach(function (x) {
+        if (o.a[x] === o.b[x] && !o.ex[x]) return;
+        if (!o.ex[x]) return; /* inherited: it follows its parent */
+        list.push(x + " " + tc);
+      });
+      BOXP.forEach(function (x) { list.push(x + " " + tb); });
+      var ex = o.tr && !/^all 0s ease 0s$/.test(o.tr) && !/^none\b/.test(o.tr) ? o.tr + ", " : "";
+      var was = e.style.getPropertyValue("transition"), wasP = e.style.getPropertyPriority("transition");
+      e.style.setProperty("transition", ex + list.join(", "), "important");
+      restore.push(function () { if (was) e.style.setProperty("transition", was, wasP); else e.style.removeProperty("transition"); });
+    });
+    swap(from, t); meta(t);
+    /* gradients can't ease: lay the old one on top and fade it away */
+    var gs = [];
+    info.forEach(function (o) {
+      var e = o.e; if (VOID.test(e.tagName) || e instanceof SVGElement) return;
+      var cs = getComputedStyle(e), bi = cs.backgroundImage;
+      if (bi === o.bi) return;
+      if (/url\(/.test(bi + o.bi)) return;
+      gs.push([e, o, cs.position]);
+    });
+    gs = gs.map(function (x) { return ghost(x[0], x[1], x[2], gl); });
+    if (gs.length) { void R.offsetWidth; gs.forEach(function (s) { s.opacity = "0"; }); }
+    clearT = setTimeout(finish, (toLt ? 5600 : 4400) + 500);
+  }
+
+  function ghost(e, o, posC, gl) {
+    var g = document.createElement("span");
+    g.className = "th-ghost"; g.setAttribute("aria-hidden", "true");
+    var s = g.style;
+    s.position = "absolute"; s.left = s.top = s.right = s.bottom = "0"; s.pointerEvents = "none"; s.zIndex = "-1"; s.borderRadius = "inherit";
+    s.backgroundColor = o.bc; s.backgroundImage = o.bi === "none" ? "none" : o.bi; s.backgroundSize = o.bs; s.backgroundPosition = o.bp; s.backgroundRepeat = o.br;
+    s.opacity = "1"; s.transition = "opacity " + gl.d + "s " + EZB + " " + gl.w + "s";
+    var pos = e.style.position, iso = e.style.isolation;
+    if (posC === "static") e.style.position = "relative";
+    e.style.isolation = "isolate";
+    e.insertBefore(g, e.firstChild);
+    restore.push(function () { if (g.parentNode) g.parentNode.removeChild(g); e.style.position = pos; e.style.isolation = iso; });
+    return s;
+  }
+
+  /* satin cross-fade layers for every satin band */
+  var SEL = ".hstage,.page-h.phx,.st-top.phx,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.sheet.passsheet,section.shelf,.drawer,#icecream-info,section.cr-all";
+  function split(v) { var o = [], d = 0, c = ""; for (var i = 0; i < v.length; i++) { var ch = v[i]; if (ch === "(") d++; if (ch === ")") d--; if (ch === "," && !d) { o.push(c.trim()); c = ""; continue; } c += ch; } o.push(c.trim()); return o; }
+  function lay() {
+    document.querySelectorAll(SEL).forEach(function (el) {
+      var cs = getComputedStyle(el), src = cs;
+      if (!/hero_bd_/.test(cs.backgroundImage)) { var b = getComputedStyle(el, "::before"); if (/hero_bd_/.test(b.backgroundImage)) src = b; else return; }
+      var L = split(src.backgroundImage), idx = -1;
+      for (var i = 0; i < L.length; i++) if (/hero_bd_/.test(L[i])) { idx = i; break; }
+      if (idx < 0) return;
+      var u = L[idx].match(/url\(["']?([^"')]+)["']?\)/); if (!u) return;
+      var mk = function (k) { return 'url("' + u[1].replace(/hero_bd_([wm])[^\/?#]*\.webp(\?[^"')]*)?$/, "hero_bd_$1_" + k + ".webp") + '")'; };
+      var Pp = split(src.backgroundPosition), S = split(src.backgroundSize);
+      var d = el.querySelector(":scope>.thbg");
+      if (!d) { d = document.createElement("div"); d.className = "thbg"; d.setAttribute("aria-hidden", "true"); if (cs.position === "static") el.style.position = "relative"; el.style.isolation = "isolate"; el.insertBefore(d, el.firstChild); }
+      d.style.setProperty("--dkimg", mk("dk2")); d.style.setProperty("--ltimg", mk("lt2"));
+      d.style.setProperty("--bp", Pp[idx] || Pp[0] || "center"); d.style.setProperty("--bs", S[idx] || S[0] || "cover");
+    });
+    /* rose logo laid over the white one; the two cross-fade with the light shade */
+    document.querySelectorAll("header.top .logo img:not(.lg-rose), .drawer .logo img:not(.lg-rose)").forEach(function (im) {
+      var a = im.parentNode, rose = a.querySelector(".lg-rose");
+      if (!rose) { rose = document.createElement("img"); rose.className = "lg-rose"; rose.alt = ""; rose.setAttribute("aria-hidden", "true"); rose.decoding = "async"; rose.src = im.getAttribute("src").replace(/logo\.png.*$/, "logo_rose.png"); a.appendChild(rose); im.classList.add("lg-white"); if (getComputedStyle(a).position === "static") a.style.position = "relative"; }
+      rose.style.left = im.offsetLeft + "px"; rose.style.top = im.offsetTop + "px"; rose.style.width = im.offsetWidth + "px"; rose.style.height = im.offsetHeight + "px";
+    });
+  }
+  var lt;
+  function relay() { clearTimeout(lt); lt = setTimeout(lay, 120); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", lay); else lay();
+  addEventListener("load", lay); addEventListener("resize", relay);
+
+  window.lvTheme = set; window.lvTh = function () {};
+  if (reduce) return;
+  set(want(), false);
+  function loop() { set(want(), true); setTimeout(loop, P - Date.now() % P + 30); }
+  setTimeout(loop, P - Date.now() % P + 30);
+})();

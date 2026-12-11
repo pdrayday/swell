@@ -191,7 +191,7 @@ body { padding-bottom: env(safe-area-inset-bottom, 0px) !important; }
 <style id="mini15-sheet">html body .sh-size.three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } html body .sh-size.three button { min-width: 0 !important; } html body .sh-size.three button b { white-space: nowrap; } html body .sh-size button.m[aria-pressed="true"] { background: #fff !important; }</style>
 </head>
 <body>
-<script>/* site shade rotation: pink -> darker pink -> light pink. Every page reads the same clock, so moving between pages never jumps back to pink. */(function(){var R=document.documentElement,C={n:"#f4cfd6",dk:"#d98aa6",lt:"#f8dee9"},SEQ=["n","dk","lt"],P=9000,cur="n";function want(){return SEQ[Math.floor(Date.now()/P)%3]}function set(t,anim){if(t===cur)return;if(anim)R.classList.add("th-anim");R.classList.remove("th-"+cur);R.classList.add("th-"+t);cur=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",C[t])}window.lvTh=function(){};if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;set(want(),false);function loop(){set(want(),true);setTimeout(loop,P-Date.now()%P+30)}setTimeout(loop,P-Date.now()%P+30)})();</script>
+<script>/* site shade: start on the shade the clock says (theme.js does the rotating) */(function(){var R=document.documentElement,S=["n","dk","lt"],t=S[Math.floor(Date.now()/9000)%3];if(matchMedia("(prefers-reduced-motion: reduce)").matches)t="n";R.classList.remove("th-n");R.classList.add("th-"+t)})();</script>
 <style>
 /* Lovely: light pink on every page and device. */
 :root {
@@ -3620,6 +3620,9 @@ html.th-lt body [data-add] .qb,html.th-lt body .sh-add .qb{color: #a9466f;-webki
 @media (min-width: 861px){html.th-lt body nav.mbar-nav a#mbar.mbar{color: #a9466f !important}html.th-lt body nav.mbar-nav a#mbar.mbar i{color: #a9466f !important}html.th-lt body nav.mbar-nav a#mbar.mbar .p b{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}}
 @media (min-width: 1180px){html.side-wide.th-lt #sidebox{background: color-mix(in srgb, #f8dee9, #c75977 calc(var(--lv, 0) * 100%));border-left: 1px solid rgba(169,70,111,.14)}html.th-lt #sidebox .cdrawer{border-top: 1px solid rgba(169,70,111,.14)}}
 html.th-lt body section.shelf .fl h3 .nlink[data-drink="van"]{text-shadow: 0 1px 2px rgba(169,70,111,.35)}
+html.th-go.th-go.th-go body *::before,html.th-go.th-go.th-go body *::after{transition:color var(--thc),-webkit-text-fill-color var(--thc),background-color var(--thb),border-color var(--thb),text-shadow var(--thb),box-shadow var(--thb),opacity .45s ease,transform .45s ease!important}
+.lg-rose{position:absolute;max-width:none;margin:0!important;pointer-events:none;opacity:var(--wlt);filter:none!important}
+header.top .logo img.lg-white,.drawer .logo img.lg-white{opacity:calc(1 - var(--wlt))}
 html.th-lt body .hs-draw path,html.th-lt body .shelf-word path{fill:#b9557f!important;stroke:#b9557f!important}
 html.th-lt body section.shelf .fl.fl.fl.fl#flavor-van h3 .nlink,html.th-lt body section.shelf .fl.fl#flavor-van h3{color:#b9557f!important;-webkit-text-fill-color:#b9557f!important;text-shadow:0 0 10px rgba(255,255,255,.8)!important}
 
@@ -3637,13 +3640,6 @@ html body{transition:background-color 5s cubic-bezier(.45,.05,.55,.95)}
 .thbg::before{background-image:var(--dkimg);opacity:var(--wdk)}
 .thbg::after{background-image:var(--ltimg);opacity:var(--wlt)}
 html body .hstage::after,html body .page-h.phx::after,html body .st-top.phx::after,html body .pass-sec::after,html body .endcta::after,html body .shop-stage::after,html body #build.pdp-build::after,html body .sheet.passsheet::before,html body section.shelf::after,html body section.cr-all::before,html body section.cr-all::after{opacity:var(--ovl)!important}
-html.th-anim body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick) :where(h1,h2,h3,h4,p,dt,dd,label,em,i,b,strong,small,li,span:not(.swl):not(.swl *)){transition:color 2.4s cubic-bezier(.25,.5,.4,1),-webkit-text-fill-color 2.4s cubic-bezier(.25,.5,.4,1)}
-/* going to light pink: the type waits until the satin is about half way light, then eases to pink */
-html.th-anim.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick) :where(h1,h2,h3,h4,p,dt,dd,label,em,i,b,strong,small,li,span:not(.swl):not(.swl *)){transition:color 2.8s cubic-bezier(.25,.5,.4,1) 2.2s,-webkit-text-fill-color 2.8s cubic-bezier(.25,.5,.4,1) 2.2s}
-html.th-anim.th-lt body header.top .tabs a:not([aria-current]),html.th-anim.th-lt body header.top :is(.burger,.burger span){transition-delay:2.2s!important}
-html.th-anim.th-lt body :is(.hs-draw,.shelf-word) path{transition-delay:1.6s}
-html.th-anim body header.top .tabs a:not([aria-current]),html.th-anim body header.top :is(.burger,.burger span){transition:color 4.6s cubic-bezier(.37,0,.63,1),-webkit-text-fill-color 4.6s cubic-bezier(.37,0,.63,1),background-color 4.6s cubic-bezier(.37,0,.63,1),border-color 4.6s cubic-bezier(.37,0,.63,1)}
-html.th-anim body :is(.hs-draw,.shelf-word) path{transition:fill 3.6s cubic-bezier(.45,.05,.55,.95),stroke 3.6s cubic-bezier(.45,.05,.55,.95)}
 html.th-lt body .hs-draw path,html.th-lt body .shelf-word path{fill:#b9557f!important;stroke:#b9557f!important}
 </style>
 <style id="lt-theme">
@@ -3707,11 +3703,9 @@ html.th-lt body header.top :where(a,button,span,svg){color:var(--lt-ink)!importa
 html.th-lt body header.top .logo img,html.th-lt body header.top img.logo{filter:none!important}
 html.th-lt body header.top .tabs a[aria-current="page"],html.th-lt body header.top .tabs a[aria-current="location"]{background:var(--pr-grad-soft)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 
-html.th-lt body header.top .logo img{content:url(img/logo_rose.png);filter:none!important}
 html.th-lt body .burger span{background:var(--lt-ink)!important}
-html.th-lt body .drawer .logo img,html.th-lt body .drawer img[src$="logo.png"]{content:url(img/logo_rose.png);filter:none!important}
 
 
-</style><script>/* satin cross-fade layers for the shade rotation */(function(){var SEL=".hstage,.page-h.phx,.st-top.phx,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.sheet.passsheet,section.shelf,.drawer,#icecream-info,section.cr-all";function split(v){var o=[],d=0,c="";for(var i=0;i<v.length;i++){var ch=v[i];if(ch==="(")d++;if(ch===")")d--;if(ch===","&&!d){o.push(c.trim());c="";continue}c+=ch}o.push(c.trim());return o}function lay(){document.querySelectorAll(SEL).forEach(function(el){var cs=getComputedStyle(el),src=cs;if(!/hero_bd_/.test(cs.backgroundImage)){var b=getComputedStyle(el,"::before");if(/hero_bd_/.test(b.backgroundImage))src=b;else return}var L=split(src.backgroundImage),idx=-1;for(var i=0;i<L.length;i++)if(/hero_bd_/.test(L[i])){idx=i;break}if(idx<0)return;var u=L[idx].match(/url\(["']?([^"')]+)["']?\)/);if(!u)return;var mk=function(k){return 'url("'+u[1].replace(/hero_bd_([wm])[^\/?#]*\.webp(\?[^"')]*)?$/,"hero_bd_$1_"+k+".webp")+'")'};var P=split(src.backgroundPosition),S=split(src.backgroundSize);var d=el.querySelector(":scope>.thbg");if(!d){d=document.createElement("div");d.className="thbg";d.setAttribute("aria-hidden","true");if(cs.position==="static")el.style.position="relative";el.style.isolation="isolate";el.insertBefore(d,el.firstChild)}d.style.setProperty("--dkimg",mk("dk2"));d.style.setProperty("--ltimg",mk("lt2"));d.style.setProperty("--bp",P[idx]||P[0]||"center");d.style.setProperty("--bs",S[idx]||S[0]||"cover")})}var t;function go(){clearTimeout(t);t=setTimeout(lay,120)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",lay);else lay();addEventListener("resize",go);addEventListener("load",lay)})();</script>
+</style><script src="theme.js?v=1" defer></script>
 </body>
 </html>
