@@ -2842,7 +2842,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
 <footer class="site"><div class="wrap">
   <div class="cols">
     <div><a class="logo" href="index.html"><img src="img/logo.png" alt="Lovely" width="416" height="159" loading="lazy"></a><p class="small" style="margin-top:12px;max-width:22em">Protein shakes that taste like dessert, not drywall. 30g protein, lactose-free. Made in Utah County.</p></div>
-    <div><h2>Shop</h2><ul><li><a href="shop.html">Build a box</a></li><li><a href="index.html#shelf-shakes">Flavors</a></li><li><a href="shop.html?f=matcha">Matcha</a></li><li><a href="index.html#lovelypass"><span class="swl"><span>Lovely</span></span> Pass</a></li></ul></div>
+    <div><h2>Shop</h2><ul><li><a href="shop.html">Build a box</a></li><li><a href="index.html#shelf-shakes">Flavors</a></li><li><a href="shop.html?f=matcha">Matcha</a></li><li><a href="products.html#mini-info">Lovely Mini</a></li><li><a href="index.html#lovelypass"><span class="swl"><span>Lovely</span></span> Pass</a></li></ul></div>
     <div><h2><span class="swl"><span>Lovely</span></span></h2><ul><li><a href="index.html#find"><span class="swl"><span>Lovely</span></span> fridges</a></li><li><a href="about.html">About</a></li></ul></div>
     <div><h2>Help</h2><ul><li></li><li><a href="index.html#host">Stock <span class="swl"><span>Lovely</span></span> at your studio</a></li><li><a href="affiliate.html">Become an affiliate</a></li><li><a href="account.html#affiliate-demo">Affiliate dashboard (demo)</a></li></ul></div>
   </div>
@@ -3707,7 +3707,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
 </script>
 
 
-<script src="search.js?v=12" defer></script>
+<script src="search.js?v=13" defer></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 <script>/* builder: clear Subscribe vs One-time choice, like the big DTC shops */(function(){var cb=document.getElementById("box-sub");if(!cb)return;var lab=cb.closest("label");var g=document.createElement("div");g.className="bx-plan";g.setAttribute("role","group");g.setAttribute("aria-label","Purchase type");g.innerHTML='<button type="button" data-bx="sub"><b>Subscribe &amp; save 18%</b><small>Every 4 weeks. Pause anytime.</small></button><button type="button" data-bx="one"><b>One-time purchase</b><small>Full price, no plan</small></button>';lab.parentNode.insertBefore(g,lab);function sync(){g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.bx==="sub")===cb.checked?"true":"false")});lab.classList.toggle("bx-off",!cb.checked)}g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var want=b.dataset.bx==="sub";if(cb.checked!==want){cb.checked=want;cb.dispatchEvent(new Event("change",{bubbles:true}));cb.dispatchEvent(new Event("input",{bubbles:true}))}sync()});cb.addEventListener("change",sync);sync()})();</script>
 <script>/* per-flavor 30g / 50g tabs on each shelf card */(function(){var cards=document.querySelectorAll("section.shelf .fl[id^='flavor-']");if(!cards.length)return;var L='<span class="swl"><span>Lovely</span></span>';
