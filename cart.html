@@ -191,7 +191,7 @@ body { padding-bottom: env(safe-area-inset-bottom, 0px) !important; }
 <style id="mini15-sheet">html body .sh-size.three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } html body .sh-size.three button { min-width: 0 !important; } html body .sh-size.three button b { white-space: nowrap; } html body .sh-size button.m[aria-pressed="true"] { background: #fff !important; }</style>
 </head>
 <body>
-<script>/* site shade rotation: pink -> darker pink -> light pink. Every page reads the same clock, so moving between pages never jumps back to pink. */(function(){var R=document.documentElement,C={n:"#f4cfd6",dk:"#d98aa6",lt:"#f8dee9"},SEQ=["n","dk","lt"],P=12000,cur="n";function want(){return SEQ[Math.floor(Date.now()/P)%3]}function set(t,anim){if(t===cur)return;if(anim)R.classList.add("th-anim");R.classList.remove("th-"+cur);R.classList.add("th-"+t);cur=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",C[t])}window.lvTh=function(){};if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;set(want(),false);function loop(){set(want(),true);setTimeout(loop,P-Date.now()%P+30)}setTimeout(loop,P-Date.now()%P+30)})();</script>
+<script>/* site shade rotation: pink -> darker pink -> light pink. Every page reads the same clock, so moving between pages never jumps back to pink. */(function(){var R=document.documentElement,C={n:"#f4cfd6",dk:"#d98aa6",lt:"#f8dee9"},SEQ=["n","dk","lt"],P=9000,cur="n";function want(){return SEQ[Math.floor(Date.now()/P)%3]}function set(t,anim){if(t===cur)return;if(anim)R.classList.add("th-anim");R.classList.remove("th-"+cur);R.classList.add("th-"+t);cur=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",C[t])}window.lvTh=function(){};if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;set(want(),false);function loop(){set(want(),true);setTimeout(loop,P-Date.now()%P+30)}setTimeout(loop,P-Date.now()%P+30)})();</script>
 <style>
 /* Lovely: light pink on every page and device. */
 :root {
@@ -3628,18 +3628,22 @@ html.th-lt body section.shelf .fl.fl.fl.fl#flavor-van h3 .nlink,html.th-lt body 
 @property --wdk{syntax:"<number>";inherits:true;initial-value:0}
 @property --wlt{syntax:"<number>";inherits:true;initial-value:0}
 @property --ovl{syntax:"<number>";inherits:true;initial-value:1}
-html{--wdk:0;--wlt:0;--ovl:1;transition:--wdk 4.6s cubic-bezier(.37,0,.63,1),--wlt 4.6s cubic-bezier(.37,0,.63,1),--ovl 4.6s cubic-bezier(.37,0,.63,1),background-color 4.6s cubic-bezier(.37,0,.63,1)}
+html:root,html.lv-sync{--wdk:0;--wlt:0;--ovl:1;transition:--lv 1.4s cubic-bezier(.45,0,.25,1),--wdk 4s cubic-bezier(.45,.05,.55,.95),--wlt 5.6s cubic-bezier(.45,.05,.55,.95),--ovl 5.6s cubic-bezier(.45,.05,.55,.95),background-color 5s cubic-bezier(.45,.05,.55,.95)}
 html.th-dk{--wdk:1}
 html.th-lt{--wlt:1;--ovl:.18}
-html body{transition:background-color 4.6s cubic-bezier(.37,0,.63,1)}
+html body{transition:background-color 5s cubic-bezier(.45,.05,.55,.95)}
 .thbg{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden;border-radius:inherit}
 .thbg::before,.thbg::after{content:"";position:absolute;inset:0;background-repeat:no-repeat;background-size:var(--bs,cover);background-position:var(--bp,center)}
 .thbg::before{background-image:var(--dkimg);opacity:var(--wdk)}
 .thbg::after{background-image:var(--ltimg);opacity:var(--wlt)}
 html body .hstage::after,html body .page-h.phx::after,html body .st-top.phx::after,html body .pass-sec::after,html body .endcta::after,html body .shop-stage::after,html body #build.pdp-build::after,html body .sheet.passsheet::before,html body section.shelf::after,html body section.cr-all::before,html body section.cr-all::after{opacity:var(--ovl)!important}
-html.th-anim body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick) :where(h1,h2,h3,h4,p,dt,dd,label){transition:color 3.4s cubic-bezier(.25,.5,.4,1),-webkit-text-fill-color 3.4s cubic-bezier(.25,.5,.4,1)}
+html.th-anim body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick) :where(h1,h2,h3,h4,p,dt,dd,label,em,i,b,strong,small,li,span:not(.swl):not(.swl *)){transition:color 2.4s cubic-bezier(.25,.5,.4,1),-webkit-text-fill-color 2.4s cubic-bezier(.25,.5,.4,1)}
+/* going to light pink: the type waits until the satin is about half way light, then eases to pink */
+html.th-anim.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick) :where(h1,h2,h3,h4,p,dt,dd,label,em,i,b,strong,small,li,span:not(.swl):not(.swl *)){transition:color 2.8s cubic-bezier(.25,.5,.4,1) 2.2s,-webkit-text-fill-color 2.8s cubic-bezier(.25,.5,.4,1) 2.2s}
+html.th-anim.th-lt body header.top .tabs a:not([aria-current]),html.th-anim.th-lt body header.top :is(.burger,.burger span){transition-delay:2.2s!important}
+html.th-anim.th-lt body :is(.hs-draw,.shelf-word) path{transition-delay:1.6s}
 html.th-anim body header.top .tabs a:not([aria-current]),html.th-anim body header.top :is(.burger,.burger span){transition:color 4.6s cubic-bezier(.37,0,.63,1),-webkit-text-fill-color 4.6s cubic-bezier(.37,0,.63,1),background-color 4.6s cubic-bezier(.37,0,.63,1),border-color 4.6s cubic-bezier(.37,0,.63,1)}
-html.th-anim body :is(.hs-draw,.shelf-word) path{transition:fill 4.6s cubic-bezier(.37,0,.63,1),stroke 4.6s cubic-bezier(.37,0,.63,1)}
+html.th-anim body :is(.hs-draw,.shelf-word) path{transition:fill 3.6s cubic-bezier(.45,.05,.55,.95),stroke 3.6s cubic-bezier(.45,.05,.55,.95)}
 html.th-lt body .hs-draw path,html.th-lt body .shelf-word path{fill:#b9557f!important;stroke:#b9557f!important}
 </style>
 <style id="lt-theme">
