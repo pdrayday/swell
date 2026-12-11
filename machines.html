@@ -4,4 +4,75 @@
 <style id="btn-text-fix">/* white buttons on the satin: fixed text colour that never depends on the colour cycle (Safari sometimes dropped it) */ html body :is(.endcta, .blog-top, #creatine-info, .st-top, .pass-sec, .hstage, .page-h, .topbox, .host) :is(a.btn:not(.alt), button.btn:not(.alt), .st-btn:not(.ghost), .crx-btn) { color: hsl(343 62% 42%) !important; -webkit-text-fill-color: hsl(343 62% 42%) !important; opacity: 1 !important; visibility: visible !important; }</style>
 </head><body><a href="index.html#find">Lovely fridges</a><script src="vendor/tint-cycle.js?v=17"></script><script src="vendor/hashfix.js?v=4"></script>
 <script src="vendor/hash-type.js?v=4"></script>
-</body></html>
+<style id="lt-theme">
+html:root body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) button[aria-pressed="true"]:not(.hs-chip):not(.press):not([data-nfp]):not([data-k]){background:var(--pr-grad-soft)!important;border-color:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) button[aria-pressed="true"]:not(.hs-chip):not(.press):not([data-nfp]):not([data-k]) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) button[aria-pressed="true"]:not(.hs-chip):not(.press):not([data-nfp]):not([data-k]) .swl,html:root body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) button[aria-pressed="true"]:not(.hs-chip):not(.press):not([data-nfp]):not([data-k]) .swl>span{background-color:#fff!important}
+html:root body [id="flavor-van"] h3 *,html:root body [data-spin="van"] h3 *,html:root body .fl[data-k="van"] h3 *{color:var(--lt-ink)!important;-webkit-text-fill-color:var(--lt-ink)!important}
+
+html:root body .cats .cat-draw path{fill:var(--lt-ink)!important;stroke:var(--lt-ink)!important}
+html:root body .cats .cat-draw{filter:none!important}
+html:root body .cats .cat-sub,html:root body .cats .eyebrow{color:var(--lt-ink)!important;-webkit-text-fill-color:var(--lt-ink)!important;text-shadow:none!important}
+html:root body .hs-copy .give-pill{width:fit-content;justify-self:start;align-self:start}
+
+/* pink ribbon: 5% of every dollar to breast cancer research */
+html:root body .give-pill{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 15px 7px 11px;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid var(--lt-line);color:var(--lt-ink)!important;-webkit-text-fill-color:var(--lt-ink)!important;font:600 13px/1.25 var(--body);text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+html:root body .give-pill .rib{flex:none;width:13px;height:19px}
+html:root body .f-give{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font:600 13.5px/1.35 var(--body);color:var(--lt-ink)}
+html:root body .f-give a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+html:root body .cgive{display:flex;align-items:center;gap:8px;margin-top:8px;padding:9px 12px;border-radius:14px;background:#fdf0f5;color:var(--lt-ink);font:600 12.5px/1.35 var(--body)}
+html:root body .cgive .rib{flex:none;width:12px;height:17px}
+html:root body .give-sec{padding-block:clamp(40px,6vw,72px)}
+html:root body .give-card{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,36px);align-items:center;max-width:880px;margin:0 auto;padding:clamp(24px,4vw,44px);border-radius:28px;background:linear-gradient(150deg,#fff 0%,#fdf0f5 55%,#f8dee9 100%);border:1px solid rgba(255,255,255,.9);box-shadow:0 24px 60px -40px rgba(169,70,111,.55)}
+html:root body .give-card .rib{width:clamp(56px,8vw,84px);height:auto}
+html:root body .give-card h2{font:500 clamp(26px,3.4vw,40px)/1.08 var(--body);letter-spacing:-.03em;color:var(--lt-ink);margin:0}
+html:root body .give-card h2 em{font-family:var(--display,Georgia,serif);font-style:italic;color:#c4668e}
+html:root body .give-card ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;color:var(--lt-ink);font:500 15px/1.4 var(--body)}
+html:root body .give-card li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#e08aa2;margin:0 10px 2px 0}
+@media (max-width:600px){html:root body .give-card{grid-template-columns:1fr;text-align:center}html:root body .give-card .rib{margin:0 auto}html:root body .give-card ul{justify-items:center}}
+
+html:root body header.top .tabs a:not([aria-current]){color:var(--lt-ink)!important;-webkit-text-fill-color:var(--lt-ink)!important;text-shadow:none!important}
+html:root body header.top .tabs a.aff{border-color:var(--lt-line)!important}
+html:root body .hstage .hs-b{filter:drop-shadow(0 22px 34px rgba(169,70,111,.32)) drop-shadow(0 4px 10px rgba(169,70,111,.18))}
+/* ==== Light pink theme (Dec 2026): satin bands match the 45g bottle — light satin, pink type ==== */
+:root{--lt-bg:#f8dee9;--lt-ink:#a9466f;--lt-ink2:#c4668e;--lt-line:rgba(196,102,142,.38);--lt-glass:rgba(255,255,255,.55)}
+html:root body{--bg:#f8dee9}
+/* bands that used to be rose satin with white type */
+html:root body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick){color:var(--lt-ink)!important;-webkit-text-fill-color:var(--lt-ink)!important;text-shadow:none!important}
+html:root body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick) :where(h1,h2,h3,h4,h5,p,span,em,i,b,strong,small,li,dt,dd,label,figcaption,div,a:not(.btn):not([class*="go"]),button:not(.btn):not(.add):not([class*="go"]),.k,.sub){color:var(--lt-ink)!important;-webkit-text-fill-color:var(--lt-ink)!important;text-shadow:none!important}
+html:root body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) :where(h1,h2,h3) em{color:var(--lt-ink2)!important;-webkit-text-fill-color:var(--lt-ink2)!important}
+/* glass pills / outline buttons that were white-on-rose */
+html:root body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) :where(button,a,.chip,.pill,.tag,input){border-color:var(--lt-line)!important}
+html:root body .hstage h1::before{color:var(--lt-ink)!important;-webkit-text-fill-color:var(--lt-ink)!important;border-color:var(--lt-line)!important;background:rgba(255,255,255,.5)!important}
+/* filled buttons keep white type on the pink gradient */
+html:root body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) :is(.btn:not(.alt),.add,.wc-go,.go,button[type=submit]){background:var(--pr-grad-soft)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:transparent!important}
+html:root body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) :is(.btn:not(.alt),.add,.wc-go,.go,button[type=submit]) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) :is(.btn:not(.alt),.add,.wc-go,.go) .swl,html:root body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) :is(.btn:not(.alt),.add,.wc-go,.go) .swl>span{background-color:#fff!important}
+/* script "Lovely" marks (.swl masks) inside the bands */
+html:root body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick) .swl,html:root body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick) .swl>span{background-color:var(--lt-ink)!important}
+/* size toggle on the shelf */
+html:root body .segline button{background:rgba(255,255,255,.45)!important;border:1px solid var(--lt-line)!important;color:var(--lt-ink)!important;-webkit-text-fill-color:var(--lt-ink)!important}
+html:root body .segline button .swl,html:root body .segline button .swl>span{background-color:var(--lt-ink)!important}
+html:root body .segline button[aria-pressed="true"]{background:var(--pr-grad-soft)!important;border-color:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root body .segline button[aria-pressed="true"] .swl,html:root body .segline button[aria-pressed="true"] .swl>span{background-color:#fff!important}
+/* frosted cards inside the bands */
+html:root body :is(section.shelf,.shop-stage,#build.pdp-build,.pass-sec) :is(.fl,.card,.pcard,.st-card,.pass-step,.ps){background:rgba(255,255,255,.42)!important;border-color:rgba(255,255,255,.85)!important}
+/* ticker strip */
+html:root body .tick{background:linear-gradient(90deg,#f9e3ec,#f3d0de,#f9e3ec)!important;border-block:1px solid var(--lt-line)!important}
+/* header: light glass, pink type */
+html:root body header.top.over.solid,html:root body header.top:not(.over){background:linear-gradient(180deg,rgba(251,236,242,.94),rgba(247,221,232,.9))!important;border-bottom-color:var(--lt-line)!important;box-shadow:0 8px 24px -18px rgba(169,70,111,.45)!important}
+html:root body header.top :where(a,button,span,svg){color:var(--lt-ink)!important;-webkit-text-fill-color:var(--lt-ink)!important}
+html:root body header.top .logo img,html:root body header.top img.logo{filter:none!important}
+html:root body header.top .tabs a[aria-current="page"],html:root body header.top .tabs a[aria-current="location"]{background:var(--pr-grad-soft)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+html:root body header.top .logo img{content:url(img/logo_rose.png);filter:none!important}
+html:root body .burger span{background:var(--lt-ink)!important}
+html:root body .drawer .logo img,html:root body .drawer img[src$="logo.png"]{content:url(img/logo_rose.png);filter:none!important}
+
+html:root body section.cr-all,html:root body section.cr-all.is50{background:#f6d9e5 url(img/hero_bd_w_lt.webp) center/cover no-repeat!important}
+@media (max-width:760px){html:root body section.cr-all,html:root body section.cr-all.is50{background-image:url(img/hero_bd_m_lt.webp)!important}}
+html:root body section.cr-all::before,html:root body section.cr-all::after{background-color:transparent!important}
+
+html:root body section#pods-info.cr-all,html:root body section#mini-info.cr-all,html:root body section#pods-info.cr-all.is50,html:root body section#mini-info.cr-all.is50,html:root body section#creatine-info.cr-all{background:#f6d9e5 url(img/hero_bd_w_lt.webp) center/cover no-repeat!important}
+@media (max-width:760px){html:root body section#pods-info.cr-all,html:root body section#mini-info.cr-all,html:root body section#pods-info.cr-all.is50,html:root body section#mini-info.cr-all.is50,html:root body section#creatine-info.cr-all{background-image:url(img/hero_bd_m_lt.webp)!important}}
+</style></body></html>
