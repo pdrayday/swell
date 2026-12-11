@@ -447,6 +447,7 @@ html body section#pods-info .crx-img, html body section#mini-info .crx-img {back
 html body section#pods-info.cr-all.is50::after, html body section#mini-info.cr-all.is50::after {background:linear-gradient(to bottom,rgba(168,59,91,.42),rgba(168,59,91,.2) 30%,rgba(168,59,91,.32)) !important}</style>
 <style id="mini15-tabs">html body section.shelf .fl .fl-size.three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px !important; flex-wrap: nowrap !important; } html body section.shelf .fl .fl-size.three button { min-width: 0 !important; width: auto !important; white-space: nowrap !important; padding-left: 2px !important; padding-right: 2px !important; justify-content: center !important; text-align: center !important; }</style>
 <style id="mini15-sheet">html body .sh-size.three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } html body .sh-size.three button { min-width: 0 !important; } html body .sh-size.three button b { white-space: nowrap; } html body .sh-size button.m[aria-pressed="true"] { background: #fff !important; }</style>
+<link rel="stylesheet" href="caffeine-gummies.css?v=1">
 </head>
 <body>
 <script>/* site shade rotates: pink -> darker pink -> light pink (on the home page it follows the hero bottle: 30g, 15g, 45g) */(function(){var R=document.documentElement,C={n:"#f4cfd6",dk:"#d98aa6",lt:"#f8dee9"},cur="n";function set(t){if(t===cur)return;R.classList.add("th-anim");R.classList.remove("th-"+cur);R.classList.add("th-"+t);cur=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",C[t])}window.lvTh=function(p){set(p==="15"?"dk":p==="50"?"lt":"n")};document.addEventListener("DOMContentLoaded",function(){if(document.querySelector(".hstage .hs-size")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var seq=["n","dk","lt"],i=0;setInterval(function(){if(document.hidden)return;i=(i+1)%3;set(seq[i])},6000)})})();</script>
@@ -2918,9 +2919,9 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
 </aside><main id="main">
 <section class="st-top phx" aria-labelledby="h-all"><div class="wrap">
   <nav class="st-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Shop all</span></nav>
-  <div class="st-head"><h1 id="h-all">Shop all</h1><p class="st-hash"><span class="lvh">#lifeislovely</span></p><p class="st-count" id="st-count">11 products</p></div>
+  <div class="st-head"><h1 id="h-all">Shop all</h1><p class="st-hash"><span class="lvh">#lifeislovely</span></p><p class="st-count" id="st-count">12 products</p></div>
   <div class="st-bar">
-    <div class="st-cats" role="group" aria-label="Category"><button type="button" data-cat="all" aria-pressed="true">All <small>11</small></button><button type="button" data-cat="shakes" aria-pressed="false">Protein shakes <small>6</small></button><button type="button" data-cat="pods" aria-pressed="false">Protein pods <small>1</small></button><button type="button" data-cat="creatine" aria-pressed="false">Creatine <small>3</small></button><button type="button" data-cat="membership" aria-pressed="false">Membership <small>1</small></button></div>
+    <div class="st-cats" role="group" aria-label="Category"><button type="button" data-cat="all" aria-pressed="true">All <small>12</small></button><button type="button" data-cat="shakes" aria-pressed="false">Protein shakes <small>6</small></button><button type="button" data-cat="pods" aria-pressed="false">Protein pods <small>1</small></button><button type="button" data-cat="creatine" aria-pressed="false">Creatine <small>3</small></button><button type="button" data-cat="caffeine" aria-pressed="false">Caffeine <small>1</small></button><button type="button" data-cat="membership" aria-pressed="false">Membership <small>1</small></button></div>
     <label class="st-sort"><span>Sort</span><select id="st-sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
   </div>
   <div class="st-grid" id="st-grid">
@@ -3024,6 +3025,10 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
     <a class="st-btn ghost" href="#notify" data-notify>Notify me</a>
   </div>
 </article>
+<article class="st-card" data-cat="caffeine" data-price="999" data-order="9" data-new="1">
+  <a class="st-img photo" href="#caffeine-info"><img src="img/caffeine-gummies/50/strawberry.jpg" alt="Lovely Caffeine Gummies, Strawberry" width="1122" height="1402" loading="lazy"><span class="st-badges"><em class="cs">Coming soon</em></span></a>
+  <div class="st-body"><h3><a href="#caffeine-info">Caffeine Gummies</a></h3><p class="st-var">Five fruit flavors · 10 mg caffeine per gummy</p><a class="st-btn ghost" href="#caffeine-info">Explore</a></div>
+</article>
 <article class="st-card" data-cat="membership" data-price="19" data-order="10" data-new="0">
   <a class="st-img photo" href="index.html#lovelypass"><img src="img/shot_pass.webp?v=21" alt="The member pass on a phone, a QR code you scan at the fridge" width="540" height="760" loading="lazy"></a>
   <div class="st-body">
@@ -3068,6 +3073,14 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: #fff; text-shad
   </div>
 </div></section>
 
+<section class="caff-section" id="caffeine-info" aria-labelledby="caff-title"><div class="caff-wrap caff-layout">
+  <img class="caff-image" data-caff-image src="img/caffeine-gummies/50/strawberry.jpg" alt="Lovely Caffeine Gummies, Strawberry, 50 gummies" width="1122" height="1402" loading="lazy">
+  <div><span class="caff-eyebrow">Coming soon · Lovely Caffeine Gummies</span><h2 id="caff-title">A little lift, <em>the Lovely way.</em></h2><p>Fruit-flavored caffeine gummies in five flavors, with 10 mg of caffeine in each gummy.</p>
+  <p class="caff-label">Flavor: <span data-caff-name>Strawberry</span></p><div class="caff-choices" role="group" aria-label="Caffeine gummy flavor">
+    <button type="button" data-caff-flavor="strawberry" aria-pressed="true">Strawberry</button><button type="button" data-caff-flavor="watermelon" aria-pressed="false">Watermelon</button><button type="button" data-caff-flavor="blue-raspberry" aria-pressed="false">Blue Raspberry</button><button type="button" data-caff-flavor="pina-colada" aria-pressed="false">Piña Colada</button><button type="button" data-caff-flavor="sour-apple" aria-pressed="false">Sour Apple</button>
+  </div><p class="caff-label">Package size</p><div class="caff-choices" role="group" aria-label="Caffeine gummy package size"><button type="button" data-caff-size="50" aria-pressed="true">50 gummies · pouch</button><button type="button" data-caff-size="10" aria-pressed="false">10 gummies · packet</button></div>
+  <ul class="caff-facts"><li>10 mg caffeine per gummy</li><li><span data-caff-count>50</span> gummies</li><li>5 flavors</li></ul><a class="caff-link" href="#notify">Notify me →</a></div>
+</div></section>
 <section class="cr-all" id="creatine-info" aria-labelledby="h-crall"><div class="wrap">
   <div class="cr-top"><span class="soon">Coming soon</span><h2 id="h-crall"><span class="swl"><span>Lovely</span></span> Creatine. <em>Chew it or stir it.</em></h2><p class="lead">The most-studied supplement in strength training, made easy to take every day.</p></div>
 
@@ -4491,5 +4504,6 @@ html.th-lt body section.cr-all::before,html.th-lt body section.cr-all::after{bac
 
 html.th-lt body section#pods-info.cr-all,html.th-lt body section#mini-info.cr-all,html.th-lt body section#pods-info.cr-all.is50,html.th-lt body section#mini-info.cr-all.is50,html.th-lt body section#creatine-info.cr-all{background:#f6d9e5 url(img/hero_bd_w_lt.webp) center/cover no-repeat!important}
 @media (max-width:760px){html.th-lt body section#pods-info.cr-all,html.th-lt body section#mini-info.cr-all,html.th-lt body section#pods-info.cr-all.is50,html.th-lt body section#mini-info.cr-all.is50,html.th-lt body section#creatine-info.cr-all{background-image:url(img/hero_bd_m_lt.webp)!important}}
-</style></body>
+</style><script src="caffeine-gummies.js?v=1" defer></script>
+</body>
 </html>
