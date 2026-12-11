@@ -2907,6 +2907,10 @@ html body [data-add] .qb.qp, html body .sh-add .qb.qp { right: 8px; }
 html body [data-add] .qt, html body .sh-add .qt { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 @media (hover: hover) { html body [data-add] .qb:hover, html body .sh-add .qb:hover { background: rgba(185,58,88,.2); } }
 html body .sh-add:has(.qb) .qb { color: currentColor; -webkit-text-fill-color: currentColor; background: rgba(255,255,255,.22); }
+html body [data-add].in{padding-left:6px!important;padding-right:6px!important;justify-content:space-between!important;gap:4px}
+html body [data-add].in .qb{position:static;transform:none;flex:none}
+html body [data-add].in .qt{flex:1 1 auto;min-width:0;justify-content:center}
+html body [data-add].in .qt svg{display:none}
 /* home: the site color follows the hero bottle (set by the hero script) instead of running on its own clock */
 html.lv-sync { animation: none !important; transition: --lv 1.4s cubic-bezier(.45,0,.25,1); }
 @media (prefers-reduced-motion: reduce) { html.lv-sync { transition: none; } }
