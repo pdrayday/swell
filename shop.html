@@ -291,7 +291,7 @@ html.embed body #build .pdp-box > #pdp-h { margin-bottom: 4px !important; }
 <link rel="stylesheet" href="caffeine-gummies.css?v=1">
 </head>
 <body>
-<script>/* site shade rotates: pink -> darker pink -> light pink (on the home page it follows the hero bottle: 30g, 15g, 45g) */(function(){var R=document.documentElement,C={n:"#f4cfd6",dk:"#d98aa6",lt:"#f8dee9"},cur="n";function set(t){if(t===cur)return;R.classList.add("th-anim");R.classList.remove("th-"+cur);R.classList.add("th-"+t);cur=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",C[t])}window.lvTh=function(p){set(p==="15"?"dk":p==="50"?"lt":"n")};document.addEventListener("DOMContentLoaded",function(){if(document.querySelector(".hstage .hs-size")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var seq=["n","dk","lt"],i=0;setInterval(function(){if(document.hidden)return;i=(i+1)%3;set(seq[i])},6000)})})();</script><script>/* ?p=15|30|50 picks the bottle size (Pick your bottle links) */(function(){var m=location.search.match(/[?&]p=(15|30|50)\b/);if(!m)return;window.LP=m[1];try{var b=JSON.parse(localStorage.getItem("swell-box")||"null")||{size:24,protein:30,sub:true,every:4,items:{}};b.protein=+m[1];localStorage.setItem("swell-box",JSON.stringify(b))}catch(e){}})();</script><script>/* embed: the builder shown inside the desktop right column */if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add("embed");var _b=document.createElement("base");_b.target="_top";document.head.appendChild(_b);addEventListener("storage",function(e){if(e.key==="swell-box")location.reload();});}</script>
+<script>/* site shade rotation: pink -> darker pink -> light pink. Every page reads the same clock, so moving between pages never jumps back to pink. */(function(){var R=document.documentElement,C={n:"#f4cfd6",dk:"#d98aa6",lt:"#f8dee9"},SEQ=["n","dk","lt"],P=9000,cur="n";function want(){return SEQ[Math.floor(Date.now()/P)%3]}function set(t,anim){if(t===cur)return;if(anim)R.classList.add("th-anim");R.classList.remove("th-"+cur);R.classList.add("th-"+t);cur=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",C[t])}window.lvTh=function(){};if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;set(want(),false);function loop(){set(want(),true);setTimeout(loop,P-Date.now()%P+30)}setTimeout(loop,P-Date.now()%P+30)})();</script><script>/* ?p=15|30|50 picks the bottle size (Pick your bottle links) */(function(){var m=location.search.match(/[?&]p=(15|30|50)\b/);if(!m)return;window.LP=m[1];try{var b=JSON.parse(localStorage.getItem("swell-box")||"null")||{size:24,protein:30,sub:true,every:4,items:{}};b.protein=+m[1];localStorage.setItem("swell-box",JSON.stringify(b))}catch(e){}})();</script><script>/* embed: the builder shown inside the desktop right column */if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add("embed");var _b=document.createElement("base");_b.target="_top";document.head.appendChild(_b);addEventListener("storage",function(e){if(e.key==="swell-box")location.reload();});}</script>
 <style>
 /* Lovely: light pink on every page and device. */
 :root {
@@ -3791,9 +3791,6 @@ html.th-lt .pkmix .w{color: #c9668d !important}
 html.th-lt .bottle-view button.w[aria-pressed="true"]{background: #d77199 !important}
 html.th-lt .seg button.swollbtn[aria-pressed="true"]{background: #fdeaf1 !important;border-color: #d77199 !important}
 html.th-lt .sh-size button.w[aria-pressed="true"]{border-color: #d77199 !important}
-html.th-lt body .shop-stage > .stage-bd{background: #f6d9e5 url(img/hero_bd_w_lt.webp) center / cover no-repeat}
-html.th-lt body .shop-stage > .stage-bd::after{background: linear-gradient(to top, rgba(246,206,221, .62), rgba(246,206,221, .28) 45%, rgba(246,206,221, 0))}
-@media (max-width: 860px){html.th-lt body .shop-stage > .stage-bd{background-image: url(img/hero_bd_m_lt.webp)}}
 html.th-lt{--bg: #f8dee9;--bg-2: #f5d2df;--surface: #f2d0de;--surface-2: #f0c6d6;--fg: #a9466f;--muted: #a9466f;--on-ink: #cc6d95;--pink: #cc6d95;--stage: #fbe3ec;--stage-muted: #a9466f}
 html.th-lt .pkmix .w{color: #c9668d}
 html.th-lt .seg button.swollbtn[aria-pressed="true"]{border-color: #c9668d}
@@ -3815,7 +3812,6 @@ html.th-lt :is(.host, .aff-apply) .btn{background: #cf7d9e}
 html.th-lt .host input,html.th-lt .host select,html.th-lt .aff-apply input,html.th-lt .aff-apply select,html.th-lt .aff-apply textarea,html.th-lt .hsel{box-shadow: inset 0 0 0 1.5px #f4cadb;color: #a9466f}
 html.th-lt .summary{color: #a9466f}
 html.th-lt .summary .btn{background: #cf7d9e}
-html.th-lt .packband{background: #c95f80 url(img/hero_bd_w_lt.webp) center 40% / cover no-repeat !important}
 html.th-lt .post{color: #a9466f}
 html.th-lt .bprice span,html.th-lt .subq small{color: #a9466f}
 html.th-lt .cmp th,html.th-lt .cmp td{color: #a9466f}
@@ -3899,32 +3895,18 @@ html.th-lt body .wclass .wc.heavy{background: linear-gradient(150deg, #ecaabf 0%
 html.th-lt body .wclass .wc.heavy .wc-go{color: #a64a72 !important;-webkit-text-fill-color: #a64a72 !important}
 html.th-lt body .wclass .wc.heavy .wc-go *{color: #a64a72 !important;-webkit-text-fill-color: #a64a72 !important}
 html.th-lt body :focus-visible{outline-color: #a9466f !important}
-html.th-lt body .hstage{background: #f6d9e5 url(img/hero_bd_w_lt.webp) center / cover no-repeat !important}
-html.th-lt body .hstage::after{background: linear-gradient(to top, rgba(246,206,221, .62), rgba(246,206,221, .28) 45%, rgba(246,206,221, 0))}
 html.th-lt body .hstage .ctas .btn:not(.alt):hover{color: #a9466f !important}
 html.th-lt body .hstage .hs-size button[aria-pressed="true"]{color: #a9466f !important}
 html.th-lt body .hstage .hs-chip{color: #a9466f !important}
 html.th-lt body .hstage .hs-chip[aria-pressed="true"]{color: #a9466f !important}
 html.th-lt body .hstage .hx-arrow{color: #a9466f}
-@media (max-width: 860px){html.th-lt body .hstage{background-image: url(img/hero_bd_m_lt.webp) !important}}
-html.th-lt body .page-h.phx,html.th-lt body .st-top.phx{background: #f6d9e5 url(img/hero_bd_w_lt.webp) center 40% / cover no-repeat}
-html.th-lt body .page-h.phx::after,html.th-lt body .st-top.phx::after{background: linear-gradient(to top, rgba(246,206,221,.55), rgba(246,206,221,.12))}
 html.th-lt body .page-h.phx .backlink{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
 html.th-lt body .page-h.phx .ctas .btn:not(.alt){color: #a9466f !important}
-@media (max-width: 860px){html.th-lt body .page-h.phx,html.th-lt body .st-top.phx{background-image: url(img/hero_bd_m_lt.webp)}}
 html.th-lt body .st-top.phx .st-cats button[aria-pressed="true"]{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
 html.th-lt body .st-top.phx select{color: #a9466f !important}
 html.th-lt body .st-top.phx select{-webkit-text-fill-color: #a9466f !important}
-html.th-lt body .st-top.phx::before{background: #f6d9e5 url(img/hero_bd_w_lt.webp) center 40% / cover no-repeat}
-@media (max-width: 860px){html.th-lt body .st-top.phx::before{background-image: url(img/hero_bd_m_lt.webp)}}
-html.th-lt body .pass-sec{background: #f6d9e5 url(img/hero_bd_w_lt.webp) center / cover no-repeat !important}
-html.th-lt body .pass-sec::after{background: linear-gradient(180deg, rgba(246,206,221,.18), rgba(246,206,221,.45))}
 html.th-lt body .pass-sec .btn:not(.alt) .swl,html.th-lt body .pass-sec .btn:not(.alt) .swl > span{background-color: #a9466f !important}
 html.th-lt body .pass-sec .psteps li b{color: #a9466f !important}
-@media (max-width: 860px){html.th-lt body .pass-sec{background-image: url(img/hero_bd_m_lt.webp) !important}}
-html.th-lt body .endcta{background: #f6d9e5 url(img/hero_bd_w_lt.webp) center 70% / cover no-repeat}
-html.th-lt body .endcta::after{background: linear-gradient(to top, rgba(246,206,221,.6), rgba(246,206,221,.1))}
-@media (max-width: 860px){html.th-lt body .endcta{background-image: url(img/hero_bd_m_lt.webp)}}
 html.th-lt body main :is(h1, h2, h3):not(.hstage *):not(.phx *):not(.wc *):not(.aff-apply *):not(.cat *):not(.pass-sec *):not(.endcta *):not([id="icecream-info"] *){color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
 html.th-lt body .cats .eyebrow{color: #a9466f}
 html.th-lt body .cat figure{outline: 1px solid rgba(169,70,111,.35)}
@@ -3933,11 +3915,6 @@ html.th-lt body .cat-sub{color: #a9466f}
 html.th-lt body .why .big b,html.th-lt body .why .big b *{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
 html.th-lt body .why .big b .swl,html.th-lt body .why .big b .swl > span{background-color: #a9466f !important}
 html.th-lt body .pn{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
-html.th-lt body .shop-stage{background: #f6d9e5 url(img/hero_bd_w_lt.webp) center 30% / cover no-repeat}
-html.th-lt body .shop-stage::after{background: linear-gradient(180deg, rgba(246,206,221,.10), rgba(246,206,221,.42))}
-html.th-lt body #build.pdp-build{background: #f6d9e5 url(img/hero_bd_w_lt.webp) center 60% / cover no-repeat !important}
-html.th-lt body #build.pdp-build::after{background: linear-gradient(180deg, rgba(246,206,221,.38), rgba(246,206,221,.18))}
-@media (max-width: 860px){html.th-lt body .shop-stage,html.th-lt body #build.pdp-build{background-image: url(img/hero_bd_m_lt.webp) !important}}
 html.th-lt body .cats .cat-draw path{fill: #a9466f;stroke: #a9466f}
 html.th-lt body .pzoom .pz-x{color: #a9466f}
 html.th-lt body .never.lbl{border-color: #b9557f !important}
@@ -3945,18 +3922,12 @@ html.th-lt body .never.lbl,html.th-lt body .never.lbl *{color: #b9557f !importan
 html.th-lt body .never.lbl :is(.lb-h, ul){border-color: #b9557f !important}
 html.th-lt body .never.lbl .lb-f{border-color: #b9557f !important}
 html.th-lt body main .every-sec .never.lbl .lb-h h3#h-never{color: #b9557f !important;-webkit-text-fill-color: #b9557f !important}
-html.th-lt body .sheet.passsheet{background: #f6d9e5 url(img/hero_bd_m_lt.webp) center 30% / cover no-repeat !important}
-html.th-lt body .sheet.passsheet::before{background: linear-gradient(180deg, rgba(246,206,221,.08), rgba(246,206,221,.42) 60%, rgba(246,206,221,.55))}
 html.th-lt body .sheet.passsheet .sh-x{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
 html.th-lt body .passsheet .signin form .btn{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
 html.th-lt body .passsheet .signin input{color: #a9466f !important}
-@media (min-width: 700px){html.th-lt body .sheet.passsheet{background-image: url(img/hero_bd_w_lt.webp) !important}}
-html.th-lt body section.shelf{background: #f6d9e5 url(img/hero_bd_w_lt.webp) center 55% / cover no-repeat !important}
-html.th-lt body section.shelf::after{background: linear-gradient(180deg, color-mix(in srgb, rgba(246,206,221,.10), rgba(246,206,221,.26) calc(var(--lv, 0) * 100%)), color-mix(in srgb, rgba(246,206,221,.42), rgba(246,206,221,.46) calc(var(--lv, 0) * 100%)))}
 html.th-lt body section.shelf .filters button[aria-pressed="true"],html.th-lt body section.shelf .segline button[aria-pressed="true"]{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
 html.th-lt body section.shelf .fl .add{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
 html.th-lt body section.shelf .fl .tag.classic{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
-@media (max-width: 860px){html.th-lt body section.shelf{background-image: url(img/hero_bd_m_lt.webp) !important}}
 html.th-lt body section.shelf .segline button[aria-pressed="true"] .swl,html.th-lt body section.shelf .segline button[aria-pressed="true"] .swl > span{background-color: #a9466f !important}
 html.th-lt .creward{border: 1px solid rgba(169,70,111,.18)}
 html.th-lt .creward p{color: #a9466f}
@@ -3988,11 +3959,9 @@ html.th-lt body section.shelf .fl .fl-size button[data-fp="50"][aria-selected="t
 html.th-lt body section.shelf .fl .fl-size button[data-fp="50"][aria-selected="true"] .swl,html.th-lt body section.shelf .fl .fl-size button[data-fp="50"][aria-selected="true"] .swl > span{background-color: #b9557f !important}
 html.th-lt body header.top.over.solid,html.th-lt body header.top:not(.over){background: linear-gradient(180deg, rgba(246,212,225, .9), rgba(240,196,213, .86)) !important}
 html.th-lt body header.top .tabs a[aria-current="page"],html.th-lt body header.top .tabs a[aria-current="location"]{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
-html.th-lt body .drawer{background: linear-gradient(180deg, rgba(247,214,226, .5), rgba(214,140,171, .5)), url(img/hero_bd_m_lt.webp) center / cover no-repeat, #f6d9e5 !important}
 html.th-lt body .drawer nav a[aria-current="page"] b,html.th-lt body .drawer nav a[aria-current="page"] span{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
 html.th-lt body .drawer nav a[aria-current="page"] i{color: #a9466f !important}
 html.th-lt,html.th-lt body{--bg: #f8dee9 !important;--surface: #f2d0de !important}
-html.th-lt body .drawer{background: linear-gradient(180deg, rgba(247,214,226, .5), rgba(214,140,171, .5)), url(img/hero_bd_m_lt.webp) center / cover no-repeat, #f6d9e5 !important}
 html.th-lt body header.top.over.solid,html.th-lt body header.top:not(.over){background: linear-gradient(180deg, rgba(247,215,227, .92), rgba(241,199,215, .88)) !important}
 html.th-lt body .nfs-tabs button[aria-pressed="true"]{color: #a9466f;-webkit-text-fill-color: #a9466f}
 html.th-lt body .nfs-tabs button[aria-pressed="true"] .swl,html.th-lt body .nfs-tabs button[aria-pressed="true"] .swl > span{background-color: #a9466f !important}
@@ -4008,14 +3977,9 @@ html.th-lt body .cr-types .cr-type{border: 1.5px solid rgba(169,70,111,.22) !imp
 html.th-lt body .cr-types .cr-type[aria-pressed="true"]{background: #f2d0de !important;border-color: #a9466f !important}
 html.th-lt body .cr-types .cr-type b,html.th-lt body .cr-types .cr-type span{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
 html.th-lt body #notify .host{background: #f2d0de !important}
-html.th-lt body .st-top.phx{background: #f6d9e5 url(img/hero_bd_w_lt.webp) center 30% / cover no-repeat !important}
 html.th-lt body .st-top.phx .st-size button[aria-pressed="true"]{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
 html.th-lt body .st-top.phx .st-btn{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}
-html.th-lt body #icecream-info{background: linear-gradient(rgba(246,206,221,.3), rgba(246,206,221,.3)), #f6d9e5 url(img/hero_bd_w_lt.webp) center 50% / cover no-repeat !important}
-@media (max-width: 860px){html.th-lt body .st-top.phx{background-image: url(img/hero_bd_m_lt.webp) !important}html.th-lt body #icecream-info{background-image: linear-gradient(rgba(246,206,221,.3), rgba(246,206,221,.3)), url(img/hero_bd_m_lt.webp) !important}}
-html.th-lt body .st-top.phx::after{background: linear-gradient(to bottom, rgba(246,206,221,.42), rgba(246,206,221,.2) 30%, rgba(246,206,221,.28) 100%) !important}
 html.th-lt body main .every-sec .never.lbl.mw2 .mw2-h h3#h-never,html.th-lt body main .every-sec .never.lbl.mw2 .mw2-h h3#h-never *{color: #b9557f !important;-webkit-text-fill-color: #b9557f !important}
-html.th-lt body .pass-sec::after{background: linear-gradient(180deg, rgba(246,206,221,.14), rgba(246,206,221,.26)) !important}
 html.th-lt body .pdp-form .bprice{border-bottom: 1px solid rgba(169,70,111,.18)}
 html.th-lt body .pdp-form .pk.cur{box-shadow: inset 0 0 0 1.5px rgba(169,70,111,.55) !important}
 html.th-lt body .pdp-form .seg button{border: 1.5px solid rgba(169,70,111,.2) !important}
@@ -4034,37 +3998,23 @@ html.th-lt body [data-add] .qb,html.th-lt body .sh-add .qb{color: #a9466f;-webki
 @media (min-width: 861px){html.th-lt body nav.mbar-nav a#mbar.mbar{color: #a9466f !important}html.th-lt body nav.mbar-nav a#mbar.mbar i{color: #a9466f !important}html.th-lt body nav.mbar-nav a#mbar.mbar .p b{color: #a9466f !important;-webkit-text-fill-color: #a9466f !important}}
 @media (min-width: 1180px){html.side-wide.th-lt #sidebox{background: color-mix(in srgb, #f8dee9, #c75977 calc(var(--lv, 0) * 100%));border-left: 1px solid rgba(169,70,111,.14)}html.th-lt #sidebox .cdrawer{border-top: 1px solid rgba(169,70,111,.14)}}
 html.th-lt body section.shelf .fl h3 .nlink[data-drink="van"]{text-shadow: 0 1px 2px rgba(169,70,111,.35)}
-html.th-dk body .shop-stage > .stage-bd{background: #d98aa6 url(img/hero_bd_w_dk.webp) center / cover no-repeat}
-@media (max-width: 860px){html.th-dk body .shop-stage > .stage-bd{background-image: url(img/hero_bd_m_dk.webp)}}
-html.th-dk .packband{background: #c95f80 url(img/hero_bd_w_dk.webp) center 40% / cover no-repeat !important}
-html.th-dk body .hstage{background: #d98aa6 url(img/hero_bd_w_dk.webp) center / cover no-repeat !important}
-@media (max-width: 860px){html.th-dk body .hstage{background-image: url(img/hero_bd_m_dk.webp) !important}}
-html.th-dk body .page-h.phx,html.th-dk body .st-top.phx{background: #d98aa6 url(img/hero_bd_w_dk.webp) center 40% / cover no-repeat}
-@media (max-width: 860px){html.th-dk body .page-h.phx,html.th-dk body .st-top.phx{background-image: url(img/hero_bd_m_dk.webp)}}
-html.th-dk body .st-top.phx::before{background: #d98aa6 url(img/hero_bd_w_dk.webp) center 40% / cover no-repeat}
-@media (max-width: 860px){html.th-dk body .st-top.phx::before{background-image: url(img/hero_bd_m_dk.webp)}}
-html.th-dk body .pass-sec{background: #d98aa6 url(img/hero_bd_w_dk.webp) center / cover no-repeat !important}
-@media (max-width: 860px){html.th-dk body .pass-sec{background-image: url(img/hero_bd_m_dk.webp) !important}}
-html.th-dk body .endcta{background: #d98aa6 url(img/hero_bd_w_dk.webp) center 70% / cover no-repeat}
-@media (max-width: 860px){html.th-dk body .endcta{background-image: url(img/hero_bd_m_dk.webp)}}
-html.th-dk body .shop-stage{background: #d98aa6 url(img/hero_bd_w_dk.webp) center 30% / cover no-repeat}
-html.th-dk body #build.pdp-build{background: #d98aa6 url(img/hero_bd_w_dk.webp) center 60% / cover no-repeat !important}
-@media (max-width: 860px){html.th-dk body .shop-stage,html.th-dk body #build.pdp-build{background-image: url(img/hero_bd_m_dk.webp) !important}}
-html.th-dk body .sheet.passsheet{background: #d98aa6 url(img/hero_bd_m_dk.webp) center 30% / cover no-repeat !important}
-@media (min-width: 700px){html.th-dk body .sheet.passsheet{background-image: url(img/hero_bd_w_dk.webp) !important}}
-html.th-dk body section.shelf{background: #d98aa6 url(img/hero_bd_w_dk.webp) center 55% / cover no-repeat !important}
-@media (max-width: 860px){html.th-dk body section.shelf{background-image: url(img/hero_bd_m_dk.webp) !important}}
-html.th-dk body .drawer{background: linear-gradient(180deg, rgba(240,187,196, .5), rgba(194,95,120, .5)), url(img/hero_bd_m_dk.webp) center / cover no-repeat, #d98aa6 !important}
-html.th-dk body .drawer{background: linear-gradient(180deg, rgba(240,187,196, .5), rgba(194,95,120, .5)), url(img/hero_bd_m_dk.webp) center / cover no-repeat, #d98aa6 !important}
-html.th-dk body .st-top.phx{background: #d98aa6 url(img/hero_bd_w_dk.webp) center 30% / cover no-repeat !important}
-html.th-dk body #icecream-info{background: linear-gradient(rgba(168,59,91,.3), rgba(168,59,91,.3)), #d98aa6 url(img/hero_bd_w_dk.webp) center 50% / cover no-repeat !important}
-@media (max-width: 860px){html.th-dk body .st-top.phx{background-image: url(img/hero_bd_m_dk.webp) !important}html.th-dk body #icecream-info{background-image: linear-gradient(rgba(168,59,91,.3), rgba(168,59,91,.3)), url(img/hero_bd_m_dk.webp) !important}}
-/* ==== three rotating shades: th-n (pink, as before), th-dk (darker pink), th-lt (light pink like the 45g) ==== */
-html.th-anim body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick){transition:background-color 1.2s ease,background-image 1.2s ease,color 1.2s ease}
-html.th-anim body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick) :where(h1,h2,h3,h4,p,li,em,small,dt,dd,label){transition:color 1.2s ease,-webkit-text-fill-color 1.2s ease}
-html.th-anim body :is(.hs-draw,.shelf-word) path{transition:fill 1.2s ease,stroke 1.2s ease}
 html.th-lt body .hs-draw path,html.th-lt body .shelf-word path{fill:#b9557f!important;stroke:#b9557f!important}
 html.th-lt body section.shelf .fl.fl.fl.fl#flavor-van h3 .nlink,html.th-lt body section.shelf .fl.fl#flavor-van h3{color:#b9557f!important;-webkit-text-fill-color:#b9557f!important;text-shadow:0 0 10px rgba(255,255,255,.8)!important}
+
+/* ==== shade rotation, natural version: one satin photo for every shade; a soft tint glides over it ====
+   pink (as before) -> darker pink -> light pink, about 9 s per shade with a 3.2 s ease between them */
+@property --tint{syntax:"<color>";inherits:true;initial-value:rgba(255,255,255,0)}
+@property --ovl{syntax:"<number>";inherits:true;initial-value:1}
+html{--tint:rgba(252,238,244,0);--ovl:1;transition:--tint 3.2s cubic-bezier(.45,0,.25,1),--ovl 3.2s cubic-bezier(.45,0,.25,1),background-color 3.2s ease}
+html.th-dk{--tint:rgba(150,38,88,.34);--ovl:1}
+html.th-lt{--tint:rgba(252,238,244,.74);--ovl:.18}
+html body{transition:background-color 3.2s ease}
+html body .hstage,html body .page-h.phx,html body .st-top.phx,html body .st-top.phx::before,html body .pass-sec,html body .endcta,html body .shop-stage,html body #build.pdp-build,html body .sheet.passsheet,html body section.shelf,html body .drawer,html body #icecream-info,html body section.cr-all{box-shadow:inset 0 0 0 200vmax var(--tint)!important}
+html body .hstage::after,html body .page-h.phx::after,html body .st-top.phx::after,html body .pass-sec::after,html body .endcta::after,html body .shop-stage::after,html body #build.pdp-build::after,html body .sheet.passsheet::before,html body section.shelf::after,html body section.cr-all::before,html body section.cr-all::after{opacity:var(--ovl)!important}
+html.th-anim body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick) :where(h1,h2,h3,h4,p,li,em,small,dt,dd,label){transition:color 2.8s ease,-webkit-text-fill-color 2.8s ease}
+html.th-anim body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick){transition:color 2.8s ease}
+html.th-anim body :is(.hs-draw,.shelf-word) path{transition:fill 2.8s ease,stroke 2.8s ease}
+html.th-lt body .hs-draw path,html.th-lt body .shelf-word path{fill:#b9557f!important;stroke:#b9557f!important}
 </style>
 <style id="lt-theme">
 html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer) button[aria-pressed="true"]:not(.hs-chip):not(.press):not([data-nfp]):not([data-k]){background:var(--pr-grad-soft)!important;border-color:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
@@ -4131,11 +4081,6 @@ html.th-lt body header.top .logo img{content:url(img/logo_rose.png);filter:none!
 html.th-lt body .burger span{background:var(--lt-ink)!important}
 html.th-lt body .drawer .logo img,html.th-lt body .drawer img[src$="logo.png"]{content:url(img/logo_rose.png);filter:none!important}
 
-html.th-lt body section.cr-all,html.th-lt body section.cr-all.is50{background:#f6d9e5 url(img/hero_bd_w_lt.webp) center/cover no-repeat!important}
-@media (max-width:760px){html.th-lt body section.cr-all,html.th-lt body section.cr-all.is50{background-image:url(img/hero_bd_m_lt.webp)!important}}
-html.th-lt body section.cr-all::before,html.th-lt body section.cr-all::after{background-color:transparent!important}
 
-html.th-lt body section#pods-info.cr-all,html.th-lt body section#mini-info.cr-all,html.th-lt body section#pods-info.cr-all.is50,html.th-lt body section#mini-info.cr-all.is50,html.th-lt body section#creatine-info.cr-all{background:#f6d9e5 url(img/hero_bd_w_lt.webp) center/cover no-repeat!important}
-@media (max-width:760px){html.th-lt body section#pods-info.cr-all,html.th-lt body section#mini-info.cr-all,html.th-lt body section#pods-info.cr-all.is50,html.th-lt body section#mini-info.cr-all.is50,html.th-lt body section#creatine-info.cr-all{background-image:url(img/hero_bd_m_lt.webp)!important}}
 </style></body>
 </html>
