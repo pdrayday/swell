@@ -3,7 +3,7 @@
 <style id="hash-small">html body footer.site .f-hash .hash, html body footer.site .f-hash .hash * { font-size: clamp(22px, 2vw, 28px) !important; } html body footer.site .f-hash { margin: 14px 0 4px !important; }</style>
 <style id="btn-text-fix">/* white buttons on the satin: fixed text colour that never depends on the colour cycle (Safari sometimes dropped it) */ html body :is(.endcta, .blog-top, #creatine-info, .st-top, .pass-sec, .hstage, .page-h, .topbox, .host) :is(a.btn:not(.alt), button.btn:not(.alt), .st-btn:not(.ghost), .crx-btn) { color: hsl(343 62% 42%) !important; -webkit-text-fill-color: hsl(343 62% 42%) !important; opacity: 1 !important; visibility: visible !important; }</style>
 </head><body>
-<script>/* site shade rotation: pink -> darker pink -> light pink. Every page reads the same clock, so moving between pages never jumps back to pink. */(function(){var R=document.documentElement,C={n:"#f4cfd6",dk:"#d98aa6",lt:"#f8dee9"},SEQ=["n","dk","lt"],P=9000,cur="n";function want(){return SEQ[Math.floor(Date.now()/P)%3]}function set(t,anim){if(t===cur)return;if(anim)R.classList.add("th-anim");R.classList.remove("th-"+cur);R.classList.add("th-"+t);cur=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",C[t])}window.lvTh=function(){};if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;set(want(),false);function loop(){set(want(),true);setTimeout(loop,P-Date.now()%P+30)}setTimeout(loop,P-Date.now()%P+30)})();</script><a href="index.html">Lovely</a><script src="vendor/tint-cycle.js?v=17"></script><script src="vendor/hashfix.js?v=4"></script>
+<script>/* site shade rotation: pink -> darker pink -> light pink. Every page reads the same clock, so moving between pages never jumps back to pink. */(function(){var R=document.documentElement,C={n:"#f4cfd6",dk:"#d98aa6",lt:"#f8dee9"},SEQ=["n","dk","lt"],P=12000,cur="n";function want(){return SEQ[Math.floor(Date.now()/P)%3]}function set(t,anim){if(t===cur)return;if(anim)R.classList.add("th-anim");R.classList.remove("th-"+cur);R.classList.add("th-"+t);cur=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",C[t])}window.lvTh=function(){};if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;set(want(),false);function loop(){set(want(),true);setTimeout(loop,P-Date.now()%P+30)}setTimeout(loop,P-Date.now()%P+30)})();</script><a href="index.html">Lovely</a><script src="vendor/tint-cycle.js?v=17"></script><script src="vendor/hashfix.js?v=4"></script>
 <script src="vendor/hash-type.js?v=4"></script>
 <style id="th-auto">
 
@@ -11,19 +11,23 @@
 html.th-lt body .hs-draw path,html.th-lt body .shelf-word path{fill:#b9557f!important;stroke:#b9557f!important}
 html.th-lt body section.shelf .fl.fl.fl.fl#flavor-van h3 .nlink,html.th-lt body section.shelf .fl.fl#flavor-van h3{color:#b9557f!important;-webkit-text-fill-color:#b9557f!important;text-shadow:0 0 10px rgba(255,255,255,.8)!important}
 
-/* ==== shade rotation, natural version: one satin photo for every shade; a soft tint glides over it ====
-   pink (as before) -> darker pink -> light pink, about 9 s per shade with a 3.2 s ease between them */
-@property --tint{syntax:"<color>";inherits:true;initial-value:rgba(255,255,255,0)}
+
+/* ==== shade rotation: each shade has its own satin photo (darker satin, light satin) that cross-fades in over the pink one ==== */
+@property --wdk{syntax:"<number>";inherits:true;initial-value:0}
+@property --wlt{syntax:"<number>";inherits:true;initial-value:0}
 @property --ovl{syntax:"<number>";inherits:true;initial-value:1}
-html{--tint:rgba(252,238,244,0);--ovl:1;transition:--tint 3.2s cubic-bezier(.45,0,.25,1),--ovl 3.2s cubic-bezier(.45,0,.25,1),background-color 3.2s ease}
-html.th-dk{--tint:rgba(150,38,88,.34);--ovl:1}
-html.th-lt{--tint:rgba(252,238,244,.74);--ovl:.18}
-html body{transition:background-color 3.2s ease}
-html body .hstage,html body .page-h.phx,html body .st-top.phx,html body .st-top.phx::before,html body .pass-sec,html body .endcta,html body .shop-stage,html body #build.pdp-build,html body .sheet.passsheet,html body section.shelf,html body .drawer,html body #icecream-info,html body section.cr-all{box-shadow:inset 0 0 0 200vmax var(--tint)!important}
+html{--wdk:0;--wlt:0;--ovl:1;transition:--wdk 4.6s cubic-bezier(.37,0,.63,1),--wlt 4.6s cubic-bezier(.37,0,.63,1),--ovl 4.6s cubic-bezier(.37,0,.63,1),background-color 4.6s cubic-bezier(.37,0,.63,1)}
+html.th-dk{--wdk:1}
+html.th-lt{--wlt:1;--ovl:.18}
+html body{transition:background-color 4.6s cubic-bezier(.37,0,.63,1)}
+.thbg{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden;border-radius:inherit}
+.thbg::before,.thbg::after{content:"";position:absolute;inset:0;background-repeat:no-repeat;background-size:var(--bs,cover);background-position:var(--bp,center)}
+.thbg::before{background-image:var(--dkimg);opacity:var(--wdk)}
+.thbg::after{background-image:var(--ltimg);opacity:var(--wlt)}
 html body .hstage::after,html body .page-h.phx::after,html body .st-top.phx::after,html body .pass-sec::after,html body .endcta::after,html body .shop-stage::after,html body #build.pdp-build::after,html body .sheet.passsheet::before,html body section.shelf::after,html body section.cr-all::before,html body section.cr-all::after{opacity:var(--ovl)!important}
-html.th-anim body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick) :where(h1,h2,h3,h4,p,li,em,small,dt,dd,label){transition:color 2.8s ease,-webkit-text-fill-color 2.8s ease}
-html.th-anim body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick){transition:color 2.8s ease}
-html.th-anim body :is(.hs-draw,.shelf-word) path{transition:fill 2.8s ease,stroke 2.8s ease}
+html.th-anim body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick) :where(h1,h2,h3,h4,p,dt,dd,label){transition:color 3.4s cubic-bezier(.25,.5,.4,1),-webkit-text-fill-color 3.4s cubic-bezier(.25,.5,.4,1)}
+html.th-anim body header.top .tabs a:not([aria-current]),html.th-anim body header.top :is(.burger,.burger span){transition:color 4.6s cubic-bezier(.37,0,.63,1),-webkit-text-fill-color 4.6s cubic-bezier(.37,0,.63,1),background-color 4.6s cubic-bezier(.37,0,.63,1),border-color 4.6s cubic-bezier(.37,0,.63,1)}
+html.th-anim body :is(.hs-draw,.shelf-word) path{transition:fill 4.6s cubic-bezier(.37,0,.63,1),stroke 4.6s cubic-bezier(.37,0,.63,1)}
 html.th-lt body .hs-draw path,html.th-lt body .shelf-word path{fill:#b9557f!important;stroke:#b9557f!important}
 </style>
 <style id="lt-theme">
@@ -92,4 +96,5 @@ html.th-lt body .burger span{background:var(--lt-ink)!important}
 html.th-lt body .drawer .logo img,html.th-lt body .drawer img[src$="logo.png"]{content:url(img/logo_rose.png);filter:none!important}
 
 
-</style></body></html>
+</style><script>/* satin cross-fade layers for the shade rotation */(function(){var SEL=".hstage,.page-h.phx,.st-top.phx,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.sheet.passsheet,section.shelf,.drawer,#icecream-info,section.cr-all";function split(v){var o=[],d=0,c="";for(var i=0;i<v.length;i++){var ch=v[i];if(ch==="(")d++;if(ch===")")d--;if(ch===","&&!d){o.push(c.trim());c="";continue}c+=ch}o.push(c.trim());return o}function lay(){document.querySelectorAll(SEL).forEach(function(el){var cs=getComputedStyle(el),src=cs;if(!/hero_bd_/.test(cs.backgroundImage)){var b=getComputedStyle(el,"::before");if(/hero_bd_/.test(b.backgroundImage))src=b;else return}var L=split(src.backgroundImage),idx=-1;for(var i=0;i<L.length;i++)if(/hero_bd_/.test(L[i])){idx=i;break}if(idx<0)return;var u=L[idx].match(/url\(["']?([^"')]+)["']?\)/);if(!u)return;var mk=function(k){return 'url("'+u[1].replace(/hero_bd_([wm])[^\/?#]*\.webp(\?[^"')]*)?$/,"hero_bd_$1_"+k+".webp")+'")'};var P=split(src.backgroundPosition),S=split(src.backgroundSize);var d=el.querySelector(":scope>.thbg");if(!d){d=document.createElement("div");d.className="thbg";d.setAttribute("aria-hidden","true");if(cs.position==="static")el.style.position="relative";el.style.isolation="isolate";el.insertBefore(d,el.firstChild)}d.style.setProperty("--dkimg",mk("dk2"));d.style.setProperty("--ltimg",mk("lt2"));d.style.setProperty("--bp",P[idx]||P[0]||"center");d.style.setProperty("--bs",S[idx]||S[0]||"cover")})}var t;function go(){clearTimeout(t);t=setTimeout(lay,120)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",lay);else lay();addEventListener("resize",go);addEventListener("load",lay)})();</script>
+</body></html>
