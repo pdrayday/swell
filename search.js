@@ -7,18 +7,18 @@
   var u = function (p) { return BASE + p; };
 
   var ITEMS = [
-    { t: "Lovely Chocolate", d: "Like a chocolate milkshake. 15g, 30g or 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=c2", k: "shake chocolate cocoa milkshake flavor 30g 45g protein bottle" },
-    { t: "Lovely Vanilla", d: "The everyday base. Great in coffee or a Ninja Creami.", url: "shop.html", img: "img/b_van.webp?v=c2", k: "shake vanilla flavor coffee creami 30g 45g protein bottle" },
-    { t: "Lovely Cookie Butter", d: "Spiced speculoos cookie butter in a sweet cream base.", url: "shop.html", img: "img/b_cbutter.webp?v=c2", k: "shake cookie butter biscoff speculoos dessert flavor 30g 45g protein bottle" },
-    { t: "Lovely Matcha", d: "The coffee-shop order with 30g protein. Natural caffeine from matcha.", url: "shop.html", img: "img/b_matcha.webp?v=c2", k: "shake matcha green tea latte flavor caffeine 30g 45g protein bottle" },
-    { t: "Lovely Peanut Butter", d: "Salty-sweet, like a peanut butter milkshake. Contains peanuts.", url: "shop.html", img: "img/b_pb.webp?v=c2", k: "shake peanut butter pb nut allergy flavor 30g 45g protein bottle" },
-    { t: "Lovely 45g", d: "The bigger coral 16oz bottle with 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=c2", k: "45g fifty big bigger coral bottle 16oz more protein bulk gym" },
+    { t: "Lovely Chocolate", d: "Like a chocolate milkshake. 15g, 30g or 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=c4", k: "shake chocolate cocoa milkshake flavor 30g 45g protein bottle" },
+    { t: "Lovely Vanilla", d: "The everyday base. Great in coffee or a Ninja Creami.", url: "shop.html", img: "img/b_van.webp?v=c4", k: "shake vanilla flavor coffee creami 30g 45g protein bottle" },
+    { t: "Lovely Cookie Butter", d: "Spiced speculoos cookie butter in a sweet cream base.", url: "shop.html", img: "img/b_cbutter.webp?v=c4", k: "shake cookie butter biscoff speculoos dessert flavor 30g 45g protein bottle" },
+    { t: "Lovely Matcha", d: "The coffee-shop order with 30g protein. Natural caffeine from matcha.", url: "shop.html", img: "img/b_matcha.webp?v=c4", k: "shake matcha green tea latte flavor caffeine 30g 45g protein bottle" },
+    { t: "Lovely Peanut Butter", d: "Salty-sweet, like a peanut butter milkshake. Contains peanuts.", url: "shop.html", img: "img/b_pb.webp?v=c4", k: "shake peanut butter pb nut allergy flavor 30g 45g protein bottle" },
+    { t: "Lovely 45g", d: "The bigger coral 16oz bottle with 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=c4", k: "45g fifty big bigger coral bottle 16oz more protein bulk gym" },
     { t: "Build a box", d: "Mix flavors and sizes in a 24-pack. Subscribe and save, skip anytime.", url: "shop.html", k: "shop buy order box 24 pack 12 pack subscribe subscription price cost save delivery shipping" },
     { t: "Lovely Creatine sticks", d: "Flavorless stirs into any shake. Four flavors for water.", url: "products.html#creatine-info", img: "img/creatine/elec_lineup_sm.webp?v=24", k: "creatine stick packet electrolytes monohydrate magnesium potassium flavorless blue raspberry pina colada sour apple watermelon water" },
     { t: "Lovely Creatine Gummies", d: "Heart-shaped creatine gummies, 3g creatine in each, 60 a jar, in five flavors.", url: "products.html#gummies-info", img: "img/gummies/strawberry_sm.webp?v=42", k: "creatine gummies gummy candy chew strawberry blue raspberry watermelon pina colada sour apple jar" },
     { t: "Ninja Creami recipes", d: "Turn a Lovely into protein ice cream at home.", url: "products.html#creami", k: "ninja creami recipe ice cream homemade freeze pint milkshake sorbet" },
     { t: "Lovely Protein Pods", d: "Dissolvable protein pods, 30g or 45g protein in each pod, 14 pods a bag, in five flavors.", url: "products.html#pods-info", img: "img/pods/van_tile.webp?v=5", k: "protein pods pod dissolvable powder packet travel vanilla chocolate peanut butter cookie butter matcha" },
-    { t: "Lovely Mini", d: "Lovely Mini: a little 8 fl oz bottle with 15g protein, in all five flavors.", url: "products.html#mini-info", img: "img/mini/van_tile.webp?v=c2", k: "mini small little bottle 15g 8 oz kids snack lunchbox vanilla chocolate peanut butter cookie butter matcha" },
+    { t: "Lovely Mini", d: "Lovely Mini: a little 8 fl oz bottle with 15g protein, in all five flavors.", url: "products.html#mini-info", img: "img/mini/van_tile.webp?v=c4", k: "mini small little bottle 15g 8 oz kids snack lunchbox vanilla chocolate peanut butter cookie butter matcha" },
     { t: "All products", d: "Shakes, protein pods, creatine and gummies.", url: "products.html", k: "products everything catalog" },
     { t: "Lovely Pass", d: "One membership for your box and the Lovely fridge. Member prices and points.", url: "index.html#lovelypass", img: "img/shot_pass.webp?v=20", k: "pass membership member points rewards free shake qr code app" },
     { t: "Find a Lovely fridge", d: "Grab a cold Lovely at studios, gyms and campuses.", url: "index.html#find", img: "img/shot_map.webp?v=20", k: "fridge find near me location map store where buy cold studio gym campus" },
@@ -89,7 +89,7 @@
   }
 
   var css = "" +
-    ".srch-btn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--fg,#a9466f);cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}" +
+    ".srch-btn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--fg,#b93a58);cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}" +
     ".srch-btn .sav{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--surface,#f4c0cd);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}" +
     ".srch-btn:active .sav{transform:scale(.9)}" +
     ".srch-btn.srch-m{display:none}" +
@@ -98,30 +98,30 @@
     ".srch-open .srch-scrim{opacity:1}" +
     ".srch{position:fixed;z-index:96;left:50%;top:calc(14px + env(safe-area-inset-top,0px));width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 28px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;background:var(--bg,#f8cdd7);border-radius:26px;box-shadow:0 30px 70px -20px rgba(40,10,18,.55);transform:translate(-50%,-14px) scale(.98);opacity:0;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s;overflow:hidden}" +
     ".srch-open .srch{transform:translate(-50%,0);opacity:1}" +
-    ".srch-bar{display:flex;align-items:center;gap:10px;margin:12px;padding:0 8px 0 16px;height:56px;border-radius:999px;background:#fff;color:#a9466f;flex:none}" +
+    ".srch-bar{display:flex;align-items:center;gap:10px;margin:12px;padding:0 8px 0 16px;height:56px;border-radius:999px;background:#fff;color:#b93a58;flex:none}" +
     ".srch-bar svg{flex:none;opacity:.7}" +
-    ".srch-bar input{flex:1;min-width:0;border:0;outline:none;background:none;font:500 17px/1.2 var(--body,system-ui);color:#a9466f}" +
+    ".srch-bar input{flex:1;min-width:0;border:0;outline:none;background:none;font:500 17px/1.2 var(--body,system-ui);color:#b93a58}" +
     ".srch-bar input::placeholder{color:#d87c8f}" +
-    ".srch-x{border:0;background:var(--surface,#f4c0cd);color:#a9466f;width:38px;height:38px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;flex:none}" +
+    ".srch-x{border:0;background:var(--surface,#f4c0cd);color:#b93a58;width:38px;height:38px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;flex:none}" +
     ".srch-body{overflow-y:auto;padding:0 12px 14px;overscroll-behavior:contain}" +
     ".srch-h{font:700 11.5px/1 var(--body,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#fff;margin:14px 6px 8px}" +
     ".srch-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px}" +
-    ".srch-chips button{border:0;border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.55);color:#a9466f;font:600 13.5px/1 var(--body,system-ui);cursor:pointer}" +
-    ".srch-ans{background:#fff;border-radius:18px;padding:16px 18px;color:#a9466f}" +
+    ".srch-chips button{border:0;border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.55);color:#b93a58;font:600 13.5px/1 var(--body,system-ui);cursor:pointer}" +
+    ".srch-ans{background:#fff;border-radius:18px;padding:16px 18px;color:#b93a58}" +
     ".srch-ans>b{display:block;font:700 18px/1.25 var(--display,Georgia,serif);color:#d23a6c;margin-bottom:6px}" +
     ".srch-ans p{margin:0;font-size:15px;line-height:1.5;color:#9e254e}" +
     ".srch-ans a{display:inline-block;margin-top:8px;font:700 13.5px var(--body,system-ui);color:#d23a6c}" +
     ".srch-list{display:grid;gap:6px}" +
-    ".srch-it{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:#a9466f}" +
+    ".srch-it{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:#b93a58}" +
     ".srch-it:hover,.srch-it:focus-visible{background:#fff;outline:none}" +
     ".srch-it .ic{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden}" +
     ".srch-it .ic img{width:100%;height:100%;object-fit:contain}" +
     ".srch-it .tx>b{display:block;font:700 15px/1.25 var(--body,system-ui)}" +
-    ".srch-it .tx>span{display:block;font-size:13px;line-height:1.35;color:#a9466f}" +
-    ".srch-faq{display:block;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:#a9466f}" +
+    ".srch-it .tx>span{display:block;font-size:13px;line-height:1.35;color:#b93a58}" +
+    ".srch-faq{display:block;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:#b93a58}" +
     ".srch-faq:hover,.srch-faq:focus-visible{background:#fff;outline:none}" +
     ".srch-faq>b{display:block;font:700 14.5px/1.3 var(--body,system-ui)}" +
-    ".srch-faq>span{display:block;font-size:13px;line-height:1.4;color:#a9466f;margin-top:3px}" +
+    ".srch-faq>span{display:block;font-size:13px;line-height:1.4;color:#b93a58;margin-top:3px}" +
     ".srch-bar input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}" +
     ".srch-none{padding:14px 8px;color:#fff;font-size:15px}" +
     ".srch-none a{color:#fff;font-weight:700}" +
