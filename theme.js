@@ -11,7 +11,6 @@
   var PLAN = [
     { sel: ".hstage", c: "sec-dk" },
     { sel: "section.cr-all", c: "sec-lt" },
-    { sel: "section.shelf", c: "sec-lt" },
     { sel: ".endcta", c: "sec-lt" }
   ];
   var EZ = "cubic-bezier(.25,.5,.4,1)", EZB = "cubic-bezier(.45,.05,.55,.95)";
@@ -29,7 +28,7 @@
     "html[class] body .wk-sh.wk-sh.wk-sh{text-shadow:0 1px 2px rgba(110,18,52,.52),0 0 14px rgba(128,24,64,.5)!important}" +
     "html[class] body .lk-sh.lk-sh.lk-sh{text-shadow:0 0 1px rgba(255,255,255,.55),0 0 10px rgba(255,255,255,.7)!important}" +
     ".th-probe,.th-probe *,.th-probe::before,.th-probe::after,.th-probe *::before,.th-probe *::after{transition:none!important}" +
-    "html[class] body .th-probe.th-probe:not(#zz)::before,html[class] body .th-probe.th-probe:not(#zz)::after,html[class] body .th-probe.th-probe .thbg:not(#zz)::before,html[class] body .th-probe.th-probe .thbg:not(#zz)::after,html[class] body .th-probe.th-probe .hs-draw:not(#zz){transition:none!important}" +
+    "html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe:not(#zz)::before,html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe:not(#zz)::after,html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe .thbg:not(#zz)::before,html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe .thbg:not(#zz)::after,html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe .hs-draw:not(#zz){transition:none!important}" +
     ".th-go.th-go.th-go.th-go *::before,.th-go.th-go.th-go.th-go *::after{transition:color var(--thc),-webkit-text-fill-color var(--thc),text-shadow var(--thc),background-color var(--thb),border-color var(--thb),box-shadow var(--thb),opacity .45s ease,transform .45s ease!important}";
   (document.head || R).appendChild(GL);
   var SENT = "rgb(1, 2, 3)";
@@ -192,7 +191,10 @@
 
   var lt;
   function relay() { clearTimeout(lt); lt = setTimeout(lay, 120); }
-  function boot() { lay(); if (!reduce) tick(false); tagAll(); }
+  /* sections that always wear one shade */
+  var FIXED = [{ sel: "section.shelf", c: "sec-lt" }];
+  function fixed() { FIXED.forEach(function (p) { document.querySelectorAll(p.sel).forEach(function (el) { if (!el.classList.contains(p.c)) { el.classList.add("th-probe"); el.classList.add(p.c); void getComputedStyle(el).color; var d = el.querySelector(":scope>.thbg"); if (d) { void getComputedStyle(d, "::after").opacity; void getComputedStyle(d, "::before").opacity; } void getComputedStyle(el, "::after").opacity; el.querySelectorAll("*").forEach(function (x) { void getComputedStyle(x).color; }); el.classList.remove("th-probe"); tagIn(el); } }); }); }
+  function boot() { lay(); fixed(); if (!reduce) tick(false); tagAll(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
   addEventListener("load", function () { lay(); setTimeout(tagAll, 60); });
   addEventListener("resize", relay);
