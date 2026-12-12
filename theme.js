@@ -122,7 +122,8 @@
         list.push(x + " " + tcx);
       });
       list.push("text-shadow " + tcx);
-      BOXP.forEach(function (x) { list.push(x + " " + tbx); });
+      var isW = e.classList.contains("swl") || (e.parentElement && e.parentElement.classList.contains("swl"));
+      BOXP.forEach(function (x) { list.push(x + " " + (isW && x === "background-color" ? tcx : tbx)); });
       var ex = o.tr && !/^all 0s ease 0s$/.test(o.tr) && !/^none\b/.test(o.tr) ? o.tr + ", " : "";
       var was = e.style.getPropertyValue("transition"), wasP = e.style.getPropertyPriority("transition");
       e.style.setProperty("transition", ex + list.join(", "), "important");
