@@ -7,7 +7,7 @@
   var count = section.querySelector('[data-caff-count]');
   var flavor = 'strawberry', flavorName = 'Strawberry', size = '50';
   function update() {
-    image.src = 'img/caffeine-gummies/' + size + '/' + flavor + '.jpg';
+    image.src = 'img/caffeine-gummies/' + size + '/' + flavor + '.jpg?v=2';
     image.alt = 'Lovely Caffeine Gummies, ' + flavorName + ', ' + size + ' gummies';
     name.textContent = flavorName;
     count.textContent = size;
