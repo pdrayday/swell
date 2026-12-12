@@ -192,7 +192,7 @@
   var lt;
   function relay() { clearTimeout(lt); lt = setTimeout(lay, 120); }
   /* sections that always wear one shade */
-  var FIXED = [{ sel: "section.shelf", c: "sec-lt" }];
+  var FIXED = [{ sel: "section.shelf", c: "sec-lt" }, { sel: ".shop-stage", c: "sec-lt" }];
   function fixed() { FIXED.forEach(function (p) { document.querySelectorAll(p.sel).forEach(function (el) { if (!el.classList.contains(p.c)) { el.classList.add("th-probe"); el.classList.add(p.c); void getComputedStyle(el).color; var d = el.querySelector(":scope>.thbg"); if (d) { void getComputedStyle(d, "::after").opacity; void getComputedStyle(d, "::before").opacity; } void getComputedStyle(el, "::after").opacity; el.querySelectorAll("*").forEach(function (x) { void getComputedStyle(x).color; }); el.classList.remove("th-probe"); tagIn(el); } }); }); }
   function boot() { lay(); fixed(); if (!reduce) tick(false); tagAll(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
