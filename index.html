@@ -4035,8 +4035,8 @@ for(var i=0;i<3;i++){var k=ink();if(!k||k.b-k.t<10)break;var room=fr.height-2*m,
 k=ink();hh=k.b-k.t;var want=Math.min(Math.max(c0,fr.top+m+hh/2),fr.bottom-m-hh/2),cur=(k.t+k.b)/2,top=parseFloat(w.style.top)+(want-cur);w.style.setProperty("top",Math.round(top)+"px","important");var dx=(fr.left+fr.right)/2-(k.l+k.r)/2;w.style.setProperty("margin-left",Math.round((parseFloat(w.style.marginLeft)||0)+dx)+"px","important");}
 }else{var adj=w.getBoundingClientRect().height*0.052;w.style.setProperty("top",Math.round(r.top+r.height/2-sr.top+adj)+"px","important");if(window.__fitLovely)window.__fitLovely()}}
 addEventListener("load",f);addEventListener("resize",f);setTimeout(f,400);setTimeout(f,1500);s.querySelectorAll(".pic img").forEach(function(i){i.addEventListener("load",f)})})();</script>
-<script type="module" src="vendor/three/spin.js?v=29"></script>
-<script type="module" src="vendor/three/nfspin.js?v=29"></script>
+<script type="module" src="vendor/three/spin.js?v=30"></script>
+<script type="module" src="vendor/three/nfspin.js?v=30"></script>
 <script>/* desktop: hero + flavor Lovely span the full screen width, same size */(function(){if(!window.matchMedia)return;var mq=matchMedia("(min-width: 861px)");
 function ink(w){var r=null;w.querySelectorAll("path").forEach(function(p){var b=p.getBoundingClientRect();if(!b.width)return;r=r?{l:Math.min(r.l,b.left),r:Math.max(r.r,b.right)}:{l:b.left,r:b.right}});return r}
 function fit(){var els=[document.querySelector(".hstage .hs-word.hs-draw"),document.querySelector("section.shelf .shelf-word")].filter(Boolean);
