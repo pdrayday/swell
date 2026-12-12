@@ -3655,8 +3655,8 @@ html.th-lt body [data-add] .qb,html.th-lt body .sh-add .qb{color: #a9466f;-webki
 @media (min-width: 1180px){html.side-wide.th-lt #sidebox{background: color-mix(in srgb, #f8dee9, #c75977 calc(var(--lv, 0) * 100%));border-left: 1px solid rgba(169,70,111,.14)}html.th-lt #sidebox .cdrawer{border-top: 1px solid rgba(169,70,111,.14)}}
 html.th-lt body section.shelf .fl h3 .nlink[data-drink="van"]{text-shadow: 0 1px 2px rgba(169,70,111,.35)}
 html.th-go.th-go.th-go body *::before,html.th-go.th-go.th-go body *::after{transition:color var(--thc),-webkit-text-fill-color var(--thc),background-color var(--thb),border-color var(--thb),text-shadow var(--thb),box-shadow var(--thb),opacity .45s ease,transform .45s ease!important}
-.lg-rose{position:absolute;max-width:none;margin:0!important;pointer-events:none;opacity:var(--wlt);filter:none!important}
-header.top .logo img.lg-white,.drawer .logo img.lg-white{opacity:calc(1 - var(--wlt))}
+.lg-rose{position:absolute;max-width:none;margin:0!important;pointer-events:none;opacity:calc((var(--wlt) - .3) * 4);filter:none!important}html.th-dk body section.shelf article.fl.fl{background:linear-gradient(160deg,rgba(150,36,78,.30),rgba(150,36,78,.16))!important}html.th-n body section.shelf article.fl.fl{background:linear-gradient(160deg,rgba(170,56,98,.16),rgba(170,56,98,.07))!important}html.th-lt body .cdrawer a.btn.alt,html.th-lt body #cartpage a.btn.alt,html.th-lt body .cdrawer button.btn.alt,html.th-lt body #cartpage button.btn.alt{background:#fff!important;color:#b9557f!important;-webkit-text-fill-color:#b9557f!important;border-color:rgba(185,85,127,.35)!important}html body .thbg.thbg.thbg{position:absolute!important;inset:0!important;z-index:-2!important;margin:0!important;width:auto!important;height:auto!important;transform:none!important}html[class] body nav.mbar-nav a#mbar.mbar .go span,html[class] body .mbar .go span{color:inherit!important;-webkit-text-fill-color:inherit!important}html:not(.th-lt) body section.shelf .fl#flavor-matcha h3,html:not(.th-lt) body section.shelf .fl#flavor-matcha h3 .nlink{color:#2c5410!important;-webkit-text-fill-color:#2c5410!important}html:not(.th-lt) body section.shelf .fl#flavor-pb h3,html:not(.th-lt) body section.shelf .fl#flavor-pb h3 .nlink{color:#6e3a10!important;-webkit-text-fill-color:#6e3a10!important}html:not(.th-lt) body section.shelf .fl#flavor-cbutter h3,html:not(.th-lt) body section.shelf .fl#flavor-cbutter h3 .nlink{color:#5e2a12!important;-webkit-text-fill-color:#5e2a12!important}html.th-n body header.top.over.solid.solid,html.th-n body header.top.top:not(.over),html.th-n body header.top.top.top{background:rgba(226,140,166,.96)!important}html.th-dk body header.top.over.solid.solid,html.th-dk body header.top.top:not(.over),html.th-dk body header.top.top.top{background:rgba(196,96,131,.96)!important}html[class] body header.top .logo img.lg-white.lg-white,html[class] body .drawer .logo img.lg-white.lg-white{filter:brightness(0) invert(1) drop-shadow(0 0 6px rgba(146,37,73,.38))!important}html[class] body header.top .logo img.lg-rose.lg-rose,html[class] body .drawer .logo img.lg-rose.lg-rose{filter:none!important}
+header.top .logo img.lg-white,.drawer .logo img.lg-white{opacity:calc((.7 - var(--wlt)) * 4)}
 html.th-lt body .hs-draw path,html.th-lt body .shelf-word path{fill:#b9557f!important;stroke:#b9557f!important}
 html.th-lt body section.shelf .fl.fl.fl.fl#flavor-van h3 .nlink,html.th-lt body section.shelf .fl.fl#flavor-van h3{color:#b9557f!important;-webkit-text-fill-color:#b9557f!important;text-shadow:0 0 10px rgba(255,255,255,.8)!important}
 
@@ -3707,7 +3707,7 @@ html.th-lt body header.top .tabs a:not([aria-current]){color:var(--lt-ink)!impor
 html.th-lt body header.top .tabs a.aff{border-color:var(--lt-line)!important}
 html.th-lt body .hstage .hs-b{filter:drop-shadow(0 22px 34px rgba(169,70,111,.32)) drop-shadow(0 4px 10px rgba(169,70,111,.18))}
 /* ==== Light pink theme (Dec 2026): satin bands match the 45g bottle — light satin, pink type ==== */
-:root{--lt-bg:#f8dee9;--lt-ink:#a9466f;--lt-ink2:#c4668e;--lt-line:rgba(196,102,142,.38);--lt-glass:rgba(255,255,255,.55)}
+:root{--lt-bg:#f8dee9;--lt-ink:#a9466f;--lt-ink2:#ad4a78;--lt-line:rgba(196,102,142,.38);--lt-glass:rgba(255,255,255,.55)}
 html.th-lt body{--bg:#f8dee9}
 /* bands that used to be rose satin with white type */
 html.th-lt body :is(.hstage,section.cr-all,section.shelf,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.page-h.phx,.st-top.phx,.sheet.passsheet,.drawer,.tick){color:var(--lt-ink)!important;-webkit-text-fill-color:var(--lt-ink)!important;text-shadow:none!important}
@@ -3740,6 +3740,6 @@ html.th-lt body header.top .tabs a[aria-current="page"],html.th-lt body header.t
 html.th-lt body .burger span{background:var(--lt-ink)!important}
 
 
-</style><script src="theme.js?v=2" defer></script>
+</style><script src="theme.js?v=4" defer></script>
 </body>
 </html>
