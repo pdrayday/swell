@@ -16,12 +16,12 @@
 <link rel="canonical" href="https://pdrayday.github.io/swell/shop.html">
 <meta name="theme-color" content="#f4cfd6">
 <meta name="color-scheme" content="light dark">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Lovely"><meta property="og:title" content="Build a Box | Lovely"><meta property="og:description" content="Build a 12- or 24-bottle box of Lovely protein shakes: $4.08 a Lovely ($98 a 24-pack) and $4.99 a Lovely 45g on subscription, every 2 or 4 weeks, free shipping on 24. Mix any flavors, pay when it ships."><meta property="og:url" content="https://pdrayday.github.io/swell/shop.html"><meta property="og:image" content="https://pdrayday.github.io/swell/img/og-lovely-p21.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Lovely"><meta property="og:title" content="Build a Box | Lovely"><meta property="og:description" content="Build a 12- or 24-bottle box of Lovely protein shakes: $4.08 a Lovely ($98 a 24-pack) and $4.99 a Lovely 45g on subscription, every 2 or 4 weeks, free shipping on 24. Mix any flavors, pay when it ships."><meta property="og:url" content="https://pdrayday.github.io/swell/shop.html"><meta property="og:image" content="https://pdrayday.github.io/swell/img/og-lovely-p22.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pdrayday.github.io/swell/img/og-lovely-p21.jpg">
+<meta name="twitter:image" content="https://pdrayday.github.io/swell/img/og-lovely-p22.jpg">
 <style>:root{--logo:url("img/logo.svg")}#box-every { font: inherit; color: inherit; background: transparent; border: 0; border-bottom: 1.5px solid currentColor; border-radius: 0; padding: 0 2px; margin: 0 2px; cursor: pointer; }
 /* flavor names in the bottle label colors, centered under the bottle */
 .fl h3 { text-align: center; min-height: 0; margin-top: -2px; }
@@ -3745,7 +3745,7 @@ els.forEach(function(w){var side=w.classList.contains("shelf-word")&&document.do
 for(var i=0;i<3;i++){w.style.setProperty("width",W+"px","important");var k=ink(w);if(!k)return;var iw=k.r-k.l;if(Math.abs(iw-tw)<1)break;W=W*tw/iw}
 var k2=ink(w);if(k2)w.style.setProperty("margin-left",((av/2)-(k2.l+k2.r)/2)+"px","important")})}
 window.__fitLovely=fit;addEventListener("load",fit);addEventListener("resize",function(){setTimeout(fit,30)});setTimeout(fit,450);setTimeout(fit,1550);setTimeout(fit,3500);if(document.fonts)document.fonts.ready.then(fit);document.querySelectorAll("section.shelf .pic img").forEach(function(i){i.addEventListener("load",function(){setTimeout(fit,30)})})})();</script>
-<script type="module" src="vendor/three/spin.js?v=33"></script>
+<script type="module" src="vendor/three/spin.js?v=34"></script>
 <script>/* phone flavor rail: dots + swipe hint, and a one-time peek so it's clear you can swipe */(function(){var rail=document.querySelector("section.shelf .rail");if(!rail)return;var nav=document.createElement("div");nav.className="rail-nav";nav.innerHTML='<div class="rail-dots" role="tablist" aria-label="Flavors"></div><button type="button" class="rail-hint"><span>Swipe for more flavors</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';rail.parentNode.insertBefore(nav,rail.nextSibling);var dots=nav.querySelector(".rail-dots"),hint=nav.querySelector(".rail-hint"),lab=hint.querySelector("span");
 function cards(){return [].filter.call(rail.querySelectorAll(".fl"),function(c){return c.offsetParent!==null&&getComputedStyle(c).display!=="none"})}
 function build(){var cs=cards();dots.innerHTML=cs.map(function(c,i){var n=(c.querySelector("h3")||{}).textContent||("Flavor "+(i+1));return '<button type="button" role="tab" aria-label="'+n.trim()+'" data-i="'+i+'"></button>'}).join("");upd()}
