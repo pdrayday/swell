@@ -7,7 +7,7 @@
   var META = { n: "#f4cfd6", dk: "#e19ab3", lt: "#f8dee9" };
   var EZ = "cubic-bezier(.25,.5,.4,1)", EZB = "cubic-bezier(.45,.05,.55,.95)";
   var COLP = ["color", "-webkit-text-fill-color", "fill", "stroke"];
-  var BOXP = ["background-color", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "outline-color", "text-shadow", "box-shadow", "filter"];
+  var BOXP = ["background-color", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "outline-color", "box-shadow", "filter"];
   var VOID = /^(IMG|INPUT|SELECT|TEXTAREA|BR|HR|SVG|PATH|CIRCLE|RECT|LINE|POLYLINE|POLYGON|ELLIPSE|G|USE|VIDEO|CANVAS|IFRAME|PICTURE|SOURCE|OPTION)$/i;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -43,7 +43,7 @@
   }
   function txt(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) return true; var b = getComputedStyle(e, "::before").content; return !!(b && b !== "none" && b !== "normal" && b.length > 2); }
   function ink(cs) { var f = cs.webkitTextFillColor; return f && f !== cs.color && !/^rgba\(0, 0, 0, 0\)$/.test(f) ? f : cs.color; }
-  function mark(e, cs) { if (/^(SCRIPT|STYLE|svg|path)$/i.test(e.tagName) || e instanceof SVGElement) return; if (light(ink(cs)) && txt(e)) e.classList.add("wk-sh"); else e.classList.remove("wk-sh"); }
+  function mark(e, cs) { if (/^(SCRIPT|STYLE|svg|path)$/i.test(e.tagName) || e instanceof SVGElement) return; if (!light(ink(cs))) e.classList.remove("wk-sh"); else if (txt(e)) e.classList.add("wk-sh"); }
   function tagAll() { if (!document.body || cur() === "lt") return; var a = document.body.getElementsByTagName("*"); for (var i = 0; i < a.length; i++) { var e = a[i]; if (e.classList.contains("thbg") || e.classList.contains("th-ghost")) continue; mark(e, getComputedStyle(e)); } }
 
   var restore = [], clearT = 0;
@@ -59,9 +59,12 @@
     clearTimeout(clearT); finish();
     var toLt = t === "lt";
     /* type waits for the satin when it goes light, so it never sits pale-on-pale */
-    var tc = toLt ? "1.3s " + EZ + " 2.8s" : from === "lt" ? "2.2s " + EZ + " 1.1s" : "2.4s " + EZ + " 0s";
-    var tb = toLt ? "3.6s " + EZB + " .8s" : "3s " + EZB + " 0s";
+    var tc = toLt ? ".7s " + EZ + " .15s" : from === "lt" ? ".7s " + EZ + " 1.8s" : ".7s " + EZ + " 0s";
+    var tb = toLt ? "3.6s " + EZB + " .8s" : "3s " + EZB + " 0s", tbD = tb;
     var gl = toLt ? { d: 3.6, w: 0.8 } : { d: 3, w: 0 };
+    /* small painted things (pills, chips, buttons, the header bar) swap quickly and in step with their own text */
+    var fw = toLt ? .2 : from === "lt" ? 1.6 : 0;
+    var tbS = "1s " + EZB + " " + fw + "s", tcS = ".6s " + EZ + " " + (fw + .2) + "s", glS = { d: 1, w: fw };
     R.style.setProperty("--thc", tc); R.style.setProperty("--thb", tb);
     var vh = innerHeight, all = [R, document.body].concat([].slice.call(document.body.getElementsByTagName("*"))), info = [], map = new Map();
     for (var i = 0; i < all.length; i++) {
@@ -71,7 +74,7 @@
       if (e !== R && e !== document.body && (r.bottom < -vh || r.top > vh * 2 || (!r.width && !r.height))) continue;
       var cs = getComputedStyle(e);
       if (cs.display === "none") continue;
-      var o = { e: e, tr: cs.transition, bi: cs.backgroundImage, bc: cs.backgroundColor, bs: cs.backgroundSize, bp: cs.backgroundPosition, br: cs.backgroundRepeat, a: {}, b: {} };
+      var o = { e: e, h: r.height, tr: cs.transition, bi: cs.backgroundImage, bc: cs.backgroundColor, bs: cs.backgroundSize, bp: cs.backgroundPosition, br: cs.backgroundRepeat, a: {}, b: {} };
       COLP.forEach(function (x) { o.a[x] = cs.getPropertyValue(x); });
       info.push(o); map.set(e, o);
     }
@@ -87,14 +90,23 @@
     info.forEach(function (o) { o.ex = {}; });
     document.head.appendChild(sent); info.forEach(function (o) { inh(o, "ex"); }); sent.remove();
     swap(from, t);
-    info.forEach(function (o) { var cs = getComputedStyle(o.e); COLP.forEach(function (x) { o.b[x] = cs.getPropertyValue(x); }); o.bi2 = ink(cs); });
+    info.forEach(function (o) { var cs = getComputedStyle(o.e); COLP.forEach(function (x) { o.b[x] = cs.getPropertyValue(x); }); o.bi2 = ink(cs); o.bcb = cs.backgroundColor; o.bib = cs.backgroundImage; });
     document.head.appendChild(sent); info.forEach(function (o) { inh(o, "ex"); }); sent.remove();
     swap(t, from); void getComputedStyle(R).color;
     info.forEach(function (o) { void getComputedStyle(o.e).color; });
-    if (t !== "lt") info.forEach(function (o) { var e = o.e; if (e === R || e === document.body || e instanceof SVGElement) return; if (light(o.bi2) && txt(e)) e.classList.add("wk-sh"); else e.classList.remove("wk-sh"); });
     probe.remove(); R.classList.add("th-go", "th-anim"); void getComputedStyle(R).color; void getComputedStyle(document.body).color;
+    function paint(c) { var m = c && c.match(/[\d.]+/g); return m && (m.length < 4 ? 1 : +m[3]) > 0.05; }
     info.forEach(function (o) {
-      var e = o.e, list = [];
+      o.painted = paint(o.bc) || paint(o.bcb) || o.bi !== "none" || o.bib !== "none";
+      o.fast = o.painted && (o.bc !== o.bcb || o.bi !== o.bib) && o.h < 120 && !/url\(/.test(o.bi + o.bib) && o.e !== R && o.e !== document.body;
+    });
+    info.forEach(function (o) {
+      var p = o.e, q = null;
+      for (var k = 0; k < 8 && p && p !== document.body; k++, p = p.parentElement) { var po = map.get(p); if (po && po.painted) { q = po; break; } }
+      o.tcx = q && q.fast ? tcS : tc;
+    });
+    info.forEach(function (o) {
+      var e = o.e, list = [], tc = o.tcx, tb = o.fast ? tbS : tbD;
       var fillCur = o.a["-webkit-text-fill-color"] === o.a.color && o.b["-webkit-text-fill-color"] === o.b.color && o.a.color !== o.b.color;
       if (fillCur) { var wf = e.style.getPropertyValue("-webkit-text-fill-color"), wfP = e.style.getPropertyPriority("-webkit-text-fill-color"); e.style.setProperty("-webkit-text-fill-color", "currentcolor", "important"); restore.push(function () { if (wf) e.style.setProperty("-webkit-text-fill-color", wf, wfP); else e.style.removeProperty("-webkit-text-fill-color"); }); }
       COLP.forEach(function (x) {
@@ -103,12 +115,14 @@
         if (!o.ex[x]) return; /* inherited: it follows its parent */
         list.push(x + " " + tc);
       });
+      list.push("text-shadow " + tc);
       BOXP.forEach(function (x) { list.push(x + " " + tb); });
       var ex = o.tr && !/^all 0s ease 0s$/.test(o.tr) && !/^none\b/.test(o.tr) ? o.tr + ", " : "";
       var was = e.style.getPropertyValue("transition"), wasP = e.style.getPropertyPriority("transition");
       e.style.setProperty("transition", ex + list.join(", "), "important");
       restore.push(function () { if (was) e.style.setProperty("transition", was, wasP); else e.style.removeProperty("transition"); });
     });
+    if (t !== "lt") info.forEach(function (o) { var e = o.e; if (e === R || e === document.body || e instanceof SVGElement) return; if (!light(o.bi2)) e.classList.remove("wk-sh"); else if (txt(e)) e.classList.add("wk-sh"); });
     swap(from, t); meta(t, true);
     /* gradients can't ease: lay the old one on top and fade it away */
     var gs = [];
@@ -117,9 +131,9 @@
       var cs = getComputedStyle(e), bi = cs.backgroundImage;
       if (bi === o.bi) return;
       if (/url\(/.test(bi + o.bi)) return;
-      gs.push([e, o, cs.position]);
+      gs.push([e, o, cs.position, o.fast ? glS : gl]);
     });
-    gs = gs.map(function (x) { return ghost(x[0], x[1], x[2], gl); });
+    gs = gs.map(function (x) { return ghost(x[0], x[1], x[2], x[3]); });
     if (gs.length) { void R.offsetWidth; gs.forEach(function (s) { s.opacity = "0"; }); }
     clearT = setTimeout(finish, (toLt ? 5600 : 4400) + 500);
   }
