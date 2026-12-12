@@ -32,7 +32,7 @@
 
   /* light type (white, or light pink in the dark shade) gets a soft rose glow so it reads on every surface */
   var GL = document.createElement("style");
-  GL.textContent = "html.th-n body .wk-sh.wk-sh.wk-sh,html.th-dk body .wk-sh.wk-sh.wk-sh{text-shadow:0 1px 2px rgba(122,22,60,.42),0 0 12px rgba(138,28,70,.4)!important}";
+  GL.textContent = "html.th-n body .wk-sh.wk-sh.wk-sh,html.th-dk body .wk-sh.wk-sh.wk-sh{text-shadow:0 1px 2px rgba(110,18,52,.52),0 0 14px rgba(128,24,64,.5)!important}html[class] body .lk-sh.lk-sh.lk-sh{text-shadow:0 0 1px rgba(255,255,255,.5),0 0 10px rgba(255,255,255,.65)!important}";
   (document.head || R).appendChild(GL);
   function light(c) {
     var m = c && c.match(/-?[\d.]+(e-?\d+)?/g); if (!m) return false;
@@ -41,10 +41,19 @@
     var r = m[0] * k, g = m[1] * k, b = m[2] * k, a = m.length > 3 ? +m[3] : 1;
     return a >= 0.5 && r >= 245 && g >= 195 && b >= 205;
   }
+  function darkc(c) {
+    var m = c && c.match(/-?[\d.]+(e-?\d+)?/g); if (!m) return false;
+    if (/^oklab/.test(c)) return +m[0] < 0.6 && (m.length < 4 || +m[3] >= 0.5);
+    var k = /^color\(srgb/.test(c) ? 1 : /^rgb/.test(c) ? 1 / 255 : 0; if (!k) return false;
+    var f = function (v) { v *= k; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+    var a = m.length > 3 ? +m[3] : 1;
+    return a >= 0.5 && .2126 * f(+m[0]) + .7152 * f(+m[1]) + .0722 * f(+m[2]) < 0.2;
+  }
+  function cls(e, c) { var L = light(c), D = !L && darkc(c); if (!L) e.classList.remove("wk-sh"); if (!D) e.classList.remove("lk-sh"); if ((L || D) && txt(e)) e.classList.add(L ? "wk-sh" : "lk-sh"); }
   function txt(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) return true; var b = getComputedStyle(e, "::before").content; return !!(b && b !== "none" && b !== "normal" && b.length > 2); }
   function ink(cs) { var f = cs.webkitTextFillColor; return f && f !== cs.color && !/^rgba\(0, 0, 0, 0\)$/.test(f) ? f : cs.color; }
-  function mark(e, cs) { if (/^(SCRIPT|STYLE|svg|path)$/i.test(e.tagName) || e instanceof SVGElement) return; if (!light(ink(cs))) e.classList.remove("wk-sh"); else if (txt(e)) e.classList.add("wk-sh"); }
-  function tagAll() { if (!document.body || cur() === "lt") return; var a = document.body.getElementsByTagName("*"); for (var i = 0; i < a.length; i++) { var e = a[i]; if (e.classList.contains("thbg") || e.classList.contains("th-ghost")) continue; mark(e, getComputedStyle(e)); } }
+  function mark(e, cs) { if (/^(SCRIPT|STYLE|svg|path)$/i.test(e.tagName) || e instanceof SVGElement) return; cls(e, ink(cs)); }
+  function tagAll() { if (!document.body) return; var a = document.body.getElementsByTagName("*"); for (var i = 0; i < a.length; i++) { var e = a[i]; if (e.classList.contains("thbg") || e.classList.contains("th-ghost")) continue; mark(e, getComputedStyle(e)); } }
 
   var restore = [], clearT = 0;
   function finish() {
@@ -122,7 +131,7 @@
       e.style.setProperty("transition", ex + list.join(", "), "important");
       restore.push(function () { if (was) e.style.setProperty("transition", was, wasP); else e.style.removeProperty("transition"); });
     });
-    if (t !== "lt") info.forEach(function (o) { var e = o.e; if (e === R || e === document.body || e instanceof SVGElement) return; if (!light(o.bi2)) e.classList.remove("wk-sh"); else if (txt(e)) e.classList.add("wk-sh"); });
+    info.forEach(function (o) { var e = o.e; if (e === R || e === document.body || e instanceof SVGElement) return; cls(e, o.bi2); });
     swap(from, t); meta(t, true);
     /* gradients can't ease: lay the old one on top and fade it away */
     var gs = [];
