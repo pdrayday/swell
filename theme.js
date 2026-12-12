@@ -4,7 +4,7 @@
    gradients that can't ease are cross-faded with a short-lived copy, and the logo cross-fades. */
 (function () {
   var R = document.documentElement, SEQ = ["n", "dk", "lt"], P = 7000;
-  var META = { n: "#f4cfd6", dk: "#d98aa6", lt: "#f8dee9" };
+  var META = { n: "#f4cfd6", dk: "#e19ab3", lt: "#f8dee9" };
   var EZ = "cubic-bezier(.25,.5,.4,1)", EZB = "cubic-bezier(.45,.05,.55,.95)";
   var COLP = ["color", "-webkit-text-fill-color", "fill", "stroke"];
   var BOXP = ["background-color", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "outline-color", "text-shadow", "box-shadow", "filter"];
@@ -13,7 +13,21 @@
 
   function cur() { return R.classList.contains("th-lt") ? "lt" : R.classList.contains("th-dk") ? "dk" : "n"; }
   function want() { return SEQ[Math.floor(Date.now() / P) % 3]; }
-  function meta(t) { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", META[t]); }
+  /* browser bar colour eases too (stepped, it has no transition of its own) */
+  var mT = 0, mC = null;
+  function hx(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function meta(t, anim) {
+    var m = document.querySelector('meta[name="theme-color"]'); if (!m) return;
+    clearInterval(mT); var to = hx(META[t]);
+    if (!anim || !mC) { mC = to; m.setAttribute("content", META[t]); return; }
+    var from = mC.slice(), t0 = Date.now(), D = 4000;
+    mT = setInterval(function () {
+      var k = Math.min(1, (Date.now() - t0) / D); k = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      mC = from.map(function (v, i) { return Math.round(v + (to[i] - v) * k); });
+      m.setAttribute("content", "rgb(" + mC.join(",") + ")");
+      if (k >= 1) clearInterval(mT);
+    }, 120);
+  }
   function swap(from, t) { R.classList.remove("th-" + from); R.classList.add("th-" + t); }
 
   /* light type (white, or light pink in the dark shade) gets a soft rose glow so it reads on every surface */
@@ -41,7 +55,7 @@
 
   function set(t, anim) {
     var from = cur(); if (t === from) return;
-    if (!anim || reduce || !document.body) { swap(from, t); meta(t); return; }
+    if (!anim || reduce || !document.body) { swap(from, t); meta(t, false); return; }
     clearTimeout(clearT); finish();
     var toLt = t === "lt";
     /* type waits for the satin when it goes light, so it never sits pale-on-pale */
@@ -52,7 +66,7 @@
     var vh = innerHeight, all = [R, document.body].concat([].slice.call(document.body.getElementsByTagName("*"))), info = [], map = new Map();
     for (var i = 0; i < all.length; i++) {
       var e = all[i];
-      if (e.tagName === "SCRIPT" || e.tagName === "STYLE" || e.classList.contains("thbg") || e.classList.contains("th-ghost")) continue;
+      if (e.tagName === "SCRIPT" || e.tagName === "STYLE" || e.classList.contains("thbg") || e.classList.contains("th-ghost") || e.classList.contains("lg-rose") || e.classList.contains("lg-white")) continue;
       var r = e.getBoundingClientRect();
       if (e !== R && e !== document.body && (r.bottom < -vh || r.top > vh * 2 || (!r.width && !r.height))) continue;
       var cs = getComputedStyle(e);
@@ -81,7 +95,10 @@
     probe.remove(); R.classList.add("th-go", "th-anim"); void getComputedStyle(R).color; void getComputedStyle(document.body).color;
     info.forEach(function (o) {
       var e = o.e, list = [];
+      var fillCur = o.a["-webkit-text-fill-color"] === o.a.color && o.b["-webkit-text-fill-color"] === o.b.color && o.a.color !== o.b.color;
+      if (fillCur) { var wf = e.style.getPropertyValue("-webkit-text-fill-color"), wfP = e.style.getPropertyPriority("-webkit-text-fill-color"); e.style.setProperty("-webkit-text-fill-color", "currentcolor", "important"); restore.push(function () { if (wf) e.style.setProperty("-webkit-text-fill-color", wf, wfP); else e.style.removeProperty("-webkit-text-fill-color"); }); }
       COLP.forEach(function (x) {
+        if (x === "-webkit-text-fill-color" && fillCur) return;
         if (o.a[x] === o.b[x] && !o.ex[x]) return;
         if (!o.ex[x]) return; /* inherited: it follows its parent */
         list.push(x + " " + tc);
@@ -92,7 +109,7 @@
       e.style.setProperty("transition", ex + list.join(", "), "important");
       restore.push(function () { if (was) e.style.setProperty("transition", was, wasP); else e.style.removeProperty("transition"); });
     });
-    swap(from, t); meta(t);
+    swap(from, t); meta(t, true);
     /* gradients can't ease: lay the old one on top and fade it away */
     var gs = [];
     info.forEach(function (o) {
@@ -111,13 +128,13 @@
     var g = document.createElement("span");
     g.className = "th-ghost"; g.setAttribute("aria-hidden", "true");
     var s = g.style;
-    s.position = "absolute"; s.left = s.top = s.right = s.bottom = "0"; s.pointerEvents = "none"; s.zIndex = "-1"; s.borderRadius = "inherit";
+    s.position = "absolute"; s.pointerEvents = "none"; s.zIndex = "-1"; s.borderRadius = "inherit";
+    if (posC === "static") { s.left = e.offsetLeft + "px"; s.top = e.offsetTop + "px"; s.width = e.offsetWidth + "px"; s.height = e.offsetHeight + "px"; } else { s.left = s.top = s.right = s.bottom = "0"; }
     s.backgroundColor = o.bc; s.backgroundImage = o.bi === "none" ? "none" : o.bi; s.backgroundSize = o.bs; s.backgroundPosition = o.bp; s.backgroundRepeat = o.br;
     s.opacity = "1"; s.transition = "opacity " + gl.d + "s " + EZB + " " + gl.w + "s";
     var pos = e.style.position, iso = e.style.isolation;
-    if (posC === "static") e.style.position = "relative";
     e.style.isolation = "isolate";
-    e.insertBefore(g, e.firstChild);
+    e.appendChild(g);
     restore.push(function () { if (g.parentNode) g.parentNode.removeChild(g); e.style.position = pos; e.style.isolation = iso; });
     return s;
   }
@@ -137,7 +154,7 @@
       var Pp = split(src.backgroundPosition), S = split(src.backgroundSize);
       var d = el.querySelector(":scope>.thbg");
       if (!d) { d = document.createElement("div"); d.className = "thbg"; d.setAttribute("aria-hidden", "true"); if (cs.position === "static") el.style.position = "relative"; el.style.isolation = "isolate"; el.insertBefore(d, el.firstChild); }
-      d.style.setProperty("--dkimg", mk("dk2")); d.style.setProperty("--ltimg", mk("lt2"));
+      d.style.setProperty("--dkimg", mk("dk3")); d.style.setProperty("--ltimg", mk("lt2"));
       d.style.setProperty("--bp", Pp[idx] || Pp[0] || "center"); d.style.setProperty("--bs", S[idx] || S[0] || "cover");
     });
     /* rose logo laid over the white one; the two cross-fade with the light shade */
