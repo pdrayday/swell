@@ -464,7 +464,8 @@ html body .wclass .wc.wc.heavy .wc-go { background: var(--pr-grad-soft) !importa
 html body .wclass .wc.wc.heavy .wc-go * { color: var(--wk,#fff) !important; -webkit-text-fill-color: var(--wk,#fff) !important; }
 html body .wclass .wc.wc.heavy .wc-go .swl, html body .wclass .wc.wc.heavy .wc-go .swl > span { background-color: #fff !important; }
 </style>
-<style>html body .cat figure.cg-fig .cg-rot{position:absolute;inset:0;opacity:0;object-position:50% 45%;animation:cgRot 15s infinite;animation-delay:calc(var(--n)*3s - .6s)}html body .cat figure.cg-fig .cg-rot:first-child{position:relative}@keyframes cgRot{0%{opacity:0}4%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}@media (prefers-reduced-motion:reduce){html body .cat figure.cg-fig .cg-rot{animation:none}html body .cat figure.cg-fig .cg-rot:first-child{opacity:1}}</style></head>
+<style>html body .cat figure.cg-fig .cg-rot{position:absolute;inset:0;opacity:0;object-position:50% 45%;animation:cgRot 15s infinite;animation-delay:calc(var(--n)*3s - .6s)}html body .cat figure.cg-fig .cg-rot:first-child{position:relative}@keyframes cgRot{0%{opacity:0}4%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}@media (prefers-reduced-motion:reduce){html body .cat figure.cg-fig .cg-rot{animation:none}html body .cat figure.cg-fig .cg-rot:first-child{opacity:1}}</style><link rel="stylesheet" href="super-greens.css?v=1">
+</head>
 <body>
 <script>/* site shade: start on the shade the clock says (theme.js does the rotating) */(function(){var R=document.documentElement,S=["n","dk","lt"],t="n";if(matchMedia("(prefers-reduced-motion: reduce)").matches)t="n";R.classList.remove("th-n");R.classList.add("th-"+t)})();</script>
 <style>
@@ -3065,6 +3066,10 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
 </div></section>
 
 
+<section class="sg-section" id="super-greens" aria-labelledby="sg-home-title"><div class="sg-wrap">
+<a href="products.html#super-greens-info"><img class="sg-image" src="img/supergreens/super-greens.jpg?v=1" alt="Lovely Super Greens Gummies concept: teal pouch with leaf-shaped gummies" width="1122" height="1402" loading="lazy"></a>
+<div><span class="sg-eyebrow">Coming soon · Product concept</span><h2 id="sg-home-title">Meet <em>Super Greens.</em></h2><p>Leaf-shaped Super Greens Gummies in a 50-gummy pouch.</p><p class="sg-detail">Proposed ingredients include magnesium, potassium, spirulina, spinach and broccoli. Formula in development.</p><a class="sg-link" href="products.html#super-greens-info">Explore Super Greens →</a></div>
+</div></section>
 <section class="mach-sec" id="machines" aria-labelledby="h-machines"><div class="wrap mach-top">
   <div><h2 id="h-machines" class="h1"><span class="swl"><span>Lovely</span></span> fridges</h2><p class="lead">Smart fridges in studios, gyms and campus rec centers. Tap your <a href="#lovelypass"><span class="swl"><span>Lovely</span></span> Pass</a>, grab a cold shake.</p></div>
   <img class="mach-photo" src="img/fridge_studio.webp?v=22" alt="A pink and white Lovely Premium Protein fridge in a Pilates studio, with members lined up to tap and grab a shake" width="1199" height="1312" loading="lazy">
@@ -3985,7 +3990,7 @@ document.querySelectorAll(".gm-flv").forEach(function (g) {
   });
 });
 </script>
-<script src="search.js?v=16" defer></script>
+<script src="search.js?v=17" defer></script>
 <script>/* hero flavor stage: pink, rose, then mini of each flavor, starting with Vanilla; the whole site turns pink or red with the bottle on show */(function(){var h=document.querySelector(".hstage");if(!h)return;var orig=[].slice.call(h.querySelectorAll(".hs-b")),cs=[].slice.call(h.querySelectorAll(".hs-chip")),nm=h.querySelector(".hs-name"),G={choc:"#5a2c22",van:"#b98a3c",cbutter:"#9c502d",matcha:"#3f6e1c",pb:"#a8612e"},N={choc:"Chocolate",van:"Vanilla",cbutter:"Cookie Butter",matcha:"Matcha",pb:"Peanut Butter"},S=[],cur=-1,t;
 orig.forEach(function(im){im.loading="eager";im.src=im.dataset["30"];im.dataset.p="30";var c=im.cloneNode(false);c.removeAttribute("fetchpriority");c.src=im.dataset["50"];c.dataset.p="50";c.alt=im.alt.replace("bottle","45g bottle");im.parentNode.insertBefore(c,im.nextSibling);if(im.dataset["15"]){var m=im.cloneNode(false);m.removeAttribute("fetchpriority");m.src=im.dataset["15"];m.dataset.p="15";m.classList.add("mini");m.alt=im.alt.replace("bottle","Mini bottle");im.parentNode.insertBefore(m,im);}});
 var all=[].slice.call(h.querySelectorAll(".hs-b")),ks=orig.map(function(i){return i.dataset.k}),st=Math.max(0,ks.indexOf("van"));ks=ks.slice(st).concat(ks.slice(0,st));
