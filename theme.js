@@ -12,7 +12,6 @@
     { sel: ".hstage", c: "sec-dk" },
     { sel: "section.cr-all", c: "sec-lt" },
     { sel: "section.shelf", c: "sec-lt" },
-    { sel: ".pass-sec", c: "sec-lt" },
     { sel: ".endcta", c: "sec-lt" }
   ];
   var EZ = "cubic-bezier(.25,.5,.4,1)", EZB = "cubic-bezier(.45,.05,.55,.95)";
