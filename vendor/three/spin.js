@@ -8,6 +8,7 @@ const K = 1 / 1000, IW = 408, IH = 1400;
 let libs = null, profP = null;
 function lib() { return libs || (libs = Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=3')])); }
 function prof() { return profP || (profP = fetch(base + 'img/spin/profile.json?v=2').then(r => r.json())); }
+let prof15P = null; function prof15() { return prof15P || (prof15P = fetch(base + 'img/spin/profile15.json?v=1').then(r => r.json())); }
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
 if (cards.length && !reduce && hasGL()) cards.forEach(setup);
 
@@ -18,7 +19,7 @@ function setup(fl) {
   io.observe(fl);
 
   async function go() {
-    const [[THREE, { RoomEnvironment }, B], P] = await Promise.all([lib(), prof()]);
+    const [[THREE, { RoomEnvironment }, B], P, P15] = await Promise.all([lib(), prof(), prof15()]);
     const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.setClearColor(0x000000, 0);
     const cv = r.domElement; cv.className = 'spin-cv'; cv.setAttribute('aria-hidden', 'true');
@@ -26,15 +27,15 @@ function setup(fl) {
     const LT = B.bottleLights(THREE, scene, r, RoomEnvironment, [1.0, 0.85, 0.5, 0.35]);
     // 30g: blush-gold soft matte with a fine glimmer; 50g: matte red
     const LOOK = { 15: { L: [1.35, 0.75, 0.25, 0.7], mat: { metalness: 0.15, roughness: 0.75 }, mm: false }, 30: { L: [1.35, 0.75, 0.25, 0.7], mat: { metalness: 0.15, roughness: 0.75 }, mm: false }, 50: { L: [1.35, 0.75, 0.25, 0.7], mat: { metalness: 0.15, roughness: 0.75 }, mm: false } };
-    const geo = B.bottleGeometry(THREE, P, { K });
+    const geo = B.bottleGeometry(THREE, P, { K }), geo15 = B.bottleGeometry(THREE, P15, { K, cap0: 607, cap1: 764 });
     const mat = new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0 });
     const mesh = new THREE.Mesh(geo, mat); scene.add(mesh);
     const cam = new THREE.OrthographicCamera(-IW / 2 * K, IW / 2 * K, 0, -IH * K, -5, 5); cam.position.set(0, 0, 2);
     const y0 = P.y0, y1 = P.y0 + P.r.length - 1, loader = new THREE.TextureLoader(), texs = {};
     const size = () => fl.dataset.p === '50' ? 50 : fl.dataset.p === '15' ? 15 : 30;
-    function frame(p) { const f = FRAME[p], sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30]; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
+    function frame(p) { if (p === 15) { mesh.geometry = geo15; mesh.scale.set(1, 1, 1); mesh.position.set(0, 0, 0); return; } mesh.geometry = geo; const f = FRAME[p], sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30]; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
     async function tex(p) {
-      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + (p === 30 ? 43 : (p === 15 ? 52 : 42))).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
+      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + (p === 30 ? 43 : (p === 15 ? 60 : 42))).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
       return texs[p];
     }
     const aux = {}; function auxTex(u) { return aux[u] || (aux[u] = loader.loadAsync(base + u).then(t => { t.wrapS = THREE.RepeatWrapping; if (u.indexOf('mm_') > -1) t.offset.x = 0.5; return t; })); }

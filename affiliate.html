@@ -2991,7 +2991,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   }
   function drawSheet() {
     var d = DRINKS[shK], sw = shP === 50, sm = shP === 15, kind = "protein shake", key = sw ? shK + "~50" : sm ? shK + "~15" : shK, q = box.items[key] || 0, GN = sw ? "45g" : sm ? "15g" : "30g";
-    shBody.innerHTML = '<div class="sh-top"><div class="bimg' + (sw ? " w" : sm ? " m" : "") + '"><img src="' + P + "img/" + (sw ? "sw_" + shK + "_lg" : sm ? "mb_" + shK : "b_" + shK) + '.webp?v=169" alt="' + (sw ? "Lovely 45g " : sm ? "Lovely Mini " : "Lovely ") + d.n + '"></div>' +
+    shBody.innerHTML = '<div class="sh-top"><div class="bimg' + (sw ? " w" : sm ? " m" : "") + '"><img src="' + P + "img/" + (sw ? "sw_" + shK + "_lg" : sm ? "mb_" + shK : "b_" + shK) + '.webp?v=170" alt="' + (sw ? "Lovely 45g " : sm ? "Lovely Mini " : "Lovely ") + d.n + '"></div>' +
       '<div><h2 id="sh-name">' + d.n + '</h2><p class="kind">' + (sw ? "Lovely 45g" : sm ? "Lovely Mini" : "Lovely") + " " + kind + " · " + GN + " protein</p>" + '<p class="d">' + d.d + "</p></div></div>" +
       '<div class="sh-size' + (ONLY30[shK] ? "" : " three") + '" role="group" aria-label="Bottle">' + (ONLY30[shK] ? "" : '<button type="button" class="m" data-shp="15" aria-pressed="' + sm + '"><b>Mini · 15g</b><span>Mini bottle</span></button>') + '<button type="button" data-shp="30" aria-pressed="' + (!sw && !sm) + '"><b>Lovely · 30g</b><span>Pink bottle</span></button>' +
       (ONLY30[shK] ? '</div>' : '<button type="button" class="w" data-shp="50" aria-pressed="' + sw + '"><b>Lovely · 45g</b><span>Blush bottle</span></button></div>') +
@@ -3248,7 +3248,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
     try { var o = JSON.parse(localStorage.getItem("swell-orders")) || []; for (var i = o.length - 1; i >= 0 && !items; i--) (o[i].cart || []).forEach(function (b) { if (!items && b.sub) { items = b.items; } }); } catch (e) {}
     if (!items) items = bs.size === 24 ? { choc: 5, van: 5, pb: 5, matcha: 5, cbutter: 4 } : { choc: 3, van: 3, pb: 2, matcha: 2, cbutter: 2 };
     var ks = Object.keys(items).filter(function (k) { return items[k]; });
-    var pics = ks.slice(0, 5).map(function (k) { var b = k.replace(/~(15|50)$/, ""); return '<img src="' + P + "img/" + (/~50$/.test(k) ? "sw_" : /~15$/.test(k) ? "mb_" : "b_") + b + '.webp?v=148" alt="">'; }).join("");
+    var pics = ks.slice(0, 5).map(function (k) { var b = k.replace(/~(15|50)$/, ""); return '<img src="' + P + "img/" + (/~50$/.test(k) ? "sw_" : /~15$/.test(k) ? "mb_" : "b_") + b + '.webp?v=149" alt="">'; }).join("");
     var list = ks.map(function (k) { return NMx[k.replace(/~(15|50)$/, "")] + (/~50$/.test(k) ? " 45g" : /~15$/.test(k) ? " Mini" : "") + " × " + items[k]; }).join(" · ");
     var days = Math.max(0, Math.round((new Date(bs.next + "T12:00") - new Date()) / 864e5));
     return '<div class="acard nextbox"><div class="nb-top"><div><span class="tagp">Next box</span><h2>' + nice(bs.next) + '</h2><small>' + (days === 0 ? "Ships today" : "Ships in " + days + " day" + (days === 1 ? "" : "s")) + " · " + (bs.size || 12) + ' bottles · double points</small></div><div class="nb-pics">' + pics + '</div></div>' +
@@ -3267,7 +3267,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   function paintAccount() {
     var host = $("acct"); if (!host) return; var m = me();
     if (!m) { host.innerHTML = '<div class="acard">' + signinHtml("acct") + "</div>"; wireSignin(host); return; }
-    var pulls = (m.pulls || []).map(function (x) { var d = DRINKS[x.k] || { n: x.k }; return '<li><img src="' + P + "img/" + (x.p === 50 ? "sw_" : "b_") + x.k + '.webp?v=148" alt=""><div><b>' + (x.p === 50 ? "Lovely 45g " : "Lovely ") + d.n + "</b><small>" + x.where + " · " + new Date(x.at).toLocaleString() + "</small></div><b>" + (x.inc ? "Included" : "$" + (x.amt === undefined ? PRICE[x.p] : x.amt).toFixed(2)) + "</b></li>"; }).join("");
+    var pulls = (m.pulls || []).map(function (x) { var d = DRINKS[x.k] || { n: x.k }; return '<li><img src="' + P + "img/" + (x.p === 50 ? "sw_" : "b_") + x.k + '.webp?v=149" alt=""><div><b>' + (x.p === 50 ? "Lovely 45g " : "Lovely ") + d.n + "</b><small>" + x.where + " · " + new Date(x.at).toLocaleString() + "</small></div><b>" + (x.inc ? "Included" : "$" + (x.amt === undefined ? PRICE[x.p] : x.amt).toFixed(2)) + "</b></li>"; }).join("");
     var spent = (m.pulls || []).reduce(function (a, x) { return a + (x.amt === undefined ? PRICE[x.p] : x.amt); }, 0);
     var pk = planOf(m), pl = PLANS[pk], mp = monthPulls(m), incN = mp.filter(function (x) { return x.inc; }).length,
         value = mp.filter(function (x) { return x.inc; }).reduce(function (a, x) { return a + PRICE[x.p]; }, 0), start = m.planStart || m.since, renew = start;

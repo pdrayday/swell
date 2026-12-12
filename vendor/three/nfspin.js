@@ -28,26 +28,27 @@ if (root) {
 
   async function go() {
     const [THREE, { RoomEnvironment }, B] = await Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=3')]);
-    const P = await (await fetch(base + 'img/spin/profile.json?v=2')).json();
+    const [P, P15] = await Promise.all([fetch(base + 'img/spin/profile.json?v=2').then(x => x.json()), fetch(base + 'img/spin/profile15.json?v=1').then(x => x.json())]);
     const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.setClearColor(0, 0);
     const cv = r.domElement; cv.className = 'nfs-cv'; cv.setAttribute('role', 'img');
     const scene = new THREE.Scene();
     const LT = B.bottleLights(THREE, scene, r, RoomEnvironment, [1.35, 0.75, 0.25, 0.7]);
     const mat = new THREE.MeshStandardMaterial({ roughness: 0.75, metalness: 0.15 });
-    const mesh = new THREE.Mesh(B.bottleGeometry(THREE, P, { K }), mat); scene.add(mesh);
+    const geo = B.bottleGeometry(THREE, P, { K }), geo15 = B.bottleGeometry(THREE, P15, { K, cap0: 607, cap1: 764 });
+    const mesh = new THREE.Mesh(geo, mat); scene.add(mesh);
     const cam = new THREE.OrthographicCamera(-CX * K, CX * K, -CT * K, -CB * K, -5, 5); cam.position.set(0, 0, 2);
     const y0 = P.y0, y1 = P.y0 + P.r.length - 1, L = new THREE.TextureLoader(), cache = {};
     const maxA = Math.min(8, r.capabilities.getMaxAnisotropy());
     function load(u, color, off) {
       return cache[u] || (cache[u] = L.loadAsync(base + u).then(t => { if (color) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; if (off) t.offset.x = 0.5; t.anisotropy = maxA; return t; }));
     }
-    function frame(p) { CT = CTS[30]; cam.top = -CT * K; cam.updateProjectionMatrix(); fit(); const f = FRAME[30], k = (FRAME[30][1] + 1 - FRAME[30][0]) / (FRAME[p][1] + 1 - FRAME[p][0]), sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30] * k; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
+    function frame(p) { CT = CTS[30]; cam.top = -CT * K; cam.updateProjectionMatrix(); fit(); if (p === 15) { mesh.geometry = geo15; mesh.scale.set(1, 1, 1); mesh.position.set(0, 0, 0); return; } mesh.geometry = geo; const f = FRAME[30], k = (FRAME[30][1] + 1 - FRAME[30][0]) / (FRAME[p][1] + 1 - FRAME[p][0]), sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30] * k; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
     let token = 0;
     async function show() {
       const my = ++token, f = state.f, p = state.p;
       stage.classList.add('nfs-loading');
-      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=' + (p === 30 ? '43' : (p === 15 ? '52' : '42')), true, true)]), mm = null, rm = null;
+      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=' + (p === 30 ? '43' : (p === 15 ? '60' : '42')), true, true)]), mm = null, rm = null;
       if (my !== token) return;
       mat.map = map; mat.metalnessMap = mm; mat.roughnessMap = rm; mat.needsUpdate = true; frame(p);
       cv.setAttribute('aria-label', NMP[p] + GL[p] + ' ' + NAMES[f] + ' bottle. Drag to turn it and read the Nutrition Facts.');
