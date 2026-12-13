@@ -39,9 +39,15 @@ function setup(fl) {
       return texs[p];
     }
     const aux = {}; function auxTex(u) { return aux[u] || (aux[u] = loader.loadAsync(base + u).then(t => { t.wrapS = THREE.RepeatWrapping; if (u.indexOf('mm_') > -1) t.offset.x = 0.5; return t; })); }
-    async function apply() { const want = size(), lk = LOOK[want], t = await tex(want);
+    async function apply() {
+      const want = size();
+      // The 15g artwork is a carefully lit still; its older spin texture no
+      // longer represents that packaging. Keep the still visible for 15g.
+      if (want === 15) { cv.style.display = 'none'; fl.classList.remove('spinning'); return; }
+      cv.style.display = '';
+      const lk = LOOK[want], t = await tex(want);
       const mm = lk.mm ? await auxTex('img/spin/mm_' + id + want + '.webp?v=14') : null, rm = lk.mm ? await auxTex('img/spin/flake.webp?v=3') : null;
-      if (size() !== want) return; mat.map = t; mat.metalnessMap = mm; mat.roughnessMap = rm; Object.assign(mat, lk.mat); mat.needsUpdate = true; LT.set(lk.L); frame(want); }
+      if (size() !== want) return; mat.map = t; mat.metalnessMap = mm; mat.roughnessMap = rm; Object.assign(mat, lk.mat); mat.needsUpdate = true; LT.set(lk.L); frame(want); fl.classList.add('spinning'); }
     await apply();
     pic.style.position = 'relative'; pic.appendChild(cv);
     function fit() {
@@ -52,10 +58,10 @@ function setup(fl) {
     fit(); new ResizeObserver(fit).observe(img); addEventListener('resize', fit);
     new MutationObserver(apply).observe(fl, { attributes: true, attributeFilter: ['data-p'] });
     const T = 8000; let vis = true, raf = 0;
-    function loop(now) { raf = 0; if (!vis || document.hidden) return; mesh.rotation.y = window.__SPIN_A ?? -(now % T) / T * Math.PI * 2; r.render(scene, cam); raf = requestAnimationFrame(loop); }
+    function loop(now) { raf = 0; if (!vis || document.hidden) return; if (size() !== 15) { mesh.rotation.y = window.__SPIN_A ?? -(now % T) / T * Math.PI * 2; r.render(scene, cam); } raf = requestAnimationFrame(loop); }
     const kick = () => { if (vis && !document.hidden && !raf) raf = requestAnimationFrame(loop); };
     new IntersectionObserver(es => { vis = es.some(e => e.isIntersecting); kick(); }).observe(fl);
     document.addEventListener('visibilitychange', kick);
-    mesh.rotation.y = -(performance.now() % T) / T * Math.PI * 2; r.render(scene, cam); fl.classList.add('spinning'); kick();
+    mesh.rotation.y = -(performance.now() % T) / T * Math.PI * 2; r.render(scene, cam); fl.classList.toggle('spinning', size() !== 15); kick();
   }
 }
