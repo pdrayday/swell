@@ -10,7 +10,7 @@
       var allowed = ['strawberry', 'watermelon', 'blue-raspberry', 'pina-colada', 'sour-apple'];
       var flavor = button.getAttribute('data-sg-flavor');
       if (allowed.indexOf(flavor) === -1) return;
-      image.src = 'img/supergreens/' + flavor + '.jpg?v=1';
+      image.src = 'img/supergreens/' + flavor + '.jpg?v=2';
       image.alt = 'Lovely Super Greens Gummies concept, ' + button.textContent.trim() + ', teal pouch with leaf-shaped gummies';
       name.textContent = button.textContent.trim();
       group.querySelectorAll('button[data-sg-flavor]').forEach(function (item) {
