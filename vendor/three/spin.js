@@ -35,7 +35,7 @@ function setup(fl) {
     const size = () => fl.dataset.p === '50' ? 50 : fl.dataset.p === '15' ? 15 : 30;
     function frame(p) { if (p === 15) { mesh.geometry = geo15; mesh.scale.set(1, 1, 1); mesh.position.set(0, 0, 0); return; } mesh.geometry = geo; const f = FRAME[p], sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30]; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
     async function tex(p) {
-      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + (p === 30 ? 43 : (p === 15 ? 64 : 45))).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
+      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + (p === 30 ? 43 : (p === 15 ? 65 : 45))).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
       return texs[p];
     }
     const aux = {}; function auxTex(u) { return aux[u] || (aux[u] = loader.loadAsync(base + u).then(t => { t.wrapS = THREE.RepeatWrapping; if (u.indexOf('mm_') > -1) t.offset.x = 0.5; return t; })); }
@@ -54,11 +54,12 @@ function setup(fl) {
     }
     fit(); new ResizeObserver(fit).observe(img); addEventListener('resize', fit);
     new MutationObserver(apply).observe(fl, { attributes: true, attributeFilter: ['data-p'] });
-    const T = 8000; let vis = true, raf = 0;
-    function loop(now) { raf = 0; if (!vis || document.hidden) return; mesh.rotation.y = window.__SPIN_A ?? -(now % T) / T * Math.PI * 2; r.render(scene, cam); raf = requestAnimationFrame(loop); }
+    // gentle left-right sway: front label always facing out, both sides of the bottle show
+    const T = 7000, SWAY = 0.7; let vis = true, raf = 0;
+    function loop(now) { raf = 0; if (!vis || document.hidden) return; mesh.rotation.y = window.__SPIN_A ?? SWAY * Math.sin(now / T * Math.PI * 2); r.render(scene, cam); raf = requestAnimationFrame(loop); }
     const kick = () => { if (vis && !document.hidden && !raf) raf = requestAnimationFrame(loop); };
     new IntersectionObserver(es => { vis = es.some(e => e.isIntersecting); kick(); }).observe(fl);
     document.addEventListener('visibilitychange', kick);
-    mesh.rotation.y = -(performance.now() % T) / T * Math.PI * 2; r.render(scene, cam); fl.classList.add('spinning'); kick();
+    mesh.rotation.y = SWAY * Math.sin(performance.now() / T * Math.PI * 2); r.render(scene, cam); fl.classList.add('spinning'); kick();
   }
 }
