@@ -43,12 +43,14 @@ if (root) {
     function load(u, color, off) {
       return cache[u] || (cache[u] = L.loadAsync(base + u).then(t => { if (color) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; if (off) t.offset.x = 0.5; t.anisotropy = maxA; return t; }));
     }
-    function frame(p) { CT = CTS[30]; cam.top = -CT * K; cam.updateProjectionMatrix(); fit(); if (p === 15) { mesh.geometry = geo15; mesh.scale.set(1, 1, 1); mesh.position.set(0, 0, 0); return; } mesh.geometry = geo; const f = FRAME[30], k = (FRAME[30][1] + 1 - FRAME[30][0]) / (FRAME[p][1] + 1 - FRAME[p][0]), sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30] * k; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
+    function frame(p) { CT = CTS[30]; cam.top = -CT * K; cam.updateProjectionMatrix(); fit(); if (p === 15) { mesh.geometry = geo15; mesh.scale.set(S15, S15, S15); mesh.position.set(0.03 * CX * K, (S15 - 1) * (P15.y0 + P15.r.length - 1) * K, 0); return; } mesh.geometry = geo; const f = FRAME[30], k = (FRAME[30][1] + 1 - FRAME[30][0]) / (FRAME[p][1] + 1 - FRAME[p][0]), sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30] * k; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
+    // the Mini is shown larger in this close-up viewer so its back label reads as clearly as the 30g's
+    const S15 = 1.24;
     let token = 0;
     async function show() {
       const my = ++token, f = state.f, p = state.p;
       stage.classList.add('nfs-loading');
-      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=' + (p === 30 ? '43' : (p === 15 ? '65' : '45')), true, true)]), mm = null, rm = null;
+      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=' + (p === 30 ? '43' : (p === 15 ? '66' : '45')), true, true)]), mm = null, rm = null;
       if (my !== token) return;
       mat.map = map; mat.metalnessMap = mm; mat.roughnessMap = rm; mat.metalness = p === 50 ? 0.05 : 0.15; mat.roughness = p === 50 ? 0.85 : 0.75; LT.set(p === 50 ? [0.98, 0.55, 0.2, 0.42] : [1.35, 0.75, 0.25, 0.7]); mat.needsUpdate = true; frame(p);
       cv.setAttribute('aria-label', NMP[p] + GL[p] + ' ' + NAMES[f] + ' bottle. Drag to turn it and read the Nutrition Facts.');
