@@ -26,7 +26,7 @@ function setup(fl) {
     const scene = new THREE.Scene();
     const LT = B.bottleLights(THREE, scene, r, RoomEnvironment, [1.0, 0.85, 0.5, 0.35]);
     // 30g: blush-gold soft matte with a fine glimmer; 50g: matte red
-    const LOOK = { 15: { L: [1.35, 0.75, 0.25, 0.7], mat: { metalness: 0.15, roughness: 0.75 }, mm: false }, 30: { L: [1.35, 0.75, 0.25, 0.7], mat: { metalness: 0.15, roughness: 0.75 }, mm: false }, 50: { L: [1.35, 0.75, 0.25, 0.7], mat: { metalness: 0.15, roughness: 0.75 }, mm: false } };
+    const LOOK = { 15: { L: [1.35, 0.75, 0.25, 0.7], mat: { metalness: 0.15, roughness: 0.75 }, mm: false }, 30: { L: [1.35, 0.75, 0.25, 0.7], mat: { metalness: 0.15, roughness: 0.75 }, mm: false }, 50: { L: [0.98, 0.55, 0.2, 0.42], mat: { metalness: 0.05, roughness: 0.85 }, mm: false } };
     const geo = B.bottleGeometry(THREE, P, { K }), geo15 = B.bottleGeometry(THREE, P15, { K, cap0: 607, cap1: 764 });
     const mat = new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0 });
     const mesh = new THREE.Mesh(geo, mat); scene.add(mesh);
@@ -35,7 +35,7 @@ function setup(fl) {
     const size = () => fl.dataset.p === '50' ? 50 : fl.dataset.p === '15' ? 15 : 30;
     function frame(p) { if (p === 15) { mesh.geometry = geo15; mesh.scale.set(1, 1, 1); mesh.position.set(0, 0, 0); return; } mesh.geometry = geo; const f = FRAME[p], sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30]; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
     async function tex(p) {
-      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + (p === 30 ? 43 : (p === 15 ? 61 : 43))).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
+      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + (p === 30 ? 43 : (p === 15 ? 61 : 44))).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
       return texs[p];
     }
     const aux = {}; function auxTex(u) { return aux[u] || (aux[u] = loader.loadAsync(base + u).then(t => { t.wrapS = THREE.RepeatWrapping; if (u.indexOf('mm_') > -1) t.offset.x = 0.5; return t; })); }
