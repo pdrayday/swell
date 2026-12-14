@@ -9,7 +9,7 @@
     function select(button) {
       if (!button || flavors.indexOf(button.dataset.hydrationFlavor) < 0) return;
       var flavor = button.dataset.hydrationFlavor, label = button.textContent.trim();
-      image.src = 'img/hydration/' + flavor + '.png?v=3';
+      image.src = 'img/hydration/' + flavor + '.png?v=4';
       image.alt = 'Lovely Health + Hydration Gummies concept, ' + label + ', 50 gummies';
       name.textContent = label;
       buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
