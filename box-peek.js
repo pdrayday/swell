@@ -1,4 +1,4 @@
-/* Phones: after a bottle is added or removed, flash a 1.5s glimpse of the box above the Build a box bar. */
+/* Phones: after a bottle is added or removed, flash a 1.75s glimpse of the box above the Build a box bar. */
 (function () {
   if (!window.matchMedia) return;
   var mq = matchMedia('(max-width: 860px)'), el, timer, last = null;
@@ -8,8 +8,8 @@
   function css() {
     if (document.getElementById('bpk-css')) return; var s = document.createElement('style'); s.id = 'bpk-css';
     s.textContent = '.bpk{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:70;background:linear-gradient(160deg,#fff,#fdeef3);border:1px solid rgba(255,255,255,.9);border-radius:24px;box-shadow:0 18px 44px rgba(150,45,85,.28);padding:12px 14px 14px;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .22s ease,transform .32s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}' +
-      '.bpk.on{opacity:1;transform:none;pointer-events:auto}.bpk-h{display:flex;justify-content:space-between;align-items:baseline;font:700 15px/1.2 var(--body,system-ui);color:#a8385e;margin:0 2px 8px}.bpk-h span{font-weight:500;font-size:13px;color:#b8557a}' +
-      '.bpk-g{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.bpk-g.s12{grid-template-columns:repeat(6,1fr);max-width:260px;margin:0 auto}.bpk-g i{aspect-ratio:1/2.5;border-radius:6px;border:1px dashed #e7b3c6;display:block;background:rgba(255,255,255,.5) center bottom/contain no-repeat}.bpk-g i.f{border-color:transparent;background-color:transparent}' +
+      '.bpk.on{opacity:.97;transform:none}.bpk-h{display:flex;justify-content:space-between;align-items:baseline;font:700 15px/1.2 var(--body,system-ui);color:#a8385e;margin:0 2px 8px}.bpk-h span{font-weight:500;font-size:13px;color:#b8557a}' +
+      '.bpk-g{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.bpk-g.s12{grid-template-columns:repeat(6,1fr)}.bpk-g i{aspect-ratio:1/2.3;border-radius:6px;border:1px dashed #e7b3c6;display:block;background:rgba(255,255,255,.5) center bottom/contain no-repeat}.bpk-g i.f{border-color:transparent;background-color:transparent}' +
       '.bpk-g i.new{animation:bpk-pop .5s cubic-bezier(.2,.9,.3,1.4)}@keyframes bpk-pop{0%{transform:translateY(-14px) scale(.6);opacity:0}100%{transform:none;opacity:1}}.bpk-b{height:5px;border-radius:9px;background:#f6d3df;margin-top:9px;overflow:hidden}.bpk-b b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ec8db0,#d9668f);transition:width .35s}' +
       '@media (min-width:861px){.bpk{display:none}}@media (prefers-reduced-motion:reduce){.bpk,.bpk-g i.new{transition:none;animation:none}}';
     document.head.appendChild(s);
@@ -17,9 +17,10 @@
   function show(bx, added) {
     css(); if (!el) { el = document.createElement('div'); el.className = 'bpk'; el.setAttribute('aria-hidden', 'true'); el.addEventListener('click', hide); document.body.appendChild(el); }
     var a = list(bx), s = bx.size || 24, p = bx.protein === 50 ? '45g' : bx.protein === 15 ? '15g' : '30g', h = '';
-    for (var i = 0; i < Math.max(s, a.length); i++) h += a[i] ? '<i class="f' + (added && i === a.length - 1 ? ' new' : '') + '" style="background-image:url(' + img(a[i]) + ')"></i>' : '<i></i>';
+    var cols = s === 12 ? 6 : 8, slots = Math.min(Math.max(s, a.length), Math.ceil((a.length + 1) / cols) * cols);
+    for (var i = 0; i < slots; i++) h += a[i] ? '<i class="f' + (added && i === a.length - 1 ? ' new' : '') + '" style="background-image:url(' + img(a[i]) + ')"></i>' : '<i></i>';
     el.innerHTML = '<p class="bpk-h">Your box <span>' + a.length + ' of ' + s + ' · ' + p + '</span></p><div class="bpk-g' + (s === 12 ? ' s12' : '') + '">' + h + '</div><div class="bpk-b"><b style="width:' + Math.min(100, a.length / s * 100) + '%"></b></div>';
-    void el.offsetWidth; el.classList.add('on'); clearTimeout(timer); timer = setTimeout(hide, 1500);
+    void el.offsetWidth; el.classList.add('on'); clearTimeout(timer); timer = setTimeout(hide, 1750);
   }
   function hide() { if (el) el.classList.remove('on'); }
   function check() { var bx = box(), n = list(bx).length; if (last !== null && n !== last && mq.matches && !document.getElementById('box-form-inline-visible')) show(bx, n > last); last = n; }
