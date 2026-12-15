@@ -4615,8 +4615,8 @@ html:root body:not(#zz):not(#yy) footer.site li .swl,html:root body:not(#zz):not
 </style>
 <script id="lv-item-add">document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-item-add]");if(!b)return;e.preventDefault();var c=b.closest(".st-card")||b.closest("section")||document,seen={},o=[];c.querySelectorAll('button[aria-pressed="true"]').forEach(function(x){var t=(x.getAttribute("data-v")||x.textContent||"").replace(/\s+/g," ").trim();if(t&&!seen[t]){seen[t]=1;o.push(t)}});var im=c.querySelector("img"),src=im?(im.getAttribute("src")||"").replace(/^\.\//,""):"";if(window.SwellCart)window.SwellCart.add({type:"item",name:b.getAttribute("data-name")||"Lovely",detail:o.join(" \u00b7 "),price:+b.getAttribute("data-price")||0,img:src})});</script>
 <style id="qb-tap">/* bigger, clearer − and + with thinner strokes; the left and right thirds of the button are the tap zones */
-html body [data-add].in .qb:not(#zz), html body .sh-add .qb:not(#zz){width:44px!important;height:44px!important;font:300 30px/1 var(--body)!important;background:rgba(255,255,255,.34)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);padding-bottom:3px}
-html body [data-add].in:not(#zz){min-height:56px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html body [data-add].in .qb:not(#zz), html body .sh-add .qb:not(#zz){width:36px!important;height:36px!important;margin-top:-10px!important;margin-bottom:-10px!important;font:300 27px/1 var(--body)!important;background:rgba(255,255,255,.34)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);padding-bottom:3px}
+html body [data-add].in:not(#zz){touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html body [data-add].in .qb:active, html body .sh-add .qb:active{background:rgba(255,255,255,.6)!important}
 </style><script src="box-peek.js?v=5" defer></script></body>
 </html>
