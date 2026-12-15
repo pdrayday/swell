@@ -2956,7 +2956,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
   function mixTxt(ns, nw, nm) { var c = [nm ? "15g" : "", ns ? "30g" : "", nw ? "45g" : ""].filter(Boolean); return c.length > 1 ? c.join(" + ") + " mix" : "Lovely · " + (c[0] || (box.protein === 15 ? "15g" : box.protein === 50 ? "45g" : "30g")); }
   function baseK(k) { return k.replace(/~(15|50)$/, ""); }
   function keyFor(k, p) { p = p || box.protein; return (p === 50 || p === 15) && !ONLY30[baseK(k)] ? baseK(k) + "~" + p : baseK(k); }
-  function imgFor(k) { return P + "img/" + (isW(k) ? "sw_" : isM(k) ? "mb_" : "b_") + baseK(k) + (isW(k) ? ".webp?v=c5" : isM(k) ? ".webp?v=n12" : ".webp?v=c5"); }
+  function imgFor(k) { return P + "img/" + (isW(k) ? "sw_" : isM(k) ? "mb_" : "b_") + baseK(k) + (isW(k) ? ".webp?v=c6" : isM(k) ? ".webp?v=n12" : ".webp?v=c5"); }
   function nameFor(k) { return NAMES[baseK(k)]; }
   function count(k) { return (box.items[baseK(k)] || 0) + (box.items[baseK(k) + "~50"] || 0) + (box.items[baseK(k) + "~15"] || 0); }
   // Lovely Mini 15g / 30g / 45g: $3.25 / $4.08 ($98 a 24-pack) / $4.99 a bottle on subscription, $3.99 / $5 / $7 one time; unfilled slots count as the size being added
@@ -3003,7 +3003,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
     document.querySelectorAll(".pk").forEach(function (r) {
       var id = r.dataset.id, a = box.items[id] || 0, b = box.items[id + "~50"] || 0, m = box.items[id + "~15"] || 0, pp = ONLY30[id] ? 30 : box.protein;
       r.classList.toggle("on", a + b + m > 0); $("q-" + id).textContent = pp === 50 ? b : pp === 15 ? m : a;
-      var im = r.querySelector("img"), want = P + "img/" + (pp === 50 ? "sw_" : pp === 15 ? "mb_" : "b_") + id + (pp === 50 ? ".webp?v=c5" : pp === 15 ? ".webp?v=n12" : ".webp?v=c5"); if (im.getAttribute("src") !== want) im.setAttribute("src", want);
+      var im = r.querySelector("img"), want = P + "img/" + (pp === 50 ? "sw_" : pp === 15 ? "mb_" : "b_") + id + (pp === 50 ? ".webp?v=c6" : pp === 15 ? ".webp?v=n12" : ".webp?v=c5"); if (im.getAttribute("src") !== want) im.setAttribute("src", want);
       $("mix-" + id).innerHTML = (m ? '<i class="m">' + m + " × 15g</i>" : "") + (a ? "<i>" + a + " × 30g</i>" : "") + (b ? '<i class="w">' + b + " × 45g</i>" : "");
     });
     store("swell-box", box);
