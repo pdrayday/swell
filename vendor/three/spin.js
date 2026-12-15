@@ -55,11 +55,11 @@ function setup(fl) {
     fit(); new ResizeObserver(fit).observe(img); addEventListener('resize', fit);
     new MutationObserver(apply).observe(fl, { attributes: true, attributeFilter: ['data-p'] });
     // gentle left-right sway: front label always facing out, both sides of the bottle show
-    const T = 7000, SWAY = 0.7; let vis = true, raf = 0;
-    function loop(now) { raf = 0; if (!vis || document.hidden) return; mesh.rotation.y = window.__SPIN_A ?? SWAY * Math.sin(now / T * Math.PI * 2); r.render(scene, cam); raf = requestAnimationFrame(loop); }
+    const T = 7000, SWAY = 0.165, MID = -0.015; let vis = true, raf = 0;
+    function loop(now) { raf = 0; if (!vis || document.hidden) return; mesh.rotation.y = window.__SPIN_A ?? MID + SWAY * Math.sin(now / T * Math.PI * 2); r.render(scene, cam); raf = requestAnimationFrame(loop); }
     const kick = () => { if (vis && !document.hidden && !raf) raf = requestAnimationFrame(loop); };
     new IntersectionObserver(es => { vis = es.some(e => e.isIntersecting); kick(); }).observe(fl);
     document.addEventListener('visibilitychange', kick);
-    mesh.rotation.y = SWAY * Math.sin(performance.now() / T * Math.PI * 2); r.render(scene, cam); fl.classList.add('spinning'); kick();
+    mesh.rotation.y = MID + SWAY * Math.sin(performance.now() / T * Math.PI * 2); r.render(scene, cam); fl.classList.add('spinning'); kick();
   }
 }
