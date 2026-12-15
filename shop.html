@@ -3026,9 +3026,9 @@ html.embed section.pdp { padding-bottom: 0 !important; }
   document.querySelectorAll("[data-add]").forEach(function (b) {
     b.dataset.label = b.innerHTML;
     b.addEventListener("click", function (e) {
-      var qb = e.target.closest && e.target.closest("[data-q]");
+      var qb = e.target.closest && e.target.closest("[data-q]"); var _c = e.currentTarget, _in = !!_c.querySelector(".qm"); if (_in && e.clientX) { var _r = _c.getBoundingClientRect(), _f = (e.clientX - _r.left) / _r.width; if (_f < 0.4) qb = { dataset: { q: "-1" } }; else if (_f > 0.6) qb = null; else return; }
       if (qb && +qb.dataset.q < 0) { e.preventDefault(); takeOne(b.dataset.add, +((b.closest(".fl") || {}).dataset || {}).p || box.protein); return; }
-      if (add(keyFor(b.dataset.add, +((b.closest(".fl") || {}).dataset || {}).p || box.protein), 1, b)) { b.dataset.busy = 1; b.innerHTML = CHECK + " Added"; setTimeout(function () { delete b.dataset.busy; render(); }, 900); }
+      if (add(keyFor(b.dataset.add, +((b.closest(".fl") || {}).dataset || {}).p || box.protein), 1, b)) { if (_in) { render(); } else { b.dataset.busy = 1; b.innerHTML = CHECK + " Added"; setTimeout(function () { delete b.dataset.busy; render(); }, 450); } }
     });
   });
   (function () { var ci = $("carton-img"); if (!ci) return; function paint() { var two = box.size === 24, src = P + (two ? "img/pk_mix_two.webp?v=c5" : "img/pk_mix_both.webp?v=c5"); if (ci.getAttribute("src") !== src) { ci.src = src; ci.setAttribute("height", two ? "1077" : "651"); ci.setAttribute("width", "900"); } ci.alt = two ? "Two Lovely Mix & Match 12-packs stacked, pink and rose satin" : "Lovely Mix & Match 12-pack, pink and rose satin"; $("carton-cap").textContent = two ? "Ships as two Lovely Mix & Match packs." : "Ships in the Lovely Mix & Match pack."; } window.__carton = paint;
@@ -3283,7 +3283,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
       '<p>Total carbohydrate includes ' + (sm ? "1.5g" : "3g") + ' allulose (not counted as sugar). Sweetened with sucralose, a little allulose, monk fruit and stevia. Lactose-free. ' + (sm ? "1.2g" : "2.5g") + ' collagen peptides per bottle. Shelf stable. Refrigerate after opening. Shake well, serve cold.</p>' +
       (CAF[shK] ? "<p><b>" + CAF[shK] + "</b></p>" : "") + '</div>';
     shBody.querySelectorAll("[data-shp]").forEach(function (b) { b.addEventListener("click", function () { shP = +b.dataset.shp; drawSheet(); }); });
-    $("sh-add").addEventListener("click", function (e) { var qb = e.target.closest && e.target.closest("[data-q]"); if (qb && +qb.dataset.q < 0) { takeOne(key, shP); drawSheet(); return; } if (add(key, 1, e.currentTarget)) drawSheet(); });
+    $("sh-add").addEventListener("click", function (e) { var qb = e.target.closest && e.target.closest("[data-q]"); var _c = e.currentTarget, _in = !!_c.querySelector(".qm"); if (_in && e.clientX) { var _r = _c.getBoundingClientRect(), _f = (e.clientX - _r.left) / _r.width; if (_f < 0.4) qb = { dataset: { q: "-1" } }; else if (_f > 0.6) qb = null; else return; } if (qb && +qb.dataset.q < 0) { takeOne(key, shP); drawSheet(); return; } if (add(key, 1, e.currentTarget)) drawSheet(); });
   }
   function openSheet(k) {
     var cf = document.getElementById("flavor-" + k), cp = cf && cf.dataset.p ? +cf.dataset.p : box.protein; shK = k; shP = ONLY30[k] ? 30 : cp === 50 || cp === 15 ? cp : 30; lastFocus = document.activeElement; drawSheet();
@@ -4124,5 +4124,9 @@ html:root body:not(#zz):not(#yy) footer.site p,html:root body:not(#zz):not(#yy) 
 html:root body:not(#zz):not(#yy) footer.site p.small,html:root body:not(#zz):not(#yy) footer.site li a{font-weight:500!important}
 html:root body:not(#zz):not(#yy) footer.site li .swl,html:root body:not(#zz):not(#yy) footer.site li .swl>span,html:root body:not(#zz):not(#yy) footer.site h2 .swl,html:root body:not(#zz):not(#yy) footer.site h2 .swl>span{background-color:#9c2a4b!important}
 </style>
-</body>
+<style id="qb-tap">/* bigger, clearer − and + with thinner strokes; the left and right thirds of the button are the tap zones */
+html body [data-add].in .qb:not(#zz), html body .sh-add .qb:not(#zz){width:44px!important;height:44px!important;font:300 30px/1 var(--body)!important;background:rgba(255,255,255,.34)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);padding-bottom:3px}
+html body [data-add].in:not(#zz){min-height:56px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html body [data-add].in .qb:active, html body .sh-add .qb:active{background:rgba(255,255,255,.6)!important}
+</style><script src="box-peek.js?v=1" defer></script></body>
 </html>
