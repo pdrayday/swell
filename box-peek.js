@@ -22,7 +22,7 @@
     var cols = s === 12 ? 6 : 12, slots = Math.max(s, a.length);
     for (var i = 0; i < slots; i++) h += a[i] ? '<i class="f' + (added && i === a.length - 1 ? ' new' : '') + '" style="background-image:url(' + img(a[i]) + ')"></i>' : '<i></i>';
     el.innerHTML = '<p class="bpk-h">Your box <span>' + a.length + ' of ' + s + ' · ' + p + '</span></p><div class="bpk-g c' + cols + '">' + h + '</div><div class="bpk-b"><b style="width:' + Math.min(100, a.length / s * 100) + '%"></b></div>';
-    void el.offsetWidth; el.classList.add('on'); document.documentElement.classList.add('bpk-on'); clearTimeout(timer); timer = setTimeout(hide, window.__bpkMs || 1750);
+    void el.offsetWidth; el.classList.add('on'); document.documentElement.classList.add('bpk-on'); clearTimeout(timer); timer = setTimeout(hide, window.__bpkMs || 500);
   }
   function hide() { if (el) el.classList.remove('on'); document.documentElement.classList.remove('bpk-on'); }
   function check() { var bx = box(), n = list(bx).length; if (last !== null && n !== last && mq.matches && !document.getElementById('box-form-inline-visible')) show(bx, n > last); last = n; }
