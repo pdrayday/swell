@@ -1,7 +1,7 @@
 /* Lovely shade variations, section by section.
    The page itself stays on the normal pink. A few satin sections drift between two shades on their own,
    staggered, so only one thing moves at a time:
-     - most satin bands: pink <-> a slightly darker pink (type stays light: white / light pink)
+     - the landing hero: petal <-> pearl, two light satins (its type stays the same in both)
      - the flavor shelf, Lovely Pass, creatine and closing sections: pink <-> light pink (type turns rose)
    Every section reads the same clock, so a reload or a new page shows the same state.
    Each change is gradual: satin cross-fades, colours ease, gradients cross-fade with a short-lived copy. */
@@ -9,7 +9,7 @@
   var R = document.documentElement;
   var P = 16000; /* each section holds a shade for 16 s */
   var PLAN = [
-    { sel: ".hstage", c: "sec-dk" },
+    { sel: ".hstage", c: "sec-pl" },
     { sel: "section.cr-all", c: "sec-lt" },
     { sel: ".endcta", c: "sec-lt" }
   ];
@@ -111,13 +111,14 @@
     });
     info.forEach(function (o) {
       var e = o.e, list = [], tcx = o.tcx, tbx = o.fast ? tbS : tb;
+      var word = e instanceof SVGElement && !!e.closest(".hs-draw"); /* the big cursive word changes colour as slowly as the satin behind it */
       var fillCur = o.a["-webkit-text-fill-color"] === o.a.color && o.b["-webkit-text-fill-color"] === o.b.color && o.a.color !== o.b.color;
       if (fillCur) { var wf = e.style.getPropertyValue("-webkit-text-fill-color"), wfP = e.style.getPropertyPriority("-webkit-text-fill-color"); e.style.setProperty("-webkit-text-fill-color", "currentcolor", "important"); st.r.push(function () { if (wf) e.style.setProperty("-webkit-text-fill-color", wf, wfP); else e.style.removeProperty("-webkit-text-fill-color"); }); }
       COLP.forEach(function (x) {
         if (x === "-webkit-text-fill-color" && fillCur) return;
         if (!o.ex[x]) return; /* inherited: it follows its parent */
         if (o.a[x] === o.b[x]) return;
-        list.push(x + " " + tcx);
+        list.push(x + " " + (word ? tb : tcx));
       });
       list.push("text-shadow " + tcx);
       var isW = e.classList.contains("swl") || (e.parentElement && e.parentElement.classList.contains("swl"));
