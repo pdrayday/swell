@@ -6,7 +6,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FRAME = { 15: [601, 1399], 30: [217, 1396], 50: [72, 1397] }, WIDTH = { 15: 300, 30: 340, 50: 370 };
 const K = 1 / 1000, IW = 408, IH = 1400;
 let libs = null, profP = null;
-function lib() { return libs || (libs = Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=4')])); }
+function lib() { return libs || (libs = Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=5')])); }
 function prof() { return profP || (profP = fetch(base + 'img/spin/profile.json?v=2').then(r => r.json())); }
 let prof15P = null; function prof15() { return prof15P || (prof15P = fetch(base + 'img/spin/profile15.json?v=1').then(r => r.json())); }
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
@@ -27,7 +27,7 @@ function setup(fl) {
     // one studio for every size: matte shrink sleeve, satin cap, soft key light (see bottle.js)
     B.studio(THREE, scene, r);
     const CAP = { cap0: 222, cap1: 350 }, CAP15 = { cap0: 607, cap1: 764 };
-    const geo = B.bottleGeometry(THREE, P, { K, ...CAP, depth: 0.03 }), geo15 = B.bottleGeometry(THREE, P15, { K, ...CAP15, depth: 0.03 });
+    const geo = B.bottleGeometry(THREE, P, { K, ...CAP, depth: 0.03 }), geo15 = B.bottleGeometry(THREE, P15, { K, ...CAP15, depth: 0.03, capK: 128 / 157 }); // Mini cap the same height as the 30g cap
     const mats = { 30: B.sleeveMaterial(THREE, null, P, CAP), 15: B.sleeveMaterial(THREE, null, P15, CAP15) };
     const mesh = new THREE.Mesh(geo, mats[30]); scene.add(mesh);
     const cam = new THREE.OrthographicCamera(-IW / 2 * K, IW / 2 * K, 0, -IH * K, -5, 5); cam.position.set(0, 0, 2);

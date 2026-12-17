@@ -27,7 +27,7 @@ if (root) {
   }
 
   async function go() {
-    const [THREE, { RoomEnvironment }, B] = await Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=3')]);
+    const [THREE, { RoomEnvironment }, B] = await Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=5')]);
     const [P, P15] = await Promise.all([fetch(base + 'img/spin/profile.json?v=2').then(x => x.json()), fetch(base + 'img/spin/profile15.json?v=1').then(x => x.json())]);
     const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.setClearColor(0, 0);
@@ -35,7 +35,7 @@ if (root) {
     const scene = new THREE.Scene();
     const LT = B.bottleLights(THREE, scene, r, RoomEnvironment, [1.35, 0.75, 0.25, 0.7]);
     const mat = new THREE.MeshStandardMaterial({ roughness: 0.75, metalness: 0.15 });
-    const geo = B.bottleGeometry(THREE, P, { K }), geo15 = B.bottleGeometry(THREE, P15, { K, cap0: 607, cap1: 764 });
+    const geo = B.bottleGeometry(THREE, P, { K }), geo15 = B.bottleGeometry(THREE, P15, { K, cap0: 607, cap1: 764, capK: 128 / 157 });
     const mesh = new THREE.Mesh(geo, mat); scene.add(mesh);
     const cam = new THREE.OrthographicCamera(-CX * K, CX * K, -CT * K, -CB * K, -5, 5); cam.position.set(0, 0, 2);
     const y0 = P.y0, y1 = P.y0 + P.r.length - 1, L = new THREE.TextureLoader(), cache = {};

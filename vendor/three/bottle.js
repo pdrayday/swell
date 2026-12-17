@@ -3,6 +3,7 @@
 export function bottleGeometry(THREE, prof, o = {}) {
   const K = o.K ?? 1 / 1000, RID = o.ridges ?? 72, S = RID * (o.perRidge ?? 6);
   const CAP0 = o.cap0 ?? 222, CAP1 = o.cap1 ?? 350, DEPTH = o.depth ?? 0.016;
+  const CAPK = o.capK ?? 1, yy = y => y < CAP1 ? CAP1 - (CAP1 - y) * CAPK : y; // capK < 1 makes the cap shorter (same ridges, same label mapping)
   const y0 = prof.y0, n = prof.r.length, y1 = y0 + n - 1, R = i => prof.r[Math.max(0, Math.min(n - 1, i))];
   // rows: every 1px through the cap, every 3px on the body, always ending at y1
   const rows = [];
@@ -15,7 +16,7 @@ export function bottleGeometry(THREE, prof, o = {}) {
   let k = 0, q = 0;
   for (let j = 0; j <= S; j++) {
     const ph = j / S * Math.PI * 2, sn = Math.sin(ph), cs = Math.cos(ph), w = 0.5 + 0.5 * Math.cos(ph * RID);
-    const ring = (r, y, v) => { pos[k++] = r * sn; pos[k++] = -y * K; pos[k++] = r * cs; uv[q++] = j / S; uv[q++] = v; };
+    const ring = (r, y, v) => { pos[k++] = r * sn; pos[k++] = -yy(y) * K; pos[k++] = r * cs; uv[q++] = j / S; uv[q++] = v; };
     ring(1e-5, y1, 0);
     for (const y of rows) { const a = rid(y), r = R(y - y0) * K * (1 - DEPTH * a * (1 - w)); ring(r, y, 1 - (y + 0.5 - y0) / (y1 + 1 - y0)); }
     ring(1e-5, y0, 1);
