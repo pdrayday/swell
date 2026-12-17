@@ -2956,7 +2956,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
   function mixTxt(ns, nw, nm) { var c = [nm ? "15g" : "", ns ? "30g" : "", nw ? "45g" : ""].filter(Boolean); return c.length > 1 ? c.join(" + ") + " mix" : "Lovely · " + (c[0] || (box.protein === 15 ? "15g" : box.protein === 50 ? "45g" : "30g")); }
   function baseK(k) { return k.replace(/~(15|50)$/, ""); }
   function keyFor(k, p) { p = p || box.protein; return (p === 50 || p === 15) && !ONLY30[baseK(k)] ? baseK(k) + "~" + p : baseK(k); }
-  function imgFor(k) { return P + "img/" + (isW(k) ? "sw_" : isM(k) ? "mb_" : "b_") + baseK(k) + (isW(k) ? ".webp?v=c6" : isM(k) ? ".webp?v=n12" : ".webp?v=c5"); }
+  function imgFor(k) { return P + "img/" + (isW(k) ? "sw_" : isM(k) ? "mb_" : "b_") + baseK(k) + (isW(k) ? ".webp?v=w1" : isM(k) ? ".webp?v=n12" : ".webp?v=w1"); }
   function nameFor(k) { return NAMES[baseK(k)]; }
   function count(k) { return (box.items[baseK(k)] || 0) + (box.items[baseK(k) + "~50"] || 0) + (box.items[baseK(k) + "~15"] || 0); }
   // Lovely Mini 15g / 30g / 45g: $3.25 / $4.08 ($98 a 24-pack) / $4.99 a bottle on subscription, $3.99 / $5 / $7 one time; unfilled slots count as the size being added
@@ -3003,7 +3003,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
     document.querySelectorAll(".pk").forEach(function (r) {
       var id = r.dataset.id, a = box.items[id] || 0, b = box.items[id + "~50"] || 0, m = box.items[id + "~15"] || 0, pp = ONLY30[id] ? 30 : box.protein;
       r.classList.toggle("on", a + b + m > 0); $("q-" + id).textContent = pp === 50 ? b : pp === 15 ? m : a;
-      var im = r.querySelector("img"), want = P + "img/" + (pp === 50 ? "sw_" : pp === 15 ? "mb_" : "b_") + id + (pp === 50 ? ".webp?v=c6" : pp === 15 ? ".webp?v=n12" : ".webp?v=c5"); if (im.getAttribute("src") !== want) im.setAttribute("src", want);
+      var im = r.querySelector("img"), want = P + "img/" + (pp === 50 ? "sw_" : pp === 15 ? "mb_" : "b_") + id + (pp === 50 ? ".webp?v=w1" : pp === 15 ? ".webp?v=n12" : ".webp?v=w1"); if (im.getAttribute("src") !== want) im.setAttribute("src", want);
       $("mix-" + id).innerHTML = (m ? '<i class="m">' + m + " × 15g</i>" : "") + (a ? "<i>" + a + " × 30g</i>" : "") + (b ? '<i class="w">' + b + " × 45g</i>" : "");
     });
     store("swell-box", box);
@@ -3272,7 +3272,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
   }
   function drawSheet() {
     var d = DRINKS[shK], sw = shP === 50, sm = shP === 15, kind = "protein shake", key = sw ? shK + "~50" : sm ? shK + "~15" : shK, q = box.items[key] || 0, GN = sw ? "45g" : sm ? "15g" : "30g";
-    shBody.innerHTML = '<div class="sh-top"><div class="bimg' + (sw ? " w" : sm ? " m" : "") + '"><img src="' + P + "img/" + (sw ? "sw_" + shK + "_lg" : sm ? "mb_" + shK : "b_" + shK) + (sw ? '.webp?v=171' : sm ? '.webp?v=n12' : '.webp?v=171') + '" alt="' + (sw ? "Lovely 45g " : sm ? "Lovely Mini " : "Lovely ") + d.n + '"></div>' +
+    shBody.innerHTML = '<div class="sh-top"><div class="bimg' + (sw ? " w" : sm ? " m" : "") + '"><img src="' + P + "img/" + (sw ? "sw_" + shK + "_lg" : sm ? "mb_" + shK : "b_" + shK) + (sw ? '.webp?v=172' : sm ? '.webp?v=n12' : '.webp?v=172') + '" alt="' + (sw ? "Lovely 45g " : sm ? "Lovely Mini " : "Lovely ") + d.n + '"></div>' +
       '<div><h2 id="sh-name">' + d.n + '</h2><p class="kind">' + (sw ? "Lovely 45g" : sm ? "Lovely Mini" : "Lovely") + " " + kind + " · " + GN + " protein</p>" + '<p class="d">' + d.d + "</p></div></div>" +
       '<div class="sh-size' + (ONLY30[shK] ? "" : " three") + '" role="group" aria-label="Bottle">' + (ONLY30[shK] ? "" : '<button type="button" class="m" data-shp="15" aria-pressed="' + sm + '"><b>Mini · 15g</b><span>Mini bottle</span></button>') + '<button type="button" data-shp="30" aria-pressed="' + (!sw && !sm) + '"><b>Lovely · 30g</b><span>Pink bottle</span></button>' +
       (ONLY30[shK] ? '</div>' : '<button type="button" class="w" data-shp="50" aria-pressed="' + sw + '"><b>Lovely · 45g</b><span>Blush bottle</span></button></div>') +
@@ -3734,7 +3734,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
 </script>
 
 
-<script src="search.js?v=23" defer></script>
+<script src="search.js?v=24" defer></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 <script>/* builder: clear Subscribe vs One-time choice, like the big DTC shops */(function(){var cb=document.getElementById("box-sub");if(!cb)return;var lab=cb.closest("label");var g=document.createElement("div");g.className="bx-plan";g.setAttribute("role","group");g.setAttribute("aria-label","Purchase type");g.innerHTML='<button type="button" data-bx="sub"><b>Subscribe &amp; save 18%</b><small>Every 4 weeks. Pause anytime.</small></button><button type="button" data-bx="one"><b>One-time purchase</b><small>Full price, no plan</small></button>';lab.parentNode.insertBefore(g,lab);if(window.lvSubPct)window.lvSubPct();function sync(){g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.bx==="sub")===cb.checked?"true":"false")});lab.classList.toggle("bx-off",!cb.checked)}g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var want=b.dataset.bx==="sub";if(cb.checked!==want){cb.checked=want;cb.dispatchEvent(new Event("change",{bubbles:true}));cb.dispatchEvent(new Event("input",{bubbles:true}))}sync()});cb.addEventListener("change",sync);sync()})();</script>
 <script>/* per-flavor 30g / 45g tabs on each shelf card */(function(){var cards=document.querySelectorAll("section.shelf .fl[id^='flavor-']");if(!cards.length)return;var L='<span class="swl"><span>Lovely</span></span>';
@@ -3759,7 +3759,7 @@ els.forEach(function(w){var side=w.classList.contains("shelf-word")&&document.do
 for(var i=0;i<3;i++){w.style.setProperty("width",W+"px","important");var k=ink(w);if(!k)return;var iw=k.r-k.l;if(Math.abs(iw-tw)<1)break;W=W*tw/iw}
 var k2=ink(w);if(k2)w.style.setProperty("margin-left",((av/2)-(k2.l+k2.r)/2)+"px","important")})}
 window.__fitLovely=fit;addEventListener("load",fit);addEventListener("resize",function(){setTimeout(fit,30)});setTimeout(fit,450);setTimeout(fit,1550);setTimeout(fit,3500);if(document.fonts)document.fonts.ready.then(fit);document.querySelectorAll("section.shelf .pic img").forEach(function(i){i.addEventListener("load",function(){setTimeout(fit,30)})})})();</script>
-<script type="module" src="vendor/three/spin.js?v=47"></script>
+<script type="module" src="vendor/three/spin.js?v=48"></script>
 <script>/* phone flavor rail: dots + swipe hint, and a one-time peek so it's clear you can swipe */(function(){var rail=document.querySelector("section.shelf .rail");if(!rail)return;var nav=document.createElement("div");nav.className="rail-nav";nav.innerHTML='<div class="rail-dots" role="tablist" aria-label="Flavors"></div><button type="button" class="rail-hint"><span>Swipe for more flavors</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';rail.parentNode.insertBefore(nav,rail.nextSibling);var dots=nav.querySelector(".rail-dots"),hint=nav.querySelector(".rail-hint"),lab=hint.querySelector("span");
 function cards(){return [].filter.call(rail.querySelectorAll(".fl"),function(c){return c.offsetParent!==null&&getComputedStyle(c).display!=="none"})}
 function build(){var cs=cards();dots.innerHTML=cs.map(function(c,i){var n=(c.querySelector("h3")||{}).textContent||("Flavor "+(i+1));return '<button type="button" role="tab" aria-label="'+n.trim()+'" data-i="'+i+'"></button>'}).join("");upd()}
