@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var flavors = ['strawberry', 'watermelon', 'blue-raspberry', 'pina-colada', 'sour-apple'];
+  var flavors = ['watermelon', 'blue-raspberry', 'sour-apple'];
   var query = new URLSearchParams(location.search).get('greens');
   document.querySelectorAll('.sg-section').forEach(function (section) {
     var image = section.querySelector('[data-sg-image]');
@@ -10,8 +10,8 @@
     function select(button) {
       if (!button || flavors.indexOf(button.dataset.sgFlavor) < 0) return;
       var flavor = button.dataset.sgFlavor;
-      image.src = 'img/supergreens-v3/' + flavor + '.png';
-      image.alt = 'Lovely Super Greens Gummies concept, ' + button.textContent.trim() + ', teal pouch with triangle-shaped gummies';
+      image.src = 'img/supergreens-v4/' + flavor + '.png?v=1';
+      image.alt = 'Lovely Super Greens Gummies concept, ' + button.textContent.trim() + ', green satin tin with triangle-shaped gummies';
       name.textContent = button.textContent.trim();
       group.querySelectorAll('button[data-sg-flavor]').forEach(function (item) {
         item.setAttribute('aria-pressed', item === button ? 'true' : 'false');
