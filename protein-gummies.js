@@ -5,7 +5,7 @@
   var image = section.querySelector('[data-pg-image]'), name = section.querySelector('[data-pg-name]'), count = section.querySelector('[data-pg-count]');
   var flavor = 'strawberry', flavorName = 'Strawberry', size = '50';
   function update() {
-    image.src = 'img/protein-gummies/' + size + '/' + flavor + '.jpg?v=2';
+    image.src = 'img/protein-gummies/' + size + '/' + flavor + '.jpg?v=3';
     image.alt = 'Lovely Protein Gummies, ' + flavorName + ', ' + size + ' gummies';
     name.textContent = flavorName; count.textContent = size;
   }
