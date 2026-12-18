@@ -9,9 +9,7 @@
   var R = document.documentElement;
   var P = 16000; /* each section holds a shade for 16 s */
   var PLAN = [
-    { sel: ".hstage", c: "sec-pl" },
-    { sel: "section.cr-all", c: "sec-lt" },
-    { sel: ".endcta", c: "sec-lt" }
+    { sel: ".hstage", c: "sec-pl" }
   ];
   var EZ = "cubic-bezier(.25,.5,.4,1)", EZB = "cubic-bezier(.45,.05,.55,.95)";
   var COLP = ["color", "-webkit-text-fill-color", "fill", "stroke"];
