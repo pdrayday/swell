@@ -3009,7 +3009,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
 </aside><main id="main">
 <style id="hero-lite">
 /* these colours sit in custom properties, written as hsl, on purpose: the bottle-driven tint script (vendor/tint-cycle.js) rewrites every hex and rgb pink it finds, and these two shades should stay exactly as they are */
-:root{--hl-ink:hsl(338.8 47.2% 48.2%);--hl-w1:hsl(334.8 41.7% 52.9%);--hl-w2:hsl(0 0% 100%);--hl-halo:radial-gradient(closest-side,hsl(334.1 51.0% 60.8% / .78),hsl(334.3 52.1% 63.1% / .5) 45%,hsl(334.5 53.4% 65.5% / .18) 75%,hsl(334.5 53.4% 65.5% / 0) 100%);--hl-bg:hsl(336.0 66.0% 89.6%);--hl-bs1:hsl(333.3 39.1% 45.1% / .36);--hl-bs2:hsl(333.3 39.1% 45.1% / .2);--hl-ts1:hsl(334.3 53.8% 38.2% / .44);--hl-ts2:hsl(334.3 53.8% 38.2% / .34)}
+:root{--hl-ink:hsl(338.8 47.2% 48.2%);--hl-w1:hsl(334.8 41.7% 52.9%);--hl-w2:hsl(0 0% 100%);--hl-halo:radial-gradient(closest-side,hsl(334.1 51.0% 60.8% / .78),hsl(334.3 52.1% 63.1% / .5) 45%,hsl(334.5 53.4% 65.5% / .18) 75%,hsl(334.5 53.4% 65.5% / 0) 100%);--hl-bg:hsl(336.0 66.0% 89.6%);--hl-bs1:hsl(333.3 39.1% 45.1% / .36);--hl-bs2:hsl(333.3 39.1% 45.1% / .2);--hl-ts1:hsl(334.3 53.8% 38.2% / .52);--hl-ts2:hsl(334.3 53.8% 38.2% / .5)}
 /* ==== landing hero: two satin shades that take turns: light petal with a rose outline and a rose glow behind the bottle, and rose with a white outline ==== */
 html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage{background-color:var(--hl-bg)!important;background-image:url(img/hero_bd_w_petal.webp?v=1)!important;--hgl:185,85,127}
 html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage.sec-pl{--hgl:255,255,255}
@@ -3043,11 +3043,13 @@ html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage.sec-pl .hs-word.hs-draw{o
 /* phone: the heading sits a little higher and the cursive word a little lower, so "Premium" clears the top tip of the y */
 @media (max-width:860px){html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage h1#h-shakes{top:-14px!important}html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage .hs-word.hs-draw{margin-top:10px!important}}
 /* rose glow behind the bottle on the light shade (placed by the small script after the hero); it fades out as the rose shade comes in */
+/* the paragraph carries its own soft rose shadow so it stays readable where the light satin runs down behind it */
+html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage .lead,html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage .lead *{text-shadow:0 0 20px var(--hl-ts1),0 0 9px var(--hl-ts1),0 1px 2px var(--hl-ts2)!important}
 /* rose shade: a smooth tight-waist satin shape that sits behind the bottle (placed by the same small script), fading in with the rose shade; the bottom shading eases off a little so the shape carries to the bottom */
-.hero.hstage>.hl-waist{position:absolute;z-index:-1;pointer-events:none;background:url(img/hero_waist_rose.webp?v=3) 50% 50%/100% 100% no-repeat;opacity:0;transition:opacity 3.2s cubic-bezier(.45,.05,.55,.95)}
+.hero.hstage>.hl-waist{position:absolute;z-index:-1;pointer-events:none;background:url(img/hero_waist_rose.webp?v=4) 50% 50%/100% 100% no-repeat;opacity:0;transition:opacity 3.2s cubic-bezier(.45,.05,.55,.95)}
 html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage.sec-pl>.hl-waist{opacity:1!important}
 /* the same waist shape in the light shade, with a soft rose glow hugging the bottle; the two cross-fade with the shades so the shape is there the whole time */
-.hero.hstage>.hl-waist.lt{background-image:url(img/hero_waist_petal.webp?v=6);opacity:1}
+.hero.hstage>.hl-waist.lt{background-image:url(img/hero_waist_petal.webp?v=7);opacity:1}
 html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage.sec-pl>.hl-waist.lt{opacity:0!important}
 html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage>.hl-halo{display:none!important}
 .hero.hstage::after{transition:opacity 3.2s cubic-bezier(.45,.05,.55,.95)}
