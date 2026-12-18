@@ -12,9 +12,9 @@
         if (item.name === "Lovely Energy Shot Gummies") item.name = "Lovely Energy Gummies";
         if (typeof item.img !== "string") return;
         var image = item.img.split("?")[0];
-        if (/^img\/pouches\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=5";
-        if (/^img\/gummies-satin\/(energy-shot|protein|hydration)\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=14";
-        if (/^img\/supergreens-v4\/[\w-]+\.png$/.test(image)) item.img = image + "?v=7";
+        if (/^img\/pouches\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=6";
+        if (/^img\/gummies-satin\/(energy-shot|protein|hydration)\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=15";
+        if (/^img\/supergreens-v4\/[\w-]+\.png$/.test(image)) item.img = image + "?v=8";
         if (/^img\/gummies\/(watermelon|blue|apple)(_sm|_tile)?\.webp$/.test(image)) item.img = image + "?v=49";
       });
       return cart;

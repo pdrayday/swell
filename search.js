@@ -14,12 +14,12 @@
     { t: "Lovely Peanut Butter", d: "Salty-sweet, like a peanut butter milkshake. Contains peanuts.", url: "shop.html", img: "img/b_pb.webp?v=x9", k: "shake peanut butter pb nut allergy flavor 30g 45g protein bottle" },
     { t: "Lovely 45g", d: "The bigger coral 16oz bottle with 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=x9", k: "45g fifty big bigger coral bottle 16oz more protein bulk gym" },
     { t: "Build a box", d: "Mix flavors and sizes in a 24-pack. Subscribe and save, skip anytime.", url: "shop.html", k: "shop buy order box 24 pack 12 pack subscribe subscription price cost save delivery shipping" },
-    { t: "Lovely Super Greens Gummies", d: "10-gummy pouch or 60-gummy container. Watermelon, Blue Raspberry or Sour Apple. Formula in development.", url: "products.html#super-greens-info", img: "img/supergreens-v4/watermelon.png?v=7", gum: "greens", param: "greens", k: "heart spirulina kale spinach broccoli mushrooms" },
-    { t: "Lovely Protein Gummies", d: "10-gummy pouch or 60-gummy container. 2 g of protein per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#protein-gummies-info", img: "img/gummies-satin/protein/watermelon.webp?v=14", gum: "protein", param: "protein-gummies", k: "heart whey fiber BCAAs" },
-    { t: "Lovely Energy Gummies", d: "10-gummy pouch or 60-gummy container. 5 mg of caffeine per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#caffeine-info", img: "img/gummies-satin/energy-shot/watermelon.webp?v=14", gum: "energy", param: "energy", k: "shot heart L-carnitine L-theanine citicoline" },
+    { t: "Lovely Super Greens Gummies", d: "10-gummy pouch or 60-gummy container. Watermelon, Blue Raspberry or Sour Apple. Formula in development.", url: "products.html#super-greens-info", img: "img/supergreens-v4/watermelon.png?v=8", gum: "greens", param: "greens", k: "heart spirulina kale spinach broccoli mushrooms" },
+    { t: "Lovely Protein Gummies", d: "10-gummy pouch or 60-gummy container. 2 g of protein per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#protein-gummies-info", img: "img/gummies-satin/protein/watermelon.webp?v=15", gum: "protein", param: "protein-gummies", k: "heart whey fiber BCAAs" },
+    { t: "Lovely Energy Gummies", d: "10-gummy pouch or 60-gummy container. 5 mg of caffeine per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#caffeine-info", img: "img/gummies-satin/energy-shot/watermelon.webp?v=15", gum: "energy", param: "energy", k: "shot heart L-carnitine L-theanine citicoline" },
     { t: "Lovely Creatine + Collagen Gummies", d: "10-gummy pouch or 60-gummy container. 3 g of creatine per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#gummies-info", img: "img/gummies/watermelon_sm.webp?v=49", gum: "creatine", param: "creatine-gummies", k: "heart candy chew jar" },
     { t: "Ninja Creami recipes", d: "Turn a Lovely into protein ice cream at home.", url: "products.html#creami", k: "ninja creami recipe ice cream homemade freeze pint milkshake sorbet" },
-    { t: "Lovely Health + Hydration Gummies", d: "10-gummy pouch or 60-gummy container. Watermelon, Blue Raspberry or Sour Apple. Product concept.", url: "products.html#hydration-info", img: "img/gummies-satin/hydration/watermelon.webp?v=14", gum: "hydration", param: "hydration", k: "heart electrolytes magnesium zinc vitamin C" },
+    { t: "Lovely Health + Hydration Gummies", d: "10-gummy pouch or 60-gummy container. Watermelon, Blue Raspberry or Sour Apple. Product concept.", url: "products.html#hydration-info", img: "img/gummies-satin/hydration/watermelon.webp?v=15", gum: "hydration", param: "hydration", k: "heart electrolytes magnesium zinc vitamin C" },
     { t: "Lovely Mini", d: "Lovely Mini: a little 8 fl oz bottle with 15g protein, in all five flavors.", url: "products.html#mini-info", img: "img/mini/van_tile.webp?v=pk20", k: "mini small little bottle 15g 8 oz kids snack lunchbox vanilla chocolate peanut butter cookie butter matcha" },
     { t: "All products", d: "Shakes, creatine and gummies.", url: "products.html", k: "products everything catalog" },
     { t: "Lovely Pass", d: "One membership for your box and the Lovely fridge. Member prices and points.", url: "index.html#lovelypass", img: "img/shot_pass.webp?v=22", k: "pass membership member points rewards free shake qr code app" },
@@ -182,7 +182,7 @@
     var flavor = matches.length === 1 ? matches[0].replace(" ", "-") : "watermelon";
     var img;
     if (pouch) {
-      img = "img/pouches/" + it.gum + "-" + flavor + ".webp?v=5";
+      img = "img/pouches/" + it.gum + "-" + flavor + ".webp?v=6";
     } else {
       var shortName = { "blue-raspberry": "blue", "sour-apple": "apple" };
       img = it.img.replace("watermelon", it.gum === "creatine" && shortName[flavor] || flavor);
