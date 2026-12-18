@@ -1,3 +1,9 @@
+/* Scale the whole pouch photo, including its rounded frame, without shifting the controls. */
+:is(.st-img, .crx-img):has(> img[src^="img/pouches/"]),
+:is(.sg-image, .caff-image, #gm-home-img)[src^="img/pouches/"] {
+  scale: .9;
+}
+
 /* A two-way package choice, separate from the individual flavor buttons. */
 .gummy-pack {
   display: grid;
