@@ -7,12 +7,12 @@
   var u = function (p) { return BASE + p; };
 
   var ITEMS = [
-    { t: "Lovely Chocolate", d: "Like a chocolate milkshake. 15g, 30g or 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=x7", k: "shake chocolate cocoa milkshake flavor 30g 45g protein bottle" },
-    { t: "Lovely Vanilla", d: "The everyday base. Great in coffee or a Ninja Creami.", url: "shop.html", img: "img/b_van.webp?v=x7", k: "shake vanilla flavor coffee creami 30g 45g protein bottle" },
-    { t: "Lovely Cookie Butter", d: "Spiced speculoos cookie butter in a sweet cream base.", url: "shop.html", img: "img/b_cbutter.webp?v=x7", k: "shake cookie butter biscoff speculoos dessert flavor 30g 45g protein bottle" },
-    { t: "Lovely Matcha", d: "The coffee-shop order with 30g protein. Natural caffeine from matcha.", url: "shop.html", img: "img/b_matcha.webp?v=x7", k: "shake matcha green tea latte flavor caffeine 30g 45g protein bottle" },
-    { t: "Lovely Peanut Butter", d: "Salty-sweet, like a peanut butter milkshake. Contains peanuts.", url: "shop.html", img: "img/b_pb.webp?v=x7", k: "shake peanut butter pb nut allergy flavor 30g 45g protein bottle" },
-    { t: "Lovely 45g", d: "The bigger coral 16oz bottle with 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=x7", k: "45g fifty big bigger coral bottle 16oz more protein bulk gym" },
+    { t: "Lovely Chocolate", d: "Like a chocolate milkshake. 15g, 30g or 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=x8", k: "shake chocolate cocoa milkshake flavor 30g 45g protein bottle" },
+    { t: "Lovely Vanilla", d: "The everyday base. Great in coffee or a Ninja Creami.", url: "shop.html", img: "img/b_van.webp?v=x8", k: "shake vanilla flavor coffee creami 30g 45g protein bottle" },
+    { t: "Lovely Cookie Butter", d: "Spiced speculoos cookie butter in a sweet cream base.", url: "shop.html", img: "img/b_cbutter.webp?v=x8", k: "shake cookie butter biscoff speculoos dessert flavor 30g 45g protein bottle" },
+    { t: "Lovely Matcha", d: "The coffee-shop order with 30g protein. Natural caffeine from matcha.", url: "shop.html", img: "img/b_matcha.webp?v=x8", k: "shake matcha green tea latte flavor caffeine 30g 45g protein bottle" },
+    { t: "Lovely Peanut Butter", d: "Salty-sweet, like a peanut butter milkshake. Contains peanuts.", url: "shop.html", img: "img/b_pb.webp?v=x8", k: "shake peanut butter pb nut allergy flavor 30g 45g protein bottle" },
+    { t: "Lovely 45g", d: "The bigger coral 16oz bottle with 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=x8", k: "45g fifty big bigger coral bottle 16oz more protein bulk gym" },
     { t: "Build a box", d: "Mix flavors and sizes in a 24-pack. Subscribe and save, skip anytime.", url: "shop.html", k: "shop buy order box 24 pack 12 pack subscribe subscription price cost save delivery shipping" },
     { t: "Lovely Super Greens Gummies", d: "A 60-gummy tin in Watermelon, Blue Raspberry and Sour Apple. Formula in development.", url: "products.html#super-greens-info", img: "img/supergreens-v4/watermelon.png?v=5", k: "super greens gummy greens spirulina kale spinach broccoli mushrooms" },
     { t: "Lovely Protein Gummies", d: "60 square gummies with 2 g of protein each. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#protein-gummies-info", img: "img/gummies-satin/protein/watermelon.webp", k: "protein gummies gummy square whey fiber BCAAs watermelon blue raspberry sour apple" },

@@ -35,7 +35,7 @@ function setup(fl) {
     const size = () => fl.dataset.p === '50' ? 50 : fl.dataset.p === '15' ? 15 : 30;
     function frame(p) { if (p === 15) { mesh.geometry = geo15; mesh.scale.set(1, 1, 1); mesh.position.set(0, 0, 0); return; } mesh.geometry = geo; const f = FRAME[p], sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30]; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
     async function tex(p) {
-      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + (p === 30 ? 53 : (p === 15 ? 73 : 53))).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
+      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + (p === 30 ? 54 : (p === 15 ? 73 : 53))).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
       return texs[p];
     }
     async function apply() {
