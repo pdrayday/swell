@@ -5,6 +5,8 @@
   function get() {
     try {
       var cart = JSON.parse(localStorage.getItem("swell-cart")) || [];
+      // Protein pods are no longer sold: drop any that an earlier visit saved.
+      cart = cart.filter(function (b) { return !(b && b.type === "pods"); });
       cart.forEach(function (item) {
         if (!isItem(item)) return;
         if (item.name === "Lovely Energy Shot Gummies") item.name = "Lovely Energy Gummies";

@@ -475,7 +475,6 @@ html body .wclass .wc-grid .wc.wc.wc.lite:not(#zz):not(#yy) .wc-go .swl, html bo
 <link rel="stylesheet" href="satin-gummies.css?v=4">
 <script defer src="satin-gummies.js?v=8"></script>
 <style id="category-five-order">@media(min-width:1100px){html body .cats .cats-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}@media(min-width:861px) and (max-width:1099px){html body .cats .cats-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media(max-width:860px){html body .cats .cats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}}html body .cats .cats-grid .cat-name{font-size:clamp(24px,2.5vw,40px)!important}html body .cats .cat-label-text{color:var(--wk,#fff);text-shadow:0 1px 2px rgba(120,20,50,.38);font-family:"Lovely Script","Source Serif 4",serif;font-style:italic;line-height:1.05!important;overflow-wrap:anywhere}html.th-lt body .cats .cat-label-text{color:var(--lt-ink,#a9466f)!important;text-shadow:none}</style>
-<style>[data-pod-packs][hidden], [data-pod-sub][hidden] { display: none !important; }</style>
 </head>
 <body>
 <script>/* site shade: start on the shade the clock says (theme.js does the rotating) */(function(){var R=document.documentElement,S=["n","dk","lt"],t="n";if(matchMedia("(prefers-reduced-motion: reduce)").matches)t="n";R.classList.remove("th-n");R.classList.add("th-"+t)})();</script>
@@ -3165,10 +3164,6 @@ html body section.cats .st-card[data-cat="greens"] .st-img{background:var(--cf-g
 </div></section>
 
 
-<section class="sg-section" id="pods-15g" aria-labelledby="pods15-title"><div class="sg-wrap">
-<a href="products.html?pod=15#pods-info"><img class="sg-image" src="img/pods15/vanilla-15.webp?v=8" alt="Lovely 15g protein pod concept, vanilla" width="1122" height="1402" loading="lazy"></a>
-<div><span class="sg-eyebrow">Product concept</span><h2 id="pods15-title">Protein pods, <em>your way.</em></h2><p>A 15g-per-pod concept in five flavors.</p><p class="sg-detail">15- and 30-pod pouches; formula in development.</p><a class="sg-link" href="products.html?pod=15#pods-info">Explore protein pods →</a></div>
-</div></section>
 <section class="sg-section" id="super-greens" aria-labelledby="sg-home-title"><div class="sg-wrap">
 <a href="products.html#super-greens-info"><img class="sg-image" data-sg-image src="img/supergreens-v4/watermelon.png?v=7" alt="Lovely Super Greens Gummies, Watermelon, 60 gummies" width="1122" height="1402" loading="lazy"></a>
 <div><h2 id="sg-home-title">Meet <em>Super Greens.</em></h2><p>Each <span data-pack-name>container</span> holds <span data-pack-count>60</span> heart-shaped Super Greens Gummies.</p><p class="sg-detail">Proposed ingredients include spirulina, kale, spinach, broccoli, mushrooms and prebiotic fiber. Formula in development.</p><p class="sg-flavor-title">Flavor: <span data-sg-name>Watermelon</span></p><div class="sg-flavors" role="group" aria-label="Super Greens gummy flavors"><button type="button" data-sg-flavor="watermelon" aria-pressed="true">Watermelon</button><button type="button" data-sg-flavor="blue-raspberry" aria-pressed="false">Blue Raspberry</button><button type="button" data-sg-flavor="sour-apple" aria-pressed="false">Sour Apple</button></div><a class="sg-link" href="products.html#super-greens-info">Explore Super Greens →</a></div>
@@ -4001,8 +3996,8 @@ html body section.cats .st-card[data-cat="greens"] .st-img{background:var(--cf-g
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=5"></script>
-<script src="search.js?v=41" defer></script>
+<script src="lovely-cart.js?v=6"></script>
+<script src="search.js?v=42" defer></script>
 <script>/* hero flavor stage: pink, rose, then mini of each flavor, starting with Vanilla; the whole site turns pink or red with the bottle on show */(function(){var h=document.querySelector(".hstage");if(!h)return;var orig=[].slice.call(h.querySelectorAll(".hs-b")),cs=[].slice.call(h.querySelectorAll(".hs-chip")),nm=h.querySelector(".hs-name"),G={choc:"#5a2c22",van:"#b98a3c",cbutter:"#9c502d",matcha:"#3f6e1c",pb:"#a8612e"},N={choc:"Chocolate",van:"Vanilla",cbutter:"Cookie Butter",matcha:"Matcha",pb:"Peanut Butter"},S=[],cur=-1,t;
 orig.forEach(function(im){im.loading="eager";im.src=im.dataset["30"];im.dataset.p="30";var c=im.cloneNode(false);c.removeAttribute("fetchpriority");c.src=im.dataset["50"];c.dataset.p="50";c.alt=im.alt.replace("bottle","45g bottle");im.parentNode.insertBefore(c,im.nextSibling);if(im.dataset["15"]){var m=im.cloneNode(false);m.removeAttribute("fetchpriority");m.src=im.dataset["15"];m.dataset.p="15";m.classList.add("mini");m.alt=im.alt.replace("bottle","Mini bottle");im.parentNode.insertBefore(m,im);}});
 var all=[].slice.call(h.querySelectorAll(".hs-b")),ks=orig.map(function(i){return i.dataset.k}),st=Math.max(0,ks.indexOf("van"));ks=ks.slice(st).concat(ks.slice(0,st));
@@ -4537,9 +4532,8 @@ html body section.cats .hc-st:not(#zz)::before,html body section.cats .hc-st:not
 html body section.cats .hc-st:not(#zz){background:none!important;box-shadow:none!important}
 html body section.cats .hc-st{padding:0!important;margin:0!important;background:none!important;min-height:0!important;position:static!important}
 html body section.cats .hc-st .st-card[hidden]{display:flex!important}
-</style><script>(function(){var c=document.getElementById("hc-pd-card");if(!c)return;var b=c.querySelector("[data-pod-add]");if(b)b.addEventListener("click",function(){var f=c.querySelector(".st-sw [aria-pressed=true]"),n=c.querySelector(".pod-pack [aria-pressed=true]");if(window.SwellCart&&f&&n)window.SwellCart.add({type:"pods",flavor:f.dataset.k,size:+n.dataset.n,qty:1,sub:false})})})();</script><script id="hc-cards">(function(){var g=document.querySelector("section.cats .st-grid");if(!g)return;function pick(box,b){box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))})}
+</style><script id="hc-cards">(function(){var g=document.querySelector("section.cats .st-grid");if(!g)return;function pick(box,b){box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))})}
 g.addEventListener("click",function(e){var t=e.target.closest(".st-sw button,.st-size button");if(!t)return;e.preventDefault();var card=t.closest(".st-card");pick(t.parentNode,t);var im=card.querySelector(".st-img img"),fb=card.querySelector(".st-sw [aria-pressed=true]");
-if(card.id==="hc-pd-card"&&fb){var k=fb.dataset.k,n=+(card.querySelector(".pod-pack [aria-pressed=true]").dataset.n),names={van:"vanilla",choc:"chocolate",cbutter:"cookie-butter",matcha:"matcha",pb:"peanut-butter"};im.src="img/pods15/"+names[k]+"-"+n+".webp?v=5";im.alt="Lovely Dissolvable Protein Pods, "+fb.dataset.v+", "+n+" pods";card.querySelector("[data-var]").textContent=fb.dataset.v;card.querySelector("[data-pod-count]").textContent=n+" pods";card.querySelector("[data-pdpr]").innerHTML="<span aria-label=\"Demo price\">$"+(n===30?"49.99":"29.99")+"</span> · concept";card.dataset.price=n===30?"49.99":"29.99";card.querySelectorAll("a[href*=pods-info]").forEach(function(a){a.href="products.html?pack="+n+"&flavor="+encodeURIComponent(k)+"#pods-info"});return}
 if(fb&&fb.dataset.img){im.src=fb.dataset.img;var v=card.querySelector("[data-var]");if(v)v.textContent=fb.dataset.v}})})();</script><style id="lv-legible">
 /* option chips on product cards: tidy block, soft white fill, rose lettering */
 html:root body:not(#zz):not(#yy) .st-card .st-size{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:1fr!important;gap:0!important;padding:3px!important;border-radius:999px!important;background:rgba(255,255,255,.82)!important;border:0!important;width:100%!important;box-sizing:border-box!important;margin:6px 0 0!important}
