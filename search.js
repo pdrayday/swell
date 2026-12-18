@@ -183,7 +183,7 @@
     var flavor = matches.length === 1 ? matches[0].replace(" ", "-") : "watermelon";
     var img;
     if (pouch) {
-      img = "img/pouches/" + it.gum + "-" + flavor + ".webp?v=3";
+      img = "img/pouches/" + it.gum + "-" + flavor + ".webp?v=4";
     } else {
       var shortName = { "blue-raspberry": "blue", "sour-apple": "apple" };
       img = it.img.replace("watermelon", it.gum === "creatine" && shortName[flavor] || flavor);

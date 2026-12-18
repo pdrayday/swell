@@ -41,7 +41,7 @@
       button.dataset.package = key;
       // The cart reads data-v on each pressed option.
       button.dataset.v = pack.label + ' · ' + pack.count + ' gummies';
-      button.append(pack.label, document.createElement('small'));
+      button.append(key === 'pouch' ? '1 pouch' : pack.label, document.createElement('small'));
       button.lastChild.textContent = pack.count + ' gummies';
       picker.append(button);
     }
@@ -56,15 +56,20 @@
     const photo = new Image();
     photo.src = image.src;
     photo.alt = image.alt;
+    const view = document.createElement('div');
+    view.className = 'label-view';
+    view.append(photo);
     const close = document.createElement('button');
     close.type = 'button';
     close.setAttribute('aria-label', 'Close pouch label');
     close.textContent = '×';
-    dialog.append(photo, close);
+    dialog.append(view, close);
     dialog.addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => dialog.remove(), { once: true });
     document.body.append(dialog);
     dialog.showModal();
+    view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
+    view.scrollTop = (view.scrollHeight - view.clientHeight) / 2;
   }
 
   function enableLabelView(image, active) {
@@ -141,10 +146,11 @@
 
         // Creatine uses separate tile and full-size container photos.
         const full = option.dataset.src || container.replace('_tile.webp', '.webp');
-        const src = pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=3'
+        const src = pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=4'
           : root === card ? container : full;
         if (image.getAttribute('src') !== src) image.src = src;
         image.alt = name + ', ' + flavor + ', ' + pack.count + '-gummy ' + format;
+        if (pouch) image.alt += ' shown with the 30-pack outer bag';
         if (root === detail) enableLabelView(image, pouch);
         root.querySelectorAll('[data-var], #gm-name, [data-sg-name], [data-hydration-name], [data-caff-name], [data-pg-name]')
           .forEach(el => { el.textContent = flavor; });
@@ -157,7 +163,8 @@
           add.dataset.price = String(amount);
           // Only the 60-gummy container can be subscribed to.
           add.dataset.sub = pouch ? '' : '1';
-          if (!priceLine) add.textContent = 'Add to cart \u00b7 ' + shown;
+          const action = pouch ? 'Add 1 pouch' : 'Add to cart';
+          add.textContent = priceLine ? action : action + ' \u00b7 ' + shown;
         }
         if (priceLine) {
           priceLine.hidden = false;
