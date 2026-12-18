@@ -67,7 +67,7 @@
     { k: "van", t: "All five flavors", s: "24 bottles · free shipping", items: { choc: 5, van: 5, pb: 5, matcha: 5, cbutter: 4 }, size: 24 },
     { k: "matcha", t: "Matcha", s: "12 bottles · new", items: { matcha: 12 }, size: 12 } ];
   function empty() { return '<div class="cempty"><p class="cempty-h">Your cart is empty.</p><p>Start with a favorite, or build your own.</p><ul class="cstart">' +
-    STARTERS.map(function (s, i) { return '<li><img src="' + P + "img/b_" + s.k + '.webp?v=x9" alt=""><div><b>' + s.t + "</b><small>" + s.s + '</small></div><button type="button" class="btn sm" data-cstart="' + i + '">Add</button></li>'; }).join("") +
+    STARTERS.map(function (s, i) { return '<li><img src="' + P + "img/b_" + s.k + '.webp?v=x10" alt=""><div><b>' + s.t + "</b><small>" + s.s + '</small></div><button type="button" class="btn sm" data-cstart="' + i + '">Add</button></li>'; }).join("") +
     '</ul><a class="btn alt" href="' + P + 'shop.html#build">Build your own box</a></div>'; }
   var sc = document.createElement("div"), dr = document.createElement("aside");
   sc.className = "cscrim"; dr.className = "cdrawer"; dr.id = "cdrawer"; dr.setAttribute("aria-label", "Your cart"); dr.setAttribute("aria-hidden", "true"); dr.setAttribute("inert", "");
