@@ -87,7 +87,7 @@
 
         // Creatine uses separate tile and full-size container photos.
         const full = option.dataset.src || container.replace('_tile.webp', '.webp');
-        const src = pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp'
+        const src = pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=2'
           : root === card ? container : full;
         if (image.getAttribute('src') !== src) image.src = src;
         image.alt = name + ', ' + flavor + ', ' + pack.count + '-gummy ' + format;
