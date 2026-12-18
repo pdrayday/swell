@@ -13,6 +13,16 @@
     container: { label: 'Container', count: 60 },
     pouch: { label: 'Pouch', count: 10 }
   };
+  // One-time prices. The cart takes 25% off a subscribed container and ships it free.
+  // Greens, hydration and energy follow the per-gummy price of the leading daily greens gummy;
+  // protein and creatine follow what their category charges per gram.
+  const prices = {
+    creatine: { container: 39.99, pouch: 7.99 },
+    greens: { container: 17.99, pouch: 2.99 },
+    energy: { container: 17.99, pouch: 2.99 },
+    protein: { container: 29.99, pouch: 4.99 },
+    hydration: { container: 17.99, pouch: 2.99 }
+  };
   const query = new URLSearchParams(location.search);
   const targeted = products.some(product => query.has(product.param));
 
@@ -52,11 +62,18 @@
       const label = root.querySelector('.sg-flavor-title, .caff-label, .crx-lbl');
       (label || flavors).before(picker);
       const add = root.querySelector('[data-item-add]');
+      // Cards show the price on its own line; the larger sections carry it on the button.
+      let priceLine = root.querySelector('.st-price');
+      if (!priceLine && add && root === card) {
+        priceLine = document.createElement('p');
+        priceLine.className = 'st-price';
+        priceLine.append(document.createElement('b'));
+        add.before(priceLine);
+      }
       return {
-        root, picker, flavors, add,
+        root, picker, flavors, add, priceLine,
         image: root.querySelector('img'),
-        buttons: Array.from(flavors.querySelectorAll('button')),
-        containerPrice: add && add.dataset.price
+        buttons: Array.from(flavors.querySelectorAll('button'))
       };
     });
 
@@ -78,7 +95,9 @@
       const container = card ? (cardOption.dataset.img || card.dataset.gum.replace('{k}', slug))
         : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=12';
 
-      views.forEach(({ root, picker, buttons, image, add, containerPrice }) => {
+      const amount = prices[product.key][format];
+      const shown = '$' + amount.toFixed(2);
+      views.forEach(({ root, picker, buttons, image, add, priceLine }) => {
         const option = buttons.find(button => flavorKey(button) === slug);
         buttons.forEach(button => button.setAttribute('aria-pressed', String(button === option)));
         picker.querySelectorAll('button').forEach(button => {
@@ -98,13 +117,17 @@
         root.querySelectorAll('[data-pack-name]').forEach(el => { el.textContent = format; });
         root.querySelectorAll('a[href*="#' + product.detail + '"]').forEach(link => { link.href = href; });
 
-        // A zero price is the existing demo cart's "Price at launch" state.
-        if (add) add.dataset.price = pouch ? '0' : containerPrice;
-        const price = root.querySelector('.st-price');
-        if (price) {
-          price.hidden = pouch;
-          root.dataset.price = pouch ? '999' : containerPrice;
+        if (add) {
+          add.dataset.price = String(amount);
+          // Only the 60-gummy container can be subscribed to.
+          add.dataset.sub = pouch ? '' : '1';
+          if (!priceLine) add.textContent = 'Add to cart \u00b7 ' + shown;
         }
+        if (priceLine) {
+          priceLine.hidden = false;
+          (priceLine.querySelector('b') || priceLine).textContent = shown;
+        }
+        if (root === card) root.dataset.price = String(amount);
       });
       return href;
     }
