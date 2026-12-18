@@ -3,6 +3,52 @@
 
   // Keep the product card, detail, and links on the same flavor.
   var query = new URLSearchParams(location.search);
+  // Creatine has separate card and full-size images. Keep the chosen flavor
+  // when following a card link and when looking at either view on Products.
+  var creatine = document.querySelector('.st-card[data-cat="creatine"]');
+  if (creatine) {
+    var chips = document.querySelectorAll('#gm-chips button[data-src]');
+    var swatches = creatine.querySelectorAll('.st-sw button[data-img]');
+    function selectCreatine(option) {
+      var flavor = option.dataset.v;
+      var slug = flavor.toLowerCase().replace(/ /g, '-');
+      creatine.querySelectorAll('a[href*="gummies-info"]').forEach(function (link) {
+        link.href = 'products.html?creatine-gummies=' + slug + '#gummies-info';
+      });
+      swatches.forEach(function (swatch) {
+        swatch.setAttribute('aria-pressed', String(swatch === option));
+      });
+      var image = creatine.querySelector('.st-img img');
+      image.src = option.dataset.img;
+      image.alt = 'Lovely Creatine + Collagen Gummies, ' + flavor;
+      creatine.querySelector('[data-var]').textContent = flavor;
+      chips.forEach(function (chip) {
+        var active = chip.textContent.trim() === flavor;
+        chip.setAttribute('aria-pressed', String(active));
+        if (active) {
+          var detail = document.getElementById('gm-img');
+          detail.src = chip.dataset.src;
+          detail.alt = image.alt;
+          document.getElementById('gm-name').textContent = flavor;
+        }
+      });
+    }
+    swatches.forEach(function (swatch) {
+      swatch.addEventListener('click', function (event) {
+        event.stopPropagation();
+        selectCreatine(swatch);
+      });
+      if (swatch.dataset.v.toLowerCase().replace(/ /g, '-') === query.get('creatine-gummies')) selectCreatine(swatch);
+    });
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        swatches.forEach(function (swatch) {
+          if (swatch.dataset.v === chip.textContent.trim()) selectCreatine(swatch);
+        });
+      });
+    });
+  }
+
   var groups = {
     'protein-gummies': { key: 'pg', param: 'protein-gummies', id: 'protein-gummies-info' },
     caffeine: { key: 'caff', param: 'energy', id: 'caffeine-info' },
