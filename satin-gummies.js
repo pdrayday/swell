@@ -133,7 +133,7 @@
       const href = 'products.html?' + params + '#' + product.detail;
       const cardOption = card && views[0].buttons.find(button => flavorKey(button) === slug);
       const container = card ? (cardOption.dataset.img || card.dataset.gum.replace('{k}', slug))
-        : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=13';
+        : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=14';
 
       const amount = prices[product.key][format];
       const shown = '$' + amount.toFixed(2);
@@ -146,7 +146,7 @@
 
         // Creatine uses separate tile and full-size container photos.
         const full = option.dataset.src || container.replace('_tile.webp', '.webp');
-        const src = pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=4'
+        const src = pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=5'
           : root === card ? container : full;
         if (image.getAttribute('src') !== src) image.src = src;
         image.alt = name + ', ' + flavor + ', ' + pack.count + '-gummy ' + format;
