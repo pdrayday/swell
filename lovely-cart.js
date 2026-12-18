@@ -1,21 +1,29 @@
 /* Lovely cart: slide-out drawer + cart page (localStorage "swell-cart") */
 (function () {
   var P = document.documentElement.getAttribute("data-prefix") || "", NM = { choc: "Chocolate", van: "Vanilla", cbutter: "Cookie Butter", matcha: "Matcha", pb: "Peanut Butter" };
-  // Show the new packaging for saved items without changing the shopper's prices or choices.
+  var hadSinglePouch = false;
+  // Never turn a saved single into a full bag at a higher price.
   function get() {
+    hadSinglePouch = false;
     try {
       var cart = JSON.parse(localStorage.getItem("swell-cart")) || [];
-      // Protein pods are no longer sold: drop any that an earlier visit saved.
-      cart = cart.filter(function (b) { return !(b && b.type === "pods"); });
+      cart = cart.filter(function (b) {
+        if (b && b.type === "pods") return false;
+        if (isItem(b) && /^img\/pouches\//.test(b.img) && /\bpouch\s*·\s*10 gummies\b/i.test(b.detail)) {
+          hadSinglePouch = true;
+          return false;
+        }
+        return true;
+      });
       cart.forEach(function (item) {
         if (!isItem(item)) return;
         if (item.name === "Lovely Energy Shot Gummies") item.name = "Lovely Energy Gummies";
         if (typeof item.img !== "string") return;
         var image = item.img.split("?")[0];
-        if (/^img\/pouches\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=6";
-        if (/^img\/gummies-satin\/(energy-shot|protein|hydration)\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=15";
-        if (/^img\/supergreens-v4\/[\w-]+\.png$/.test(image)) item.img = image + "?v=8";
-        if (/^img\/gummies\/(watermelon|blue|apple)(_sm|_tile)?\.webp$/.test(image)) item.img = image + "?v=49";
+        if (/^img\/pouches\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=7";
+        if (/^img\/gummies-satin\/(energy-shot|protein|hydration)\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=16";
+        if (/^img\/supergreens-v4\/[\w-]+\.png$/.test(image)) item.img = image + "?v=9";
+        if (/^img\/gummies\/(watermelon|blue|apple)(_sm|_tile)?\.webp$/.test(image)) item.img = image + "?v=50";
       });
       return cart;
     } catch (e) { return []; }
@@ -73,12 +81,13 @@
   sc.className = "cscrim"; dr.className = "cdrawer"; dr.id = "cdrawer"; dr.setAttribute("aria-label", "Your cart"); dr.setAttribute("aria-hidden", "true"); dr.setAttribute("inert", "");
   document.body.appendChild(sc); document.body.appendChild(dr);
   function paint() { var c = get(), t = totals(c);
+    var notice = hadSinglePouch ? '<p class="pack-notice" role="status">We removed single pouches from your cart because they’re no longer available. <a href="' + P + 'products.html?package=pouch#st-grid">Shop 30-pack bags</a></p>' : '';
     document.querySelectorAll(".cartcount").forEach(function (x) { x.hidden = !t.n; x.textContent = t.n; });
     dr.innerHTML = '<div class="chead"><h2>Your cart' + (t.n ? " <small>(" + t.n + (t.hasPods ? (t.n > 1 ? " items" : " item") : (t.n > 1 ? " boxes" : " box")) + ")</small>" : "") + '</h2><button type="button" class="cx" data-cclose aria-label="Close cart">×</button></div>' +
-      (c.length ? '<div class="cscroll">' + reward(c) + '<ul class="clist">' + c.map(line).join("") + "</ul></div>" + '<div class="cfoot">' + sum(t) + '<a class="btn" href="' + P + 'cart.html#checkout">' + (t.pending ? 'Review cart' : 'Checkout · ' + money(t.total)) + '</a>' + trust(c) + "</div>" : empty());
+      (c.length ? '<div class="cscroll">' + notice + reward(c) + '<ul class="clist">' + c.map(line).join("") + "</ul></div>" + '<div class="cfoot">' + sum(t) + '<a class="btn" href="' + P + 'cart.html#checkout">' + (t.pending ? 'Review cart' : 'Checkout · ' + money(t.total)) + '</a>' + trust(c) + "</div>" : notice + empty());
     var pg = document.getElementById("cartpage");
-    if (pg && !pg.classList.contains("done")) pg.innerHTML = c.length ? '<div class="cmain">' + reward(c) + '<ul class="clist">' + c.map(line).join("") + '</ul></div><div class="cside">' + sum(t) +
-      '<form id="cform" novalidate><label for="c-email">Email for your reservation</label><input type="email" id="c-email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Reserve my order' + (t.pending ? '' : ' · ' + money(t.total)) + '</button><p class="cmsg" id="c-msg" aria-live="polite"></p></form>' + trust(c) + '<a class="ckeep" href="' + P + 'shop.html">Keep shopping</a></div>' : empty(); }
+    if (pg && !pg.classList.contains("done")) pg.innerHTML = c.length ? '<div class="cmain">' + notice + reward(c) + '<ul class="clist">' + c.map(line).join("") + '</ul></div><div class="cside">' + sum(t) +
+      '<form id="cform" novalidate><label for="c-email">Email for your reservation</label><input type="email" id="c-email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Reserve my order' + (t.pending ? '' : ' · ' + money(t.total)) + '</button><p class="cmsg" id="c-msg" aria-live="polite"></p></form>' + trust(c) + '<a class="ckeep" href="' + P + 'shop.html">Keep shopping</a></div>' : notice + empty(); }
   function open() { paint(); dr.removeAttribute("inert"); dr.setAttribute("aria-hidden", "false"); dr.classList.add("on"); sc.classList.add("on"); document.documentElement.classList.add("cart-open"); var x = dr.querySelector(".cx"); if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, 60); }
   function close() { dr.classList.remove("on"); sc.classList.remove("on"); dr.setAttribute("aria-hidden", "true"); dr.setAttribute("inert", ""); document.documentElement.classList.remove("cart-open"); }
   sc.addEventListener("click", close);

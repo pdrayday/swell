@@ -72,7 +72,7 @@ button.pouch-zoom {
 /* A two-way package choice, separate from the individual flavor buttons. */
 .gummy-pack {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   box-sizing: border-box;
   width: min(100%, 350px);
   grid-column: 1 / -1;
@@ -116,10 +116,28 @@ button.pouch-zoom {
   box-shadow: 0 1px 4px #78284640;
 }
 .gummy-pack button:focus-visible { outline: 3px solid #612039; outline-offset: 2px; }
+.gummy-pack-note {
+  grid-column: 1 / -1;
+  width: min(100%, 350px);
+  font: 500 14px/1.4 var(--body);
+  text-align: center;
+  margin: -4px 0 14px;
+  color: #53132d;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+  text-wrap: balance;
+}
+.gummy-pack-note strong { display: block; font-size: .95em; }
+.gummy-pack-note[hidden] { display: none !important; }
+.st-card .gummy-pack-note {
+  width: 100%;
+  margin: 0;
+  font-size: 12px;
+}
 .st-card .gummy-pack { width: 100%; margin: 6px 0 0; padding: 3px; }
 #h-cats { scroll-margin-top: 84px; }
 @media (max-width: 860px) {
-  .hc-st .gummy-pack { order: 4; }
+  .hc-st .gummy-pack, .hc-st .gummy-pack-note { order: 4; }
 }
 .st-card[data-gname] .st-price[hidden] { display: none !important; }
 .st-top .st-card[data-gname] .st-body .st-sw,
@@ -136,13 +154,23 @@ button.pouch-zoom {
 @container (max-width: 225px) {
   .st-card .gummy-pack { padding: 2px; gap: 0; }
   .st-card .gummy-pack button { font-size: 11px; }
-  .st-card .gummy-pack small { font-size: 10px; }
+  .st-card .gummy-pack small { font-size: 10px; white-space: normal; }
 }
 @media (max-width: 700px) {
-  .gummy-pack { width: 100%; }
+  .gummy-pack, .gummy-pack-note { width: 100%; }
 }
 
 /* Narrow drawers and phones need room for both the flavor and pack size. */
+.pack-notice {
+  grid-column: 1 / -1;
+  margin: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #fbe3ed;
+  color: #612039;
+  font: 500 14px/1.45 var(--body);
+}
+.pack-notice a { color: inherit; text-decoration: underline; }
 .clist { container-type: inline-size; }
 .cart-item .cinfo > span { text-wrap: pretty; }
 @container (max-width: 440px) {
