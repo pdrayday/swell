@@ -1,0 +1,90 @@
+/* Lovely cart: slide-out drawer + cart page (localStorage "swell-cart") */
+(function () {
+  var P = document.documentElement.getAttribute("data-prefix") || "", NM = { choc: "Chocolate", van: "Vanilla", cbutter: "Cookie Butter", matcha: "Matcha", pb: "Peanut Butter" };
+  function get() { try { return JSON.parse(localStorage.getItem("swell-cart")) || []; } catch (e) { return []; } }
+  function put(c) { try { localStorage.setItem("swell-cart", JSON.stringify(c)); } catch (e) {} paint(); }
+  function w(k) { return /~50$/.test(k); } function mk(k) { return /~15$/.test(k); } function bk(k) { return k.replace(/~(15|50)$/, ""); }
+  function isItem(b) { return b && b.type === "item"; }
+  function isPod(b) { return b && (b.type === "pods" || b.type === "item"); }
+  function counts(b) { var a = 0, z = 0, m = 0; for (var k in (b.items || {})) { if (w(k)) z += b.items[k]; else if (mk(k)) m += b.items[k]; else a += b.items[k]; } return [a, z, m]; }
+  function priceAs(b, sub) { if (isItem(b)) return Math.max(0, +b.price || 0); if (isPod(b)) return b.size === 30 ? 49.99 : 29.99; var c = counts(b), t = Math.round((c[0] * (sub ? 98 / 24 : 5) + c[1] * (sub ? 4.99 : 7) + c[2] * (sub ? 3.25 : 3.99)) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
+  function price(b) { return priceAs(b, b.sub); }
+  function shipAs(b, size, sub) { if (isItem(b)) return (+b.price > 0) ? 7.99 : 0; if (isPod(b)) return size === 30 ? 0 : 7.99; return size === 24 ? 0 : 7.99; }
+  function ship(b) { return shipAs(b, b.size, b.sub); }
+  function money(v) { return "$" + v.toFixed(2); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
+  function title(b) { if (isItem(b)) return esc(b.name || "Lovely"); if (isPod(b)) return "Protein Pods · " + b.size + " pods"; var c = counts(b), g = [c[2] ? "15g" : "", c[0] ? "30g" : "", c[1] ? "45g" : ""].filter(Boolean); return b.size + " bottles · " + (g.length > 1 ? g.join(" + ") + " mix" : c[2] ? "15g" : c[1] ? "45g" : "30g"); }
+  function mix(b) { if (isItem(b)) return String(b.detail || ""); if (isPod(b)) return NM[b.flavor] || "Vanilla"; return Object.keys(b.items || {}).filter(function (k) { return b.items[k]; }).map(function (k) { return NM[bk(k)] + " × " + b.items[k]; }).join(", "); }
+  function pics(b) { if (isItem(b)) return /^img\/[\w\/.\-]+(\?v=[\w.]+)?$/.test(b.img || "") ? '<img class="pk" src="' + P + b.img + '" alt="">' : ""; if (isPod(b)) { var names = {van:"vanilla",choc:"chocolate",cbutter:"cookie-butter",matcha:"matcha",pb:"peanut-butter"}; return '<img class="pk" src="' + P + 'img/pods15/' + (names[b.flavor] || "vanilla") + '-' + (b.size === 30 ? 30 : 15) + '.webp?v=4" alt="">'; } var ks = Object.keys(b.items || {}).filter(function (k) { return b.items[k]; }); if (ks.length === 1) return '<img class="pk" src="' + P + "img/pk_" + (w(ks[0]) ? "50_" : mk(ks[0]) ? "15_" : "30_") + bk(ks[0]) + (w(ks[0]) ? '_sm.webp?v=c10' : mk(ks[0]) ? '_sm.webp?v=c12' : '_sm.webp?v=c10') + '" alt="">'; var h5 = ks.some(w), h3 = ks.some(function (k) { return !w(k); }); return '<img class="pk" src="' + P + 'img/pk_mix_both_sm.webp?v=c10" alt="">'; }
+  function totals(c) { var s = 0, h = 0, n = 0, save = 0; c.forEach(function (b) { s += price(b) * b.qty; h += ship(b) * b.qty; n += b.qty; if (b.sub && !isPod(b)) save += (priceAs(b, false) - price(b) + shipAs(b, b.size, false) - ship(b)) * b.qty; }); return { sub: s, ship: h, total: s + h, n: n, save: save, hasBoxes: c.some(function (b) { return !isPod(b); }), hasPods: c.some(isPod), pending: c.some(function (b) { return isItem(b) && !price(b); }) }; }
+  function planCtl(b, i) {
+    var one = priceAs(b, false), sub = priceAs(b, true), pct = Math.round((1 - sub / one) * 100);
+    return '<div class="cplan" role="group" aria-label="How often">' +
+      '<button type="button" data-cplan="' + i + '" data-v="sub" aria-pressed="' + !!b.sub + '"><b>Subscribe</b><small>' + money(sub) + " · save " + pct + "%</small></button>" +
+      '<button type="button" data-cplan="' + i + '" data-v="one" aria-pressed="' + !b.sub + '"><b>One time</b><small>' + money(one) + "</small></button></div>" +
+      (b.sub ? '<label class="cevery">Delivers every <select data-cevery="' + i + '">' + [2, 4, 6, 8].map(function (n) { return '<option value="' + n + '"' + ((b.every || 4) === n ? " selected" : "") + ">" + n + " weeks</option>"; }).join("") + "</select></label>" : "");
+  }
+  function line(b, i) { if (isItem(b)) return '<li class="cline cart-item"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + '</b><span>' + esc(mix(b)) + '</span><div class="cqty"><button type="button" data-cdec="' + i + '" aria-label="One fewer">\u2212</button><output>' + b.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more">+</button><button type="button" class="crm" data-crm="' + i + '">Remove</button></div></div><b class="cprice">' + (+b.price > 0 ? money(price(b) * b.qty) : "Price at launch") + '</b></li>'; if (isPod(b)) return '<li class="cline"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + '</b><span>' + esc(mix(b)) + ' · 15g protein per pod</span><div class="cqty"><button type="button" data-cdec="' + i + '" aria-label="One fewer bag">−</button><output>' + b.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more bag">+</button><a class="crm" href="' + P + 'products.html?pack=' + b.size + '&amp;flavor=' + encodeURIComponent(b.flavor) + '#pods-info">Edit flavor or size</a><button type="button" class="crm" data-crm="' + i + '">Remove</button></div></div><b class="cprice">' + money(price(b) * b.qty) + '</b></li>'; return '<li class="cline"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + "</b><span>" + mix(b) + "</span>" + planCtl(b, i) +
+    '<div class="cqty"><button type="button" data-cdec="' + i + '" aria-label="One fewer box">−</button><output>' + b.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more box">+</button><a class="crm" href="' + P + 'shop.html#build">Edit flavors</a><button type="button" class="crm" data-crm="' + i + '">Remove</button></div></div><b class="cprice">' + money(price(b) * b.qty) + "</b></li>"; }
+  /* reward bar: free shipping + double points on 24-bottle boxes */
+  function reward(c) {
+    var bottles = c.filter(function (b) { return !isPod(b); }); if (!bottles.length) return "";
+    var small = c.map(function (b, i) { return !isPod(b) && b.size === 12 ? i : -1; }).filter(function (i) { return i > -1; });
+    if (!small.length) return c.some(isPod) ? '<div class="creward done"><p><b>24-bottle boxes</b> include free shipping and double points.</p></div>' : '<div class="creward done"><p><b>Free shipping unlocked</b> and double points on every box.</p><div class="cbar"><i style="width:100%"></i></div></div>';
+    var b = c[small[0]], save = ship(b);
+    return '<div class="creward"><p>Make it a 24 for <b>free shipping</b>' + (save ? " (save " + money(save) + ")" : "") + ' and <b>double points</b>.</p><div class="cbar"><i style="width:50%"></i><span>12 of 24</span></div><button type="button" class="cup" data-cup="' + small[0] + '">Upgrade to 24 bottles · same mix, doubled</button></div>';
+  }
+  function trust(c) { return c.some(isPod) ? '<ul class="ctrust"><li>Demo checkout · no payment collected</li>' + (c.some(function (b) { return !isPod(b); }) ? '<li>Skip, swap or pause bottle subscriptions anytime</li><li>Free shaker with your first box</li>' : '') + '</ul>' : '<ul class="ctrust"><li>No charge until your box ships</li><li>Skip, swap or pause anytime</li><li>Free shaker with your first box</li></ul>'; }
+  function sum(t) {
+    // A pouch has no confirmed price. Never present an unpriced reservation as free.
+    if (t.pending && !t.total) return '<div class="csum"><div class="ctot"><span>Total</span><b>Price at launch</b></div></div>';
+    return '<div class="csum"><div><span>Subtotal</span><b>' + money(t.sub) + "</b></div><div><span>Shipping</span><b>" + (t.ship ? money(t.ship) : "Free") + "</b></div>" +
+    (t.hasBoxes ? '<div class="cgift"><span>Shaker bottle <em>first box</em></span><b>Free</b></div>' : '') +
+    (t.save > 0.004 ? '<div class="csave"><span>Subscribe savings</span><b>−' + money(t.save) + "</b></div>" : "") +
+    '<div class="ctot"><span>Total</span><b>' + money(t.total) + "</b></div>" + (t.pending ? '<p class="small">Items priced at launch are excluded from this total.</p>' : "") + '<div class="cgive"><svg class="rib" viewBox="0 0 40 56" width="14" height="20" aria-hidden="true" focusable="false"><defs><linearGradient id="rbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3b3c8"/><stop offset=".55" stop-color="#e08aa2"/><stop offset="1" stop-color="#c9668d"/></linearGradient></defs><path fill="url(#rbg)" d="M20 3c-6.2 0-10.4 4.6-10.4 10.2 0 4.6 2.6 9.3 6 14.1L4.2 49.6l6.8 3.4L20 35.4l9 17.6 6.8-3.4-11.4-22.3c3.4-4.8 6-9.5 6-14.1C30.4 7.6 26.2 3 20 3zm0 6.2c2.6 0 4.3 1.9 4.3 4.4 0 2.8-1.7 6.1-4.3 9.9-2.6-3.8-4.3-7.1-4.3-9.9 0-2.5 1.7-4.4 4.3-4.4z"/><path fill="#fff" opacity=".35" d="M14.6 11.5c.6-3.2 2.9-5.4 5.4-5.6-1.8.9-3.3 3-3.6 5.6z"/></svg><span>' + money(t.total * 0.05) + ' of this order funds breast cancer research</span></div></div>'; }
+  var STARTERS = [
+    { k: "choc", t: "Chocolate", s: "12 bottles · the best seller", items: { choc: 12 }, size: 12 },
+    { k: "van", t: "All five flavors", s: "24 bottles · free shipping", items: { choc: 5, van: 5, pb: 5, matcha: 5, cbutter: 4 }, size: 24 },
+    { k: "matcha", t: "Matcha", s: "12 bottles · new", items: { matcha: 12 }, size: 12 } ];
+  function empty() { return '<div class="cempty"><p class="cempty-h">Your cart is empty.</p><p>Start with a favorite, or build your own.</p><ul class="cstart">' +
+    STARTERS.map(function (s, i) { return '<li><img src="' + P + "img/b_" + s.k + '.webp?v=x8" alt=""><div><b>' + s.t + "</b><small>" + s.s + '</small></div><button type="button" class="btn sm" data-cstart="' + i + '">Add</button></li>'; }).join("") +
+    '</ul><a class="btn alt" href="' + P + 'shop.html#build">Build your own box</a></div>'; }
+  var sc = document.createElement("div"), dr = document.createElement("aside");
+  sc.className = "cscrim"; dr.className = "cdrawer"; dr.id = "cdrawer"; dr.setAttribute("aria-label", "Your cart"); dr.setAttribute("aria-hidden", "true"); dr.setAttribute("inert", "");
+  document.body.appendChild(sc); document.body.appendChild(dr);
+  function paint() { var c = get(), t = totals(c);
+    document.querySelectorAll(".cartcount").forEach(function (x) { x.hidden = !t.n; x.textContent = t.n; });
+    dr.innerHTML = '<div class="chead"><h2>Your cart' + (t.n ? " <small>(" + t.n + (t.hasPods ? (t.n > 1 ? " items" : " item") : (t.n > 1 ? " boxes" : " box")) + ")</small>" : "") + '</h2><button type="button" class="cx" data-cclose aria-label="Close cart">×</button></div>' +
+      (c.length ? '<div class="cscroll">' + reward(c) + '<ul class="clist">' + c.map(line).join("") + "</ul></div>" + '<div class="cfoot">' + sum(t) + '<a class="btn" href="' + P + 'cart.html#checkout">' + (t.pending ? 'Review cart' : 'Checkout · ' + money(t.total)) + '</a>' + trust(c) + "</div>" : empty());
+    var pg = document.getElementById("cartpage");
+    if (pg && !pg.classList.contains("done")) pg.innerHTML = c.length ? '<div class="cmain">' + reward(c) + '<ul class="clist">' + c.map(line).join("") + '</ul></div><div class="cside">' + sum(t) +
+      '<form id="cform" novalidate><label for="c-email">Email for your reservation</label><input type="email" id="c-email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Reserve my order' + (t.pending ? '' : ' · ' + money(t.total)) + '</button><p class="cmsg" id="c-msg" aria-live="polite"></p></form>' + trust(c) + '<a class="ckeep" href="' + P + 'shop.html">Keep shopping</a></div>' : empty(); }
+  function open() { paint(); dr.removeAttribute("inert"); dr.setAttribute("aria-hidden", "false"); dr.classList.add("on"); sc.classList.add("on"); document.documentElement.classList.add("cart-open"); var x = dr.querySelector(".cx"); if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, 60); }
+  function close() { dr.classList.remove("on"); sc.classList.remove("on"); dr.setAttribute("aria-hidden", "true"); dr.setAttribute("inert", ""); document.documentElement.classList.remove("cart-open"); }
+  sc.addEventListener("click", close);
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && dr.classList.contains("on")) close(); });
+  document.addEventListener("change", function (e) { var s = e.target.closest && e.target.closest("[data-cevery]"); if (!s) return; var c = get(), i = +s.getAttribute("data-cevery"); if (c[i]) { c[i].every = +s.value; put(c); } });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-cart-open],[data-cclose],[data-cinc],[data-cdec],[data-crm],[data-cplan],[data-cup],[data-cstart]"); if (!t) return;
+    if (t.hasAttribute("data-cart-open")) { if (document.getElementById("cartpage")) return; e.preventDefault(); try { (window.top || window).location.href = P + "cart.html"; } catch (x) { location.href = P + "cart.html"; } return; }
+    if (t.hasAttribute("data-cclose")) { close(); return; }
+    var c = get(), i;
+    if ((i = t.getAttribute("data-cstart")) !== null) { var s = STARTERS[+i]; c.push({ size: s.size, items: JSON.parse(JSON.stringify(s.items)), sub: true, every: 4, qty: 1 }); put(c); return; }
+    if ((i = t.getAttribute("data-cplan")) !== null) { if (c[i] && !isPod(c[i])) { c[i].sub = t.getAttribute("data-v") === "sub"; if (c[i].sub && !c[i].every) c[i].every = 4; } put(c); return; }
+    if ((i = t.getAttribute("data-cup")) !== null) { var b = c[i]; if (b && !isPod(b) && b.size === 12) { for (var k in b.items) b.items[k] *= 2; b.size = 24; } put(c); return; }
+    if ((i = t.getAttribute("data-cinc")) !== null) c[i].qty = Math.min(9, c[i].qty + 1);
+    else if ((i = t.getAttribute("data-cdec")) !== null) { c[i].qty--; if (c[i].qty < 1) c.splice(i, 1); }
+    else if ((i = t.getAttribute("data-crm")) !== null) c.splice(i, 1);
+    put(c);
+  });
+  document.addEventListener("submit", function (e) { if (e.target.id !== "cform") return; e.preventDefault();
+    var em = document.getElementById("c-email"), m = document.getElementById("c-msg");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)) { m.textContent = "Enter a full email, like you@email.com."; em.focus(); return; }
+    var c = get(), n = totals(c).n, o; try { o = JSON.parse(localStorage.getItem("swell-orders")) || []; o.push({ at: Date.now(), email: em.value, cart: c }); localStorage.setItem("swell-orders", JSON.stringify(o)); } catch (x) {}
+    var pg = document.getElementById("cartpage"); pg.classList.add("done"); put([]);
+    pg.innerHTML = c.some(isPod) ? '<div class="cempty"><h2>Demo reservation saved.</h2><p>This reservation is saved on this device. No payment was collected and no email was sent.</p><a class="btn" href="' + P + 'index.html">Back home</a></div>' : '<div class="cempty"><h2>You\'re on the list.</h2><p>We\'ll email ' + esc(em.value) + " before your " + (n > 1 ? n + " boxes ship" : "box ships") + '. No payment until then.</p><a class="btn" href="' + P + 'index.html">Back home</a></div>'; });
+  addEventListener("storage", function (e) { if (e.key === "swell-cart") paint(); });
+  window.SwellCart = { add: function (b) { var c = get(); if (isItem(b)) { b.name = String(b.name || "Lovely").slice(0, 80); b.detail = String(b.detail || "").slice(0, 140); b.price = Math.max(0, +b.price || 0); b.img = String(b.img || "").slice(0, 160); b.sub = false; } else if (isPod(b)) { b.size = +b.size === 30 ? 30 : 15; b.flavor = Object.prototype.hasOwnProperty.call(NM, b.flavor) ? b.flavor : "van"; b.sub = false; } b.qty = 1; c.push(b); put(c); open(); }, open: open, close: close };
+  paint();
+  if (document.getElementById("cartpage") && location.hash === "#checkout") setTimeout(function () { var x = document.getElementById("c-email"); if (x) x.focus(); }, 300);
+})();

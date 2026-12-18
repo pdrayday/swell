@@ -1,0 +1,82 @@
+/* A two-way package choice, separate from the individual flavor buttons. */
+.gummy-pack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  box-sizing: border-box;
+  width: min(100%, 350px);
+  grid-column: 1 / -1;
+  margin: 20px 0 12px;
+  padding: 4px;
+  gap: 3px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: inset 0 0 0 1px rgba(158, 49, 89, .14);
+}
+.gummy-pack button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 0;
+  min-height: 50px;
+  padding: 6px 2px;
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  font: 700 15px/1.15 var(--body);
+  color: #982748;
+  -webkit-text-fill-color: currentColor;
+  text-transform: none;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+.gummy-pack button small {
+  display: block;
+  margin-top: 2px;
+  font: 500 12px/1.15 var(--body);
+  color: inherit;
+  -webkit-text-fill-color: inherit;
+  white-space: nowrap;
+}
+.gummy-pack button:hover { background-color: #fbe3ed; }
+.gummy-pack button[aria-pressed="true"] {
+  background-color: #b0345a;
+  color: white;
+  box-shadow: 0 1px 4px #78284640;
+}
+.gummy-pack button:focus-visible { outline: 3px solid #612039; outline-offset: 2px; }
+.st-card .gummy-pack { width: 100%; margin: 6px 0 0; padding: 3px; }
+#h-cats { scroll-margin-top: 84px; }
+@media (max-width: 860px) {
+  .hc-st .gummy-pack { order: 4; }
+}
+.st-card[data-gname] .st-price[hidden] { display: none !important; }
+.st-top .st-card[data-gname] .st-body .st-sw,
+.st-top .st-card[data-gname] .st-body .st-btn { grid-column: 1 / -1 !important; }
+.st-top.phx .st-card[data-gname] .st-body .st-btn { width: 100% !important; }
+/* Keep the count legible in both of the creatine section's rotating themes. */
+#creatine-info #gummies-info .gummy-pack button small {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+.st-card .gummy-pack button { min-height: 42px; font-size: 13px; }
+.st-card .gummy-pack small { font-size: 11px; }
+@container (max-width: 225px) {
+  .st-card .gummy-pack { padding: 2px; gap: 0; }
+  .st-card .gummy-pack button { font-size: 11px; }
+  .st-card .gummy-pack small { font-size: 10px; }
+}
+@media (max-width: 700px) {
+  .gummy-pack { width: 100%; }
+}
+
+/* Narrow drawers and phones need room for both the flavor and pack size. */
+.clist { container-type: inline-size; }
+.cart-item .cinfo > span { text-wrap: pretty; }
+@container (max-width: 440px) {
+  .cline.cart-item { grid-template-columns: 64px minmax(0, 1fr); row-gap: 6px; }
+  .cart-item .cimg { grid-row: 1 / 3; }
+  .cart-item .cprice { grid-column: 2; font-size: 14px; }
+  .cart-item .cqty { flex-wrap: wrap; }
+}

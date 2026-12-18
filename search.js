@@ -14,13 +14,13 @@
     { t: "Lovely Peanut Butter", d: "Salty-sweet, like a peanut butter milkshake. Contains peanuts.", url: "shop.html", img: "img/b_pb.webp?v=x8", k: "shake peanut butter pb nut allergy flavor 30g 45g protein bottle" },
     { t: "Lovely 45g", d: "The bigger coral 16oz bottle with 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=x8", k: "45g fifty big bigger coral bottle 16oz more protein bulk gym" },
     { t: "Build a box", d: "Mix flavors and sizes in a 24-pack. Subscribe and save, skip anytime.", url: "shop.html", k: "shop buy order box 24 pack 12 pack subscribe subscription price cost save delivery shipping" },
-    { t: "Lovely Super Greens Gummies", d: "60 heart-shaped gummies in Watermelon, Blue Raspberry and Sour Apple. Formula in development.", url: "products.html#super-greens-info", img: "img/supergreens-v4/watermelon.png?v=6", k: "super greens gummy greens spirulina kale spinach broccoli mushrooms" },
-    { t: "Lovely Protein Gummies", d: "60 heart-shaped gummies with 2 g of protein each. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#protein-gummies-info", img: "img/gummies-satin/protein/watermelon.webp?v=12", k: "protein gummies gummy heart whey fiber BCAAs watermelon blue raspberry sour apple" },
-    { t: "Lovely Energy Shot Gummies", d: "60 heart-shaped gummies with 5 mg of caffeine each. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#caffeine-info", img: "img/gummies-satin/energy-shot/watermelon.webp?v=12", k: "caffeine gummies energy shot gummy heart L-carnitine L-theanine citicoline watermelon blue raspberry sour apple" },
-    { t: "Lovely Creatine Gummies", d: "60 heart-shaped gummies with 3 g of creatine each. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#gummies-info", img: "img/gummies/watermelon_sm.webp?v=48", k: "creatine collagen gummies gummy candy chew blue raspberry watermelon sour apple jar" },
+    { t: "Lovely Super Greens Gummies", d: "10-gummy pouch or 60-gummy container. Watermelon, Blue Raspberry or Sour Apple. Formula in development.", url: "products.html#super-greens-info", img: "img/supergreens-v4/watermelon.png?v=6", gum: "greens", param: "greens", k: "heart spirulina kale spinach broccoli mushrooms" },
+    { t: "Lovely Protein Gummies", d: "10-gummy pouch or 60-gummy container. 2 g of protein per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#protein-gummies-info", img: "img/gummies-satin/protein/watermelon.webp?v=12", gum: "protein", param: "protein-gummies", k: "heart whey fiber BCAAs" },
+    { t: "Lovely Energy Shot Gummies", d: "10-gummy pouch or 60-gummy container. 5 mg of caffeine per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#caffeine-info", img: "img/gummies-satin/energy-shot/watermelon.webp?v=12", gum: "energy", param: "energy", k: "heart L-carnitine L-theanine citicoline" },
+    { t: "Lovely Creatine + Collagen Gummies", d: "10-gummy pouch or 60-gummy container. 3 g of creatine per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#gummies-info", img: "img/gummies/watermelon_sm.webp?v=48", gum: "creatine", param: "creatine-gummies", k: "heart candy chew jar" },
     { t: "Ninja Creami recipes", d: "Turn a Lovely into protein ice cream at home.", url: "products.html#creami", k: "ninja creami recipe ice cream homemade freeze pint milkshake sorbet" },
     { t: "Lovely Protein Pods", d: "Dissolvable protein pods: 15g protein per pod, in 15- or 30-pod bags and five flavors.", url: "products.html#pods-info", img: "img/pods15/vanilla-15.webp?v=8", k: "protein pods pod dissolvable powder packet travel vanilla chocolate peanut butter cookie butter matcha" },
-    { t: "Lovely Health + Hydration Gummies", d: "60 heart-shaped gummies in Watermelon, Blue Raspberry or Sour Apple. Product concept.", url: "products.html#hydration-info", img: "img/gummies-satin/hydration/watermelon.webp?v=12", k: "health hydration electrolytes magnesium zinc vitamin C gummies gummy watermelon blue raspberry sour apple" },
+    { t: "Lovely Health + Hydration Gummies", d: "10-gummy pouch or 60-gummy container. Watermelon, Blue Raspberry or Sour Apple. Product concept.", url: "products.html#hydration-info", img: "img/gummies-satin/hydration/watermelon.webp?v=12", gum: "hydration", param: "hydration", k: "heart electrolytes magnesium zinc vitamin C" },
     { t: "Lovely Mini", d: "Lovely Mini: a little 8 fl oz bottle with 15g protein, in all five flavors.", url: "products.html#mini-info", img: "img/mini/van_tile.webp?v=pk20", k: "mini small little bottle 15g 8 oz kids snack lunchbox vanilla chocolate peanut butter cookie butter matcha" },
     { t: "All products", d: "Shakes, protein pods, creatine and gummies.", url: "products.html", k: "products everything catalog" },
     { t: "Lovely Pass", d: "One membership for your box and the Lovely fridge. Member prices and points.", url: "index.html#lovelypass", img: "img/shot_pass.webp?v=22", k: "pass membership member points rewards free shake qr code app" },
@@ -41,7 +41,7 @@
     ship: "shipping", shipped: "shipping", deliver: "shipping", delivery: "shipping",
     cals: "calories", calorie: "calories", kcal: "calories", proteins: "protein",
     flavour: "flavor", flavours: "flavors", taste: "flavor", tastes: "flavor",
-    gummy: "gummies", 
+    gummy: "gummies", pouches: "pouch",
     cancel: "subscription", subscribe: "subscription", skip: "subscription", pause: "subscription",
     pregnant: "pregnancy", nursing: "pregnancy", breastfeeding: "pregnancy",
     nut: "peanut", nuts: "peanut", allergy: "allergen", allergies: "allergen",
@@ -174,6 +174,24 @@
     return '<a class="srch-it" href="' + esc(u(it.url)) + '"><span class="ic">' + (it.img ? '<img src="' + esc(u(it.img)) + '" alt="" loading="lazy">' : ICON) + "</span><span class=\"tx\"><b>" + esc(it.t) + "</b><span>" + esc(it.d) + "</span></span></a>";
   }
 
+  // Keep the thumbnail and the linked product on the same flavor and package.
+  function gummyResult(it, query) {
+    if (!it.gum) return it;
+    var pouch = /\bpouch\b|\b10 (?:gummies|count|ct)\b/.test(query);
+    var matches = query.match(/\b(?:watermelon|blue raspberry|sour apple)\b/g) || [];
+    if (!pouch && matches.length !== 1) return it;
+    var flavor = matches.length === 1 ? matches[0].replace(" ", "-") : "watermelon";
+    var img;
+    if (pouch) {
+      img = "img/pouches/" + it.gum + "-" + flavor + ".webp";
+    } else {
+      var shortName = { "blue-raspberry": "blue", "sour-apple": "apple" };
+      img = it.img.replace("watermelon", it.gum === "creatine" && shortName[flavor] || flavor);
+    }
+    var params = it.param + "=" + flavor + (pouch ? "&package=pouch" : "");
+    return Object.assign({}, it, { img: img, url: it.url.replace("#", "?" + params + "#") });
+  }
+
   function run() {
     var raw = input.value.trim();
     if (!raw) { empty(); return; }
@@ -192,7 +210,7 @@
       html += '<p class="srch-h">Answer</p><div class="srch-ans"><b>' + esc(top.t) + "</b><p>" + esc(cut(top.d, 420)) + '</p><a href="' + esc(u("faq.html")) + '">More in the FAQ →</a></div>';
       faqs = faqs.slice(1);
     }
-    if (prods.length) html += '<p class="srch-h">Products and pages</p><div class="srch-list">' + prods.map(function (x) { return card(x.it); }).join("") + "</div>";
+    if (prods.length) html += '<p class="srch-h">Products and pages</p><div class="srch-list">' + prods.map(function (x) { return card(gummyResult(x.it, q.join(" "))); }).join("") + "</div>";
     if (faqs.length) html += '<p class="srch-h">Related questions</p><div class="srch-list">' + faqs.map(function (x) { return '<a class="srch-faq" href="' + esc(u("faq.html")) + '"><b>' + esc(x.it.t) + "</b><span>" + esc(cut(x.it.d, 140)) + "</span></a>"; }).join("") + "</div>";
     if (!html) html = FAQ ? '<p class="srch-none">Nothing found for "' + esc(raw) + '". Try another word, or browse the <a href="' + esc(u("faq.html")) + '">FAQ</a>.</p>' : '<p class="srch-none">Searching…</p>';
     body.innerHTML = html;
