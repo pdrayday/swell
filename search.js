@@ -16,7 +16,7 @@
     { t: "Build a box", d: "Mix flavors and sizes in a 24-pack. Subscribe and save, skip anytime.", url: "shop.html", k: "shop buy order box 24 pack 12 pack subscribe subscription price cost save delivery shipping" },
     { t: "Lovely Super Greens Gummies", d: "10-gummy pouch or 60-gummy container. Watermelon, Blue Raspberry or Sour Apple. Formula in development.", url: "products.html#super-greens-info", img: "img/supergreens-v4/watermelon.png?v=6", gum: "greens", param: "greens", k: "heart spirulina kale spinach broccoli mushrooms" },
     { t: "Lovely Protein Gummies", d: "10-gummy pouch or 60-gummy container. 2 g of protein per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#protein-gummies-info", img: "img/gummies-satin/protein/watermelon.webp?v=12", gum: "protein", param: "protein-gummies", k: "heart whey fiber BCAAs" },
-    { t: "Lovely Energy Shot Gummies", d: "10-gummy pouch or 60-gummy container. 5 mg of caffeine per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#caffeine-info", img: "img/gummies-satin/energy-shot/watermelon.webp?v=12", gum: "energy", param: "energy", k: "heart L-carnitine L-theanine citicoline" },
+    { t: "Lovely Energy Gummies", d: "10-gummy pouch or 60-gummy container. 5 mg of caffeine per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#caffeine-info", img: "img/gummies-satin/energy-shot/watermelon.webp?v=13", gum: "energy", param: "energy", k: "shot heart L-carnitine L-theanine citicoline" },
     { t: "Lovely Creatine + Collagen Gummies", d: "10-gummy pouch or 60-gummy container. 3 g of creatine per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#gummies-info", img: "img/gummies/watermelon_sm.webp?v=48", gum: "creatine", param: "creatine-gummies", k: "heart candy chew jar" },
     { t: "Ninja Creami recipes", d: "Turn a Lovely into protein ice cream at home.", url: "products.html#creami", k: "ninja creami recipe ice cream homemade freeze pint milkshake sorbet" },
     { t: "Lovely Protein Pods", d: "Dissolvable protein pods: 15g protein per pod, in 15- or 30-pod bags and five flavors.", url: "products.html#pods-info", img: "img/pods15/vanilla-15.webp?v=8", k: "protein pods pod dissolvable powder packet travel vanilla chocolate peanut butter cookie butter matcha" },
@@ -183,7 +183,7 @@
     var flavor = matches.length === 1 ? matches[0].replace(" ", "-") : "watermelon";
     var img;
     if (pouch) {
-      img = "img/pouches/" + it.gum + "-" + flavor + ".webp?v=2";
+      img = "img/pouches/" + it.gum + "-" + flavor + ".webp?v=3";
     } else {
       var shortName = { "blue-raspberry": "blue", "sour-apple": "apple" };
       img = it.img.replace("watermelon", it.gum === "creatine" && shortName[flavor] || flavor);

@@ -48,6 +48,41 @@
     return picker;
   }
 
+  // Let shoppers read the fine print at full size without losing their selection.
+  function showLabel(image) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'pouch-label';
+    dialog.setAttribute('aria-label', image.alt);
+    const photo = new Image();
+    photo.src = image.src;
+    photo.alt = image.alt;
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close pouch label');
+    close.textContent = '×';
+    dialog.append(photo, close);
+    dialog.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => dialog.remove(), { once: true });
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+
+  function enableLabelView(image, active) {
+    const button = image.closest('.pouch-zoom');
+    if (active && !button) {
+      const zoom = document.createElement('button');
+      zoom.type = 'button';
+      zoom.className = 'pouch-zoom';
+      zoom.setAttribute('aria-haspopup', 'dialog');
+      zoom.addEventListener('click', () => showLabel(image));
+      image.replaceWith(zoom);
+      zoom.append(image);
+    } else if (!active && button) {
+      button.replaceWith(image);
+    }
+    if (active) image.parentNode.setAttribute('aria-label', 'Enlarge label for ' + image.alt);
+  }
+
   products.forEach(product => {
     const card = document.querySelector('.st-card[data-cat="' + product.cat + '"]');
     const detail = document.getElementById(product.detail);
@@ -55,7 +90,7 @@
     const roots = [card, detail, feature].filter(Boolean);
     if (!roots.length) return;
 
-    const name = card ? card.dataset.gname : 'Lovely Energy Shot Gummies';
+    const name = card ? card.dataset.gname : 'Lovely Energy Gummies';
     const views = roots.map(root => {
       const flavors = root.querySelector('.st-sw, .gm-flv, #gm-chips, .sg-flavors, .caff-choices');
       const picker = packagePicker(name);
@@ -93,7 +128,7 @@
       const href = 'products.html?' + params + '#' + product.detail;
       const cardOption = card && views[0].buttons.find(button => flavorKey(button) === slug);
       const container = card ? (cardOption.dataset.img || card.dataset.gum.replace('{k}', slug))
-        : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=12';
+        : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=13';
 
       const amount = prices[product.key][format];
       const shown = '$' + amount.toFixed(2);
@@ -106,10 +141,11 @@
 
         // Creatine uses separate tile and full-size container photos.
         const full = option.dataset.src || container.replace('_tile.webp', '.webp');
-        const src = pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=2'
+        const src = pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=3'
           : root === card ? container : full;
         if (image.getAttribute('src') !== src) image.src = src;
         image.alt = name + ', ' + flavor + ', ' + pack.count + '-gummy ' + format;
+        if (root === detail) enableLabelView(image, pouch);
         root.querySelectorAll('[data-var], #gm-name, [data-sg-name], [data-hydration-name], [data-caff-name], [data-pg-name]')
           .forEach(el => { el.textContent = flavor; });
         root.querySelectorAll('[data-cnt]').forEach(el => { el.textContent = pack.count + ' gummies'; });

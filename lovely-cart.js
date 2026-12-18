@@ -1,7 +1,20 @@
 /* Lovely cart: slide-out drawer + cart page (localStorage "swell-cart") */
 (function () {
   var P = document.documentElement.getAttribute("data-prefix") || "", NM = { choc: "Chocolate", van: "Vanilla", cbutter: "Cookie Butter", matcha: "Matcha", pb: "Peanut Butter" };
-  function get() { try { return JSON.parse(localStorage.getItem("swell-cart")) || []; } catch (e) { return []; } }
+  // Show the new packaging for saved items without changing the shopper's prices or choices.
+  function get() {
+    try {
+      var cart = JSON.parse(localStorage.getItem("swell-cart")) || [];
+      cart.forEach(function (item) {
+        if (!isItem(item)) return;
+        if (item.name === "Lovely Energy Shot Gummies") item.name = "Lovely Energy Gummies";
+        if (typeof item.img !== "string") return;
+        if (/^img\/pouches\/[\w-]+\.webp(\?v=[12])?$/.test(item.img)) item.img = item.img.split("?")[0] + "?v=3";
+        if (/^img\/gummies-satin\/energy-shot\/[\w-]+\.webp(\?v=12)?$/.test(item.img)) item.img = item.img.split("?")[0] + "?v=13";
+      });
+      return cart;
+    } catch (e) { return []; }
+  }
   function put(c) { try { localStorage.setItem("swell-cart", JSON.stringify(c)); } catch (e) {} paint(); }
   function w(k) { return /~50$/.test(k); } function mk(k) { return /~15$/.test(k); } function bk(k) { return k.replace(/~(15|50)$/, ""); }
   function isItem(b) { return b && b.type === "item"; }
