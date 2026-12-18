@@ -4346,5 +4346,12 @@ html:root body:not(#zz):not(#yy) footer.site p.small,html:root body:not(#zz):not
 html:root body:not(#zz):not(#yy) footer.site li .swl,html:root body:not(#zz):not(#yy) footer.site li .swl>span,html:root body:not(#zz):not(#yy) footer.site h2 .swl,html:root body:not(#zz):not(#yy) footer.site h2 .swl>span{background-color:#9c2a4b!important}
 </style>
 <script id="lv-item-add">document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-item-add]");if(!b)return;e.preventDefault();var c=b.closest(".st-card, #gummies-info, section")||document,seen={},o=[];c.querySelectorAll('button[aria-pressed="true"]').forEach(function(x){var t=(x.getAttribute("data-v")||x.textContent||"").replace(/\s+/g," ").trim();if(t&&!seen[t]){seen[t]=1;o.push(t)}});var im=c.querySelector("img"),src=im?(im.getAttribute("src")||"").replace(/^\.\//,""):"";if(window.SwellCart)window.SwellCart.add({type:"item",name:b.getAttribute("data-name")||"Lovely",detail:o.join(" \u00b7 "),price:+b.getAttribute("data-price")||0,subOk:b.getAttribute("data-sub")==="1",img:src})});</script>
+<style id="lv-hdr-stay">
+html body header.top.over.solid.solid.solid.solid{background:rgba(248,222,233,.84)!important;backdrop-filter:blur(14px) saturate(120%)!important;-webkit-backdrop-filter:blur(14px) saturate(120%)!important;border-bottom-color:rgba(255,255,255,.45)!important;box-shadow:0 8px 24px -20px rgba(169,70,111,.35)!important}
+html body header.top.over.solid nav.tabs a{color:var(--hl-ink)!important;-webkit-text-fill-color:var(--hl-ink)!important;text-shadow:none!important}
+html body header.top.over.solid nav.tabs a.aff{border-color:var(--hl-ink)!important}
+html body header.top.over.solid .burger span{background:var(--hl-ink)!important}
+html body header.top.over.solid .logo img{filter:brightness(0) saturate(100%) invert(39%) sepia(51%) saturate(702%) hue-rotate(287deg) brightness(83%) contrast(97%)!important}
+</style>
 </body>
 </html>
