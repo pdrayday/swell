@@ -40,7 +40,7 @@
     return [gam(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s), gam(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s), gam(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s)];
   }
   function inGamut(c) { return c.every(function (v) { return v >= -0.5 && v <= 255.5; }); }
-  var HUE = toLch(218, 114, 144)[2]; /* one shade lighter than the 50g rose (#DA7290) */
+  var ROSEH = toLch(160, 34, 90)[2], LIGHTH = toLch(251, 228, 237)[2]; /* deep rose (the logo on the bottles) and the light pink */
   var memo = {};
   function redOf(r, g, b) {
     var k = r + "," + g + "," + b; if (memo[k] !== undefined) return memo[k];
@@ -50,9 +50,10 @@
     if (C > 0.035 && L > 0.2 && L < 0.975 && (h > 330 || h < 20) && !(h > 15 && h < 45)) {
       var hh = (h > 330 ? h - 360 : h); if (hh > 12) { memo[k] = null; return null; }
       var t = Math.max(0, Math.min(1, (L - 0.6) / 0.25)), c;
-      /* deep pinks become deep coral red; light pinks become a light, clean red (not salmon) */
+      /* deep pinks become a deeper rose; light pinks a fuller pink */
       var L2 = L - 0.06 * Math.exp(-Math.pow((L - 0.68) / 0.2, 2)) * (1 - t) + 0.035 * t, C2 = Math.min(C * (1.45 - 0.5 * t) + 0.015 * (1 - t), 0.15);
-      var H2 = HUE - 2 * t;
+      /* no red: the shade stays in the deep rose and light pink family. A colour keeps its own hue, and never sits redder than the deep rose (dark) or the light pink (light) */
+      var H2 = Math.min(hh, ROSEH + (LIGHTH - ROSEH) * Math.max(0, Math.min(1, (L2 - 0.5) / 0.35)));
       while (C2 > 0 && !inGamut(c = fromLch(L2, C2, H2))) C2 -= 0.005;
       c = c || fromLch(L2, 0, H2);
       out = "rgb(" + c.map(function (v) { return Math.max(0, Math.min(255, Math.round(v))); }).join(" ") + ")";
@@ -81,7 +82,7 @@
   }
   var SATIN = /hero_bd_[wm]_bg\d*\.webp/;
   /* multiply the satin by a coral filter: folds and highlights stay, only the colour turns red (matches the red box) */
-  var TONE = "color-mix(in srgb, #fff, #eba2b2 calc(var(--lv) * 100%))", VEIL = "linear-gradient(" + TONE + ", " + TONE + ")";
+  var TONE = "color-mix(in srgb, #fff, #eba2c3 calc(var(--lv) * 100%))", VEIL = "linear-gradient(" + TONE + ", " + TONE + ")";
   function fixStyle(sd) {
     var props = []; for (var i = 0; i < sd.length; i++) props.push(sd[i]);
     props.forEach(function (p) {
@@ -112,7 +113,7 @@
       var d = el.__lvr; if (!d) { d = document.createElement("i"); d.className = "lv-red"; d.setAttribute("aria-hidden", "true"); el.insertBefore(d, el.firstChild); el.__lvr = d; }
       if (cs.position === "static") el.style.position = "relative";
       el.style.isolation = "isolate";
-      d.style.backgroundImage = "url(" + m[1].replace(/hero_bd_([wm])_bg\d*\.webp/, "hero_bd_$1_red.webp?v=5") + ")";
+      d.style.backgroundImage = "url(" + m[1].replace(/hero_bd_([wm])_bg\d*\.webp/, "hero_bd_$1_red.webp?v=6") + ")";
       d.style.backgroundSize = pick(cs.backgroundSize); d.style.backgroundPosition = pick(cs.backgroundPosition); d.style.backgroundRepeat = pick(cs.backgroundRepeat); d.style.backgroundAttachment = pick(cs.backgroundAttachment);
     });
   }
@@ -138,14 +139,14 @@
       if (getComputedStyle(par).position === "static") par.style.position = "relative";
       var o = document.createElement("img"); o.className = "lv-red-img"; o.alt = ""; o.setAttribute("aria-hidden", "true"); o.decoding = "async";
       if (im.loading) o.loading = im.loading;
-      o.src = src.replace(IMG_RX, "img/$1_red.webp").replace(/\?v=\d+/, "") + "?v=2";
+      o.src = src.replace(IMG_RX, "img/$1_red.webp").replace(/\?v=\d+/, "") + "?v=3";
       im.insertAdjacentElement("afterend", o); im.__lvi = o;
       syncImg(im); if (ro) ro.observe(im); im.addEventListener("load", function () { syncImg(im); });
     });
   }
   addEventListener("resize", function () { [].forEach.call(document.querySelectorAll("img"), function (im) { if (im.__lvi) syncImg(im); }); });
   var st2 = document.createElement("style");
-  st2.textContent = ".lv-red-img{position:absolute;margin:0 !important;max-width:none !important;pointer-events:none;opacity:var(--lv);z-index:1;user-select:none}html{background-color:color-mix(in srgb,#f4cfd6,#d46d89 calc(var(--lv) * 100%)) !important}html body::before{background:color-mix(in srgb,#f4cfd6,#d46d89 calc(var(--lv) * 100%)) !important}.lv-red{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--lv);border-radius:inherit;display:block}";
+  st2.textContent = ".lv-red-img{position:absolute;margin:0 !important;max-width:none !important;pointer-events:none;opacity:var(--lv);z-index:1;user-select:none}html{background-color:color-mix(in srgb,#f4cfde,#d46d9b calc(var(--lv) * 100%)) !important}html body::before{background:color-mix(in srgb,#f4cfde,#d46d9b calc(var(--lv) * 100%)) !important}.lv-red{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--lv);border-radius:inherit;display:block}";
   document.head.appendChild(st2);
   function run() {
     [].forEach.call(document.styleSheets, function (s) { if (s.ownerNode === st || s.ownerNode === st2) return; try { walk(s.cssRules); } catch (e) {} });
@@ -155,10 +156,10 @@
     });
   }
   /* the phone's status-bar strip and the browser tint follow the cycle too */
-  var meta = document.querySelector('meta[name="theme-color"]'); if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; meta.content = "#f4cfd6"; document.head.appendChild(meta); }
+  var meta = document.querySelector('meta[name="theme-color"]'); if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; meta.content = "#f4cfde"; document.head.appendChild(meta); }
   function tick() {
     var lv = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lv")) || 0;
-    var a = [244, 207, 214], b = [212, 109, 137], c = a.map(function (v, i) { return Math.round(v + (b[i] - v) * lv); });
+    var a = [244, 207, 222], b = [212, 109, 155], c = a.map(function (v, i) { return Math.round(v + (b[i] - v) * lv); });
     var hex = "#" + c.map(function (v) { return ("0" + v.toString(16)).slice(-2); }).join("");
     if (meta && meta.content !== hex) meta.content = hex;
     /* real elements with plain colors, so phone browsers that tint their top bar from the page see the change */

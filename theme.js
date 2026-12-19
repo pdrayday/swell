@@ -23,7 +23,7 @@
   /* light type gets a soft rose glow, dark type a soft white halo, so each reads on whatever it sits on */
   var GL = document.createElement("style");
   GL.textContent =
-    "html[class] body .wk-sh.wk-sh.wk-sh{text-shadow:0 1px 2px rgba(110,18,52,.52),0 0 14px rgba(128,24,64,.5)!important}" +
+    "html[class] body .wk-sh.wk-sh.wk-sh{text-shadow:0 1px 2px rgba(110,18,59,.52),0 0 14px rgba(128,24,71,.5)!important}" +
     "html[class] body .lk-sh.lk-sh.lk-sh{text-shadow:0 0 1px rgba(255,255,255,.55),0 0 10px rgba(255,255,255,.7)!important}" +
     ".th-probe,.th-probe *,.th-probe::before,.th-probe::after,.th-probe *::before,.th-probe *::after{transition:none!important}" +
     "html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe:not(#zz)::before,html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe:not(#zz)::after,html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe .thbg:not(#zz)::before,html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe .thbg:not(#zz)::after,html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe .hs-draw:not(#zz){transition:none!important}" +
