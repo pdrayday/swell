@@ -7,7 +7,8 @@
     { cat: 'greens', key: 'greens', param: 'greens', detail: 'super-greens-info', feature: 'super-greens' },
     { cat: 'caffeine', key: 'energy', param: 'energy', detail: 'caffeine-info', feature: 'energy-shop' },
     { cat: 'protein-gummies', key: 'protein', param: 'protein-gummies', detail: 'protein-gummies-info' },
-    { cat: 'hydration', key: 'hydration', param: 'hydration', detail: 'hydration-info', feature: 'hydration-home' }
+    { cat: 'hydration', key: 'hydration', param: 'hydration', detail: 'hydration-info', feature: 'hydration-home' },
+    { cat: 'nootropic', key: 'nootropic', param: 'nootropic', detail: 'nootropic-info', feature: 'nootropic-home' }
   ];
   // Keep the existing "pouch" deep links. One cart unit is the entire bag.
   const bag = { packs: 30, each: 10, price: 69.99 };
@@ -21,7 +22,7 @@
   };
   // The cart takes 25% off a subscribed container and ships it free.
   const containerPrices = {
-    creatine: 39.99, greens: 17.99, energy: 17.99, protein: 29.99, hydration: 17.99
+    creatine: 39.99, greens: 17.99, energy: 17.99, protein: 29.99, hydration: 17.99, nootropic: 17.99
   };
   const query = new URLSearchParams(location.search);
   const targeted = products.some(product => query.has(product.param));

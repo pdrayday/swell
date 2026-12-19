@@ -119,7 +119,7 @@
   }
   /* pink-scheme pictures (the app screenshots; the fridge photos keep their real colors): a red copy of each fades in on top, in step with the cycle.
      Product bottles and packs are left alone on purpose: pink means 30g, red means 50g. */
-  var IMG_RX = /img\/((?:ic\/)?(?:shot_pass|pass_tile|shot_map))\.webp/;
+  var IMG_RX = /img\/((?:ic\/)?shot_map)\.webp/;
   function syncImg(im) {
     var o = im.__lvi; if (!o) return;
     if (!im.offsetWidth || !im.isConnected) { o.style.display = "none"; return; }

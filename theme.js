@@ -2,7 +2,7 @@
    The page itself stays on the normal pink. A few satin sections drift between two shades on their own,
    staggered, so only one thing moves at a time:
      - the landing hero: petal <-> pearl, two light satins (its type stays the same in both)
-     - the flavor shelf, Lovely Pass, creatine and closing sections: pink <-> light pink (type turns rose)
+     - the flavor shelf, creatine and closing sections: pink <-> light pink (type turns rose)
    Every section reads the same clock, so a reload or a new page shows the same state.
    Each change is gradual: satin cross-fades, colours ease, gradients cross-fade with a short-lived copy. */
 (function () {
@@ -157,7 +157,7 @@
   }
 
   /* satin cross-fade layers for every satin band */
-  var SEL = ".hstage,.page-h.phx,.st-top.phx,.pass-sec,.endcta,.shop-stage,#build.pdp-build,.sheet.passsheet,section.shelf,.drawer,#icecream-info,section.cr-all";
+  var SEL = ".hstage,.page-h.phx,.st-top.phx,.endcta,.shop-stage,#build.pdp-build,section.shelf,.drawer,#icecream-info,section.cr-all";
   function split(v) { var o = [], d = 0, c = ""; for (var i = 0; i < v.length; i++) { var ch = v[i]; if (ch === "(") d++; if (ch === ")") d--; if (ch === "," && !d) { o.push(c.trim()); c = ""; continue; } c += ch; } o.push(c.trim()); return o; }
   function lay() {
     document.querySelectorAll(SEL).forEach(function (el) {

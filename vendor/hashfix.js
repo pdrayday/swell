@@ -1,4 +1,4 @@
-/* Keep in-page links (#find, #lovelypass, ...) landing on their section even while images and 3D bottles above it finish loading and change the page height. */
+/* Keep in-page links (#find, #nootropic-info, ...) landing on their section even while images and 3D bottles above it finish loading and change the page height. */
 (function () {
   var el = null, t0 = 0, n = 0, lastY = -1;
   function tgt(h) { if (!h || h.length < 2) return null; try { return document.getElementById(decodeURIComponent(h.slice(1))); } catch (e) { return null; } }
