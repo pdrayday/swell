@@ -59,3 +59,15 @@
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='12' ry='12' fill='none' stroke='%23c88aa2' stroke-width='3.2' stroke-dasharray='3.5 3.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important;
 }
 .bpk-g i:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { border-color: #c88aa2 !important; }
+/* Lovely Pass screenshots: show the whole picture (no crop), the three stay the same height */
+.pass-sec .pass-grid .pass-shot:is(.phone, .wide) img:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { max-height: none !important; height: auto !important; object-position: 50% 50% !important; }
+/* "Why it's in there": one line per ingredient, in ring cards */
+.why:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { display: block !important; margin-top: 22px; max-width: 560px; width: 100%; flex: 1 0 100%; grid-column: 1 / -1; min-width: 0; box-sizing: border-box; }
+.why .why-k:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { margin: 0 0 10px; font: 700 11.5px/1 var(--body, Inter, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--rg-ink); opacity: .85; }
+.why ul:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { list-style: none; margin: 0; padding: 0; display: grid; width: 100% !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.why li:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { margin: 0; padding: 11px 13px 12px; border-radius: 16px; background: rgba(255,255,255,.14); box-shadow: var(--rg-ring); }
+.why li b:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { display: block; font: 650 14px/1.25 var(--body, Inter, sans-serif); color: var(--rg-ink); -webkit-text-fill-color: var(--rg-ink); margin-bottom: 3px; }
+.why li span:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { display: block; font: 400 13px/1.42 var(--body, Inter, sans-serif); color: #7d294f; -webkit-text-fill-color: #7d294f; }
+@media (max-width: 560px) { .why ul:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { grid-template-columns: 1fr; } }
+/* creatine "How to take it" step numbers were white on white */
+.crw-how ol li:not(#rg1):not(#rg2):not(#rg3):not(#rg4)::before { color: var(--rg-ink) !important; -webkit-text-fill-color: var(--rg-ink) !important; }

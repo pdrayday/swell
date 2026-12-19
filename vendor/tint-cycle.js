@@ -139,7 +139,7 @@
       if (getComputedStyle(par).position === "static") par.style.position = "relative";
       var o = document.createElement("img"); o.className = "lv-red-img"; o.alt = ""; o.setAttribute("aria-hidden", "true"); o.decoding = "async";
       if (im.loading) o.loading = im.loading;
-      o.src = src.replace(IMG_RX, "img/$1_red.webp").replace(/\?v=\d+/, "") + "?v=3";
+      o.src = src.replace(/\?v=[\w.]+/, "").replace(IMG_RX, "img/$1_red.webp") + "?v=4";
       im.insertAdjacentElement("afterend", o); im.__lvi = o;
       syncImg(im); if (ro) ro.observe(im); im.addEventListener("load", function () { syncImg(im); });
     });
