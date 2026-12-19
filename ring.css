@@ -1,0 +1,55 @@
+/* Ring buttons: the "Become an affiliate" look (clear pill, thin white ring, deep rose type) for the site's pill controls.
+   Picked option = solid white pill. The :not(#..) chain lifts these rules above the older page rules. */
+:root { --rg-ink: #a0225a; --rg-ring: inset 0 0 0 1.5px #fff; }
+
+/* groups that sat in a white track become a row of separate pills */
+:is(.gummy-pack, .st-size, .fl-size):not(#rg1):not(#rg2):not(#rg3):not(#rg4) {
+  background: transparent !important; box-shadow: none !important; border: 0 !important; gap: 6px !important; padding: 0 !important;
+}
+
+:is(.gummy-pack > button, .st-size > button, .fl-size > button, .st-sw > button, .st-cats > button, .crx-chips > button,
+    .sg-flavors > button, .caff-choices > button, .ffilters > button, .nfs-tabs:not(.nfs-size) > button,
+    .st-btn, .sg-link, .caff-link, .crx-btn, .ctas .btn, .ec-ctas .btn, .fside .btn, .fl .add,
+    .endcta form .btn, .filters > button, .tagband-r .btn, .flavor-pills button, .bx-pills button, .tags a, .blog-tags button,
+    .faq-cats button, .acc-cats button):not(#rg1):not(#rg2):not(#rg3):not(#rg4) {
+  background: rgba(255, 255, 255, .1) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: var(--rg-ring) !important;
+  color: var(--rg-ink) !important;
+  -webkit-text-fill-color: var(--rg-ink) !important;
+  text-shadow: none !important;
+  transition: background-color .2s ease, box-shadow .2s ease, transform .15s ease !important;
+}
+:is(.gummy-pack > button, .st-size > button, .fl-size > button, .st-sw > button, .st-cats > button, .crx-chips > button,
+    .sg-flavors > button, .caff-choices > button, .ffilters > button, .nfs-tabs:not(.nfs-size) > button,
+    .st-btn, .sg-link, .caff-link, .crx-btn, .ctas .btn, .ec-ctas .btn, .fside .btn, .fl .add,
+    .endcta form .btn, .filters > button, .tagband-r .btn, .flavor-pills button, .bx-pills button, .tags a, .blog-tags button,
+    .faq-cats button, .acc-cats button):not(#rg1):not(#rg2):not(#rg3):not(#rg4) :is(small, b, span:not(.swl):not(.swl *)) {
+  color: inherit !important; -webkit-text-fill-color: inherit !important; text-shadow: none !important;
+}
+/* the picked option */
+:is(.gummy-pack, .st-size, .fl-size, .st-sw, .st-cats, .crx-chips, .sg-flavors, .caff-choices, .ffilters, .filters, .nfs-tabs:not(.nfs-size),
+    .flavor-pills, .bx-pills, .blog-tags, .faq-cats, .acc-cats) > :is([aria-pressed="true"], [aria-selected="true"], .on, .is-on, .active):not(#rg1):not(#rg2):not(#rg3):not(#rg4) {
+  background: #fff !important;
+  box-shadow: var(--rg-ring), 0 6px 16px -9px rgba(125, 41, 79, .5) !important;
+}
+@media (hover: hover) {
+  :is(.gummy-pack > button, .st-size > button, .fl-size > button, .st-sw > button, .st-cats > button, .crx-chips > button,
+      .sg-flavors > button, .caff-choices > button, .ffilters > button, .nfs-tabs:not(.nfs-size) > button,
+      .st-btn, .sg-link, .caff-link, .crx-btn, .ctas .btn, .ec-ctas .btn, .fside .btn, .fl .add,
+      .endcta form .btn, .filters > button, .tagband-r .btn):not([aria-pressed="true"]):not([aria-selected="true"]):hover:not(#rg1):not(#rg2):not(#rg3):not(#rg4) {
+    background: rgba(255, 255, 255, .34) !important;
+  }
+}
+:is(.gummy-pack > button, .st-size > button, .fl-size > button, .st-sw > button, .st-cats > button, .crx-chips > button,
+    .sg-flavors > button, .caff-choices > button, .ffilters > button, .nfs-tabs:not(.nfs-size) > button,
+    .st-btn, .sg-link, .caff-link, .crx-btn, .ctas .btn, .ec-ctas .btn, .fside .btn, .fl .add,
+    .endcta form .btn, .filters > button, .tagband-r .btn):focus-visible:not(#rg1):not(#rg2):not(#rg3):not(#rg4) {
+  outline: 2px solid var(--rg-ink) !important; outline-offset: 2px !important;
+}
+/* calls to action read a touch bolder */
+:is(.st-btn, .sg-link, .caff-link, .crx-btn, .ctas .btn, .ec-ctas .btn, .fside .btn, .fl .add, .endcta form .btn, .tagband-r .btn):not(#rg1):not(#rg2):not(#rg3):not(#rg4) { font-weight: 650 !important; }
+/* the 15g / 30g / 45g picker on the flavor cards: room for the ring around each size */
+.fl-size:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { width: auto !important; max-width: 100% !important; grid-template-columns: repeat(3, auto) !important; justify-content: center !important; margin-inline: auto !important; }
+.fl-size > button:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { padding: 6px 10px !important; min-width: 0 !important; }
