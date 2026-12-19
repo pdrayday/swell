@@ -71,3 +71,9 @@
 @media (max-width: 560px) { .why ul:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { grid-template-columns: 1fr; } }
 /* creatine "How to take it" step numbers were white on white */
 .crw-how ol li:not(#rg1):not(#rg2):not(#rg3):not(#rg4)::before { color: var(--rg-ink) !important; -webkit-text-fill-color: var(--rg-ink) !important; }
+/* cart page on phones: one box per row so the plan choices, quantity and links fit inside the card */
+@media (max-width: 600px) {
+  #cartpage .clist.clist:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { grid-template-columns: minmax(0, 1fr) !important; }
+  #cartpage .cline.cline .cimg:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { height: 190px !important; display: flex !important; align-items: center; justify-content: center; }
+  #cartpage .cline.cline .cimg img:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { width: auto !important; height: 100% !important; max-width: 100% !important; }
+}
