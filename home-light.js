@@ -66,7 +66,6 @@
         if (btn) {
           var bb = getComputedStyle(btn), bl = lum(bb.backgroundColor);
           if ((bl && bl.a >= 0.5) || bb.backgroundImage !== "none") {                /* filled buttons keep their colours */
-            if (!btn.hasAttribute("data-lpc")) { btn.setAttribute("data-lpc", ""); btn.style.setProperty("color", bb.color, "important"); btn.style.setProperty("-webkit-text-fill-color", bb.webkitTextFillColor || bb.color, "important"); }
             return;
           }
           if (parseFloat(bb.borderTopWidth) > 0) { if (bgOf(btn, s) === -1) btn.classList.add("lp-whb"); }

@@ -12,7 +12,6 @@
   // Keep the existing "pouch" deep links. One cart unit is the entire bag.
   const bag = { packs: 30, each: 10, price: 69.99 };
   const total = bag.packs * bag.each;
-  const unitPrice = '$' + (bag.price / bag.packs).toFixed(2) + ' per pack';
   const packages = {
     container: { label: 'Container', subtitle: '60 gummies', count: 60, detail: 'Container · 60 gummies' },
     pouch: {
@@ -101,18 +100,10 @@
       const flavors = root.querySelector('.st-sw, .gm-flv, #gm-chips, .sg-flavors, .caff-choices');
       const picker = packagePicker(name);
       const label = root.querySelector('.sg-flavor-title, .caff-label, .crx-lbl');
+      // No price breakdown under the picker (kept as a detached, empty node so render() stays simple).
       const note = document.createElement('div');
       note.className = 'gummy-pack-note';
-      note.setAttribute('aria-live', 'polite');
-      // Card subtitles already show the full gummy count beside the flavor.
-      note.textContent = root === card ? '1 bag · ' + unitPrice : '1 bag · ' + total + ' gummies · ' + unitPrice;
-      if (product.key === 'creatine') {
-        const serving = document.createElement('strong');
-        serving.textContent = '1 gummy per serving';
-        if (root !== card) serving.textContent += ' · ' + bag.each + ' servings per pack';
-        note.append(serving);
-      }
-      (label || flavors).before(picker, note);
+      (label || flavors).before(picker);
       const add = root.querySelector('[data-item-add]');
       // Cards show the price on its own line; the larger sections carry it on the button.
       let priceLine = root.querySelector('.st-price');
