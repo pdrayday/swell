@@ -3999,7 +3999,7 @@ html body section.cats .st-card[data-cat="greens"] .st-img{background:var(--cf-g
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=26"></script>
+<script src="lovely-cart.js?v=27"></script>
 <script src="search.js?v=54" defer></script>
 <script>/* hero flavor stage: pink, rose, then mini of each flavor, starting with Vanilla; the whole site turns pink or red with the bottle on show */(function(){var h=document.querySelector(".hstage");if(!h)return;var orig=[].slice.call(h.querySelectorAll(".hs-b")),cs=[].slice.call(h.querySelectorAll(".hs-chip")),nm=h.querySelector(".hs-name"),G={choc:"#5a2c22",van:"#b98a3c",cbutter:"#9c502d",matcha:"#3f6e1c",pb:"#a8612e"},N={choc:"Chocolate",van:"Vanilla",cbutter:"Cookie Butter",matcha:"Matcha",pb:"Peanut Butter"},S=[],cur=-1,t;
 orig.forEach(function(im){im.loading="eager";im.src=im.dataset["30"];im.dataset.p="30";var c=im.cloneNode(false);c.removeAttribute("fetchpriority");c.src=im.dataset["50"];c.dataset.p="50";c.alt=im.alt.replace("bottle","45g bottle");im.parentNode.insertBefore(c,im.nextSibling);if(im.dataset["15"]){var m=im.cloneNode(false);m.removeAttribute("fetchpriority");m.src=im.dataset["15"];m.dataset.p="15";m.classList.add("mini");m.alt=im.alt.replace("bottle","Mini bottle");im.parentNode.insertBefore(m,im);}});

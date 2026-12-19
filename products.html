@@ -3892,7 +3892,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=26"></script>
+<script src="lovely-cart.js?v=27"></script>
 <script>/* creatine type switch */
 document.querySelectorAll(".cr-type").forEach(function (b) { b.addEventListener("click", function () {
   document.querySelectorAll(".cr-type").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
