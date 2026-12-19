@@ -21,8 +21,8 @@
         if (typeof item.img !== "string") return;
         var image = item.img.split("?")[0];
         if (/^img\/pouches\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=8";
-        if (/^img\/gummies-satin\/(energy-shot|protein)\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=16";
-        if (/^img\/gummies-satin\/hydration\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=17";
+        if (/^img\/gummies-satin\/protein\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=16";
+        if (/^img\/gummies-satin\/(energy-shot|hydration)\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=17";
         if (/^img\/supergreens-v4\/[\w-]+\.png$/.test(image)) item.img = image + "?v=9";
         if (/^img\/gummies\/(watermelon|blue|apple)(_sm|_tile)?\.webp$/.test(image)) item.img = image + "?v=51";
       });

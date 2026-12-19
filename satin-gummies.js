@@ -136,7 +136,7 @@
       const href = 'products.html?' + params + '#' + product.detail;
       const cardOption = card && views[0].buttons.find(button => flavorKey(button) === slug);
       const container = card ? (cardOption.dataset.img || card.dataset.gum.replace('{k}', slug))
-        : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=16';
+        : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=17';
 
       const amount = pouch ? bag.price : containerPrices[product.key];
       const shown = '$' + amount.toFixed(2);
