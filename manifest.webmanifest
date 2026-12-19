@@ -1,7 +1,7 @@
 {
   "name": "Lovely Premium Protein",
   "short_name": "Lovely",
-  "description": "The protein shake you actually want to drink. Build a box, shop gummies, find a Lovely fridge.",
+  "description": "The protein shake you actually want to drink. Build a box, show your Lovely Pass, find a Lovely fridge.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

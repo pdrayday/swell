@@ -22,6 +22,7 @@
     { t: "Lovely Health + Hydration Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#hydration-info", img: "img/gummies-satin/hydration/watermelon.webp?v=17", gum: "hydration", param: "hydration", k: "pouch daily heart electrolytes magnesium zinc vitamin C" },
     { t: "Lovely Mini", d: "Lovely Mini: a little 8 fl oz bottle with 15g protein, in all five flavors.", url: "products.html#mini-info", img: "img/mini/van_tile.webp?v=pk22", k: "mini small little bottle 15g 8 oz kids snack lunchbox vanilla chocolate peanut butter cookie butter matcha" },
     { t: "All products", d: "Shakes, creatine and gummies.", url: "products.html", k: "products everything catalog" },
+    { t: "Lovely Pass", d: "One membership for your box and the Lovely fridge. Member prices and points.", url: "index.html#lovelypass", img: "img/shot_pass.webp?v=31", k: "pass membership member points rewards free shake qr code app" },
     { t: "Lovely Nootropic Mushroom Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#nootropic-info", img: "img/gummies-satin/nootropic/watermelon.webp?v=1", gum: "nootropic", param: "nootropic", k: "pouch daily heart lion's mane lions mane cordyceps reishi maitake chaga coriolus mushrooms" },
     { t: "Find a Lovely fridge", d: "Grab a cold Lovely at studios, gyms and campuses.", url: "index.html#find", img: "img/shot_map.webp?v=30r", k: "fridge find near me location map store where buy cold studio gym campus" },
     { t: "Stock Lovely at your studio", d: "Own a studio or gym? Get a Lovely fridge.", url: "index.html#host", k: "studio owner gym host fridge wholesale stock business partner" },
@@ -132,7 +133,7 @@
     "@media (prefers-reduced-motion:reduce){.srch,.srch-scrim{transition:none}}";
 
   var ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.6 15.6 20 20"/></svg>';
-  var SUGGEST = ["How much protein is in it?", "Is it lactose-free?", "What is it sweetened with?", "Creatine gummies", "Nootropic gummies", "Find a fridge"];
+  var SUGGEST = ["How much protein is in it?", "Is it lactose-free?", "What is it sweetened with?", "Creatine gummies", "Nootropic gummies", "Lovely Pass", "Find a fridge"];
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function cut(s, n) { return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, "") + "…" : s; }
