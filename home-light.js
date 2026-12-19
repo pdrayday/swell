@@ -28,6 +28,7 @@
     "html[class] body .lp-ink.lp-ink.lp-ink" + X + NS + "{color:" + INK + "!important;-webkit-text-fill-color:" + INK + "!important;text-shadow:none!important}" +
     "html[class] body .lp-swl.lp-swl" + X + ",html[class] body .lp-swl.lp-swl" + X + " > span{background-color:" + INK + "!important;filter:none!important;transition:background-color " + T + "!important}" +
     "html[class] body [data-lp] input" + X + ":not([type=checkbox]):not([type=radio]){color:" + INK + "!important;-webkit-text-fill-color:" + INK + "!important}html[class] body [data-lp] input" + X + "::placeholder{color:rgba(177,58,94,.55)!important;-webkit-text-fill-color:rgba(177,58,94,.55)!important}" +
+    "html[class] body [data-lp] .acard.acard" + X + "{background:rgba(255,255,255,.6)!important;border:1px solid rgba(177,58,94,.12)!important;box-shadow:0 18px 40px -30px rgba(120,24,60,.45)!important}" +
     "html[class] body img.lp-logo.lp-logo" + X + "{filter:" + ROSEF + "!important}" +
     "html:not(.lp-dk)[class] body .wk-sh.wk-sh.wk-sh.wk-sh{text-shadow:none!important}" +
     "html[class] body .lp-big.lp-big.lp-big.lp-big" + Y + ",html[class] body .lp-big.lp-big.lp-big.lp-big" + Y + " *:not(.swl):not(.swl *){-webkit-text-stroke:1.1px transparent!important}" +
