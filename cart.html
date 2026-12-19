@@ -3,10 +3,10 @@
 <head><!-- pink-v2 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="favicon.ico?v=25" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon-32.png?v=25">
-<link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png?v=25">
-<link rel="manifest" href="manifest.webmanifest?v=20">
+<link rel="icon" href="favicon.ico?v=26" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon-32.png?v=26">
+<link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png?v=26">
+<link rel="manifest" href="manifest.webmanifest?v=21">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lovely">
@@ -16,12 +16,12 @@
 <link rel="canonical" href="https://pdrayday.github.io/swell/cart.html">
 <meta name="theme-color" content="#f4cfde">
 <meta name="color-scheme" content="light dark">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Lovely"><meta property="og:title" content="Your cart | Lovely"><meta property="og:description" content="Answers about Lovely protein shakes: flavors, sweeteners, lactose-free, caffeine, pricing, Lovely Pass, fridges and GLP-1."><meta property="og:url" content="https://pdrayday.github.io/swell/faq.html"><meta property="og:image" content="https://pdrayday.github.io/swell/img/og-lovely-p27.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Lovely"><meta property="og:title" content="Your cart | Lovely"><meta property="og:description" content="Answers about Lovely protein shakes: flavors, sweeteners, lactose-free, caffeine, pricing, Lovely Pass, fridges and GLP-1."><meta property="og:url" content="https://pdrayday.github.io/swell/faq.html"><meta property="og:image" content="https://pdrayday.github.io/swell/img/og-lovely-p28.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pdrayday.github.io/swell/img/og-lovely-p27.jpg">
+<meta name="twitter:image" content="https://pdrayday.github.io/swell/img/og-lovely-p28.jpg">
 <style>:root{--logo:url("img/logo.svg")}/* flavor names in the bottle label colors, centered under the bottle */
 .fl h3 { text-align: center; min-height: 0; margin-top: -2px; }
 .fl h3 .nlink { text-align: center; width: 100%; }
@@ -2936,7 +2936,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
 
   // ---------- drink detail sheet (nutrition facts) ----------
   var sheet = $("sheet"), shScrim = $("sheet-scrim"), shBody = $("sh-body"), shK = null, shP = 30, lastFocus = null;
-  var NUT = { // target formula from the pitch deck (Lovely 30g Chocolate panel; Lovely 45g is a target until its label is set). Protein %DV is PDCAAS-corrected for collagen
+  var NUT = { // target formula from the pitch deck (Lovely 30g Chocolate panel; Lovely 45g). Protein %DV is PDCAAS-corrected for collagen
     30: [170, "2.5g", 3, "1.5g", 8, "25mg", 8, "230mg", 10, "13g", 5, "6g", 21, "4g", "0g", 0, "30g", 55, ["5mcg", 25], ["650mg", 50], ["4.5mg", 25], ["470mg", 10], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]],
     50: [230, "3g", 4, "2g", 10, "35mg", 12, "300mg", 13, "14g", 5, "6g", 21, "5g", "0g", 0, "45g", 85, ["5mcg", 25], ["900mg", 69], ["4.5mg", 25], ["600mg", 13], ["60mg", 67], null, ["1.2mcg", 50], ["135mcg", 15]],
     15: [90, "1.5g", 2, "1g", 5, "15mg", 5, "120mg", 5, "7g", 3, "3g", 11, "2g", "0g", 0, "15g", 27, ["2.5mcg", 13], ["330mg", 25], ["2.3mg", 13], ["240mg", 5], ["30mg", 33], null, ["0.6mcg", 25], ["68mcg", 8]] };
@@ -3329,7 +3329,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
 <script src="lovely-cart.js?v=21"></script>
-<script>/* back buttons */document.querySelectorAll("[data-back]").forEach(function (a) { a.addEventListener("click", function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} }); });</script><script src="search.js?v=50" defer></script>
+<script>/* back buttons */document.querySelectorAll("[data-back]").forEach(function (a) { a.addEventListener("click", function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} }); });</script><script src="search.js?v=51" defer></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 <script src="vendor/tint-cycle.js?v=18"></script><script src="vendor/hashfix.js?v=4"></script>
 <script>/* sidebox: desktop right column = box builder + cart (not on Build a box or the cart page; landing page once past the top) */(function(){var h=document.documentElement;if(h.classList.contains("embed")||document.getElementById("cartpage")||/(blog|about|faq|affiliate|account|cart)\.html/.test(location.pathname))return;var P=/\/creami\//.test(location.pathname)?"../":"";var mq=matchMedia("(min-width: 1180px)"),hero=document.querySelector("main .hstage"),side=null,fr=null;function hh(){var t=document.querySelector("header.top");return t?t.getBoundingClientRect().bottom:66;}function drawer(){return document.getElementById("cdrawer");}function fit(){try{var doc=fr.contentDocument;if(!doc||!doc.body)return;fr.style.height=doc.documentElement.scrollHeight+"px";if(!fr._ro&&window.ResizeObserver){fr._ro=new ResizeObserver(function(){fr.style.height=doc.documentElement.scrollHeight+"px";});fr._ro.observe(doc.body);}}catch(e){}}function build(){if(side)return;side=document.createElement("aside");side.id="sidebox";side.setAttribute("aria-label","Build a box and your cart");fr=document.createElement("iframe");fr.title="Build a box";fr.src=P+"shop.html?embed=1#build";fr.addEventListener("load",function(){fr._ro=null;fit();setTimeout(fit,600);setTimeout(fit,2000);});side.appendChild(fr);document.body.appendChild(side);var last=-1;(function sync(){try{var v=getComputedStyle(h).getPropertyValue("--lv").trim();if(v!==last&&fr.contentDocument&&fr.contentDocument.documentElement){fr.contentDocument.documentElement.style.setProperty("--lv",v);last=v;}}catch(e){}requestAnimationFrame(sync);})();fr.addEventListener("load",function(){last=-1;});}function place(wide){var d=drawer();if(!d)return;if(wide){if(d.parentNode!==side)side.appendChild(d);d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}else if(side&&d.parentNode===side){document.body.appendChild(d);d.classList.remove("on");d.setAttribute("inert","");d.setAttribute("aria-hidden","true");}}function s(){var wide=mq.matches;h.classList.toggle("side-wide",wide);if(window.__fitLovely&&h.dataset.sw!==String(wide)){h.dataset.sw=String(wide);setTimeout(window.__fitLovely,30);}if(wide)build();place(wide);h.style.setProperty("--hh",Math.round(hh())+"px");h.classList.toggle("side-on",wide&&(!hero||hero.getBoundingClientRect().bottom<=hh()+8));}s();mq.addEventListener("change",s);addEventListener("scroll",function(){if(mq.matches)h.classList.toggle("side-on",!hero||hero.getBoundingClientRect().bottom<=hh()+8);},{passive:true});addEventListener("resize",s);var d=drawer();if(d)new MutationObserver(function(){if(mq.matches&&d.hasAttribute("inert")){d.removeAttribute("inert");d.setAttribute("aria-hidden","false");}}).observe(d,{attributes:true,attributeFilter:["inert"]});})();</script>
