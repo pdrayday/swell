@@ -17,9 +17,9 @@
     { t: "Lovely Super Greens Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#super-greens-info", img: "img/supergreens-v4/watermelon.png?v=9", gum: "greens", param: "greens", k: "pouch daily heart spirulina kale spinach broccoli mushrooms" },
     { t: "Lovely Protein Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). 2 g of protein per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#protein-gummies-info", img: "img/gummies-satin/protein/watermelon.webp?v=16", gum: "protein", param: "protein-gummies", k: "pouch daily heart whey fiber BCAAs" },
     { t: "Lovely Energy Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). 5 mg of caffeine per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#caffeine-info", img: "img/gummies-satin/energy-shot/watermelon.webp?v=16", gum: "energy", param: "energy", k: "pouch daily shot heart L-carnitine L-theanine citicoline" },
-    { t: "Lovely Creatine + Collagen Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). 3 g of creatine per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#gummies-info", img: "img/gummies/watermelon_sm.webp?v=50", gum: "creatine", param: "creatine-gummies", k: "pouch daily heart candy chew jar" },
+    { t: "Lovely Creatine + Collagen Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). 3 g of creatine per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#gummies-info", img: "img/gummies/watermelon_sm.webp?v=51", gum: "creatine", param: "creatine-gummies", k: "pouch daily heart candy chew jar" },
     { t: "Ninja Creami recipes", d: "Turn a Lovely into protein ice cream at home.", url: "products.html#creami", k: "ninja creami recipe ice cream homemade freeze pint milkshake sorbet" },
-    { t: "Lovely Health + Hydration Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple. Product concept.", url: "products.html#hydration-info", img: "img/gummies-satin/hydration/watermelon.webp?v=16", gum: "hydration", param: "hydration", k: "pouch daily heart electrolytes magnesium zinc vitamin C" },
+    { t: "Lovely Health + Hydration Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple. Product concept.", url: "products.html#hydration-info", img: "img/gummies-satin/hydration/watermelon.webp?v=17", gum: "hydration", param: "hydration", k: "pouch daily heart electrolytes magnesium zinc vitamin C" },
     { t: "Lovely Mini", d: "Lovely Mini: a little 8 fl oz bottle with 15g protein, in all five flavors.", url: "products.html#mini-info", img: "img/mini/van_tile.webp?v=pk22", k: "mini small little bottle 15g 8 oz kids snack lunchbox vanilla chocolate peanut butter cookie butter matcha" },
     { t: "All products", d: "Shakes, creatine and gummies.", url: "products.html", k: "products everything catalog" },
     { t: "Lovely Pass", d: "One membership for your box and the Lovely fridge. Member prices and points.", url: "index.html#lovelypass", img: "img/shot_pass.webp?v=30r", k: "pass membership member points rewards free shake qr code app" },
@@ -182,7 +182,7 @@
     var flavor = matches.length === 1 ? matches[0].replace(" ", "-") : "watermelon";
     var img;
     if (pouch) {
-      img = "img/pouches/" + it.gum + "-" + flavor + ".webp?v=7";
+      img = "img/pouches/" + it.gum + "-" + flavor + ".webp?v=8";
     } else {
       var shortName = { "blue-raspberry": "blue", "sour-apple": "apple" };
       img = it.img.replace("watermelon", it.gum === "creatine" && shortName[flavor] || flavor);
