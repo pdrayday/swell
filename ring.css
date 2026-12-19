@@ -53,3 +53,9 @@
 /* the 15g / 30g / 45g picker on the flavor cards: room for the ring around each size */
 .fl-size:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { width: auto !important; max-width: 100% !important; grid-template-columns: repeat(3, auto) !important; justify-content: center !important; margin-inline: auto !important; }
 .fl-size > button:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { padding: 6px 10px !important; min-width: 0 !important; }
+/* empty spots in the box: small dashes in the pink of the 30g bottle (#c88aa2) */
+.slots i:not(.f) .b:not(#rg1):not(#rg2):not(#rg3):not(#rg4) {
+  border: 0 !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='12' ry='12' fill='none' stroke='%23c88aa2' stroke-width='3.2' stroke-dasharray='3.5 3.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important;
+}
+.bpk-g i:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { border-color: #c88aa2 !important; }
