@@ -1,27 +1,53 @@
-/* Homepage in the hero's style: every section on the light petal satin, white type turned rose.
-   Runs after theme.js. Text that sits on a dark pill or button keeps its white. */
+/* Homepage in the hero's style. Every section below the hero sits on the hero's two satins and
+   cross-fades between them in step with the hero: light petal (rose type) <-> deep rose (white type,
+   big headings drawn as white outlines like the hero's Lovely). Text on light cards stays rose in both;
+   buttons keep their own colours. Runs after theme.js, which sets the hero's shade (.hstage.sec-pl = deep). */
 (function () {
   var INK = "#b13a5e";
   var ROSEF = "brightness(0) saturate(100%) invert(39%) sepia(51%) saturate(702%) hue-rotate(287deg) brightness(83%) contrast(97%)";
   var X = ":not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)";
+  var Y = X + ":not(#y1):not(#y2):not(#y3)";
+  var NS = ":not([aria-pressed=true]):not([aria-selected=true]):not(.on):not(.active):not(.sel)";
+  var T = "3.2s cubic-bezier(.45,.05,.55,.95)";
   var st = document.createElement("style"); st.id = "lp-style";
   st.textContent =
-    ":root{--lp-bg:url(img/hero_bd_m_petal.webp?v=1)}@media (min-width:861px){:root{--lp-bg:url(img/hero_bd_w_petal.webp?v=1)}}" +
+    ":root{--lp-bg:url(img/hero_bd_m_petal.webp?v=1);--lp-dk:url(img/hero_bd_m_rose.webp?v=1)}" +
+    "@media (min-width:861px){:root{--lp-bg:url(img/hero_bd_w_petal.webp?v=1);--lp-dk:url(img/hero_bd_w_rose.webp?v=1)}}" +
+    "html[class] body [data-lp][data-lp]" + X + "{isolation:isolate}" +
     "html[class] body [data-lp][data-lp]" + X + "::before,html[class] body [data-lp][data-lp]" + X + "::after{background:none!important;background-image:none!important;opacity:0!important}" +
     "html[class] body [data-lp] > .thbg" + X + "{display:none!important}" +
-    "html[class] body .lp-ink.lp-ink.lp-ink" + X + ":not([aria-pressed=true]):not([aria-selected=true]):not(.on):not(.active):not(.sel){color:" + INK + "!important;-webkit-text-fill-color:" + INK + "!important;text-shadow:none!important}" +
-    "html[class] body .lp-swl.lp-swl" + X + ",html[class] body .lp-swl.lp-swl" + X + " > span{background-color:" + INK + "!important;filter:none!important}" +
+    "html[class] body [data-lp] > .lp-ov.lp-ov" + X + "{position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none;background:var(--lp-dk) center/cover no-repeat,#e49ab9;opacity:0;transition:opacity " + T + "}" +
+    "html.lp-dk[class] body [data-lp] > .lp-ov.lp-ov.lp-ov" + X + "{opacity:1!important}" +
+    /* type eases between the two shades */
+    "html[class] body .lp-ink" + X + ",html[class] body .lp-wh" + X + ",html[class] body .lp-big" + X + ",html[class] body .lp-big" + X + " *,html[class] body .lp-whb" + X + "{transition:color " + T + ",-webkit-text-fill-color " + T + ",-webkit-text-stroke-color " + T + ",text-shadow " + T + ",border-color " + T + ",background-color .3s ease!important}" +
+    /* light shade: white type turns rose */
+    "html[class] body .lp-ink.lp-ink.lp-ink" + X + NS + "{color:" + INK + "!important;-webkit-text-fill-color:" + INK + "!important;text-shadow:none!important}" +
+    "html[class] body .lp-swl.lp-swl" + X + ",html[class] body .lp-swl.lp-swl" + X + " > span{background-color:" + INK + "!important;filter:none!important;transition:background-color " + T + "!important}" +
     "html[class] body img.lp-logo.lp-logo" + X + "{filter:" + ROSEF + "!important}" +
-    "html[class] body .wk-sh.wk-sh.wk-sh.wk-sh{text-shadow:none!important}";
+    "html:not(.lp-dk)[class] body .wk-sh.wk-sh.wk-sh.wk-sh{text-shadow:none!important}" +
+    "html[class] body .lp-big.lp-big.lp-big.lp-big" + Y + ",html[class] body .lp-big.lp-big.lp-big.lp-big" + Y + " *:not(.swl):not(.swl *){-webkit-text-stroke:1.1px transparent!important}" +
+    /* deep shade: type on the satin turns white with a soft rose glow */
+    "html.lp-dk[class] body .lp-wh.lp-wh.lp-wh.lp-wh" + X + NS + "{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 2px rgba(120,20,60,.35),0 0 12px rgba(140,30,75,.35)!important}" +
+    "html.lp-dk[class] body .lp-swlw.lp-swlw.lp-swlw" + X + ",html.lp-dk[class] body .lp-swlw.lp-swlw.lp-swlw" + X + " > span{background-color:#fff!important;filter:drop-shadow(0 0 6px rgba(140,30,75,.35))!important}" +
+    "html.lp-dk[class] body img.lp-logo.lp-logo.lp-logow" + X + "{filter:none!important}" +
+    "html.lp-dk[class] body .lp-whb.lp-whb.lp-whb" + X + NS + "{border-color:rgba(255,255,255,.85)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}" +
+    "html.lp-dk[class] body .lp-whb.lp-whb.lp-whb" + X + NS + " *{color:#fff!important;-webkit-text-fill-color:#fff!important}" +
+    /* deep shade: big headings become white outlines, like the hero's Lovely */
+    "html.lp-dk[class] body .lp-big.lp-big.lp-big.lp-big" + Y + ",html.lp-dk[class] body .lp-big.lp-big.lp-big.lp-big" + Y + " *:not(.swl):not(.swl *){color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:1.1px #fff!important;text-shadow:none!important}" +
+    "html.lp-dk[class] body .lp-big .swl.swl.swl" + Y + ",html.lp-dk[class] body .lp-big .swl.swl.swl" + Y + " > span{background-color:#fff!important}";
   function lum(c) { var m = c && c.match(/-?[\d.]+/g); if (!m) return null; var k = /^color\(/.test(c) ? 255 : 1; var a = m.length > 3 ? +m[3] : 1; return { L: (.299 * m[0] * k + .587 * m[1] * k + .114 * m[2] * k) / 255, a: a }; }
+  /* -1: the element sits straight on the section's satin; otherwise the luminance of what's behind it */
   function bgOf(e, root) {
     for (var x = e; x && x !== root.parentElement; x = x.parentElement) {
+      if (x === root) return -1;
       var c = getComputedStyle(x), l = lum(c.backgroundColor);
       if (l && l.a > 0.55) return l.L;
-      if (x !== root && c.backgroundImage !== "none" && c.backgroundImage.indexOf("petal") < 0 && c.backgroundImage.indexOf("gradient") < 0) return 0.3;
+      if (l && l.a >= 0.3 && l.L > 0.85) return 0.9;   /* frosted light card */
+      if (c.backgroundImage !== "none" && c.backgroundImage.indexOf("gradient") < 0) return 0.3;
     }
-    return 0.9;
+    return -1;
   }
+  function hasText(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) return true; return false; }
   function run() {
     if (!document.getElementById("lp-style")) document.head.appendChild(st);
     var secs = [].slice.call(document.querySelectorAll("main > section, body > section, section.cats, section.pass-sec, section.ds-sec, section.every-sec, section.find-sec, section.endcta, section.shelf, section.sg-section, footer.site, .tick"))
@@ -29,20 +55,44 @@
     secs.forEach(function (s) {
       s.setAttribute("data-lp", "");
       s.style.setProperty("background", "var(--lp-bg) center/cover no-repeat, #f6d3e1", "important");
+      if (getComputedStyle(s).position === "static") s.style.position = "relative";
+      var ov = s.querySelector(":scope > .lp-ov"); if (!ov) { ov = document.createElement("div"); ov.className = "lp-ov"; ov.setAttribute("aria-hidden", "true"); }
+      if (s.lastElementChild !== ov) s.appendChild(ov);   /* last, so it covers any older satin layer */
       [].forEach.call(s.querySelectorAll("*"), function (e) {
-        if (e instanceof SVGElement || /^(IMG|CANVAS|VIDEO|IFRAME|PICTURE|SOURCE|SCRIPT|STYLE)$/.test(e.tagName)) return;
+        if (e instanceof SVGElement || /^(IMG|CANVAS|VIDEO|IFRAME|PICTURE|SOURCE|SCRIPT|STYLE|INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || e.classList.contains("lp-ov")) return;
+        if (!hasText(e)) return;
+        var btn = e.closest("button, a.btn, .st-btn, a[class*=btn]");
+        if (btn) {
+          var bb = getComputedStyle(btn), bl = lum(bb.backgroundColor);
+          if ((bl && bl.a >= 0.5) || bb.backgroundImage !== "none") {                /* filled buttons keep their colours */
+            if (!btn.hasAttribute("data-lpc")) { btn.setAttribute("data-lpc", ""); btn.style.setProperty("color", bb.color, "important"); btn.style.setProperty("-webkit-text-fill-color", bb.webkitTextFillColor || bb.color, "important"); }
+            return;
+          }
+          if (parseFloat(bb.borderTopWidth) > 0) { if (bgOf(btn, s) === -1) btn.classList.add("lp-whb"); }
+        }
         var c = getComputedStyle(e), col = c.webkitTextFillColor && c.webkitTextFillColor !== "rgba(0, 0, 0, 0)" ? c.webkitTextFillColor : c.color, l = lum(col);
-        if (!l || l.L < 0.82) return;
-        var has = false; for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) { has = true; break; }
-        if (!has) return;
-        var b = e.tagName === "BUTTON" ? lum(c.backgroundColor) : null;
-        var btn = e.closest("button, a.btn, .st-btn"); var bb = btn ? getComputedStyle(btn) : null; var bl = bb ? lum(bb.backgroundColor) : null;
-        if (btn ? ((!bl || bl.a < 0.5) && bb.backgroundImage === "none") : bgOf(e, s) >= 0.7) { e.classList.add("lp-ink"); e.classList.remove("wk-sh"); }
+        var b = bgOf(btn || e, s);
+        if (l && l.L >= 0.82 && (b === -1 || b >= 0.7)) e.classList.add("lp-ink");
+        if (b === -1 && !(btn && parseFloat(getComputedStyle(btn).borderTopWidth) > 0)) {
+          e.classList.add("lp-wh");
+          var hb = e.closest("h1,h2,h3") || e;
+          if (s.contains(hb) && parseFloat(getComputedStyle(hb).fontSize) >= 26) hb.classList.add("lp-big");
+        }
       });
-      [].forEach.call(s.querySelectorAll(".swl"), function (w) { var l = lum(getComputedStyle(w.firstElementChild || w).backgroundColor); if (l && l.L > 0.85 && bgOf(w.parentElement, s) >= 0.7) w.classList.add("lp-swl"); });
-      [].forEach.call(s.querySelectorAll("img"), function (im) { if (/invert\(1\)/.test(getComputedStyle(im).filter) && bgOf(im.parentElement, s) >= 0.7) im.classList.add("lp-logo"); });
+      [].forEach.call(s.querySelectorAll(".swl"), function (w) {
+        var b = bgOf(w.parentElement, s), l = lum(getComputedStyle(w.firstElementChild || w).backgroundColor);
+        if (l && l.L > 0.85 && (b === -1 || b >= 0.7)) w.classList.add("lp-swl");
+        if (b === -1) w.classList.add("lp-swlw");
+      });
+      [].forEach.call(s.querySelectorAll("img"), function (im) {
+        var b = bgOf(im.parentElement, s);
+        if (/invert\(1\)/.test(getComputedStyle(im).filter) && (b === -1 || b >= 0.7)) { im.classList.add("lp-logo"); if (b === -1) im.classList.add("lp-logow"); }
+      });
     });
   }
-  function go() { run(); setTimeout(run, 1500); setTimeout(run, 4000); }
+  /* follow the hero's shade */
+  function sync() { var h = document.querySelector(".hstage"); document.documentElement.classList.toggle("lp-dk", !!(h && h.classList.contains("sec-pl"))); }
+  function watch() { var h = document.querySelector(".hstage"); if (!h) return; sync(); new MutationObserver(sync).observe(h, { attributes: true, attributeFilter: ["class"] }); }
+  function go() { run(); watch(); setTimeout(run, 1500); setTimeout(run, 4000); }
   if (document.readyState === "complete") go(); else addEventListener("load", go);
 })();
