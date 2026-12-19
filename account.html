@@ -3238,8 +3238,8 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   // ---- account page ----
   function favCard() { var F = [["choc","Chocolate"],["van","Vanilla"],["pb","Peanut Butter"],["cbutter","Cookie Butter"],["matcha","Matcha"]];
     return '<div class="acard favs"><div class="fav-h"><h2>Reorder a favorite</h2><a class="linkbtn" href="' + P + 'products.html">Shop all</a></div><div class="fav-grid">' +
-      '<a class="fav mix" href="' + P + 'shop.html#build"><span class="fav-img"><img src="' + P + 'img/pk_mix_both.webp?v=p3d2" alt="Lovely Mix &amp; Match pack" loading="lazy"></span><b>Mix &amp; Match</b></a>' +
-      F.map(function (f) { return '<a class="fav" href="' + P + 'shop.html?f=' + f[0] + '"><span class="fav-img"><img src="' + P + 'img/hp30_' + f[0] + '.webp?v=p3d2" alt="Lovely ' + f[1] + ' 12-pack and bottle" loading="lazy"></span><b>' + f[1] + '</b></a>'; }).join("") + '</div></div>'; }
+      '<a class="fav mix" href="' + P + 'shop.html#build"><span class="fav-img"><img src="' + P + 'img/pk_mix_both.webp?v=cl1" alt="Lovely Mix &amp; Match pack" loading="lazy"></span><b>Mix &amp; Match</b></a>' +
+      F.map(function (f) { return '<a class="fav" href="' + P + 'shop.html?f=' + f[0] + '"><span class="fav-img"><img src="' + P + 'img/hp30_' + f[0] + '.webp?v=cl1" alt="Lovely ' + f[1] + ' 12-pack and bottle" loading="lazy"></span><b>' + f[1] + '</b></a>'; }).join("") + '</div></div>'; }
   function nextBoxCard(m) {
     var bs = m.boxSub; if (!bs || bs.status !== "active") return "";
     var NMx = { choc: "Chocolate", van: "Vanilla", cbutter: "Cookie Butter", matcha: "Matcha", pb: "Peanut Butter" }, items = null;
@@ -3249,7 +3249,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
     var pics = ks.slice(0, 6).map(function (k) { var b = k.replace(/~(15|50)$/, ""); return '<figure class="nb-b"><img src="' + P + "img/" + (/~50$/.test(k) ? "sw_" : /~15$/.test(k) ? "mb_" : "b_") + b + '.webp?v=179" alt="' + NMx[b] + '"><figcaption>' + NMx[b] + (/~50$/.test(k) ? ' 45g' : /~15$/.test(k) ? ' Mini' : '') + '<b>×' + items[k] + '</b></figcaption></figure>'; }).join("");
     var list = ks.map(function (k) { return NMx[k.replace(/~(15|50)$/, "")] + (/~50$/.test(k) ? " 45g" : /~15$/.test(k) ? " Mini" : "") + " × " + items[k]; }).join(" · ");
     var days = Math.max(0, Math.round((new Date(bs.next + "T12:00") - new Date()) / 864e5));
-    return '<div class="acard nextbox"><div class="nb-top"><div><span class="tagp">Next box</span><h2>' + nice(bs.next) + '</h2><small>' + (days === 0 ? "Ships today" : "Ships in " + days + " day" + (days === 1 ? "" : "s")) + " · " + (bs.size || 12) + ' bottles · double points</small></div><img class="nb-pack" src="' + P + 'img/' + ((bs.size || 12) === 24 ? 'box_mix_both' : 'pk_mix_both') + '.webp?v=p3d2" alt="Lovely Mix &amp; Match pack"></div>' +
+    return '<div class="acard nextbox"><div class="nb-top"><div><span class="tagp">Next box</span><h2>' + nice(bs.next) + '</h2><small>' + (days === 0 ? "Ships today" : "Ships in " + days + " day" + (days === 1 ? "" : "s")) + " · " + (bs.size || 12) + ' bottles · double points</small></div><img class="nb-pack" src="' + P + 'img/' + ((bs.size || 12) === 24 ? 'box_mix_both' : 'pk_mix_both') + '.webp?v=cl1" alt="Lovely Mix &amp; Match pack"></div>' +
       '<div class="nb-pics">' + pics + '</div>' +
       '<div class="nb-acts"><a class="btn sm" href="' + P + 'shop.html#build">Edit flavors</a><button type="button" class="btn sm alt" data-nb="skip">Skip this box</button><button type="button" class="btn sm alt" data-nb="sooner">Ship a week sooner</button>' +
       '<label class="nb-every">Every <select data-nbevery>' + [2, 4, 6, 8].map(function (n) { return '<option value="' + n + '"' + ((bs.every || 4) === n ? " selected" : "") + ">" + n + " weeks</option>"; }).join("") + "</select></label></div></div>";
@@ -3278,7 +3278,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
       (pl.price ? '<div class="arow"><span>Renews</span><b>' + nice(renew) + '</b></div>' +
         '<div class="arow"><span>This month</span><b>' + incN + " of " + pl.incl + " shakes included</b></div>" : "") +
       homePick + '<h3 class="subh">Change plan</h3><div class="plans">' + plans + "</div>" +
-      '<h3 class="subh">Box delivery</h3><div class="plancur sm bd-pic"><img src="' + P + 'img/' + ((bs.size || 12) === 24 ? 'box_mix_both' : 'pk_mix_both') + '.webp?v=p3d2" alt=""><div><span class="tagp' + (bs.status === "active" ? "" : " off") + '">' + (bs.status === "active" ? "Active" : bs.status === "paused" ? "Paused" : "Off") + '</span><b>' + (bs.size || 12) + "-bottle box every " + (bs.every || 4) + ' weeks</b><small>' + (bs.status === "active" ? "Next box ships " + nice(bs.next) + " · double points" : "Any mix of flavors. $7.99 shipping on 12s, free on 24s.") + '</small></div></div>' +
+      '<h3 class="subh">Box delivery</h3><div class="plancur sm bd-pic"><img src="' + P + 'img/' + ((bs.size || 12) === 24 ? 'box_mix_both' : 'pk_mix_both') + '.webp?v=cl1" alt=""><div><span class="tagp' + (bs.status === "active" ? "" : " off") + '">' + (bs.status === "active" ? "Active" : bs.status === "paused" ? "Paused" : "Off") + '</span><b>' + (bs.size || 12) + "-bottle box every " + (bs.every || 4) + ' weeks</b><small>' + (bs.status === "active" ? "Next box ships " + nice(bs.next) + " · double points" : "Any mix of flavors. $7.99 shipping on 12s, free on 24s.") + '</small></div></div>' +
       '<div class="subbtns">' + (bs.status === "active" ? '<a class="btn sm alt" href="' + P + 'shop.html">Edit flavors</a><button type="button" class="btn sm alt" data-box="paused">Pause</button>'
         : '<button type="button" class="btn sm" data-box="active">' + (bs.status === "paused" ? "Resume" : "Start box delivery") + "</button>") + "</div>" +
       '</div>';
@@ -3359,7 +3359,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=25"></script>
+<script src="lovely-cart.js?v=26"></script>
 <script>/* back buttons */document.querySelectorAll("[data-back]").forEach(function (a) { a.addEventListener("click", function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} }); });</script><script src="search.js?v=54" defer></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 <script src="vendor/tint-cycle.js?v=22"></script><script src="vendor/hashfix.js?v=5"></script>
