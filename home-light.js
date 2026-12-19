@@ -1,5 +1,6 @@
-/* Homepage in the hero's style. Every section below the hero sits on the hero's two satins and
-   cross-fades between them in step with the hero: light petal (rose type) <-> deep rose (white type,
+/* Site-wide light style: every section (except the landing hero, which keeps its own two-shade fade) sits on the
+   light petal satin with deep rose type. The deep-shade rules below are kept but unused (html.lp-dk is never set).
+   Old note: sections used to cross-fade in step with the hero: light petal (rose type) <-> deep rose (white type,
    big headings drawn as white outlines like the hero's Lovely). Text on light cards stays rose in both;
    buttons keep their own colours. Runs after theme.js, which sets the hero's shade (.hstage.sec-pl = deep). */
 (function () {
@@ -15,7 +16,7 @@
     "@media (min-width:861px){:root{--lp-bg:url(img/hero_bd_w_petal.webp?v=1);--lp-dk:url(img/hero_bd_w_rose.webp?v=1)}}" +
     "html[class] body [data-lp][data-lp]" + X + "{isolation:isolate}" +
     "html[class] body [data-lp][data-lp]" + X + "::before,html[class] body [data-lp][data-lp]" + X + "::after{background:none!important;background-image:none!important;opacity:0!important}" +
-    "html[class] body [data-lp] > .thbg" + X + "{display:none!important}" +
+    "html[class] body [data-lp] > .thbg" + X + ",html[class] body [data-lp] > .lv-red" + X + "{display:none!important}" +
     "html[class] body [data-lp] > .lp-ov.lp-ov" + X + "{position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none;background:var(--lp-dk) center/cover no-repeat,#e49ab9;opacity:0;transition:opacity " + T + "}" +
     "html.lp-dk[class] body [data-lp] > .lp-ov.lp-ov.lp-ov" + X + "{opacity:1!important}" +
     /* type eases between the two shades */
@@ -23,6 +24,7 @@
     /* light shade: white type turns rose */
     "html[class] body .lp-ink.lp-ink.lp-ink" + X + NS + "{color:" + INK + "!important;-webkit-text-fill-color:" + INK + "!important;text-shadow:none!important}" +
     "html[class] body .lp-swl.lp-swl" + X + ",html[class] body .lp-swl.lp-swl" + X + " > span{background-color:" + INK + "!important;filter:none!important;transition:background-color " + T + "!important}" +
+    "html[class] body [data-lp] input" + X + ":not([type=checkbox]):not([type=radio]){color:" + INK + "!important;-webkit-text-fill-color:" + INK + "!important}html[class] body [data-lp] input" + X + "::placeholder{color:rgba(177,58,94,.55)!important;-webkit-text-fill-color:rgba(177,58,94,.55)!important}" +
     "html[class] body img.lp-logo.lp-logo" + X + "{filter:" + ROSEF + "!important}" +
     "html:not(.lp-dk)[class] body .wk-sh.wk-sh.wk-sh.wk-sh{text-shadow:none!important}" +
     "html[class] body .lp-big.lp-big.lp-big.lp-big" + Y + ",html[class] body .lp-big.lp-big.lp-big.lp-big" + Y + " *:not(.swl):not(.swl *){-webkit-text-stroke:1.1px transparent!important}" +
@@ -50,14 +52,13 @@
   function hasText(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) return true; return false; }
   function run() {
     if (!document.getElementById("lp-style")) document.head.appendChild(st);
-    var secs = [].slice.call(document.querySelectorAll("main > section, body > section, section.cats, section.pass-sec, section.ds-sec, section.every-sec, section.find-sec, section.endcta, section.shelf, section.sg-section, footer.site, .tick"))
+    var secs = [].slice.call(document.querySelectorAll("main > section, body > section, main > div > section, section.cats, section.pass-sec, section.ds-sec, section.every-sec, section.find-sec, section.endcta, section.shelf, section.sg-section, footer.site, .tick"))
       .filter(function (s) { return !s.matches(".hero, .hstage"); });
     secs.forEach(function (s) {
       s.setAttribute("data-lp", "");
       s.style.setProperty("background", "var(--lp-bg) center/cover no-repeat, #f6d3e1", "important");
       if (getComputedStyle(s).position === "static") s.style.position = "relative";
-      var ov = s.querySelector(":scope > .lp-ov"); if (!ov) { ov = document.createElement("div"); ov.className = "lp-ov"; ov.setAttribute("aria-hidden", "true"); }
-      if (s.lastElementChild !== ov) s.appendChild(ov);   /* last, so it covers any older satin layer */
+      /* every section stays on the light petal; only the hero changes shade */
       [].forEach.call(s.querySelectorAll("*"), function (e) {
         if (e instanceof SVGElement || /^(IMG|CANVAS|VIDEO|IFRAME|PICTURE|SOURCE|SCRIPT|STYLE|INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || e.classList.contains("lp-ov")) return;
         if (!hasText(e)) return;
@@ -93,6 +94,6 @@
   /* follow the hero's shade */
   function sync() { var h = document.querySelector(".hstage"); document.documentElement.classList.toggle("lp-dk", !!(h && h.classList.contains("sec-pl"))); }
   function watch() { var h = document.querySelector(".hstage"); if (!h) return; sync(); new MutationObserver(sync).observe(h, { attributes: true, attributeFilter: ["class"] }); }
-  function go() { run(); watch(); setTimeout(run, 1500); setTimeout(run, 4000); }
+  function go() { run(); setTimeout(run, 1500); setTimeout(run, 4000); }
   if (document.readyState === "complete") go(); else addEventListener("load", go);
 })();
