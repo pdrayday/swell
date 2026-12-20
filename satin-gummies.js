@@ -12,7 +12,7 @@
       bagVersion: 9, packet: 'img/pouches/nootropic-single-{k}.webp?v=1' }
   ];
   // Keep the existing "pouch" deep links. One cart unit is the entire bag.
-  const bag = { packs: 30, each: 10, price: 69.99 };
+  const bag = { packs: 30, each: 10 };
   const total = bag.packs * bag.each;
   const packages = {
     container: { label: 'Container', subtitle: '60 gummies', count: 60, detail: 'Container · 60 gummies' },
@@ -21,10 +21,16 @@
       detail: bag.packs + ' packs of ' + bag.each + ' gummies · ' + total + ' gummies per bag'
     }
   };
-  // The cart takes 25% off a subscribed container and ships it free.
+  // One-time prices. The cart takes 25% off the subscribable package and ships it free.
+  // Each product's subscription package clears 3x LTV:CAC (see claude/gummy-pricing.md).
   const containerPrices = {
-    creatine: 39.99, greens: 17.99, energy: 17.99, protein: 29.99, hydration: 17.99, nootropic: 17.99
+    creatine: 54.99, greens: 24.99, energy: 24.99, protein: 29.99, hydration: 24.99, nootropic: 24.99
   };
+  const bagPrices = {
+    creatine: 179.99, greens: 79.99, energy: 74.99, protein: 119.99, hydration: 74.99, nootropic: 79.99
+  };
+  // Creatine is one a day, so its 60-gummy container is the monthly-style refill; the rest subscribe by the 30-pack bag.
+  const subPackage = key => key === 'creatine' ? 'container' : 'pouch';
   const query = new URLSearchParams(location.search);
   const targeted = products.some(product => query.has(product.param));
 
@@ -184,7 +190,7 @@
       const container = card ? (cardOption.dataset.img || card.dataset.gum.replace('{k}', slug))
         : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=17';
 
-      const amount = pouch ? bag.price : containerPrices[product.key];
+      const amount = pouch ? bagPrices[product.key] : containerPrices[product.key];
       const shown = '$' + amount.toFixed(2);
       views.forEach(({ root, picker, note, buttons, image, add, priceLine }) => {
         note.hidden = !pouch;
@@ -216,8 +222,7 @@
 
         if (add) {
           add.dataset.price = String(amount);
-          // Only the 60-gummy container can be subscribed to.
-          add.dataset.sub = pouch ? '' : '1';
+          add.dataset.sub = subPackage(product.key) === format ? '1' : '';
           const action = pouch ? 'Add ' + bag.packs + '-pack bag' : 'Add to cart';
           add.textContent = priceLine ? action : action + ' \u00b7 ' + shown;
         }
