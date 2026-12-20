@@ -1,6 +1,6 @@
 /* Lovely cart: slide-out drawer + cart page (localStorage "swell-cart") */
 (function () {
-  var P = document.documentElement.getAttribute("data-prefix") || "", NM = { choc: "Chocolate", van: "Vanilla", cbutter: "Cookie Butter", matcha: "Matcha", pb: "Peanut Butter" };
+  var P = document.documentElement.getAttribute("data-prefix") || "", NM = { choc: "Chocolate", van: "Vanilla", matcha: "Matcha", cbutter: "Cookie Butter", pb: "Peanut Butter" };
   var hadSinglePouch = false;
   // Never turn a saved single into a full bag at a higher price.
   function get() {
@@ -74,7 +74,7 @@
     '<div class="ctot"><span>Total</span><b>' + money(t.total) + "</b></div>" + (t.pending ? '<p class="small">Items priced at launch are excluded from this total.</p>' : "") + '<div class="cgive"><svg class="rib" viewBox="0 0 40 56" width="14" height="20" aria-hidden="true" focusable="false"><defs><linearGradient id="rbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3b3c8"/><stop offset=".55" stop-color="#e08ab1"/><stop offset="1" stop-color="#c9668d"/></linearGradient></defs><path fill="url(#rbg)" d="M20 3c-6.2 0-10.4 4.6-10.4 10.2 0 4.6 2.6 9.3 6 14.1L4.2 49.6l6.8 3.4L20 35.4l9 17.6 6.8-3.4-11.4-22.3c3.4-4.8 6-9.5 6-14.1C30.4 7.6 26.2 3 20 3zm0 6.2c2.6 0 4.3 1.9 4.3 4.4 0 2.8-1.7 6.1-4.3 9.9-2.6-3.8-4.3-7.1-4.3-9.9 0-2.5 1.7-4.4 4.3-4.4z"/><path fill="#fff" opacity=".35" d="M14.6 11.5c.6-3.2 2.9-5.4 5.4-5.6-1.8.9-3.3 3-3.6 5.6z"/></svg><span>' + money(t.total * 0.05) + ' of this order funds breast cancer research</span></div></div>'; }
   var STARTERS = [
     { k: "choc", t: "Chocolate", s: "12 bottles · the best seller", items: { choc: 12 }, size: 12 },
-    { k: "van", t: "All five flavors", s: "24 bottles · free shipping", items: { choc: 5, van: 5, pb: 5, matcha: 5, cbutter: 4 }, size: 24 },
+    { k: "van", t: "All five flavors", s: "24 bottles · free shipping", items: { choc: 5, van: 5, matcha: 5, cbutter: 4, pb: 5 }, size: 24 },
     { k: "matcha", t: "Matcha", s: "12 bottles · new", items: { matcha: 12 }, size: 12 } ];
   function empty() { return '<div class="cempty"><p class="cempty-h">Your cart is empty.</p><p>Start with a favorite, or build your own.</p><ul class="cstart">' +
     STARTERS.map(function (s, i) { return '<li><img src="' + P + "img/b_" + s.k + '.webp?v=mf1" alt=""><div><b>' + s.t + "</b><small>" + s.s + '</small></div><button type="button" class="btn sm" data-cstart="' + i + '">Add</button></li>'; }).join("") +

@@ -3,7 +3,7 @@ const root = document.querySelector('[data-nfspin]');
 const base = new URL('../../', import.meta.url).href;
 const FRAME = { 15: [217, 1396], 30: [217, 1396], 50: [72, 1397] }, WIDTH = { 15: 340, 30: 340, 50: 370 }, GL = { 15: '15g', 30: '30g', 50: '45g' }, NMP = { 15: 'Lovely Mini ', 30: 'Lovely ', 50: 'Lovely ' };
 const K = 1 / 1000, IW = 408, IH = 1400, CX = 192, CB = 1402, CTS = { 30: 205, 50: 60 }; let CT = 205;
-const NAMES = { choc: 'Chocolate', van: 'Vanilla', pb: 'Peanut Butter', cbutter: 'Cookie Butter', matcha: 'Matcha' };
+const NAMES = { choc: 'Chocolate', van: 'Vanilla', matcha: 'Matcha', cbutter: 'Cookie Butter', pb: 'Peanut Butter' };
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
 
 if (root) {

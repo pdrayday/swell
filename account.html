@@ -2755,7 +2755,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
     render(); burst(b); toast(b.textContent.trim() + " loaded"); var f = $("build"); if (f) f.scrollIntoView({ behavior: "smooth" });
   }); });
   if ($("fill")) $("fill").addEventListener("click", function (e) {
-    var pool = Object.keys(box.items).length ? Object.keys(box.items) : ["choc", "van", "cbutter", "matcha", "pb"].map(function (k) { return keyFor(k); }), i = 0;
+    var pool = Object.keys(box.items).length ? Object.keys(box.items) : ["choc", "van", "matcha", "cbutter", "pb"].map(function (k) { return keyFor(k); }), i = 0;
     while (total() < box.size) { var k = pool[i++ % pool.length]; box.items[k] = (box.items[k] || 0) + 1; }
     render(); burst(e.currentTarget);
   });
@@ -3236,7 +3236,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
     svg.addEventListener("pointerleave", hide);
   }
   // ---- account page ----
-  function favCard() { var F = [["choc","Chocolate"],["van","Vanilla"],["pb","Peanut Butter"],["cbutter","Cookie Butter"],["matcha","Matcha"]];
+  function favCard() { var F = [["choc","Chocolate"],["van","Vanilla"],["matcha","Matcha"],["cbutter","Cookie Butter"],["pb","Peanut Butter"]];
     return '<div class="acard favs"><div class="fav-h"><h2>Reorder a favorite</h2><a class="linkbtn" href="' + P + 'products.html">Shop all</a></div><div class="fav-grid">' +
       '<a class="fav mix" href="' + P + 'shop.html#build"><span class="fav-img"><img src="' + P + 'img/pk_mix_both.webp?v=cl1" alt="Lovely Mix &amp; Match pack" loading="lazy"></span><b>Mix &amp; Match</b></a>' +
       F.map(function (f) { return '<a class="fav" href="' + P + 'shop.html?f=' + f[0] + '"><span class="fav-img"><img src="' + P + 'img/hp30_' + f[0] + '.webp?v=cl1" alt="Lovely ' + f[1] + ' 12-pack and bottle" loading="lazy"></span><b>' + f[1] + '</b></a>'; }).join("") + '</div></div>'; }
@@ -3359,7 +3359,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=31"></script>
+<script src="lovely-cart.js?v=32"></script>
 <script>/* back buttons */document.querySelectorAll("[data-back]").forEach(function (a) { a.addEventListener("click", function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} }); });</script><script src="search.js?v=55" defer></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 <script src="vendor/tint-cycle.js?v=22"></script><script src="vendor/hashfix.js?v=5"></script>
