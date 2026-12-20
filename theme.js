@@ -7,7 +7,7 @@
    Each change is gradual: satin cross-fades, colours ease, gradients cross-fade with a short-lived copy. */
 (function () {
   var R = document.documentElement;
-  var P = 16000; /* each section holds a shade for 16 s */
+  var P = 8000; /* each section holds a shade for 8 s */
   var PLAN = [
     { sel: ".hstage", c: "sec-pl" }
   ];
@@ -72,8 +72,8 @@
     if (!anim || reduce || rr.bottom < -vh * .5 || rr.top > vh * 1.5) { tog(on); tagIn(root); return; }
     var L = c === "sec-lt", toLt = L && on, fromLt = L && !on;
     var tc = toLt ? ".7s " + EZ + " .15s" : fromLt ? ".7s " + EZ + " 1.8s" : ".7s " + EZ + " 0s";
-    var tb = toLt ? "3.6s " + EZB + " .8s" : "3s " + EZB + " 0s";
-    var gl = toLt ? { d: 3.6, w: 0.8 } : { d: 3, w: 0 };
+    var tb = toLt ? "3.6s " + EZB + " .8s" : "1.5s " + EZB + " 0s";
+    var gl = toLt ? { d: 3.6, w: 0.8 } : { d: 1.5, w: 0 };
     var fw = toLt ? .2 : fromLt ? 1.6 : 0;
     var tbS = "1s " + EZB + " " + fw + "s", tcS = ".6s " + EZ + " " + (fw + .2) + "s", glS = { d: 1, w: fw };
     var st = { r: [], t: 0 }; root.__th = st;
@@ -138,7 +138,7 @@
     });
     gs = gs.map(function (x) { return ghost(st, x[0], x[1], x[2], x[3]); });
     if (gs.length) { void root.offsetWidth; gs.forEach(function (s) { s.opacity = "0"; }); }
-    st.t = setTimeout(function () { finish(root); }, (toLt ? 5600 : 4400) + 500);
+    st.t = setTimeout(function () { finish(root); }, (toLt ? 5600 : 2400) + 500);
   }
 
   function ghost(st, e, o, posC, gl) {
