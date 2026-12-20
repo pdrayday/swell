@@ -36,10 +36,10 @@
   function isPod(b) { return b && (b.type === "pods" || b.type === "item"); }
   function counts(b) { var a = 0, z = 0, m = 0; for (var k in (b.items || {})) { if (w(k)) z += b.items[k]; else if (mk(k)) m += b.items[k]; else a += b.items[k]; } return [a, z, m]; }
   function canSub(b) { return isItem(b) && !!b.subOk && +b.price > 0; }
-  function priceAs(b, sub) { if (isItem(b)) { var ip = Math.max(0, +b.price || 0); return sub && canSub(b) ? Math.round(ip * 75) / 100 : ip; } if (isPod(b)) return b.size === 30 ? 49.99 : 29.99; var c = counts(b), t = Math.round((c[0] * (sub ? 98 / 24 : 5) + c[1] * (sub ? 4.99 : 7) + c[2] * (sub ? 3.25 : 3.99)) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
+  function priceAs(b, sub) { if (isItem(b)) { var ip = Math.max(0, +b.price || 0); return sub && canSub(b) ? Math.round(ip * 75) / 100 : ip; } if (isPod(b)) return b.size === 30 ? 49.99 : 29.99; var c = counts(b), t12 = b.size !== 24, t = Math.round((c[0] * (sub ? (t12 ? 4.75 : 98 / 24) : 5) + c[1] * (sub ? (t12 ? 5.5 : 4.99) : 7) + c[2] * (sub ? (t12 ? 4 : 3.25) : 4.49)) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
   function price(b) { return priceAs(b, b.sub); }
   /* gummies: subscribed packages ship free; one-time gummies share one flat charge per order (added in totals) */
-  function shipAs(b, size, sub) { if (isItem(b)) return 0; if (isPod(b)) return size === 30 ? 0 : 7.99; return size === 24 ? 0 : 7.99; }
+  function shipAs(b, size, sub) { if (isItem(b)) return 0; if (isPod(b)) return size === 30 ? 0 : 7.99; return size === 24 ? 0 : 9.99; }
   function ship(b) { return shipAs(b, b.size, b.sub); }
   function money(v) { return "$" + v.toFixed(2); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }

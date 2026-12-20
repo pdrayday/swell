@@ -3183,13 +3183,13 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   function nameFor(k) { return NAMES[baseK(k)]; }
   function count(k) { return (box.items[baseK(k)] || 0) + (box.items[baseK(k) + "~50"] || 0) + (box.items[baseK(k) + "~15"] || 0); }
   // Lovely Mini 15g / 30g / 45g: $3.25 / $4.08 ($98 a 24-pack) / $4.99 a bottle on subscription, $3.99 / $5 / $7 one time; unfilled slots count as the size being added
-  function boxPrice(s, sub, ns, nw, nm) { nm = nm || 0; var u30 = sub ? 98 / 24 : 5, u50 = sub ? 4.99 : 7, u15 = sub ? 3.25 : 3.99, a = ns, b = nw, c = nm, rest = Math.max(0, s - ns - nw - nm);
+  function boxPrice(s, sub, ns, nw, nm) { nm = nm || 0; var t12 = s !== 24, u30 = sub ? (t12 ? 4.75 : 98 / 24) : 5, u50 = sub ? (t12 ? 5.5 : 4.99) : 7, u15 = sub ? (t12 ? 4 : 3.25) : 4.49, a = ns, b = nw, c = nm, rest = Math.max(0, s - ns - nw - nm);
     if (box.protein === 50) b += rest; else if (box.protein === 15) c += rest; else a += rest;
     var t = Math.round((a * u30 + b * u50 + c * u15) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01;
     return { total: Math.round(t * 100) / 100, u30: u30, u50: u50, u15: u15 }; }
   function money0(v) { return "$" + (v % 1 ? v.toFixed(2) : String(v)); }
   function render() {
-    var n = total(), s = box.size, pct = Math.min(100, n / s * 100), ship = s === 24 ? 0 : (7.99), save = s === 24 ? "Free shipping" : "+ $" + ship.toFixed(2) + " shipping";
+    var n = total(), s = box.size, pct = Math.min(100, n / s * 100), ship = s === 24 ? 0 : (9.99), save = s === 24 ? "Free shipping" : "+ $" + ship.toFixed(2) + " shipping";
     var nw = 0, nm = 0; for (var kk in box.items) { if (isW(kk)) nw += box.items[kk]; else if (isM(kk)) nm += box.items[kk]; } var ns = n - nw - nm;
     document.querySelectorAll(".boxcount").forEach(function (c) { c.hidden = !n; c.textContent = n; });
     document.querySelectorAll("button[data-protein]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.protein === box.protein)); });
@@ -3863,7 +3863,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=32"></script>
+<script src="lovely-cart.js?v=33"></script>
 <script>/* creatine type switch */
 document.querySelectorAll(".cr-type").forEach(function (b) { b.addEventListener("click", function () {
   document.querySelectorAll(".cr-type").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
@@ -3876,7 +3876,7 @@ document.querySelectorAll(".cr-type").forEach(function (b) { b.addEventListener(
 (function () {
   var g = document.getElementById("st-grid"); if (!g) return;
   var cards = [].slice.call(g.querySelectorAll(".st-card")), sortSel = document.getElementById("st-sort"), cat = "all";
-  var PR = { 15: { now: 78, was: 95.76, per: 3.25, save: 19 }, 30: { now: 98, was: 119.99, per: 4.08, save: 18 }, 50: { now: 119.76, was: 167.99, per: 4.99, save: 28 } }, GLP = { 15: "15g", 30: "30g", 50: "45g" }, GN = { 15: "15g", 30: "30g", 50: "45g" };
+  var PR = { 15: { now: 78, was: 107.76, per: 3.25, save: 28 }, 30: { now: 98, was: 119.99, per: 4.08, save: 18 }, 50: { now: 119.76, was: 167.99, per: 4.99, save: 28 } }, GLP = { 15: "15g", 30: "30g", 50: "45g" }, GN = { 15: "15g", 30: "30g", 50: "45g" };
   function m(v) { return "$" + (v % 1 ? v.toFixed(2) : String(v)); }
   function apply() {
     var n = 0, by = sortSel.value;
