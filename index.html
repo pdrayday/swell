@@ -3035,12 +3035,12 @@ html:not(#a):not(#b):not(#c):not(#d) body header.top.over:not(.solid) .logo img{
 /* wide screens (narrower ones keep the paragraph as it was, clear of the floating Build a box button): the paragraph is a size up and sits low, its last line level with the "5% of every dollar" pill; done with a transform so the bottle above it does not move */
 @media (min-width:1200px){html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage .lead{transform:translateY(51px) scale(1.25)!important;transform-origin:100% 100%!important}}
 /* the big cursive word is drawn as an outline only (no fill); it still writes itself in. Line weight is in the word's own units (vector-effect off), so it scales with the word, and so the write-in traces the whole outline: with a non-scaling stroke the dash is measured on screen and only part of the outline was ever drawn on wide screens */
-html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage .hs-draw path{fill-opacity:0!important;vector-effect:none!important;stroke-width:1.05px!important;stroke-linejoin:round!important;stroke-linecap:round!important}
+html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage .hs-draw path{fill-opacity:0!important;vector-effect:none!important;stroke-width:0.6px!important;stroke-linejoin:round!important;stroke-linecap:round!important}
 html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage .hs-word.hs-draw{opacity:.88!important}
 html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage.sec-pl .hs-word.hs-draw{opacity:.86!important}
-@media (max-width:860px){html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage .hs-draw path{stroke-width:1.85px!important}}
+@media (max-width:860px){html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage .hs-draw path{stroke-width:1.5px!important}}
 /* phone: the heading sits a little higher and the cursive word a little lower, so "Premium" clears the top tip of the y */
-@media (max-width:860px){html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage h1#h-shakes{top:-14px!important}html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage .hs-word.hs-draw{margin-top:10px!important}}
+@media (max-width:860px){html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage h1#h-shakes{top:-14px!important;font-size:7.1vw!important}}
 /* rose glow behind the bottle on the light shade (placed by the small script after the hero); it fades out as the rose shade comes in */
 /* the paragraph carries its own soft rose shadow so it stays readable where the light satin runs down behind it */
 html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage .lead,html:not(#a):not(#b):not(#c):not(#d) body .hero.hstage .lead *{text-shadow:0 0 20px var(--hl-ts1),0 0 9px var(--hl-ts1),0 1px 2px var(--hl-ts2)!important}
@@ -4578,7 +4578,7 @@ html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .hero.hstage .hs
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .hero.hstage .hs-draw>svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
 }
 @media (max-width:760px){
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .hero.hstage .hs-word.hs-draw{display:block!important;left:50%!important;right:auto!important;bottom:auto!important;width:min(170vw,78svh)!important;height:auto!important;margin:0!important;top:calc(var(--hh,62px) + 8px + min(170vw,78svh) / 2)!important;transform:translate(-50%,-50%) translate(0,9.4%) rotate(-90deg)!important;overflow:visible!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .hero.hstage .hs-word.hs-draw{display:block!important;left:50%!important;right:auto!important;bottom:auto!important;width:min(170vw,78svh)!important;height:auto!important;margin:0!important;top:calc(var(--hh,62px) + 24px + min(170vw,78svh) / 2)!important;transform:translate(-50%,-50%) translate(0,9.4%) rotate(-90deg)!important;overflow:visible!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .hero.hstage .hs-draw>svg{width:100%!important;height:auto!important;overflow:visible!important}
 }
 @media (prefers-reduced-motion:reduce){html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .hero.hstage .hs-draw path{animation:none!important;stroke-dashoffset:0!important}}
