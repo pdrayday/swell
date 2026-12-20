@@ -63,9 +63,9 @@ html body :is(#creatine-info, #gummies-info, #super-greens-info, #caffeine-info,
   html body section#creatine-info.cr-all { padding-top: 14px !important; }
   html body :is(#super-greens-info .sg-wrap, #hydration-info .sg-wrap, #nootropic-info .sg-wrap, #caffeine-info .caff-wrap, #protein-gummies-info .caff-wrap, #creatine-info .crx) { display: flex !important; flex-direction: column !important; gap: 8px !important; align-items: stretch !important; min-height: 0 !important; }
   html body :is(#super-greens-info .sg-image, #hydration-info .sg-image, #nootropic-info .sg-image, #caffeine-info .caff-image, #protein-gummies-info .caff-image) {
-    width: auto !important; max-width: 100% !important; height: 26svh !important; max-height: 26svh !important; aspect-ratio: 1122 / 1402 !important; object-fit: cover !important; align-self: center !important; margin: 0 !important; order: 0 !important;
+    width: auto !important; max-width: 100% !important; height: 43svh !important; max-height: 43svh !important; aspect-ratio: 1122 / 1402 !important; object-fit: cover !important; align-self: center !important; margin: 0 !important; order: 0 !important;
   }
-  html body #creatine-info .crx-img { width: auto !important; height: 26svh !important; max-width: 100% !important; aspect-ratio: 1100 / 1375 !important; align-self: center !important; margin: 0 !important; order: 0 !important; }
+  html body #creatine-info .crx-img { width: auto !important; height: 43svh !important; max-width: 100% !important; aspect-ratio: 1100 / 1375 !important; align-self: center !important; margin: 0 !important; order: 0 !important; }
   html body #creatine-info .crx-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
   html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info) h2,
   html body #creatine-info .crx-info h3 { font-size: clamp(23px, 6.6vw, 30px) !important; line-height: 1.04 !important; margin: 0 0 5px !important; }
@@ -101,3 +101,29 @@ html body :is(#creatine-info, #gummies-info, #super-greens-info, #caffeine-info,
 /* the 30-pack picture sits in a zoom button: keep it centred and the size of the picture */
 html body :is(#creatine-info, #super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info) .pouch-zoom { align-self: center !important; justify-self: center !important; width: auto !important; max-width: 100% !important; margin: 0 !important; }
 html body :is(#creatine-info, #super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info) .pouch-zoom > img { margin: 0 !important; }
+
+/* phones: bigger picture, tighter info under it */
+@media (max-width: 860px) {
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info) h2,
+  html body #creatine-info .crx-info h3 { font-size: clamp(21px, 6.2vw, 27px) !important; white-space: normal !important; margin: 2px 0 4px !important; }
+  html body :is(#creatine-info, #super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info) .fit-d { font-size: 13.5px !important; line-height: 1.35 !important; margin: 0 0 8px !important; }
+  /* the chips show the flavor, so the "Flavor:" line goes */
+  html body :is(#creatine-info .crx-lbl, #super-greens-info .sg-flavor-title, #hydration-info .sg-flavor-title, #nootropic-info .sg-flavor-title, #caffeine-info .caff-label, #protein-gummies-info .caff-label) { display: none !important; }
+  /* package choice on one line each */
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack { margin: 0 0 8px !important; gap: 8px !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button { display: flex !important; align-items: baseline !important; justify-content: center !important; gap: 0 4px !important; flex-wrap: wrap !important; white-space: nowrap !important; padding: 8px 4px !important; font-size: 13px !important; line-height: 1.15 !important; min-width: 0 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button small { display: inline !important; font-size: 11.5px !important; margin: 0 !important; opacity: .85; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button small::before { content: "\00b7  "; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info) .sg-flavors,
+  html body :is(#caffeine-info, #protein-gummies-info) .caff-choices,
+  html body #creatine-info .crx-chips { margin: 0 !important; }
+  html body :is(#super-greens-info .sg-link, #hydration-info .sg-link, #nootropic-info .sg-link, #caffeine-info .caff-link, #protein-gummies-info .caff-link, #creatine-info .crx-btn) { margin: 10px 0 0 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why { margin: 12px 0 0 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why li { flex-basis: 64% !important; padding: 7px 11px !important; }
+}
+/* Creatine uses older markup: match it to the other gummies */
+html body #creatine-info .crx-info h3:not(#f1):not(#f2):not(#f3) { font-weight: 400 !important; letter-spacing: -.035em !important; line-height: 1.04 !important; }
+html body #creatine-info .crx-chips > button:not(#f1):not(#f2):not(#f3) { font-weight: 400 !important; line-height: 1.6 !important; }
+html body #creatine-info .crx-btn:not(#f1):not(#f2):not(#f3) { line-height: 1.6 !important; }
+@media (min-width: 861px) { html body #creatine-info .crx-info h3:not(#f1):not(#f2):not(#f3) { font-size: clamp(26px, min(4.6svh, 3.4vw), 54px) !important; } }
+@media (max-width: 860px) { html body #creatine-info .crx-info h3:not(#f1):not(#f2):not(#f3) { font-size: clamp(21px, 6.2vw, 27px) !important; } }
