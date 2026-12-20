@@ -3,7 +3,7 @@
 
   // One selection for each product, shared across its card and feature section.
   const products = [
-    { cat: 'creatine', key: 'creatine', param: 'creatine-gummies', detail: 'gummies-info', feature: 'gummies' },
+    { cat: 'creatine', key: 'creatine', param: 'creatine-gummies', detail: 'gummies-info', feature: 'gummies', bagVersion: 10 },
     { cat: 'greens', key: 'greens', param: 'greens', detail: 'super-greens-info', feature: 'super-greens' },
     { cat: 'caffeine', key: 'energy', param: 'energy', detail: 'caffeine-info', feature: 'energy-shop' },
     { cat: 'protein-gummies', key: 'protein', param: 'protein-gummies', detail: 'protein-gummies-info' },
@@ -140,71 +140,190 @@
     if (active) image.parentNode.setAttribute('aria-label', 'Enlarge label for ' + image.alt);
   }
 
-  // Match the printed backs. A dash is a pending amount, never a zero.
+  // Mockup specifications. The same serving data supplies all three package backs.
   const nutrition = {
     creatine: {
-      serving: 1,
-      rows: [['Creatine', '3 g', '†'], ['Collagen peptides', '—', '†']],
-      ingredients: 'Creatine monohydrate and collagen peptides.'
+      serving: 1, weight: 9, gramsSugar: 1,
+      highlight: '3 g creatine per gummy',
+      rows: [
+        ['Calories', '15', ''],
+        ['Total Carbohydrate', '4 g', '1%'],
+        ['Dietary Fiber', '2 g', '7%'],
+        ['Total Sugars', '1 g', '†'],
+        ['Includes 1 g Added Sugars', '', '2%'],
+        ['Sodium', '10 mg', '<1%'],
+        ['Creatine (from monohydrate)', '3 g', '†'],
+        ['Bovine collagen peptides', '300 mg', '†']
+      ],
+      ingredientsByFlavor: {
+        'watermelon': 'Resistant tapioca dextrin, water, cane sugar, tapioca maltodextrin, pectin, natural flavor, citric acid, sodium citrate, beet juice (color), monk fruit extract, sucralose.',
+        'blue-raspberry': 'Resistant tapioca dextrin, water, cane sugar, tapioca maltodextrin, pectin, natural flavor, citric acid, sodium citrate, butterfly pea flower extract (color), monk fruit extract, sucralose.',
+        'sour-apple': 'Resistant tapioca dextrin, water, cane sugar, tapioca maltodextrin, pectin, natural flavor, citric acid, sodium citrate, butterfly pea flower extract (color), turmeric (color), monk fruit extract, sucralose.'
+      },
+      allergen: '',
+      note: 'One gummy per serving. Each 10-gummy pouch holds 10 servings.'
     },
     greens: {
-      basis: 'per daily serving',
-      fiber: true,
-      rows: [['Vitamin C', '80 mg', '89%']],
-      ingredients: 'Spirulina, kale, spinach, broccoli, mushrooms, prebiotic fiber and vitamin C.'
+      serving: 10, weight: 25, gramsSugar: 8,
+      highlight: '80 mg vitamin C per serving',
+      rows: [
+        ['Calories', '60', ''],
+        ['Total Carbohydrate', '18 g', '7%'],
+        ['Dietary Fiber', '6 g', '21%'],
+        ['Soluble Fiber', '6 g', '†'],
+        ['Total Sugars', '8 g', '†'],
+        ['Includes 8 g Added Sugars', '', '16%'],
+        ['Vitamin C (ascorbic acid)', '80 mg', '89%'],
+        ['Vitamin B6 (pyridoxine HCl)', '1.7 mg', '100%'],
+        ['Sodium', '25 mg', '1%'],
+        ['Spirulina powder', '250 mg', '†'],
+        ['Kale leaf', '200 mg', '†'],
+        ['Spinach leaf', '150 mg', '†'],
+        ['Broccoli floret', '150 mg', '†'],
+        ['Shiitake fruiting body extract', '150 mg', '†']
+      ],
+      ingredientsByFlavor: {
+        'watermelon': 'Cane sugar, chicory root inulin, water, tapioca maltodextrin, pectin, citric acid, natural flavor, sodium citrate, beet juice (color), monk fruit extract, sucralose.',
+        'blue-raspberry': 'Cane sugar, chicory root inulin, water, tapioca maltodextrin, pectin, citric acid, natural flavor, sodium citrate, butterfly pea flower extract (color), monk fruit extract, sucralose.',
+        'sour-apple': 'Cane sugar, chicory root inulin, water, tapioca maltodextrin, pectin, citric acid, natural flavor, sodium citrate, butterfly pea flower extract (color), turmeric (color), monk fruit extract, sucralose.'
+      },
+      allergen: '',
+      note: ''
     },
     energy: {
-      basis: 'per gummy',
-      rows: [['Caffeine', '5 mg', '†'], ['L-carnitine', '—', '†'], ['L-theanine', '—', '†'], ['Citicoline', '—', '†']],
-      ingredients: 'Caffeine, L-carnitine, L-theanine and citicoline.'
+      serving: 10, weight: 25, gramsSugar: 8,
+      highlight: '5 mg caffeine per gummy',
+      rows: [
+        ['Calories', '60', ''],
+        ['Total Carbohydrate', '17 g', '6%'],
+        ['Dietary Fiber', '5 g', '18%'],
+        ['Total Sugars', '8 g', '†'],
+        ['Includes 8 g Added Sugars', '', '16%'],
+        ['Sodium', '25 mg', '1%'],
+        ['L-carnitine', '1000 mg', '†'],
+        ['Citicoline', '250 mg', '†'],
+        ['L-theanine (tea leaf)', '100 mg', '†'],
+        ['Caffeine', '50 mg', '†']
+      ],
+      ingredientsByFlavor: {
+        'watermelon': 'Cane sugar, water, resistant tapioca dextrin, tapioca maltodextrin, pectin, citric acid, natural flavor, sodium citrate, beet juice (color), monk fruit extract, sucralose.',
+        'blue-raspberry': 'Cane sugar, water, resistant tapioca dextrin, tapioca maltodextrin, pectin, citric acid, natural flavor, sodium citrate, butterfly pea flower extract (color), monk fruit extract, sucralose.',
+        'sour-apple': 'Cane sugar, water, resistant tapioca dextrin, tapioca maltodextrin, pectin, citric acid, natural flavor, sodium citrate, butterfly pea flower extract (color), turmeric (color), monk fruit extract, sucralose.'
+      },
+      allergen: '',
+      note: 'Contains caffeine. Adults only. Each gummy contains 5 mg of caffeine.'
     },
     protein: {
-      basis: 'per gummy',
-      fiber: true,
-      rows: [['Protein', '2 g', '—']],
-      ingredients: 'Whey protein isolate (milk) and soluble fiber.',
-      allergen: 'Milk'
+      serving: 10, weight: 50, gramsSugar: 8,
+      highlight: '2 g protein per gummy',
+      rows: [
+        ['Calories', '140', ''],
+        ['Total Carbohydrate', '17 g', '6%'],
+        ['Dietary Fiber', '6 g', '21%'],
+        ['Soluble Fiber', '6 g', '†'],
+        ['Total Sugars', '8 g', '†'],
+        ['Includes 7 g Added Sugars', '', '14%'],
+        ['Protein (whey protein isolate)', '20 g', '40%'],
+        ['Calcium', '120 mg', '9%'],
+        ['Sodium', '60 mg', '3%'],
+        ['Potassium', '110 mg', '2%']
+      ],
+      ingredientsByFlavor: {
+        'watermelon': 'Water, cane sugar, resistant tapioca dextrin, tapioca maltodextrin, pectin, citric acid, natural flavor, beet juice (color), sodium citrate, monk fruit extract, sucralose.',
+        'blue-raspberry': 'Water, cane sugar, resistant tapioca dextrin, tapioca maltodextrin, pectin, citric acid, natural flavor, butterfly pea flower extract (color), sodium citrate, monk fruit extract, sucralose.',
+        'sour-apple': 'Water, cane sugar, resistant tapioca dextrin, tapioca maltodextrin, pectin, citric acid, natural flavor, sodium citrate, butterfly pea flower extract (color), turmeric (color), monk fruit extract, sucralose.'
+      },
+      allergen: 'Milk',
+      note: ''
     },
     hydration: {
-      rows: [['Vitamin C', '—', '—'], ['Magnesium', '—', '—'], ['Zinc', '—', '—']],
-      ingredients: 'Electrolytes, including magnesium, plus zinc and vitamin C.'
+      serving: 10, weight: 25, gramsSugar: 8,
+      highlight: '200 mg sodium per serving',
+      rows: [
+        ['Calories', '60', ''],
+        ['Total Carbohydrate', '17 g', '6%'],
+        ['Dietary Fiber', '5 g', '18%'],
+        ['Total Sugars', '8 g', '†'],
+        ['Includes 8 g Added Sugars', '', '16%'],
+        ['Vitamin C (ascorbic acid)', '90 mg', '100%'],
+        ['Magnesium (as citrate)', '50 mg', '12%'],
+        ['Zinc (as citrate)', '3 mg', '27%'],
+        ['Sodium (as citrate)', '200 mg', '9%'],
+        ['Potassium (as citrate)', '150 mg', '3%']
+      ],
+      ingredientsByFlavor: {
+        'watermelon': 'Cane sugar, water, resistant tapioca dextrin, tapioca maltodextrin, pectin, citric acid, natural flavor, beet juice (color), monk fruit extract, sucralose.',
+        'blue-raspberry': 'Cane sugar, water, resistant tapioca dextrin, tapioca maltodextrin, pectin, citric acid, natural flavor, butterfly pea flower extract (color), monk fruit extract, sucralose.',
+        'sour-apple': 'Cane sugar, water, resistant tapioca dextrin, tapioca maltodextrin, pectin, citric acid, natural flavor, butterfly pea flower extract (color), turmeric (color), monk fruit extract, sucralose.'
+      },
+      allergen: '',
+      note: 'Enjoy with water.'
     },
     nootropic: {
-      rows: ['Lion’s mane', 'Cordyceps', 'Reishi', 'Maitake', 'Chaga', 'Coriolus'].map(name => [name, '—', '†']),
-      ingredients: 'Lion’s mane, cordyceps, reishi, maitake, chaga and coriolus.'
+      serving: 10, weight: 25, gramsSugar: 8,
+      highlight: '1,000 mg mushroom extracts per serving',
+      rows: [
+        ['Calories', '60', ''],
+        ['Total Carbohydrate', '18 g', '7%'],
+        ['Dietary Fiber', '6 g', '21%'],
+        ['Total Sugars', '8 g', '†'],
+        ['Includes 8 g Added Sugars', '', '16%'],
+        ['Sodium', '25 mg', '1%'],
+        ['Lion’s mane', '300 mg', '†'],
+        ['Cordyceps', '200 mg', '†'],
+        ['Reishi', '150 mg', '†'],
+        ['Maitake', '150 mg', '†'],
+        ['Chaga (sclerotium)', '100 mg', '†'],
+        ['Coriolus (turkey tail)', '100 mg', '†']
+      ],
+      ingredientsByFlavor: {
+        'watermelon': 'Cane sugar, resistant tapioca dextrin, water, tapioca maltodextrin, pectin, citric acid, natural flavor, sodium citrate, beet juice (color), monk fruit extract, sucralose.',
+        'blue-raspberry': 'Cane sugar, resistant tapioca dextrin, water, tapioca maltodextrin, pectin, citric acid, natural flavor, sodium citrate, butterfly pea flower extract (color), monk fruit extract, sucralose.',
+        'sour-apple': 'Cane sugar, resistant tapioca dextrin, water, tapioca maltodextrin, pectin, citric acid, natural flavor, sodium citrate, butterfly pea flower extract (color), turmeric (color), monk fruit extract, sucralose.'
+      },
+      allergen: '',
+      note: '10:1 mushroom extracts from fruiting bodies, except chaga from sclerotium.'
     }
   };
 
-  // Reuse the bottle sheet's facts typography, rules, and ingredient block.
-  function factsPanel(facts) {
-    const row = (label, amount, dv, style = '') =>
-      `<div class="r ${style}"><span>${label} ${amount}</span><b>${dv}</b></div>`;
+  function factsPanel(facts, slug) {
+    const [calories, ...lines] = facts.rows;
+    const active = lines.findIndex(([name, , dv]) =>
+      dv === '†' && !['Total Sugars', 'Soluble Fiber'].includes(name));
+    const rows = lines.map(([name, amount, dv], index) => {
+      const inset = /^(Includes |Soluble Fiber)/.test(name) ? ' i2'
+        : /^(Total Sugars|Dietary Fiber)/.test(name) ? ' i1' : '';
+      const label = /^(Total Carbohydrate|Protein|Sodium)/.test(name) ? '<b>' + name + '</b>' : name;
+      const rule = index === active - 1 || index === lines.length - 1 ? ' thick' : '';
+      return `<div class="r${inset}${rule}"><span>${label}${amount ? ' ' + amount : ''}</span><b>${dv.replace('<', '&lt;')}</b></div>`;
+    });
     return `
       <section class="nf" aria-label="Supplement Facts">
         <h3>Supplement Facts</h3>
         <div class="srv">
+          <div><b>Serving size</b><b>${facts.serving === 1 ? '1 gummy' : facts.serving + ' gummies'} (${facts.weight} g)</b></div>
           <div>Servings per container <b class="gf-servings"></b></div>
-          <div><b>Serving size</b> <b>${facts.serving ? '1 gummy' : '—'}</b></div>
         </div>
-        <div class="cal"><span>Calories</span><span>—</span></div>
-        <div class="dvh"><span>Amount ${facts.basis || 'per serving'}</span><span>% Daily Value*</span></div>
-        ${row('<b>Total Carbohydrate</b>', '—', '—')}
-        ${facts.fiber ? row('Dietary Fiber', '—', '—', 'i1') : ''}
-        ${row('Total Sugars', '—', '†', 'i1')}
-        ${row('Includes Added Sugars', '—', '—', 'i2 thick')}
-        <div class="vit">${facts.rows.map(([label, amount, dv]) => row(label, amount, dv)).join('')}</div>
-        <p class="foot">* % Daily Value shows how much a serving contributes to your daily diet.<br>
-          † Daily Value not established. A dash means the value is unconfirmed.</p>
+        <div class="cal"><span>Calories</span><span>${calories[1]}</span></div>
+        <div class="dvh"><span>Amount per serving</span><span>% Daily Value*</span></div>
+        ${rows.join('')}
+        <p class="foot">* Percent Daily Values are based on a 2,000 calorie diet.<br>
+          † Daily Value not established.</p>
       </section>
       <div class="sh-extra">
-        <p><b>Key ingredients</b> · ${facts.ingredients}</p>
-        ${facts.allergen ? `<p><b>Contains</b> · ${facts.allergen}.</p>` : ''}
-        <p><b>Sugar target</b> · Up to 1 g per gummy<span class="gf-sugar"></span>. Final sugar content is unconfirmed.</p>
+        <p><b>Other ingredients</b> · ${facts.ingredientsByFlavor[slug]}</p>
+        ${facts.allergen ? `<p><b>Contains ${facts.allergen.toLowerCase()}.</b></p>` : ''}
+        ${facts.note ? `<p><b>${facts.note}</b></p>` : ''}
+        <p><b>Up to 1 g of sugar per gummy</b> · ${facts.gramsSugar * bag.each / facts.serving} g total sugars per 10-gummy pouch.</p>
+        <p class="gf-net"></p>
       </div>`;
   }
 
+
   function showNutrition(product, name, flavor, format, trigger) {
     const facts = nutrition[product.key];
+    const slug = flavor.toLowerCase().replace(/ /g, '-');
+    const folder = slug === 'watermelon' ? '' : slug + '/';
     const views = [
       ['container', 'Container', packages.container.subtitle, packages.container.count],
       ['bag', '30-pack bag', bag.packs + ' × ' + bag.each + ' gummies', total],
@@ -226,12 +345,13 @@
             <h2 id="gf-flavor"></h2>
             <p class="kind" id="gf-name"></p>
             <p class="d gf-count" aria-live="polite"></p>
-            <p class="gf-target">Sugar target · Up to 1 g per gummy</p>
+            <p class="gf-target">${facts.highlight}</p>
+            <p class="gf-proposal">Proposed formula</p>
           </div>
         </div>
         <div class="sh-size three gf-options" role="group" aria-label="View package"></div>
         <button type="button" class="btn sh-add gf-enlarge">Enlarge label</button>
-        ${factsPanel(facts)}
+        ${factsPanel(facts, slug)}
       </div>`;
     const find = selector => dialog.querySelector(selector);
     const body = find('.sh-body');
@@ -250,11 +370,11 @@
         button.setAttribute('aria-pressed', String(i === index));
       });
       find('.gf-count').textContent = label + ' · ' + (key === 'bag' ? total + ' gummies' : subtitle);
-      find('.gf-servings').textContent = facts.serving ? count / facts.serving : '—';
-      find('.gf-sugar').textContent = index ? ', or up to ' + bag.each + ' g per ' + bag.each + '-gummy pouch' : '';
+      find('.gf-servings').textContent = count / facts.serving;
+      find('.gf-net').textContent = 'Net weight · ' + (count * facts.weight / facts.serving).toLocaleString('en-US') + ' g';
       image.alt = name + ', ' + flavor + ', ' + label + ' back with Supplement Facts and ingredients';
       photo.setAttribute('aria-label', 'Enlarge ' + label.toLowerCase() + ' label');
-      image.src = 'img/gummy-facts/' + product.key + '-' + key + '.webp?v=2';
+      image.src = 'img/gummy-facts/' + folder + product.key + '-' + key + '.webp?v=3';
       enlarge.textContent = 'Enlarge ' + label.toLowerCase() + ' label';
     }
     views.forEach(([, label, subtitle], i) => {

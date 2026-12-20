@@ -322,3 +322,20 @@ dialog.sheet.gummy-facts.gf-large {
 .gf-large.gf-fitted .sh-top .gf-photo,
 .gf-large.gf-fitted .sh-top .gf-photo img { height: 100%; min-width: 0; }
 .gf-large.gf-fitted .sh-top .gf-photo { cursor: zoom-in; }
+.gummy-facts .gf-info .gf-proposal {
+  display: inline-block;
+  margin-top: 9px;
+  background: #fff5f9;
+  border-radius: 16px;
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 650;
+}
+.gummy-facts .nf .r { gap: 6px; }
+.gummy-facts .nf .r > b { white-space: nowrap; }
+@media (max-width: 380px) {
+  .gummy-facts .nf .r, .gummy-facts .nf .srv { font-size: 12px; }
+  .gummy-facts .nf .r.i2 { padding-left: 19px; }
+  .gummy-facts .gf-info .gf-proposal { font-size: 11px; }
+}
