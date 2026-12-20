@@ -64,7 +64,7 @@
     secs.forEach(function (s) {
       s.setAttribute("data-lp", "");
       /* More products and the lifestyle feed sit a shade or two deeper than the petal, fading in and out at the edges; deep rose type stays readable on it */
-      s.style.setProperty("background", (s.matches("section.cats, section.ds-sec") ? DEEPER + ", " : "") + "var(--lp-bg) center/cover no-repeat, #f6d3e1", "important");
+      s.style.setProperty("background", (s.matches("section.cats, section.ds-sec") ? DEEPER + " border-box, " : "") + "var(--lp-bg) center/cover no-repeat border-box, #f6d3e1", "important");
       if (getComputedStyle(s).position === "static") s.style.position = "relative";
       /* every section stays on the light petal; only the hero changes shade */
       [].forEach.call(s.querySelectorAll("*"), function (e) {

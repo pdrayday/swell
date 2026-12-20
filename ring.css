@@ -77,3 +77,6 @@
   #cartpage .cline.cline .cimg:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { height: 190px !important; display: flex !important; align-items: center; justify-content: center; }
   #cartpage .cline.cline .cimg img:not(#rg1):not(#rg2):not(#rg3):not(#rg4) { width: auto !important; height: 100% !important; max-width: 100% !important; }
 }
+
+/* Gradient fills on buttons and chips start at the outer edge, so the gradient never wraps into a 1px border and leaves a stray line of the wrong colour */
+html body :is(button, a, label, summary, [role="button"], [aria-pressed], [aria-selected], [aria-checked], .tick, .seg > *, .chip, .pill, .give-card):not(#rg1):not(#rg2):not(#rg3):not(#rg4):not(#rg5) { background-origin: border-box !important; }
