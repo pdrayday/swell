@@ -8,7 +8,8 @@
     { cat: 'caffeine', key: 'energy', param: 'energy', detail: 'caffeine-info', feature: 'energy-shop' },
     { cat: 'protein-gummies', key: 'protein', param: 'protein-gummies', detail: 'protein-gummies-info' },
     { cat: 'hydration', key: 'hydration', param: 'hydration', detail: 'hydration-info', feature: 'hydration-home' },
-    { cat: 'nootropic', key: 'nootropic', param: 'nootropic', detail: 'nootropic-info', feature: 'nootropic-home' }
+    { cat: 'nootropic', key: 'nootropic', param: 'nootropic', detail: 'nootropic-info', feature: 'nootropic-home',
+      bagVersion: 9, packet: 'img/pouches/nootropic-single-{k}.webp?v=1' }
   ];
   // Keep the existing "pouch" deep links. One cart unit is the entire bag.
   const bag = { packs: 30, each: 10, price: 69.99 };
@@ -64,13 +65,57 @@
     close.type = 'button';
     close.setAttribute('aria-label', 'Close bag label');
     close.textContent = '×';
+    // The individual pouch is a second label view of the same bag.
+    if (image.dataset.packet) {
+      const options = document.createElement('div');
+      options.className = 'label-options';
+      options.setAttribute('role', 'group');
+      options.setAttribute('aria-label', 'Package photos');
+      const photos = [
+        { label: '30-pack bag', src: image.src, alt: image.alt },
+        { label: 'Inner pouch', src: image.dataset.packet, alt: image.dataset.packetAlt }
+      ];
+      photos.forEach((item, index) => {
+        const choice = document.createElement('button');
+        choice.type = 'button';
+        choice.textContent = item.label;
+        choice.setAttribute('aria-pressed', String(index === 0));
+        choice.addEventListener('click', () => {
+          for (const button of options.children) {
+            button.setAttribute('aria-pressed', String(button === choice));
+          }
+          photo.src = item.src;
+          photo.alt = item.alt;
+          dialog.setAttribute('aria-label', item.alt);
+          centerPhoto();
+        });
+        options.append(choice);
+      });
+      const zoom = document.createElement('button');
+      zoom.type = 'button';
+      zoom.className = 'label-zoom';
+      zoom.textContent = '+';
+      zoom.setAttribute('aria-label', 'Zoom in');
+      zoom.addEventListener('click', () => {
+        const magnified = view.classList.toggle('magnified');
+        zoom.textContent = magnified ? '−' : '+';
+        zoom.setAttribute('aria-label', magnified ? 'Fit image' : 'Zoom in');
+        centerPhoto();
+      });
+      dialog.append(options, zoom);
+    }
     dialog.append(view, close);
-    dialog.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (!event.target.closest('.label-options, .label-zoom')) dialog.close();
+    });
     dialog.addEventListener('close', () => dialog.remove(), { once: true });
     document.body.append(dialog);
     dialog.showModal();
-    view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
-    view.scrollTop = (view.scrollHeight - view.clientHeight) / 2;
+    function centerPhoto() {
+      view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
+      view.scrollTop = (view.scrollHeight - view.clientHeight) / 2;
+    }
+    centerPhoto();
   }
 
   function enableLabelView(image, active) {
@@ -151,11 +196,17 @@
 
         // Creatine uses separate tile and full-size container photos.
         const full = option.dataset.src || container.replace('_tile.webp', '.webp');
-        const src = pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=8'
+        const src = pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=' + (product.bagVersion || 8)
           : root === card ? container : full;
         if (image.getAttribute('src') !== src) image.src = src;
         image.alt = name + ', ' + flavor + ', ' + (pouch ? pack.detail : pack.count + '-gummy container');
-        if (root === detail) enableLabelView(image, pouch);
+        if (root === detail) {
+          if (product.packet && pouch) {
+            image.dataset.packet = product.packet.replace('{k}', slug);
+            image.dataset.packetAlt = name + ', ' + flavor + ', inner pouch of ' + bag.each + ' gummies';
+          }
+          enableLabelView(image, pouch);
+        }
         root.querySelectorAll('[data-var], #gm-name, [data-sg-name], [data-hydration-name], [data-caff-name], [data-pg-name]')
           .forEach(el => { el.textContent = flavor; });
         root.querySelectorAll('[data-cnt]').forEach(el => { el.textContent = pack.count + ' gummies'; });

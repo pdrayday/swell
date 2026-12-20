@@ -20,7 +20,8 @@
         if (item.name === "Lovely Energy Shot Gummies") item.name = "Lovely Energy Gummies";
         if (typeof item.img !== "string") return;
         var image = item.img.split("?")[0];
-        if (/^img\/pouches\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=8";
+        if (/^img\/pouches\/[\w-]+\.webp$/.test(image)) item.img = image + (image.startsWith("img/pouches/nootropic-") ? "?v=9" : "?v=8");
+        if (/^img\/gummies-satin\/nootropic\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=2";
         if (/^img\/gummies-satin\/protein\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=16";
         if (/^img\/gummies-satin\/(energy-shot|hydration)\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=17";
         if (/^img\/supergreens-v4\/[\w-]+\.png$/.test(image)) item.img = image + "?v=9";

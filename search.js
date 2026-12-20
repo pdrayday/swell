@@ -23,7 +23,7 @@
     { t: "Lovely Mini", d: "Lovely Mini: a little 8 fl oz bottle with 15g protein, in all five flavors.", url: "products.html#mini-info", img: "img/mini/van_tile.webp?v=mf1", k: "mini small little bottle 15g 8 oz kids snack lunchbox vanilla chocolate peanut butter cookie butter matcha" },
     { t: "All products", d: "Shakes, creatine and gummies.", url: "products.html", k: "products everything catalog" },
     { t: "Lovely Pass", d: "One membership for your box and the Lovely fridge. Member prices and points.", url: "index.html#lovelypass", img: "img/shot_pass.webp?v=31", k: "pass membership member points rewards free shake qr code app" },
-    { t: "Lovely Nootropic Mushroom Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#nootropic-info", img: "img/gummies-satin/nootropic/watermelon.webp?v=1", gum: "nootropic", param: "nootropic", k: "pouch daily heart lion's mane lions mane cordyceps reishi maitake chaga coriolus mushrooms" },
+    { t: "Lovely Nootropic Mushroom Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#nootropic-info", img: "img/gummies-satin/nootropic/watermelon.webp?v=2", gum: "nootropic", param: "nootropic", k: "pouch daily heart lion's mane lions mane cordyceps reishi maitake chaga coriolus mushrooms" },
     { t: "Find a Lovely fridge", d: "Grab a cold Lovely at studios, gyms and campuses.", url: "index.html#find", img: "img/shot_map.webp?v=30r", k: "fridge find near me location map store where buy cold studio gym campus" },
     { t: "Stock Lovely at your studio", d: "Own a studio or gym? Get a Lovely fridge.", url: "index.html#host", k: "studio owner gym host fridge wholesale stock business partner" },
     { t: "Become an affiliate", d: "Creators and instructors earn commission.", url: "affiliate.html", k: "affiliate ambassador creator influencer commission earn partner code" },
@@ -183,7 +183,7 @@
     var flavor = matches.length === 1 ? matches[0].replace(" ", "-") : "watermelon";
     var img;
     if (pouch) {
-      img = "img/pouches/" + it.gum + "-" + flavor + ".webp?v=8";
+      img = "img/pouches/" + it.gum + "-" + flavor + ".webp?v=" + (it.gum === "nootropic" ? 9 : 8);
     } else {
       var shortName = { "blue-raspberry": "blue", "sour-apple": "apple" };
       img = it.img.replace("watermelon", it.gum === "creatine" && shortName[flavor] || flavor);
