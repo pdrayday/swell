@@ -242,133 +242,83 @@ html body .st-card .gummy-facts-link.nf-link {
   html body .st-card .gummy-facts-link.nf-link { grid-column: 1 / -1; }
 }
 
-html:has(.gummy-facts[open]) { overflow: hidden; }
-html body dialog.gummy-facts {
-  --wine: #86234c;
-  --rose: #ad285b;
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  background: #fffafb;
-  border: 0;
-  border-radius: 26px;
-  color: #492539;
-  font: 500 17px/1.5 var(--body);
-  padding: 0;
-  width: min(94vw, 1020px);
-  max-width: 100%;
-  max-height: 93dvh;
-  contain: paint;
-  overflow: hidden;
-  box-shadow: 0 20px 80px #40052055;
-}
-.gummy-facts[open] { display: flex; flex-direction: column; }
-.gummy-facts::backdrop { background: #340b21a6; backdrop-filter: blur(6px); }
-.gummy-facts :is(button,h2,h3,p,dt,dd,dl) {
-  font: inherit;
-  letter-spacing: normal;
-  text-align: left;
-  text-shadow: none;
-  color: inherit;
-  -webkit-text-fill-color: currentColor;
+/* Use the same sheet, package picker and facts panel as the bottles. */
+html:has(.gummy-facts[open]), html:has(.gummy-facts[open]) body { overflow: hidden; }
+dialog.sheet.gummy-facts {
   margin: 0;
+  border: 0;
+  max-width: none;
+  font: inherit;
+  color: #a0225a;
+  color-scheme: light;
 }
-.gummy-facts button { background: none; cursor: pointer; border: none; padding: 0; }
-.gummy-facts button:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
-.gummy-facts > header {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 22px 30px;
-  border-bottom: 1px solid #eed4df;
-  color: var(--wine);
+.gummy-facts::backdrop { background: rgba(20,8,13,.45); }
+html body .gummy-facts :is(button, p, span, b, div) {
+  color: #a0225a;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
 }
-.gummy-facts header p { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
-.gummy-facts header h2 { font-size: clamp(23px,3vw,36px); letter-spacing: -.035em; font-weight: 650; line-height: 1.12; }
-.gummy-facts button.gf-close {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #fae5ed;
-  font: 26px/1 Arial, sans-serif;
-  text-align: center;
-}
-.gf-content {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  display: grid;
-  grid-template-columns: 49% 51%;
-  align-items: start;
-  min-height: 0;
-}
-.gf-preview { position: sticky; top: 0; background: #fbdde9; }
-.gummy-facts .gf-photo {
-  position: relative;
-  display: block;
+.gummy-facts button:focus-visible { outline: 2px solid #a0225a; outline-offset: 2px; }
+.gummy-facts .sh-grab { cursor: default; }
+.gummy-facts .sh-x { padding: 0; }
+.gummy-facts .sh-top .gf-photo {
   width: 100%;
-  height: min(72dvh, 690px);
-  background: #fbdde9;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: #fce0ec;
+  overflow: hidden;
   cursor: zoom-in;
+  aspect-ratio: 444/720;
 }
-.gummy-facts .gf-photo:focus-visible { outline-offset: -4px; }
-.gf-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.gf-photo span {
-  position: absolute;
-  right: 16px;
-  bottom: 14px;
-  background: #fffafbf5;
-  color: var(--wine);
-  padding: 7px 13px;
-  font-size: 14px;
+.gummy-facts .sh-top .gf-photo img { width: 100%; height: 100%; object-fit: contain; filter: none; }
+.gummy-facts .gf-target { font-size: 14px; }
+.gummy-facts .gf-options span { display: block; margin-top: 3px; }
+.gummy-facts .nf :is(.srv > div, .dvh) { display: flex; justify-content: space-between; gap: 6px; }
+.gummy-facts .nf .dvh { text-align: left; }
+.gummy-facts .nf .dvh span:last-child { text-align: right; }
+.gummy-facts .gf-back, .gummy-facts .gf-fit { display: none; }
+@media (max-width: 759px) {
+  dialog.sheet.gummy-facts { top: auto; width: 100%; }
+  .gummy-facts .sh-top { grid-template-columns: min(30vw, 130px) 1fr; gap: 12px; }
+  .gummy-facts .sh-top h2 { padding-right: 0; font-size: clamp(24px, 6vw, 32px); }
+  .gummy-facts:not(.gf-large) .sh-grab { height: 54px; }
+  .gummy-facts .gf-info :is(.d, .gf-target) { font-size: 13px; line-height: 1.4; }
+  .gummy-facts .gf-options button { padding: 9px 4px; text-align: center; }
+  html body .gummy-facts .sh-size.three button b { font-size: clamp(12px, 3.4vw, 15px); white-space: normal; }
+  .gummy-facts .gf-options button span { font-size: clamp(10px, 2.9vw, 12px); }
+}
+@media (max-width: 360px) {
+  html body .gummy-facts .nf h3 { font-size: 8.5vw !important; }
+}
+dialog.sheet.gummy-facts.gf-large {
+  width: min(100%, clamp(540px, 75dvh, 888px));
+  padding: 0;
+  overflow: hidden;
+  touch-action: auto;
+}
+.gf-large .sh-grab { display: flex; height: 64px; margin: 0; padding: 0 64px 0 8px; justify-content: space-between; }
+.gf-large .sh-grab span, .gf-large .sh-body > :not(.sh-top), .gf-large .gf-info { display: none !important; }
+.gf-large :is(.gf-back, .gf-fit) {
+  display: block;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: clamp(14px, 3.6vw, 16px);
   font-weight: 650;
-  border-radius: 30px;
-  box-shadow: 0 2px 12px #72224520;
+  padding: 10px;
 }
-.gf-copy { padding: clamp(20px,3vw,36px); }
-.gummy-facts .gf-flavor { font-size: 22px; letter-spacing: -.02em; color: var(--rose); font-weight: 650; }
-.gf-options { display: flex; border-radius: 32px; padding: 4px; margin: 14px 0 8px; background: #f9e7ef; }
-.gf-options button {
-  flex: 1;
-  padding: 5px 2px;
-  border-radius: 30px;
-  min-height: 42px;
-  font-size: 15px;
-  line-height: 1.15;
-  text-align: center;
-  font-weight: 600;
-  color: var(--wine);
+.gf-large .sh-body { overflow: auto; overscroll-behavior: contain; height: calc(88dvh - 64px); background: #fce0ec; }
+.gf-large .sh-top { display: block; padding: 0; }
+.gf-large .sh-top .gf-photo {
+  display: block;
+  aspect-ratio: auto;
+  min-width: min(145vw, 580px);
+  cursor: zoom-out;
+  border-radius: 0;
 }
-.gf-options button[aria-pressed="true"] { color: white; background: var(--rose); }
-.gummy-facts .gf-count { color: #795265; font-size: 15px; }
-.gummy-facts .gf-copy h3 { font-size: 21px; font-weight: 650; letter-spacing: -.02em; margin: 24px 0 6px; color: var(--wine); }
-.gf-amounts dl { display: grid; grid-template-columns: 1fr auto; border-block: 2px solid var(--wine); }
-.gf-amounts :is(dt,dd) { font-size: 20px; padding: 9px 0; }
-.gf-amounts dd { font-weight: 700; text-align: right; }
-.gf-amounts :is(dt,dd):nth-child(n+3) { border-top: 1px solid #e5c0d1; }
-.gummy-facts .gf-note { margin-top: 12px; font-weight: 650; }
-.gummy-facts .gf-warning { font-size: 15px; border: 1px solid currentColor; padding: 11px 14px; margin: 16px 0 0; }
-.gummy-facts .gf-disclosure { font-size: 14px; margin-top: 22px; color: #785165; }
-.gf-large .gf-content { display: block; }
-.gf-large .gf-copy { display: none; }
-.gf-large .gf-preview { position: static; }
-.gf-large button.gf-photo { cursor: zoom-out; height: auto; }
-.gf-large .gf-photo img { height: auto; }
-.gf-large .gf-photo span { position: fixed; bottom: 14px; right: 14px; }
-@media (max-width: 760px) {
-  html body dialog.gummy-facts { width: 95vw; max-height: 94dvh; font-size: 16px; border-radius: 21px; }
-  .gummy-facts > header { padding: 14px 18px; }
-  .gummy-facts header p { font-size: 13px; }
-  .gf-content { display: block; }
-  .gf-preview { position: relative; }
-  .gummy-facts .gf-photo { height: min(38dvh, 370px); }
-  .gf-photo span { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 13px; }
-  .gf-options button { font-size: 13px; }
-  .gummy-facts .gf-flavor, .gummy-facts .gf-copy h3 { font-size: 19px; }
-  .gummy-facts .gf-copy h3 { margin-top: 17px; }
-  .gf-copy { padding: 16px 18px 22px; }
-  .gf-large .gf-content { overflow: auto; }
-  .gf-large button.gf-photo { width: 140%; }
-}
+.gf-large .sh-top .gf-photo img { height: auto; }
+.gf-large.gf-fitted .sh-top,
+.gf-large.gf-fitted .sh-top .gf-photo,
+.gf-large.gf-fitted .sh-top .gf-photo img { height: 100%; min-width: 0; }
+.gf-large.gf-fitted .sh-top .gf-photo { cursor: zoom-in; }
