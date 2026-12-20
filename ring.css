@@ -85,3 +85,5 @@ html body #cartpage .cimg:not(#rg1):not(#rg2) { height: 200px !important; displa
 html body #cartpage .cimg img.pk:not(#rg1):not(#rg2) { width: auto !important; height: auto !important; max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; margin: 0 auto !important; }
 /* Lovely Pass fridge photo: keep the fridge's Lovely sign in view when the frame crops it on phones */
 html body #lovelypass .pass-shot img[src*="fridge_studio"]:not(#rg1):not(#rg2):not(#rg3):not(#rg4):not(#rg5) { object-position: 50% 8% !important; }
+/* flavor sheet: title and the "In every bottle" figures in deep rose on the light pink */
+html body .sheet:not(.passsheet) .sh-top h2:not(#rg1):not(#rg2):not(#rg3), html body .sheet:not(.passsheet) h2#sh-h:not(#rg1):not(#rg2):not(#rg3), html body .sheet:not(.passsheet) .ev li i:not(#rg1):not(#rg2):not(#rg3), html body .sheet:not(.passsheet) ul li > i:not(#rg1):not(#rg2):not(#rg3) { color: #a0225a !important; -webkit-text-fill-color: #a0225a !important; text-shadow: none !important; }

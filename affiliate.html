@@ -188,7 +188,7 @@ footer.site .logo img { height: 66px !important; }
 <style id="drawer-fit">html body .drawer nav { grid-template-rows: repeat(4, minmax(78px, 1fr)) !important; max-height: none !important; } html body .drawer nav a.aff { grid-column: 1 / -1; }</style>
 <style id="mini15-sheet">html body .sh-size.three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } html body .sh-size.three button { min-width: 0 !important; } html body .sh-size.three button b { white-space: nowrap; } html body .sh-size button.m[aria-pressed="true"] { background: #fff !important; }</style>
 <link rel="stylesheet" href="satin-gummies.css?v=6">
-<link rel="stylesheet" href="ring.css?v=15">
+<link rel="stylesheet" href="ring.css?v=16">
 </head>
 <body>
 <script>/* site shade: start on the shade the clock says (theme.js does the rotating) */(function(){var R=document.documentElement,S=["n","dk","lt"],t="n";if(matchMedia("(prefers-reduced-motion: reduce)").matches)t="n";R.classList.remove("th-n");R.classList.add("th-"+t)})();</script>
@@ -1882,8 +1882,8 @@ html body .passsheet .qrwrap svg { max-width: none !important; }
   html body .hstage .lead { grid-row: 3 !important; font-size: 18px !important; line-height: 1.5 !important; margin: 16px 0 0 !important; }
 }
 /* Nutrition Facts panels everywhere: pink like the bottle label */
-html body .nf { background: #fde3ed !important; border: 3px solid #e00d7a !important; border-radius: 14px !important; font-family: var(--body) !important; padding: 10px 14px 12px !important; }
-html body .nf, html body .nf * { color: #e00d7a !important; -webkit-text-fill-color: #e00d7a !important; border-color: #e00d7a !important; }
+html body .nf { background: #fde3ed !important; border: 3px solid #a0225a !important; border-radius: 14px !important; font-family: var(--body) !important; padding: 10px 14px 12px !important; }
+html body .nf, html body .nf * { color: #a0225a !important; -webkit-text-fill-color: #a0225a !important; border-color: #a0225a !important; }
 html body .nf h3 { font: 700 32px/1 var(--body) !important; letter-spacing: -.01em !important; }
 html body .nf .r b, html body .nf .srv b, html body .nf .cal { font-weight: 700 !important; }
 html body .nf .cal span:last-child { font-weight: 700 !important; }
@@ -2995,7 +2995,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
       '<div class="sh-size' + (ONLY30[shK] ? "" : " three") + '" role="group" aria-label="Bottle">' + (ONLY30[shK] ? "" : '<button type="button" class="m" data-shp="15" aria-pressed="' + sm + '"><b>Mini · 15g</b><span>Mini bottle</span></button>') + '<button type="button" data-shp="30" aria-pressed="' + (!sw && !sm) + '"><b>Lovely · 30g</b><span>Blush bottle</span></button>' +
       (ONLY30[shK] ? '</div>' : '<button type="button" class="w" data-shp="50" aria-pressed="' + sw + '"><b>Lovely · 45g</b><span>Pink bottle</span></button></div>') +
       '<button type="button" class="btn sh-add" id="sh-add">' + (q ? '<span class="qb qm" data-q="-1" role="button" aria-label="Remove one">\u2212</span><span class="qt">' + CHECK + " " + q + " in box</span>" + '<span class="qb qp" data-q="1" role="button" aria-label="Add one">+</span>' : "Add " + (sw ? "Lovely 45g " : sm ? "Lovely Mini " : "Lovely ") + d.n + " to box") + "</button>" +
-      '<div class="sh-ben"><b>In every bottle</b><ul><li><i>' + GN + '</i>protein</li><li><i>' + (sm ? "13%" : "25%") + '</i>iron + vitamin C</li><li><i>' + (sm ? "1.2g" : "2.5g") + '</i>collagen</li><li><i>0g</i>added sugar</li><li><i>0</i>lactose</li></ul><a href="' + P + 'index.html#every">Why it matters →</a></div>' +
+      '<div class="sh-ben"><b>In every bottle</b><ul><li><i>' + GN + '</i>protein</li><li><i>' + (sm ? "13%" : "25%") + '</i>iron + vitamin C</li><li><i>' + (sm ? "1.2g" : "2.5g") + '</i>collagen</li><li><i>0</i>lactose</li></ul><a href="' + P + 'index.html#every">Why it matters →</a></div>' +
       nfHtml(NUT[shP], sm ? 15 : sw) +
       '<div class="sh-extra"><p><b>Ingredients:</b> ' + ingText(shK) + '</p><p><b>Contains:</b> milk.</p>' +
       '<p>Total carbohydrate includes ' + (sm ? "1.5g" : "3g") + ' allulose (not counted as sugar). Sweetened with sucralose, a little allulose, monk fruit and stevia. Lactose-free. ' + (sm ? "1.2g" : "2.5g") + ' collagen peptides per bottle. Shelf stable. Refrigerate after opening. Shake well, serve cold.</p>' +
