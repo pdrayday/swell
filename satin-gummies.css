@@ -207,3 +207,168 @@ button.pouch-zoom {
   .cart-item .cprice { grid-column: 2; font-size: 14px; }
   .cart-item .cqty { flex-wrap: wrap; }
 }
+
+/* Match the shake link and keep its own cell directly beneath the price. */
+html body .st-top.phx .st-card[data-gname] .st-body .st-price { justify-self: end; }
+html body .st-top.phx .st-card[data-gname] .st-body .st-var { grid-column: 1; grid-row: 2; }
+html body .gummy-facts-link.nf-link {
+  display: block;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 34px;
+  padding: 3px 0;
+  margin: 4px 0;
+  font: 600 14px/1.25 var(--body);
+  text-underline-offset: 3px;
+  color: var(--wk,#a0225a);
+  -webkit-text-fill-color: currentColor;
+  cursor: pointer;
+}
+html body .st-card .gummy-facts-link.nf-link {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  align-self: center;
+  margin: 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.gummy-facts-link:hover { text-decoration-thickness: 2px; }
+.gummy-facts-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 860px) {
+  html body .hc-st .st-card .gummy-facts-link.nf-link { order: 2; min-height: 32px; }
+}
+@container (max-width: 280px) {
+  html body .st-top.phx .st-card[data-gname] .st-body .st-var { grid-column: 1 / -1; grid-row: 3; }
+  html body .st-card .gummy-facts-link.nf-link { grid-column: 1 / -1; }
+}
+
+html:has(.gummy-facts[open]) { overflow: hidden; }
+html body dialog.gummy-facts {
+  --wine: #86234c;
+  --rose: #ad285b;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  background: #fffafb;
+  border: 0;
+  border-radius: 26px;
+  color: #492539;
+  font: 500 17px/1.5 var(--body);
+  padding: 0;
+  width: min(94vw, 1020px);
+  max-width: 100%;
+  max-height: 93dvh;
+  contain: paint;
+  overflow: hidden;
+  box-shadow: 0 20px 80px #40052055;
+}
+.gummy-facts[open] { display: flex; flex-direction: column; }
+.gummy-facts::backdrop { background: #340b21a6; backdrop-filter: blur(6px); }
+.gummy-facts :is(button,h2,h3,p,dt,dd,dl) {
+  font: inherit;
+  letter-spacing: normal;
+  text-align: left;
+  text-shadow: none;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  margin: 0;
+}
+.gummy-facts button { background: none; cursor: pointer; border: none; padding: 0; }
+.gummy-facts button:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+.gummy-facts > header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 22px 30px;
+  border-bottom: 1px solid #eed4df;
+  color: var(--wine);
+}
+.gummy-facts header p { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.gummy-facts header h2 { font-size: clamp(23px,3vw,36px); letter-spacing: -.035em; font-weight: 650; line-height: 1.12; }
+.gummy-facts button.gf-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fae5ed;
+  font: 26px/1 Arial, sans-serif;
+  text-align: center;
+}
+.gf-content {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: 49% 51%;
+  align-items: start;
+  min-height: 0;
+}
+.gf-preview { position: sticky; top: 0; background: #fbdde9; }
+.gummy-facts .gf-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: min(72dvh, 690px);
+  background: #fbdde9;
+  cursor: zoom-in;
+}
+.gummy-facts .gf-photo:focus-visible { outline-offset: -4px; }
+.gf-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gf-photo span {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  background: #fffafbf5;
+  color: var(--wine);
+  padding: 7px 13px;
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 30px;
+  box-shadow: 0 2px 12px #72224520;
+}
+.gf-copy { padding: clamp(20px,3vw,36px); }
+.gummy-facts .gf-flavor { font-size: 22px; letter-spacing: -.02em; color: var(--rose); font-weight: 650; }
+.gf-options { display: flex; border-radius: 32px; padding: 4px; margin: 14px 0 8px; background: #f9e7ef; }
+.gf-options button {
+  flex: 1;
+  padding: 5px 2px;
+  border-radius: 30px;
+  min-height: 42px;
+  font-size: 15px;
+  line-height: 1.15;
+  text-align: center;
+  font-weight: 600;
+  color: var(--wine);
+}
+.gf-options button[aria-pressed="true"] { color: white; background: var(--rose); }
+.gummy-facts .gf-count { color: #795265; font-size: 15px; }
+.gummy-facts .gf-copy h3 { font-size: 21px; font-weight: 650; letter-spacing: -.02em; margin: 24px 0 6px; color: var(--wine); }
+.gf-amounts dl { display: grid; grid-template-columns: 1fr auto; border-block: 2px solid var(--wine); }
+.gf-amounts :is(dt,dd) { font-size: 20px; padding: 9px 0; }
+.gf-amounts dd { font-weight: 700; text-align: right; }
+.gf-amounts :is(dt,dd):nth-child(n+3) { border-top: 1px solid #e5c0d1; }
+.gummy-facts .gf-note { margin-top: 12px; font-weight: 650; }
+.gummy-facts .gf-warning { font-size: 15px; border: 1px solid currentColor; padding: 11px 14px; margin: 16px 0 0; }
+.gummy-facts .gf-disclosure { font-size: 14px; margin-top: 22px; color: #785165; }
+.gf-large .gf-content { display: block; }
+.gf-large .gf-copy { display: none; }
+.gf-large .gf-preview { position: static; }
+.gf-large button.gf-photo { cursor: zoom-out; height: auto; }
+.gf-large .gf-photo img { height: auto; }
+.gf-large .gf-photo span { position: fixed; bottom: 14px; right: 14px; }
+@media (max-width: 760px) {
+  html body dialog.gummy-facts { width: 95vw; max-height: 94dvh; font-size: 16px; border-radius: 21px; }
+  .gummy-facts > header { padding: 14px 18px; }
+  .gummy-facts header p { font-size: 13px; }
+  .gf-content { display: block; }
+  .gf-preview { position: relative; }
+  .gummy-facts .gf-photo { height: min(38dvh, 370px); }
+  .gf-photo span { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 13px; }
+  .gf-options button { font-size: 13px; }
+  .gummy-facts .gf-flavor, .gummy-facts .gf-copy h3 { font-size: 19px; }
+  .gummy-facts .gf-copy h3 { margin-top: 17px; }
+  .gf-copy { padding: 16px 18px 22px; }
+  .gf-large .gf-content { overflow: auto; }
+  .gf-large button.gf-photo { width: 140%; }
+}
