@@ -45,3 +45,35 @@
   mask-image: linear-gradient(to right, transparent 30%, black 32.5% 67.5%, transparent 70%),
     radial-gradient(ellipse 34% 9% at 50% 97%, black 55%, transparent);
 }
+
+/* The same choice is available in the catalog and the free shaker picker. */
+.shaker-logo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-column: 1 / -1;
+  gap: 6px;
+  width: 100%;
+}
+.shaker-logo button {
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 3px;
+  border: 0;
+  border-radius: 999px;
+  font: 650 13px/1.15 var(--body, system-ui);
+  color: var(--rg-ink, #a0225a);
+  background: rgba(255, 255, 255, .1);
+  box-shadow: var(--rg-ring, inset 0 0 0 1.5px white);
+  cursor: pointer;
+}
+.shaker-logo button:hover { background: rgba(255, 255, 255, .34); }
+.shaker-logo button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 0 0 2px currentColor;
+}
+.shaker-logo button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.cshk-card .shaker-logo { margin-top: 14px; }
+.cshk-card .shaker-logo button { background-color: white; border: 1px solid #eac3d3; }
+@media (max-width: 560px) {
+  .cshk-card .shaker-logo button { font-size: 11px; }
+}

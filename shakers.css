@@ -1,4 +1,4 @@
-/* Keep the complete 2:3 render inside the store's standard 4:5 photo slot. */
+/* Both logo styles use the store's standard 4:5 photo slot. */
 #shaker-bottle, #shaker-info { scroll-margin-top: calc(var(--hh, 66px) + 10px); }
 #shaker-bottle .st-img img, #shaker-info .sg-image img {
   display: block;
@@ -7,6 +7,12 @@
   object-fit: contain;
 }
 #shaker-bottle .shaker-photo { width: 100%; height: 100%; }
+#shaker-bottle .shaker-logo { margin-bottom: 6px; }
+#shaker-info .shaker-logo { max-width: 350px; margin: 12px 0; }
+#shaker-info .shaker-logo button { min-height: 36px; font-size: 14px; }
+@container (max-width: 250px) {
+  #shaker-bottle .shaker-logo button { font-size: 11px; }
+}
 #shaker-info .shaker-pack { margin: 14px 0; max-width: 360px; }
 .shaker-pack.gummy-pack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #shaker-bottle .shaker-colors {
@@ -58,8 +64,8 @@
   #shaker-bottle .shaker-colors { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
-  .hc-st #shaker-bottle .shaker-colors { order: 5; }
-  #shaker-bottle [data-item-add], #shaker-info [data-item-add] { scroll-margin-bottom: 88px; }
+  .hc-st #shaker-bottle .shaker-colors, .hc-st #shaker-bottle .shaker-logo { order: 5; }
+  #shaker-bottle button, #shaker-info button { scroll-margin-bottom: 88px; }
 }
 #shaker-info { padding-block: clamp(20px, 4svh, 48px); }
 #shaker-info .sg-wrap { gap: clamp(20px, 3vw, 52px); }
@@ -79,10 +85,18 @@
 }
 #shaker-info .shaker-colors button::before { width: 16px; height: 16px; }
 #shaker-info .sg-link { cursor: pointer; margin-top: 6px; font-size: 16px; padding: 11px 24px; }
+@media (min-width: 861px) and (max-width: 1100px) {
+  #shaker-info .shaker-colors button { padding: 6px 10px; }
+  #shaker-info .shaker-logo { max-width: min(350px, calc(100% - 80px)); }
+}
 @media (max-width: 860px) {
   #shaker-info { padding-block: 10px 18px; }
   #shaker-info .sg-wrap { grid-template-columns: 1fr; gap: 10px; max-width: 560px; }
-  #shaker-info .sg-image { width: min(100%, 32svh); }
+  /* Leave the new controls and cart button above the fixed mobile toolbar. */
+  #shaker-info .sg-image { width: min(100%, 32svh, max(96px, (100svh - 542px) * .8)); }
+  #shaker-info .sg-flavor-title { margin: 10px 0 6px; font-size: 16px; }
+  #shaker-info .shaker-logo { margin: 9px 0 6px; max-width: 360px; }
+  #shaker-info .shaker-logo button { min-height: 32px; font-size: 13px; }
   #shaker-info .shaker-pack { margin: 8px 0; }
   #shaker-info .shaker-pack button { min-height: 36px; font-size: 13px; padding-block: 4px; }
   #shaker-info h2 { font-size: clamp(23px, 6.6vw, 30px); margin-bottom: 5px; }
@@ -105,15 +119,20 @@
   #shaker-info .shaker-colors button[aria-pressed="true"] { outline: 2px solid var(--rg-ink, #a0225a); }
   #shaker-info .sg-link { width: 100%; }
 }
-/* Leave room for the fixed box builder when following a product link on smaller phones. */
-@media (max-width: 860px) and (max-height: 824px) {
-  #shaker-info .sg-image { width: min(100%, 32svh, max(120px, (100svh - 482px) * .8)); }
-}
-@media (max-width: 860px) and (max-height: 620px) {
+@media (max-width: 860px) and (max-height: 720px) {
   #shaker-info { padding-top: 4px; }
   #shaker-info .sg-wrap { gap: 4px; }
   #shaker-info .fit-d { font-size: 13px; line-height: 1.25; }
   #shaker-info .sg-flavor-title { margin: 4px 0; }
-  #shaker-info .sg-link { margin-top: 2px; padding-block: 8px; }
+  #shaker-info .sg-link { margin-top: 2px; padding-block: 6px; }
   #shaker-info .shaker-pack { margin: 5px 0; }
+  #shaker-info .shaker-pack button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+  }
+  #shaker-info .shaker-pack small { margin: 0; }
+  #shaker-info .shaker-logo { margin: 6px 0 4px; }
 }
