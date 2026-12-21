@@ -250,7 +250,7 @@ dialog.sheet.gummy-facts {
   max-width: none;
   font: inherit;
   color: #a0225a;
-  color-scheme: light;
+  color-scheme: light dark; /* same as the page, so Chrome does not auto-darken the pop-up */
 }
 .gummy-facts::backdrop { background: rgba(20,8,13,.45); }
 html body .gummy-facts :is(button, p, span, b, div) {
