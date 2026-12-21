@@ -2,24 +2,24 @@
 // Each row contains the image slug, display name, bottle color and studio backdrop.
 (() => {
   const colors = [
-    ['dusty-rose', 'Dusty Rose', '#c27093', '#f5dce9'],
-    ['candy-pink', 'Candy Pink', '#fca5d3', '#f6dfed'],
-    ['powder-blush', 'Powder Blush', '#e2bacd', '#fce4ef'],
-    ['cherry-red', 'Cherry Red', '#cc382e', '#f8deea'],
-    ['tangerine', 'Tangerine', '#f86b13', '#f7deeb'],
-    ['golden-yellow', 'Golden Yellow', '#dba12e', '#f8ddeb'],
-    ['sage', 'Sage', '#96b193', '#f7dbe9'],
-    ['emerald', 'Emerald', '#018864', '#fbdbe8'],
-    ['turquoise', 'Turquoise', '#2fd5d6', '#f9dfec'],
-    ['royal-blue', 'Royal Blue', '#3376e9', '#f6dce9'],
-    ['midnight-navy', 'Midnight Navy', '#142a5a', '#f7deeb'],
-    ['lilac', 'Lilac', '#b9a3dd', '#f9e0eb'],
-    ['deep-plum', 'Deep Plum', '#5f234f', '#f8dfeb'],
-    ['light-tan', 'Light Tan', '#dcbc9b', '#f7deeb'],
-    ['espresso', 'Espresso', '#5a2e24', '#f9e0ed'],
-    ['pearl-gray', 'Pearl Gray', '#d5d8e2', '#f8dfec'],
-    ['charcoal', 'Charcoal', '#54565e', '#f9e0ed'],
-    ['black', 'Black', '#101114', '#f8dfec']
+    ['powder-blush', 'Powder Blush', '#e2bacd', '#f8d4e1'],
+    ['dusty-rose', 'Dusty Rose', '#c27093', '#f8d4e1'],
+    ['candy-pink', 'Candy Pink', '#fca5d3', '#f8d4e1'],
+    ['cherry-red', 'Cherry Red', '#cc382e', '#f8d4e1'],
+    ['tangerine', 'Tangerine', '#f86b13', '#f8d4e1'],
+    ['golden-yellow', 'Golden Yellow', '#dba12e', '#f8d4e1'],
+    ['sage', 'Sage', '#96b193', '#f8d4e1'],
+    ['emerald', 'Emerald', '#018864', '#f8d4e1'],
+    ['turquoise', 'Turquoise', '#2fd5d6', '#f8d4e1'],
+    ['royal-blue', 'Royal Blue', '#3376e9', '#f8d4e1'],
+    ['midnight-navy', 'Midnight Navy', '#142a5a', '#f8d4e1'],
+    ['lilac', 'Lilac', '#b9a3dd', '#f8d4e1'],
+    ['deep-plum', 'Deep Plum', '#5f234f', '#f8d4e1'],
+    ['light-tan', 'Light Tan', '#dcbc9b', '#f8d4e1'],
+    ['espresso', 'Espresso', '#5a2e24', '#f8d4e1'],
+    ['pearl-gray', 'Pearl Gray', '#d5d8e2', '#f8d4e1'],
+    ['charcoal', 'Charcoal', '#54565e', '#f8d4e1'],
+    ['black', 'Black', '#101114', '#f8d4e1']
   ];
   const views = Array.from(document.querySelectorAll('#shaker-bottle, #shaker-info'));
   const card = document.getElementById('shaker-bottle');
@@ -35,7 +35,7 @@
     const [key, name, , backdrop] = selected;
     const trio = count === '3';
     const price = trio ? '34.99' : '14.99';
-    const src = 'img/shakers/' + key + '.webp';
+    const src = 'img/shakers/' + key + '.webp?v=bg1';
     views.forEach(root => {
       const photo = root.querySelector('.shaker-photo');
       photo.classList.toggle('shaker-trio', trio);
