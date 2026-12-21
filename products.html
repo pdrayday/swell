@@ -440,15 +440,20 @@ html body .st-top.phx .st-card h3, html body .st-top.phx .st-card h3 a { color: 
 }
 </style>
 <style id="st-flavor-line">
-/* shake cards: price on the bottles line; flavor line after the name that fades out, like the wrap and the bottles */
+/* shake cards: name as the flavor stripe from the wrap and bottles (thick band, small caps, fades out); price on the bottles line */
 html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body h3 { grid-column: 1 / -1 !important; grid-row: 1 !important; display: flex !important; align-items: center; gap: 12px; min-width: 0; }
-html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body h3 a { flex: none; white-space: nowrap; }
-html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body h3::after { content: ""; flex: 1 1 auto; min-width: 24px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--fline, #a0225a) 0%, var(--fline, #a0225a) 35%, transparent 100%); }
+html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body h3 > a:not(.fstripe) { flex: none; white-space: nowrap; }
+html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body h3 .fstripe { flex: 1 1 auto; min-width: 0; display: block; height: 30px; padding: 0 16px; border-radius: 2px; background: linear-gradient(90deg, var(--fline) 0%, var(--fline) 50%, transparent 100%) !important; color: var(--ftxt, #fff) !important; -webkit-text-fill-color: var(--ftxt, #fff) !important; font: 800 13px/30px var(--body) !important; letter-spacing: .24em !important; text-transform: uppercase; text-decoration: none !important; white-space: nowrap; overflow: hidden; }
+html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body h3 a.fstripe:hover { filter: brightness(1.06); }
 html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body .st-var { grid-column: 1 !important; grid-row: 2 !important; }
 html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body .st-price { grid-column: 2 !important; grid-row: 2 !important; align-self: center; }
 html body .st-top.phx .st-card.st-mix:not(#z1) .st-body .st-var { white-space: normal !important; overflow: visible !important; }
-html body .st-card[data-k="choc"] { --fline: #5c3a2e; } html body .st-card[data-k="van"] { --fline: #ffffff; } html body .st-card[data-k="matcha"] { --fline: #4f8a2b; } html body .st-card[data-k="cbutter"] { --fline: #8f5a36; } html body .st-card[data-k="pb"] { --fline: #b07d4c; } html body .st-card.st-mix { --fline: #a0225a; }
+html[class] body .st-top.phx .st-card[data-cat="shakes"] .st-body h3 .fstripe.fstripe:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) { color: var(--ftxt, #fff) !important; -webkit-text-fill-color: var(--ftxt, #fff) !important; }
+html body .st-top.phx .st-card[data-k="van"]:not(#z1) .st-body h3 .fstripe { filter: drop-shadow(0 1px 2px rgba(160,34,90,.22)); }
+html body .st-card[data-k="choc"] { --fline: #5c3a2e; } html body .st-card[data-k="van"] { --fline: #ffffff; --ftxt: #a0225a; } html body .st-card[data-k="matcha"] { --fline: #4f8a2b; } html body .st-card[data-k="cbutter"] { --fline: #8f5a36; } html body .st-card[data-k="pb"] { --fline: #b07d4c; } html body .st-card.st-mix { --fline: #a0225a; }
+@media (max-width: 860px) { html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body h3 .fstripe { height: 28px; font-size: 12.5px !important; line-height: 28px !important; } }
 </style>
+
 <style id="pods-pink">html body section#pods-info.cr-all, html body section#mini-info.cr-all {background:url(img/hero_bd_w.webp?v=3) center/cover no-repeat #d980a8 !important}
 @media (max-width:760px){html body section#pods-info.cr-all, html body section#mini-info.cr-all {background-image:url(img/hero_bd_m.webp?v=3) !important}}
 html body section#pods-info.cr-all::after, html body section#mini-info.cr-all::after {background:linear-gradient(to bottom,rgba(160,34,90,.30),rgba(160,34,90,.12) 35%,rgba(160,34,90,.26)) !important}
@@ -2949,7 +2954,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
 <article class="st-card st-mix" data-cat="shakes" data-price="98" data-order="-1" data-new="0">
   <a class="st-img box" href="shop.html#build"><img src="img/pk_mix_both.webp?v=wrap1" alt="Lovely Mix &amp; Match 12-pack in pink satin" width="900" height="651" loading="lazy"></a>
   <div class="st-body">
-    <h3><a href="shop.html#build">Build a box · Mix &amp; Match</a></h3>
+    <h3><a href="shop.html#build">Build a box</a><span class="fstripe">Your flavors</span></h3>
     <p class="st-var">12 or 24 bottles · any flavors · one size</p>
     <p class="st-price"><span class="from">From</span> <b>$48</b></p>
     <a class="st-btn" href="shop.html#build">Build a box</a>
@@ -2958,7 +2963,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
 <article class="st-card" data-cat="shakes" data-price="98" data-order="0" data-new="0" data-k="choc" data-p="30">
   <a class="st-img box" href="shop.html?f=choc" aria-label="Chocolate full box, 24 bottles"><img class="main" src="img/hp30_choc.webp?v=wrap1" data-30="img/hp30_choc.webp?v=wrap1" data-15="img/hp15_choc.webp?v=wrap1" data-50="img/hp50_choc.webp?v=wrap1" alt="Two 12-packs of Chocolate protein shakes, 30g protein" width="1100" height="685" loading="lazy"></a>
   <div class="st-body">
-    <h3><a href="shop.html?f=choc">Chocolate Full Box</a></h3>
+    <h3><a class="fstripe" href="shop.html?f=choc" aria-label="Chocolate full box">Chocolate</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g</span></p>
     <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="15" aria-pressed="false">15g</button><button type="button" data-p="30" aria-pressed="true">30g</button><button type="button" data-p="50" aria-pressed="false">45g</button></div>
     <p class="st-price"><b data-now>$98</b></p>
@@ -2968,7 +2973,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
 <article class="st-card" data-cat="shakes" data-price="98" data-order="1" data-new="0" data-k="van" data-p="30">
   <a class="st-img box" href="shop.html?f=van" aria-label="Vanilla full box, 24 bottles"><img class="main" src="img/hp30_van.webp?v=wrap1" data-30="img/hp30_van.webp?v=wrap1" data-15="img/hp15_van.webp?v=wrap1" data-50="img/hp50_van.webp?v=wrap1" alt="Two 12-packs of Vanilla protein shakes, 30g protein" width="1100" height="685" loading="lazy"></a>
   <div class="st-body">
-    <h3><a href="shop.html?f=van">Vanilla Full Box</a></h3>
+    <h3><a class="fstripe" href="shop.html?f=van" aria-label="Vanilla full box">Vanilla</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g</span></p>
     <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="15" aria-pressed="false">15g</button><button type="button" data-p="30" aria-pressed="true">30g</button><button type="button" data-p="50" aria-pressed="false">45g</button></div>
     <p class="st-price"><b data-now>$98</b></p>
@@ -2978,7 +2983,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
 <article class="st-card" data-cat="shakes" data-price="98" data-order="2" data-new="0" data-k="matcha" data-p="30">
   <a class="st-img box" href="shop.html?f=matcha" aria-label="Matcha full box, 24 bottles"><img class="main" src="img/hp30_matcha.webp?v=wrap1" data-30="img/hp30_matcha.webp?v=wrap1" data-15="img/hp15_matcha.webp?v=wrap1" data-50="img/hp50_matcha.webp?v=wrap1" alt="Two 12-packs of Matcha protein shakes, 30g protein" width="1100" height="685" loading="lazy"></a>
   <div class="st-body">
-    <h3><a href="shop.html?f=matcha">Matcha Full Box</a></h3>
+    <h3><a class="fstripe" href="shop.html?f=matcha" aria-label="Matcha full box">Matcha</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g</span></p>
     <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="15" aria-pressed="false">15g</button><button type="button" data-p="30" aria-pressed="true">30g</button><button type="button" data-p="50" aria-pressed="false">45g</button></div>
     <p class="st-price"><b data-now>$98</b></p>
@@ -2988,7 +2993,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
 <article class="st-card" data-cat="shakes" data-price="98" data-order="3" data-new="0" data-k="cbutter" data-p="30">
   <a class="st-img box" href="shop.html?f=cbutter" aria-label="Cookie Butter full box, 24 bottles"><img class="main" src="img/hp30_cbutter.webp?v=wrap1" data-30="img/hp30_cbutter.webp?v=wrap1" data-15="img/hp15_cbutter.webp?v=wrap1" data-50="img/hp50_cbutter.webp?v=wrap1" alt="Two 12-packs of Cookie Butter protein shakes, 30g protein" width="1100" height="685" loading="lazy"></a>
   <div class="st-body">
-    <h3><a href="shop.html?f=cbutter">Cookie Butter Full Box</a></h3>
+    <h3><a class="fstripe" href="shop.html?f=cbutter" aria-label="Cookie Butter full box">Cookie Butter</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g</span></p>
     <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="15" aria-pressed="false">15g</button><button type="button" data-p="30" aria-pressed="true">30g</button><button type="button" data-p="50" aria-pressed="false">45g</button></div>
     <p class="st-price"><b data-now>$98</b></p>
@@ -2998,7 +3003,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
 <article class="st-card" data-cat="shakes" data-price="98" data-order="4" data-new="0" data-k="pb" data-p="30">
   <a class="st-img box" href="shop.html?f=pb" aria-label="Peanut Butter full box, 24 bottles"><img class="main" src="img/hp30_pb.webp?v=wrap1" data-30="img/hp30_pb.webp?v=wrap1" data-15="img/hp15_pb.webp?v=wrap1" data-50="img/hp50_pb.webp?v=wrap1" alt="Two 12-packs of Peanut Butter protein shakes, 30g protein" width="1100" height="685" loading="lazy"></a>
   <div class="st-body">
-    <h3><a href="shop.html?f=pb">Peanut Butter Full Box</a></h3>
+    <h3><a class="fstripe" href="shop.html?f=pb" aria-label="Peanut Butter full box">Peanut Butter</a></h3>
     <p class="st-var"><span data-var>24 bottles, all one flavor · 30g</span></p>
     <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="15" aria-pressed="false">15g</button><button type="button" data-p="30" aria-pressed="true">30g</button><button type="button" data-p="50" aria-pressed="false">45g</button></div>
     <p class="st-price"><b data-now>$98</b></p>
