@@ -57,6 +57,8 @@
   }
   function hasText(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) return true; return false; }
   var DEEPER = "linear-gradient(180deg, rgba(212,116,162,0) 0, rgba(212,116,162,.42) 110px, rgba(212,116,162,.42) calc(100% - 110px), rgba(212,116,162,0) 100%)";
+  /* products page: the petal a shade darker everywhere, evenly, so sections join without seams */
+  var SHADE = "linear-gradient(rgba(212,116,162,.2), rgba(212,116,162,.2))";
   function run() {
     if (!document.getElementById("lp-style")) document.head.appendChild(st);
     var secs = [].slice.call(document.querySelectorAll("main > section, body > section, main > div > section, section.cats, section.pass-sec, section.ds-sec, section.every-sec, section.find-sec, section.endcta, section.shelf, section.sg-section, footer.site, .tick"))
@@ -64,7 +66,7 @@
     secs.forEach(function (s) {
       s.setAttribute("data-lp", "");
       /* More products and the lifestyle feed sit a shade or two deeper than the petal, fading in and out at the edges; deep rose type stays readable on it */
-      s.style.setProperty("background", (s.matches("section.cats, section.ds-sec") ? DEEPER + " border-box, " : "") + "var(--lp-bg) center/cover no-repeat border-box, #f6d3e1", "important");
+      s.style.setProperty("background", (s.matches("section.cats, section.ds-sec") ? DEEPER + " border-box, " : document.getElementById("st-grid") ? SHADE + " border-box, " : "") + "var(--lp-bg) center/cover no-repeat border-box, #f6d3e1", "important");
       if (getComputedStyle(s).position === "static") s.style.position = "relative";
       /* every section stays on the light petal; only the hero changes shade */
       [].forEach.call(s.querySelectorAll("*"), function (e) {
