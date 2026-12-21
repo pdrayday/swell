@@ -3,7 +3,7 @@
 
   // One selection for each product, shared across its card and feature section.
   const products = [
-    { cat: 'creatine', key: 'creatine', param: 'creatine-gummies', detail: 'gummies-info', feature: 'gummies', bagVersion: 10, factsVersion: 4 },
+    { cat: 'creatine', key: 'creatine', param: 'creatine-gummies', detail: 'gummies-info', feature: 'gummies', bagVersion: 10 },
     { cat: 'greens', key: 'greens', param: 'greens', detail: 'super-greens-info', feature: 'super-greens' },
     { cat: 'caffeine', key: 'energy', param: 'energy', detail: 'caffeine-info', feature: 'energy-shop' },
     { cat: 'protein-gummies', key: 'protein', param: 'protein-gummies', detail: 'protein-gummies-info' },
@@ -396,7 +396,7 @@
       find('.gf-net').textContent = 'Net weight · ' + (count * facts.weight / facts.serving).toLocaleString('en-US') + ' g';
       image.alt = name + ', ' + flavor + ', ' + label + ' back with Supplement Facts and ingredients';
       photo.setAttribute('aria-label', 'Enlarge ' + label.toLowerCase() + ' label');
-      image.src = 'img/gummy-facts/' + folder + product.key + '-' + key + '.webp?v=' + (product.factsVersion || 3);
+      image.src = 'img/gummy-facts/' + folder + product.key + '-' + key + '.webp?v=4';
     }
     views.forEach(([, label, subtitle], i) => {
       const button = document.createElement('button');
