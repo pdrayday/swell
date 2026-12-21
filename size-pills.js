@@ -7,8 +7,8 @@
     document.querySelectorAll('section.shelf .fl .fl-size button[data-fp]').forEach(b => {
       if (b.dataset.sp) return; b.dataset.sp = '1';
       const big = innerWidth > 860;
-      set(b, 'font-size', big ? '15px' : '14px'); set(b, 'font-weight', '700');
-      set(b, 'padding', big ? '8px 12px' : '7px 10px'); set(b, 'min-height', big ? '34px' : '32px');
+      set(b, 'font-size', big ? '13.5px' : '12.5px'); set(b, 'font-weight', '700'); set(b, 'line-height', '1');
+      set(b, 'padding', big ? '5px 17px' : '4px 13px'); set(b, 'min-height', big ? '26px' : '24px'); set(b, 'height', big ? '26px' : '24px');
       const c = S[b.dataset.fp];
       if (c) { set(b, 'background', c[0]); set(b, 'border-color', c[0]); set(b, 'color', c[1]); set(b, '-webkit-text-fill-color', c[1]); }
       ring(b);
