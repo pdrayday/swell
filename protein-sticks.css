@@ -1,93 +1,13 @@
-/* Lovely Protein Stick Packs: labels viewer, plus the one-option package pill */
-#stick-labels {
-  --ps-ink: #88204b;
-  --ps-accent: #a6265c;
-  color: var(--ps-ink);
-  font-family: var(--body);
-  text-align: left;
-  color-scheme: light;
-}
-#stick-labels button {
-  cursor: pointer;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-}
-#stick-labels button:focus-visible { outline: 3px solid #841945; outline-offset: 2px; }
-#stick-labels .ps-views { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-#stick-labels [data-pack-view] {
-  font: 600 14px/1 var(--body);
-  border: 1px solid #b849754d;
-  border-radius: 99px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 14px;
-  min-height: 40px;
-  background: #ffffff80;
-}
-#stick-labels [data-pack-view]:hover { border-color: var(--ps-accent); }
-#stick-labels [aria-pressed="true"] { background: white; border-color: var(--ps-accent); box-shadow: inset 0 0 0 1px var(--ps-accent); }
+/* Lovely Protein Stick Packs: the card and section reuse the gummy layout; the facts sheet reuses the gummy sheet. */
 .gummy-pack.ps-one { grid-template-columns: 1fr !important; }
 .gummy-pack.ps-one button { width: 100%; }
-#protein-sticks .ps-zoomable { cursor: zoom-in; }
 #protein-sticks { scroll-margin-top: calc(var(--hh, 66px) + 10px); }
-html:has(#stick-labels[open]) { overflow: hidden; }
-#stick-labels {
-  width: min(970px, 94vw);
-  max-width: 94vw;
-  max-height: 91dvh;
-  border: 1px solid white;
-  border-radius: 22px;
-  margin: auto;
-  background: #fff6fa;
-  padding: 0;
-  overscroll-behavior: contain;
-}
-#stick-labels::backdrop { background: #420e2a73; backdrop-filter: blur(6px); }
-#stick-labels .ps-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 22px;
-  background: #fff6fa;
-  border-bottom: 1px solid #a6265c26;
-  position: sticky;
-  top: 0;
-  z-index: 2;
-}
-#ps-heading { margin: 0; font: italic 500 clamp(23px,3vw,32px)/1.15 var(--display); letter-spacing: -.035em; }
-#stick-labels .ps-close { background: white; font: 400 26px/1 var(--body); border-radius: 50%; flex: 0 0 40px; height: 40px; }
-#stick-labels .ps-inside { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px; }
-#stick-labels .ps-package { position: sticky; top: 82px; align-self: start; min-width: 0; }
-#stick-labels .ps-views { justify-content: center; margin-bottom: 12px; }
-#stick-labels .ps-zoom { display: block; width: 100%; cursor: zoom-in; }
-#stick-labels .ps-zoom img { display: block; background: #fbe0eb; object-fit: contain; border-radius: 16px; width: 100%; height: min(60dvh, 575px); }
-#stick-labels .ps-zoom span { display: inline-block; margin-top: 8px; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
-#stick-labels .ps-reference { font: 500 15px/1.45 var(--body); min-width: 0; }
-#stick-labels .ps-reference > h3 { margin: 0 0 5px; font: 600 21px/1.2 var(--body); letter-spacing: -.025em; }
-#stick-labels .ps-reference > p { margin: 0 0 14px; }
-#stick-labels .nf { max-width: none; margin: 0 0 12px; }
-#stick-labels.ps-expanded .ps-inside { display: block; }
-#stick-labels.ps-expanded .ps-reference { display: none; }
-#stick-labels.ps-expanded .ps-package { position: static; }
-#stick-labels.ps-expanded .ps-zoom { cursor: zoom-out; overflow: auto; max-height: calc(91dvh - 170px); }
-#stick-labels.ps-expanded .ps-zoom img { max-width: none; height: auto; width: max(100%, 760px); }
-#stick-labels.ps-expanded[data-view="stick"] .ps-zoom img { width: 480px; margin: auto; }
-@media (max-width: 740px) {
-  #stick-labels [data-pack-view] { font-size: 13px; padding: 0 10px; }
-  #stick-labels .ps-head { padding: 10px 12px; }
-  #stick-labels .ps-inside { grid-template-columns: 1fr; padding: 14px; gap: 20px; }
-  #stick-labels .ps-package { position: static; }
-  #stick-labels .ps-zoom img { height: min(46dvh, 420px); }
-}
-#stick-labels #ps-heading, #stick-labels .ps-reference > h3, #stick-labels .ps-reference > strong {
-  color: var(--ps-ink) !important;
-  -webkit-text-fill-color: var(--ps-ink) !important;
-  text-shadow: none !important;
-}
-/* Five flavors need two rows on phones (the gummies have three and fit on one). */
+#protein-sticks .ps-zoomable { cursor: zoom-in; }
 @media (max-width: 860px) {
   html body #protein-sticks.sg-section .sg-flavors { flex-wrap: wrap !important; }
 }
+/* The stick photos are square-ish packs, so the tile shows the whole bag. */
+.ps-sheet .sh-top .gf-photo { aspect-ratio: 4/5; }
+.ps-sheet .ps-caffeine[hidden] { display: none; }
+.gummy-pack.ps-size { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.gummy-pack.ps-size button { width: 100%; }

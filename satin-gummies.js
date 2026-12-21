@@ -320,10 +320,27 @@
   }
 
 
-  function showNutrition(product, name, flavor, format, trigger) {
+  // Short line and "In every serving" chips for the facts sheet, laid out like the bottle sheet.
+  const sheetCopy = {
+    creatine: ['Creatine for strength, plus collagen for skin, hair and joints. 3 g creatine per gummy.',
+      [['3g', 'creatine'], ['300mg', 'collagen'], ['2g', 'fiber']]],
+    greens: ['Spirulina, kale, spinach, broccoli, mushrooms and prebiotic fiber, plus vitamin C.',
+      [['900mg', 'greens + mushrooms'], ['6g', 'prebiotic fiber'], ['89%', 'vitamin C']]],
+    energy: ['Caffeine, L-carnitine, L-theanine and citicoline. 5 mg caffeine per gummy.',
+      [['50mg', 'caffeine'], ['100mg', 'L-theanine'], ['1,000mg', 'L-carnitine']]],
+    protein: ['Whey protein isolate with its natural BCAAs and soluble fiber. 2 g protein per gummy.',
+      [['20g', 'protein'], ['6g', 'fiber'], ['9%', 'calcium']]],
+    hydration: ['Electrolytes, magnesium, zinc and vitamin C in every heart. Enjoy with water.',
+      [['200mg', 'sodium'], ['100%', 'vitamin C'], ['27%', 'zinc']]],
+    nootropic: ['Lion\u2019s mane, cordyceps, reishi, maitake, chaga and coriolus in every heart.',
+      [['1,000mg', 'mushroom extracts'], ['6', 'mushrooms'], ['6g', 'fiber']]]
+  };
+
+  function showNutrition(product, name, flavor, format, trigger, ctl) {
     const facts = nutrition[product.key];
     const slug = flavor.toLowerCase().replace(/ /g, '-');
     const folder = slug === 'watermelon' ? '' : slug + '/';
+    const [blurb, chips] = sheetCopy[product.key];
     const views = [
       ['container', 'Container', packages.container.subtitle, packages.container.count],
       ['bag', '30-pack bag', bag.packs + ' × ' + bag.each + ' gummies', total],
@@ -339,19 +356,20 @@
         <button type="button" class="sh-x press gf-close" aria-label="Close nutrition facts" autofocus>×</button>
       </div>
       <div class="sh-body">
-        <div class="sh-top">
-          <button type="button" class="bimg gf-photo" aria-pressed="false"><img alt=""></button>
-          <div class="gf-info">
-            <h2 id="gf-flavor"></h2>
-            <p class="kind" id="gf-name"></p>
-            <p class="d gf-count" aria-live="polite"></p>
-            <p class="gf-target">${facts.highlight}</p>
-            <p class="gf-proposal">Proposed formula</p>
+        <div class="sh-l">
+          <div class="sh-top">
+            <button type="button" class="bimg gf-photo" aria-pressed="false"><img alt=""><span class="gf-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span></button>
+            <div class="gf-info">
+              <h2 id="gf-flavor"></h2>
+              <p class="kind" id="gf-name"></p>
+              <p class="d">${blurb}</p>
+            </div>
           </div>
+          <div class="sh-size three gf-options" role="group" aria-label="Package"></div>
+          <button type="button" class="btn sh-add gf-add"></button>
+          <div class="sh-ben"><b>In every serving</b><ul>${chips.map(([v, l]) => '<li><i>' + v + '</i>' + l + '</li>').join('')}</ul><a href="products.html#${product.detail}">Why it matters →</a></div>
         </div>
-        <div class="sh-size three gf-options" role="group" aria-label="View package"></div>
-        <button type="button" class="btn sh-add gf-enlarge">Enlarge label</button>
-        ${factsPanel(facts, slug)}
+        <div class="sh-r">${factsPanel(facts, slug)}</div>
       </div>`;
     const find = selector => dialog.querySelector(selector);
     const body = find('.sh-body');
@@ -360,8 +378,8 @@
     const choices = find('.gf-options');
     const back = find('.gf-back');
     const fit = find('.gf-fit');
-    const enlarge = find('.gf-enlarge');
-    find('#gf-name').textContent = name;
+    const addButton = find('.gf-add');
+    let shown = -1;
     find('#gf-flavor').textContent = flavor;
 
     function select(index) {
@@ -369,13 +387,16 @@
       Array.from(choices.children).forEach((button, i) => {
         button.setAttribute('aria-pressed', String(i === index));
       });
-      find('.gf-count').textContent = label + ' · ' + (key === 'bag' ? total + ' gummies' : subtitle);
+      const buy = key === 'container' ? 'container' : 'pouch';
+      if (ctl && index !== shown) ctl.setFormat(buy);
+      shown = index;
+      find('#gf-name').innerHTML = '<span class="swl"><span>Lovely</span></span> ' + name.replace(/^Lovely /, '') + ' · ' + (key === 'container' ? '60 gummies' : total + ' gummies');
+      addButton.textContent = 'Add ' + flavor + ' ' + (buy === 'container' ? 'container' : bag.packs + '-pack bag') + ' to cart';
       find('.gf-servings').textContent = count / facts.serving;
       find('.gf-net').textContent = 'Net weight · ' + (count * facts.weight / facts.serving).toLocaleString('en-US') + ' g';
       image.alt = name + ', ' + flavor + ', ' + label + ' back with Supplement Facts and ingredients';
       photo.setAttribute('aria-label', 'Enlarge ' + label.toLowerCase() + ' label');
       image.src = 'img/gummy-facts/' + folder + product.key + '-' + key + '.webp?v=3';
-      enlarge.textContent = 'Enlarge ' + label.toLowerCase() + ' label';
     }
     views.forEach(([, label, subtitle], i) => {
       const button = document.createElement('button');
@@ -384,7 +405,17 @@
       button.addEventListener('click', () => select(i));
       choices.append(button);
     });
-    select(format === 'pouch' ? 1 : 0);
+    shown = format === 'pouch' ? 1 : 0;
+    select(shown);
+    addButton.addEventListener('click', () => {
+      const add = ctl && ctl.add();
+      if (!add) return;
+      add.click();
+      addButton.textContent = '\u2713 Added to cart';
+      clearTimeout(addButton.t);
+      addButton.t = setTimeout(() => select(shown), 1600);
+    });
+    find('.sh-ben a').addEventListener('click', () => dialog.close());
 
     // In the full-size view, center the printed panel rather than the empty lid.
     function centerPanel() {
@@ -414,7 +445,7 @@
       } else {
         dialog.classList.remove('gf-fitted');
         photo.setAttribute('aria-pressed', 'false');
-        photo.setAttribute('aria-label', enlarge.textContent);
+        photo.setAttribute('aria-label', 'Enlarge label');
         dialog.scrollTop = scrollTop;
         returnTo.focus({preventScroll: true});
       }
@@ -425,7 +456,6 @@
       if (dialog.classList.contains('gf-large')) toggleFit();
       else magnify(true, photo);
     });
-    enlarge.addEventListener('click', () => magnify(true, enlarge));
     back.addEventListener('click', () => magnify(false));
     dialog.addEventListener('cancel', event => {
       if (dialog.classList.contains('gf-large')) {
@@ -481,7 +511,10 @@
         facts.setAttribute('aria-haspopup', 'dialog');
         facts.setAttribute('aria-label', 'Nutrition facts for ' + name);
         facts.addEventListener('click', () => {
-          showNutrition(product, name, selected.dataset.v || selected.textContent.trim(), format, facts);
+          showNutrition(product, name, selected.dataset.v || selected.textContent.trim(), format, facts, {
+            setFormat: f => { if (f !== format) { format = f; update(); } },
+            add: () => root.querySelector('[data-item-add]')
+          });
         });
         (priceLine || add).after(facts);
       }
