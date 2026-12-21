@@ -94,33 +94,44 @@
   const drafts = new Map();
   const picker = document.createElement('dialog');
   picker.id = 'stick-mix';
+  // Same sheet as the nutrition facts: product on the left, flavor counts on the right (stacked on phones).
+  picker.className = 'sheet gummy-facts ps-sheet ps-mix';
   picker.setAttribute('aria-labelledby', 'ps-build-title');
   picker.innerHTML = `
-    <form>
-      <button class="sh-x" type="button" aria-label="Close flavor picker" data-close>×</button>
-      <header>
-        <img width="80" height="100" alt="">
-        <div><h2 id="ps-build-title">Build <em>your bag</em></h2>
-        <p><b class="ps-dose"></b>g protein per stick</p></div>
-      </header>
-      <div class="ps-progress">
-        <strong role="status"></strong>
-        <button type="button" data-even>Split evenly</button>
-        <button type="button" data-clear>Clear</button>
-      </div>
-      <div class="ps-bar" aria-hidden="true"></div>
-      ${singles.map(({dataset: {v, stickFlavor}}) => `
-        <div class="ps-portion">
-          <label for="ps-qty-${stickFlavor}">${v}</label>
-          <div class="ps-step">
-            <button type="button" data-step="-1" aria-label="Remove one ${v} stick">−</button>
-            <input id="ps-qty-${stickFlavor}" name="${stickFlavor}" type="number" inputmode="numeric" min="0" max="30" step="1" value="0">
-            <button type="button" data-step="1" aria-label="Add one ${v} stick">+</button>
+    <div class="sh-grab"><span aria-hidden="true"></span>
+      <button type="button" class="sh-x press gf-close" aria-label="Close flavor picker" data-close>×</button>
+    </div>
+    <form class="sh-body">
+      <div class="sh-l">
+        <div class="sh-top">
+          <div class="bimg gf-photo"><img alt=""></div>
+          <div class="gf-info">
+            <h2 id="ps-build-title">Build <em>your bag</em></h2>
+            <p class="kind"><span class="swl"><span>Lovely</span></span> <b class="ps-dose"></b>g Protein Stick Packs · 30 sticks</p>
+            <p class="d">Pick any mix of the five flavors, 30 sticks in all.</p>
           </div>
-        </div>`).join('')}
-      <p class="ps-guide">All flavors contain milk. Peanut Butter contains peanuts. Chocolate and Matcha contain caffeine.</p>
-      <button type="submit">Add to cart</button>
-      <p class="ps-plan"></p>
+        </div>
+      </div>
+      <div class="sh-r">
+        <div class="ps-progress">
+          <strong role="status"></strong>
+          <button type="button" data-even>Split evenly</button>
+          <button type="button" data-clear>Clear</button>
+        </div>
+        <div class="ps-bar" aria-hidden="true"></div>
+        ${singles.map(({dataset: {v, stickFlavor}}) => `
+          <div class="ps-portion">
+            <label for="ps-qty-${stickFlavor}">${v}</label>
+            <div class="ps-step">
+              <button type="button" data-step="-1" aria-label="Remove one ${v} stick">−</button>
+              <input id="ps-qty-${stickFlavor}" name="${stickFlavor}" type="number" inputmode="numeric" min="0" max="30" step="1" value="0">
+              <button type="button" data-step="1" aria-label="Add one ${v} stick">+</button>
+            </div>
+          </div>`).join('')}
+        <p class="ps-guide">All flavors contain milk. Peanut Butter contains peanuts. Chocolate and Matcha contain caffeine.</p>
+        <button type="submit" class="btn sh-add gf-add">Add to cart</button>
+        <p class="ps-plan"></p>
+      </div>
     </form>`;
   document.body.append(picker);
   const fields = Array.from(picker.querySelectorAll('input'));
@@ -160,7 +171,11 @@
   picker.addEventListener('input', updateMix);
   picker.addEventListener('click', event => {
     const button = event.target.closest('button');
-    if (event.target === picker || button?.hasAttribute('data-close')) { picker.close(); return; }
+    if (button?.hasAttribute('data-close')) { picker.close(); return; }
+    if (event.target === picker) {
+      const box = picker.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) { picker.close(); return; }
+    }
     if (!button || button === submit) return;
     if (button.dataset.step) {
       const field = button.parentNode.querySelector('input');

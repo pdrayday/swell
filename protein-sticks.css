@@ -19,45 +19,32 @@
 .ps-sheet .ps-flavor-guide { margin-top: 12px; }
 .ps-sheet .ps-flavor-guide p { margin-top: 4px; }
 
-/* The quantity picker opens only for Your Flavors. */
+/* The quantity picker opens only for Your Flavors. It is the nutrition facts sheet, with flavor counts in place of the label. */
 html:has(#stick-mix[open]) { overflow: hidden; }
-#stick-mix {
-  width: min(460px, calc(100% - 24px)); max-width: none; max-height: 92vh; max-height: 92dvh;
-  padding: 0; border: 1px solid #fff; border-radius: 26px; margin: auto;
-  color: #962152; background: linear-gradient(145deg,#fff4f8,#f9dce9);
-  font: 500 15px/1.35 var(--body); box-shadow: 0 18px 64px -18px #54112e66;
-  overscroll-behavior: contain; color-scheme: light;
-}
-#stick-mix::backdrop { background: rgba(36,8,23,.42); }
-#stick-mix form { padding: clamp(15px, 4.5vw, 26px); }
-#stick-mix header { display: flex; align-items: center; gap: 16px; padding-right: 26px; }
-#stick-mix header img { width: clamp(56px, 18vw, 80px); border-radius: 14px; }
-#stick-mix h2 { color: #962152 !important; -webkit-text-fill-color: currentColor !important; font-size: clamp(24px, 6.4vw, 34px); margin-bottom: 5px; text-shadow: none; }
-#stick-mix h2 em { color: #ae3064 !important; -webkit-text-fill-color: currentColor !important; }
-#stick-mix button { cursor: pointer; border: 0; color: inherit; padding: 0; background: none; }
+#stick-mix { color-scheme: light dark; }
+#stick-mix .sh-top .gf-photo { display: grid; place-items: center; }
+#stick-mix .sh-top .gf-photo img { width: 100%; height: 100%; object-fit: contain; }
+#stick-mix h2 em { font-style: italic; }
+#stick-mix .sh-r button:not(.sh-add) { cursor: pointer; border: 0; color: inherit; padding: 0; background: none; }
 #stick-mix button:disabled { cursor: default; opacity: .43; }
-#stick-mix .sh-x { right: 9px; top: 9px; width: 34px; height: 34px; background: #fff; }
 #stick-mix :focus-visible { outline: 2px solid #a0225a; outline-offset: 1px; }
-#stick-mix .ps-progress { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
-#stick-mix .ps-progress strong { flex: 1; font-variant-numeric: tabular-nums; }
-#stick-mix .ps-progress button { padding: 7px 0; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
-#stick-mix .ps-bar { background: #fff; height: 6px; border-radius: 6px; margin: 2px 0 10px; }
+#stick-mix .sh-r { color: #962152; }
+#stick-mix .ps-progress { display: flex; gap: 14px; align-items: center; padding-right: 48px; }
+#stick-mix .ps-progress strong { flex: 1; font-size: 17px; font-variant-numeric: tabular-nums; }
+#stick-mix .ps-progress button { padding: 7px 0; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+#stick-mix .ps-bar { background: #fff; height: 7px; border-radius: 7px; margin: 4px 0 12px; }
 #stick-mix .ps-bar::before { content: ''; display: block; border-radius: inherit; width: var(--filled); background: #ba346f; height: 100%; }
-#stick-mix .ps-portion { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; gap: 6px; }
-#stick-mix .ps-portion + .ps-portion { border-top: 1px solid rgba(160,34,90,.12); }
-#stick-mix label { display: flex; align-items: center; gap: 9px; font-weight: 600; }
-#stick-mix label::before { content: ''; flex: none; width: 15px; height: 15px; background: var(--dot); border-radius: 50%; box-shadow: 0 0 0 1px #a0225a24; }
-#stick-mix .ps-step { display: flex; border-radius: 99px; border: 1px solid #fff; background: rgba(255,255,255,.45); }
-#stick-mix .ps-step button { width: 38px; height: 38px; border-radius: 50%; font-size: 21px; line-height: 1; }
-#stick-mix .ps-step button:not(:disabled):hover { background: white; }
-#stick-mix input { appearance: textfield; width: 38px; border: 0; padding: 0; font-size: 16px; font-weight: 650; text-align: center; background: transparent; }
+#stick-mix .ps-portion { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; gap: 6px; background: rgba(255,255,255,.55); border-radius: 16px; }
+#stick-mix .ps-portion + .ps-portion { margin-top: 8px; }
+#stick-mix .ps-portion label { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+#stick-mix .ps-portion label::before { content: ''; flex: none; width: 16px; height: 16px; background: var(--dot); border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(160,34,90,.4); }
+#stick-mix .ps-step { display: flex; border-radius: 99px; border: 1px solid rgba(160,34,90,.18); background: #fff; }
+#stick-mix .ps-step button { width: 38px; height: 38px; border-radius: 50%; font-size: 21px; line-height: 1; color: #a0225a; -webkit-text-fill-color: #a0225a; }
+#stick-mix .ps-step button:not(:disabled):hover { background: #fbe3ee; }
+#stick-mix input { appearance: textfield; width: 38px; border: 0; padding: 0; font-size: 16px; font-weight: 700; text-align: center; background: transparent; color: #962152; -webkit-text-fill-color: #962152; }
 #stick-mix input::-webkit-inner-spin-button, #stick-mix input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-#stick-mix .ps-guide, #stick-mix .ps-plan { font-size: 12.5px; line-height: 1.38; margin-top: 9px; }
-#stick-mix .ps-plan { text-align: center; text-wrap: balance; }
-#stick-mix button[type="submit"] { width: 100%; padding: 12px; border-radius: 99px; margin-top: 14px; background: #ac2c62; color: #fff; -webkit-text-fill-color: #fff; font: 650 16px/1.2 var(--body); }
-#stick-mix button[type="submit"]:enabled:hover { background: #962152; }
-@media (max-width: 375px), (max-height: 720px) {
-  #stick-mix .ps-portion { font-size: 14px; padding: 5px 0; }
-  #stick-mix .ps-progress { font-size: 14px; margin-top: 6px; }
-  #stick-mix header img { width: 54px; }
+#stick-mix .ps-guide, #stick-mix .ps-plan { font-size: 13px; line-height: 1.4; margin-top: 12px; }
+#stick-mix .ps-plan { text-align: center; text-wrap: balance; margin-top: 8px; }
+#stick-mix .sh-r .sh-add { width: 100%; margin-top: 14px; }
+@media (max-width: 899px) { #stick-mix .sh-top .gf-photo { aspect-ratio: auto; height: 150px; } #stick-mix .sh-r { margin-top: 14px; } #stick-mix .ps-portion { padding: 6px 12px; } #stick-mix .ps-portion + .ps-portion { margin-top: 6px; } }
 }
