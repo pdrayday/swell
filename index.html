@@ -477,7 +477,7 @@ html body .wclass .wc-grid .wc.wc.wc.lite:not(#zz):not(#yy) .wc-go .swl, html bo
 <link rel="stylesheet" href="protein-sticks.css?v=4">
 <script defer src="protein-sticks.js?v=7"></script>
 <link rel="stylesheet" href="shakers.css?v=2">
-<script defer src="shakers.js?v=4"></script>
+<script defer src="shakers.js?v=5"></script>
 <script defer src="flavor-chips.js?v=2"></script>
 <style id="category-five-order">@media(min-width:1100px){html body .cats .cats-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}@media(min-width:861px) and (max-width:1099px){html body .cats .cats-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media(max-width:860px){html body .cats .cats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}}html body .cats .cats-grid .cat-name{font-size:clamp(24px,2.5vw,40px)!important}html body .cats .cat-label-text{color:var(--wk,#fff);text-shadow:0 1px 2px rgba(120,20,65,.38);font-family:"Lovely Script","Source Serif 4",serif;font-style:italic;line-height:1.05!important;overflow-wrap:anywhere}html.th-lt body .cats .cat-label-text{color:var(--lt-ink,#a9466f)!important;text-shadow:none}</style>
 <link rel="stylesheet" href="ring.css?v=16">
@@ -3107,7 +3107,7 @@ html body section.cats .st-card[data-cat="greens"] .st-img{background:var(--cf-g
   <div class="st-body"><h3><a href="products.html?sticks=chocolate&amp;size=45#protein-sticks">45g Protein Stick Packs</a></h3><p class="st-var"><span data-var>Chocolate</span> · <span>30 sticks</span><span class="gummy-dose">45g protein per stick</span></p><div class="gummy-pack ps-one" role="group" aria-label="Lovely Protein Stick Packs packaging"><button type="button" data-package="bag" data-v="Bag · 30 sticks" aria-pressed="true">Bag<small>30 sticks</small></button></div><div class="st-sw" role="group" aria-label="Protein Stick Packs flavor"><button type="button" data-stick-flavor="chocolate" data-bottle="choc" data-v="Chocolate" aria-pressed="true">Chocolate</button><button type="button" data-stick-flavor="vanilla" data-bottle="van" data-v="Vanilla" aria-pressed="false">Vanilla</button><button type="button" data-stick-flavor="matcha" data-bottle="matcha" data-v="Matcha" aria-pressed="false">Matcha</button><button type="button" data-stick-flavor="cookie-butter" data-bottle="cbutter" data-v="Cookie Butter" aria-pressed="false">Cookie Butter</button><button type="button" data-stick-flavor="peanut-butter" data-bottle="pb" data-v="Peanut Butter" aria-pressed="false">Peanut Butter</button></div><p class="st-price"><b>$94.99</b></p><button type="button" class="nf-link gummy-facts-link ps-facts" aria-haspopup="dialog" aria-label="Nutrition facts for Lovely 45g Protein Stick Packs">Nutrition facts</button><button type="button" class="st-btn" data-item-add data-name="Lovely 45g Protein Stick Packs" data-price="94.99" data-sub="1">Add to cart</button></div>
 </article>
 <article class="st-card" id="shaker-bottle" data-cat="shakers" data-price="14.99" data-order="7.5" data-new="1" data-gname="Lovely Shaker Bottle">
-  <a class="st-img photo" href="products.html?shaker=powder-blush#shaker-info"><span class="shaker-photo"><img src="img/shakers/powder-blush.webp?v=bg1" alt="Lovely Shaker Bottle in Powder Blush" width="1024" height="1536" loading="lazy"></span></a>
+  <a class="st-img photo" href="products.html?shaker=powder-blush#shaker-info"><span class="shaker-photo"><img src="img/shakers/powder-blush.webp?v=bg2" alt="Lovely Shaker Bottle in Powder Blush" width="1024" height="1536" loading="lazy"></span></a>
   <div class="st-body">
     <h3><a href="products.html?shaker=powder-blush#shaker-info">Shaker Bottle</a></h3>
     <p class="st-var">Color: <span data-var aria-live="polite">Dusty Rose</span></p>
@@ -4026,8 +4026,8 @@ html body section.cats .st-card[data-cat="greens"] .st-img{background:var(--cf-g
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=40"></script>
-<script src="search.js?v=66" defer></script>
+<script src="lovely-cart.js?v=41"></script>
+<script src="search.js?v=67" defer></script>
 <script defer src="size-pills.js?v=2"></script>
 <script>/* hero flavor stage: pink, rose, then mini of each flavor, starting with Vanilla; the whole site turns pink or red with the bottle on show */(function(){var h=document.querySelector(".hstage");if(!h)return;var orig=[].slice.call(h.querySelectorAll(".hs-b")),cs=[].slice.call(h.querySelectorAll(".hs-chip")),nm=h.querySelector(".hs-name"),G={choc:"#5a2c22",van:"#b98a3c",cbutter:"#9c502d",matcha:"#3f6e1c",pb:"#a8612e"},N={choc:"Chocolate",van:"Vanilla",cbutter:"Cookie Butter",matcha:"Matcha",pb:"Peanut Butter"},S=[],cur=-1,t;
 orig.forEach(function(im){im.loading="eager";im.src=im.dataset["30"];im.dataset.p="30";var c=im.cloneNode(false);c.removeAttribute("fetchpriority");c.src=im.dataset["50"];c.dataset.p="50";c.alt=im.alt.replace("bottle","45g bottle");im.parentNode.insertBefore(c,im.nextSibling);if(im.dataset["15"]){var m=im.cloneNode(false);m.removeAttribute("fetchpriority");m.src=im.dataset["15"];m.dataset.p="15";m.classList.add("mini");m.alt=im.alt.replace("bottle","Mini bottle");im.parentNode.insertBefore(m,im);}});

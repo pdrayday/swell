@@ -90,7 +90,7 @@
   function shk(key) { return SHK.filter(function (x) { return x[0] === key; })[0] || SHK[0]; }
   function memberPts() { try { var m = JSON.parse(localStorage.getItem("swell-member")); return (m && m.points) || 0; } catch (e) { return 0; } }
   function freeCard(kind, label, sub) { var col = shk(fs()[kind]);
-    return '<div class="cfree"><button type="button" class="cfree-pic" data-cshk="' + kind + '" aria-label="Choose your free shaker color"><img src="' + P + 'img/shakers/' + col[0] + '.webp?v=bg1" alt=""></button><div class="cfree-t"><b>' + label + ' <em>Free</em></b><span>' + sub + '</span><button type="button" class="cfree-btn" data-cshk="' + kind + '"><i style="background:' + col[2] + '"></i>' + col[1] + ' · Change color</button></div></div>'; }
+    return '<div class="cfree"><button type="button" class="cfree-pic" data-cshk="' + kind + '" aria-label="Choose your free shaker color"><img src="' + P + 'img/shakers/' + col[0] + '.webp?v=bg2" alt=""></button><div class="cfree-t"><b>' + label + ' <em>Free</em></b><span>' + sub + '</span><button type="button" class="cfree-btn" data-cshk="' + kind + '"><i style="background:' + col[2] + '"></i>' + col[1] + ' · Change color</button></div></div>'; }
   function freeShaker(t) { var st = fs(), pts = memberPts(), can = pts >= PTS_FOR_SHAKER, out = "";
     if (t.hasBoxes) out += freeCard("box", "Free shaker bottle", "Comes with your first box");
     if (st.redeem && can) out += freeCard("pts", "Free shaker bottle", "For " + PTS_FOR_SHAKER + " of your " + pts + " points") + '<button type="button" class="cfree-undo" data-cshk-redeem="0">Keep my points instead</button>';
@@ -150,7 +150,7 @@
   pk.className = "cshk-pop"; pk.hidden = true; pk.setAttribute("role", "dialog"); pk.setAttribute("aria-modal", "true"); pk.setAttribute("aria-label", "Choose your free shaker color");
   document.body.appendChild(pk);
   function drawPick() { var col = shk(fs()[pkKind]);
-    pk.innerHTML = '<div class="cshk-card"><button type="button" class="cshk-x" data-cshk-close aria-label="Close">×</button><div class="cshk-img"><img src="' + P + 'img/shakers/' + col[0] + '.webp?v=bg1" alt="Lovely Shaker Bottle in ' + col[1] + '"></div><div class="cshk-r"><p class="cshk-k">Your free shaker</p><h3>' + col[1] + '</h3><div class="cshk-sw" role="group" aria-label="Shaker color">' +
+    pk.innerHTML = '<div class="cshk-card"><button type="button" class="cshk-x" data-cshk-close aria-label="Close">×</button><div class="cshk-img"><img src="' + P + 'img/shakers/' + col[0] + '.webp?v=bg2" alt="Lovely Shaker Bottle in ' + col[1] + '"></div><div class="cshk-r"><p class="cshk-k">Your free shaker</p><h3>' + col[1] + '</h3><div class="cshk-sw" role="group" aria-label="Shaker color">' +
       SHK.map(function (x) { return '<button type="button" data-cshk-color="' + x[0] + '" aria-pressed="' + (x[0] === col[0]) + '" aria-label="' + x[1] + '" title="' + x[1] + '" style="--c:' + x[2] + '"></button>'; }).join("") +
       '</div><button type="button" class="btn cshk-done" data-cshk-close>Done</button></div></div>'; }
   function openPick(kind, from) { pkKind = kind; pkFrom = from || null; drawPick(); pk.hidden = false; requestAnimationFrame(function () { pk.classList.add("on"); var b = pk.querySelector('[aria-pressed="true"]'); if (b) b.focus({ preventScroll: true }); }); }

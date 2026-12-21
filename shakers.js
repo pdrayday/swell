@@ -35,7 +35,7 @@
     const [key, name, , backdrop] = selected;
     const trio = count === '3';
     const price = trio ? '34.99' : '14.99';
-    const src = 'img/shakers/' + key + '.webp?v=bg1';
+    const src = 'img/shakers/' + key + '.webp?v=bg2';
     views.forEach(root => {
       const photo = root.querySelector('.shaker-photo');
       photo.classList.toggle('shaker-trio', trio);
