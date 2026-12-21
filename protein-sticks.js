@@ -1,25 +1,46 @@
-// Shared packaging preview on the home and product pages.
+// Lovely Protein Stick Packs: the product card (home and products pages), the products-page section and the labels viewer.
 (() => {
-  const card = document.getElementById('protein-sticks');
-  if (!card) return;
-  const options = Array.from(card.querySelectorAll('[data-stick-flavor]'));
-  const front = card.querySelector('.ps-photo img');
-  const link = card.querySelector('.ps-link');
-  let selected;
-
-  function imageURL(view) {
-    return 'img/protein-sticks/' + selected.dataset.stickFlavor + '-' + view + '.webp';
-  }
-  function selectFlavor(button) {
-    selected = button;
-    options.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
-    front.src = imageURL('front');
-    front.alt = button.textContent + ' protein stick bag, individual stick and powder';
-    if (link) link.href = 'products.html?sticks=' + button.dataset.stickFlavor + '#protein-sticks';
-  }
+  const roots = Array.from(document.querySelectorAll('.st-card[data-cat="protein-sticks"], #protein-sticks'));
+  if (!roots.length) return;
+  const detail = document.getElementById('protein-sticks');
+  const flavorsOf = root => Array.from(root.querySelectorAll('[data-stick-flavor]'));
+  const keys = flavorsOf(roots[0]).map(b => b.dataset.stickFlavor);
   const requested = new URLSearchParams(location.search).get('sticks');
-  selectFlavor(options.find(o => o.dataset.stickFlavor === requested) || options[0]);
-  options.forEach(button => button.addEventListener('click', () => selectFlavor(button)));
+  let flavor = keys.includes(requested) ? requested : keys[0];
+
+  const imageURL = view => 'img/protein-sticks/' + flavor + '-' + view + '.webp';
+  const option = root => flavorsOf(root).find(b => b.dataset.stickFlavor === flavor);
+
+  function render() {
+    roots.forEach(root => {
+      const chosen = option(root);
+      flavorsOf(root).forEach(b => b.setAttribute('aria-pressed', String(b === chosen)));
+      const name = chosen.dataset.v || chosen.textContent.trim();
+      root.querySelectorAll('[data-var]').forEach(el => { el.textContent = name; });
+      const img = root.querySelector('img');
+      if (img) {
+        if (img.getAttribute('src') !== imageURL('front')) img.src = imageURL('front');
+        img.alt = 'Lovely Protein Stick Packs, ' + name + ', bag of 30 sticks';
+      }
+      root.querySelectorAll('a[href*="#protein-sticks"]').forEach(a => {
+        a.href = 'products.html?sticks=' + flavor + '#protein-sticks';
+      });
+    });
+    if (detail && location.hash === '#protein-sticks') {
+      history.replaceState(history.state, '', 'products.html?sticks=' + flavor + '#protein-sticks');
+    }
+  }
+  roots.forEach(root => {
+    root.addEventListener('click', event => {
+      const b = event.target.closest('[data-stick-flavor]');
+      if (!b || !root.contains(b)) return;
+      // Keep the generic shake swatch handler from touching this card.
+      event.stopPropagation();
+      flavor = b.dataset.stickFlavor;
+      render();
+    });
+  });
+  render();
 
   const dialog = document.createElement('dialog');
   dialog.id = 'stick-labels';
@@ -27,7 +48,7 @@
   dialog.innerHTML = `
     <div class="ps-head">
       <h2 id="ps-heading"></h2>
-      <button type="button" class="ps-close" aria-label="Close preview" autofocus>×</button>
+      <button type="button" class="ps-close" aria-label="Close" autofocus>×</button>
     </div>
     <div class="ps-inside">
       <div class="ps-package">
@@ -39,8 +60,8 @@
         <button type="button" class="ps-zoom"><img alt=""><span>Enlarge image</span></button>
       </div>
       <div class="ps-reference">
-        <h3>30g bottle reference</h3>
-        <p>These values and ingredients come from the 414 mL shake. The powder formula is still in development.</p>
+        <h3>Nutrition facts</h3>
+        <p>Per stick, mixed with water. Matches the 30g Lovely bottle.</p>
         <div class="ps-table"></div>
         <p>Includes 3g of allulose in total carbohydrate and 2.5g of collagen peptides.</p>
         <h3>Ingredients</h3>
@@ -51,7 +72,7 @@
     </div>`;
   document.body.append(dialog);
   const find = selector => dialog.querySelector(selector);
-  const image = find('img');
+  const image = find('.ps-zoom img');
   const views = dialog.querySelectorAll('[data-pack-view]');
   function zoom(on) {
     dialog.classList.toggle('ps-expanded', on);
@@ -60,22 +81,29 @@
   }
   function showView(view) {
     zoom(false);
+    const name = option(roots[0]).dataset.v;
     views.forEach(btn => {
       const active = btn.dataset.packView === view;
       btn.setAttribute('aria-pressed', String(active));
-      if (active) image.alt = selected.textContent + ' protein stick packs · ' + btn.textContent;
+      if (active) image.alt = name + ' protein stick packs · ' + btn.textContent;
     });
     image.src = imageURL(view);
     dialog.dataset.view = view;
   }
-  function open(view) {
-    const flavor = selected.dataset.bottle;
-    const ref = card.bottleReference(flavor);
-    find('#ps-heading').textContent = selected.textContent + ' Stick Packs';
-    find('.ps-table').innerHTML = ref.panel;
+  let opener = null;
+  function open(view, from) {
+    opener = from;
+    const chosen = option(roots[0]);
+    const bottle = chosen.dataset.bottle;
+    const ref = typeof window.lovelyStickReference === 'function'
+      ? window.lovelyStickReference(bottle) : { panel: '', ingredients: '', caffeine: '' };
+    find('#ps-heading').textContent = chosen.dataset.v + ' Protein Stick Packs';
+    find('.ps-table').innerHTML = (ref.panel || '')
+      .replace('1 serving per container', '30 servings per bag')
+      .replace(/1 bottle \(\d+ mL\)/, '1 stick (45g)');
     find('.ps-ingredients').textContent = ref.ingredients;
-    find('.ps-allergens').textContent = flavor === 'pb' ? 'Contains milk and peanuts.' : 'Contains milk.';
-    find('.ps-caffeine').textContent = ref.caffeine.split(' Best as')[0];
+    find('.ps-allergens').textContent = bottle === 'pb' ? 'Contains milk and peanuts.' : 'Contains milk.';
+    find('.ps-caffeine').textContent = (ref.caffeine || '').split(' Best as')[0];
     showView(view);
     dialog.showModal();
     dialog.scrollTop = 0;
@@ -84,6 +112,17 @@
   find('.ps-zoom').addEventListener('click', () => zoom(!dialog.classList.contains('ps-expanded')));
   find('.ps-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  card.querySelector('.ps-photo').addEventListener('click', () => open('front'));
-  card.querySelector('.ps-facts').addEventListener('click', () => open('bag'));
+  dialog.addEventListener('close', () => { if (opener) opener.focus({ preventScroll: true }); });
+  roots.forEach(root => {
+    const facts = root.querySelector('.ps-facts');
+    if (facts) facts.addEventListener('click', () => open('bag', facts));
+  });
+  if (detail) {
+    const img = detail.querySelector('.ps-zoomable');
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'View the stick pack packaging');
+    img.addEventListener('click', () => open('front', img));
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open('front', img); } });
+  }
 })();

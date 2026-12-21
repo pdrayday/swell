@@ -1,19 +1,19 @@
 /* Gummy product sections: picture + all the info fit one screen on computers; compact stack on phones */
 html body .fit-sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; margin: -1px !important; padding: 0 !important; border: 0 !important; }
-html body :is(#creatine-info, #gummies-info, #super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info) { scroll-margin-top: var(--hh, 66px); }
+html body :is(#creatine-info, #gummies-info, #super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info, #protein-sticks) { scroll-margin-top: var(--hh, 66px); }
 
 @media (min-width: 861px) {
-  html body :is(#super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info):is(.sg-section, .caff-section),
+  html body :is(#super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info, #protein-sticks):is(.sg-section, .caff-section),
   html body section#creatine-info.cr-all { padding-top: 0 !important; padding-bottom: 0 !important; min-height: 0 !important; }
   html body section#creatine-info.cr-all { padding-bottom: clamp(28px, 4svh, 48px) !important; }
 
-  html body :is(#super-greens-info .sg-wrap, #hydration-info .sg-wrap, #nootropic-info .sg-wrap, #caffeine-info .caff-wrap, #protein-gummies-info .caff-wrap, #creatine-info .crx) {
+  html body :is(#super-greens-info .sg-wrap, #hydration-info .sg-wrap, #nootropic-info .sg-wrap, #protein-sticks .sg-wrap, #caffeine-info .caff-wrap, #protein-gummies-info .caff-wrap, #creatine-info .crx) {
     display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; align-items: center !important;
     gap: clamp(20px, 3vw, 52px) !important; height: calc(100svh - var(--hh, 66px)) !important; min-height: 0 !important; max-height: none !important;
     box-sizing: border-box !important; padding-block: clamp(14px, 3svh, 34px) !important; margin-block: 0 !important; overflow: hidden;
   }
   /* the picture: whole container or pack, never cropped */
-  html body :is(#super-greens-info .sg-image, #hydration-info .sg-image, #nootropic-info .sg-image, #caffeine-info .caff-image, #protein-gummies-info .caff-image) {
+  html body :is(#super-greens-info .sg-image, #hydration-info .sg-image, #nootropic-info .sg-image, #protein-sticks .sg-image, #caffeine-info .caff-image, #protein-gummies-info .caff-image) {
     width: auto !important; height: auto !important; max-width: 100% !important; max-height: calc(100svh - var(--hh, 66px) - clamp(28px, 6svh, 68px)) !important;
     aspect-ratio: 1122 / 1402 !important; object-fit: cover !important; justify-self: center !important; align-self: center !important; margin: 0 !important; min-height: 0 !important;
   }
@@ -21,65 +21,65 @@ html body :is(#creatine-info, #gummies-info, #super-greens-info, #caffeine-info,
   html body #creatine-info .crx-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
 
   /* the info column */
-  html body :is(#super-greens-info .sg-wrap, #hydration-info .sg-wrap, #nootropic-info .sg-wrap, #caffeine-info .caff-wrap, #protein-gummies-info .caff-wrap) > div,
+  html body :is(#super-greens-info .sg-wrap, #hydration-info .sg-wrap, #nootropic-info .sg-wrap, #protein-sticks .sg-wrap, #caffeine-info .caff-wrap, #protein-gummies-info .caff-wrap) > div,
   html body #creatine-info .crx-info { min-width: 0 !important; max-width: 620px !important; padding: 0 !important; margin: 0 !important; align-self: center !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info) h2,
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info) h2,
   html body #creatine-info .crx-info h3 { font-size: clamp(26px, min(4.6svh, 3.4vw), 54px) !important; line-height: 1.04 !important; margin: 0 0 clamp(6px, 1.2svh, 14px) !important; }
   html body #creatine-info .crx-k { font-size: clamp(10px, 1.3svh, 12px) !important; margin: 0 0 .6svh !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info) .sg-wrap > div > p:not(.sg-flavor-title),
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info) .sg-wrap > div > p:not(.sg-flavor-title),
   html body :is(#caffeine-info, #protein-gummies-info) .caff-wrap > div > p:not(.caff-label),
   html body #creatine-info .crx-d { font-size: clamp(13px, min(1.85svh, 1.35vw), 18px) !important; line-height: 1.4 !important; margin: 0 0 clamp(4px, .8svh, 10px) !important; max-width: 56ch; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack { margin: clamp(6px, 1.2svh, 14px) 0 !important; gap: 8px !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button { padding: clamp(4px, .75svh, 10px) clamp(14px, 1.6vw, 26px) !important; font-size: clamp(12.5px, 1.75svh, 16px) !important; line-height: 1.2 !important; min-height: 0 !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button small { font-size: .82em !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack { margin: clamp(6px, 1.2svh, 14px) 0 !important; gap: 8px !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button { padding: clamp(4px, .75svh, 10px) clamp(14px, 1.6vw, 26px) !important; font-size: clamp(12.5px, 1.75svh, 16px) !important; line-height: 1.2 !important; min-height: 0 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button small { font-size: .82em !important; }
   html body :is(.sg-flavor-title, .caff-label, #creatine-info .crx-lbl) { font-size: clamp(12.5px, 1.75svh, 17px) !important; margin: clamp(4px, .9svh, 12px) 0 clamp(4px, .7svh, 10px) !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info) .sg-flavors,
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks) .sg-flavors,
   html body :is(#caffeine-info, #protein-gummies-info) .caff-choices,
   html body #creatine-info .crx-chips { gap: 8px !important; margin: 0 0 clamp(4px, 1svh, 12px) !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info) .sg-flavors > button,
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks) .sg-flavors > button,
   html body :is(#caffeine-info, #protein-gummies-info) .caff-choices > button,
   html body #creatine-info .crx-chips > button { padding: clamp(4px, .7svh, 9px) clamp(12px, 1.2vw, 18px) !important; font-size: clamp(12.5px, 1.7svh, 16px) !important; min-height: 0 !important; }
   html body :is(#caffeine-info, #protein-gummies-info) .caff-facts,
   html body #creatine-info .crx-facts { margin: clamp(4px, 1svh, 12px) 0 !important; font-size: clamp(12px, 1.65svh, 15px) !important; }
   html body #creatine-info .crx-facts li b { font-size: clamp(18px, 2.6svh, 26px) !important; }
   html body #creatine-info .crx-facts li { padding-block: clamp(4px, .8svh, 10px) !important; }
-  html body :is(#super-greens-info .sg-link, #hydration-info .sg-link, #nootropic-info .sg-link, #caffeine-info .caff-link, #protein-gummies-info .caff-link, #creatine-info .crx-btn) {
+  html body :is(#super-greens-info .sg-link, #hydration-info .sg-link, #nootropic-info .sg-link, #protein-sticks .sg-link, #caffeine-info .caff-link, #protein-gummies-info .caff-link, #creatine-info .crx-btn) {
     padding: clamp(7px, 1.15svh, 14px) clamp(20px, 2vw, 32px) !important; font-size: clamp(14px, 1.95svh, 19px) !important; margin: clamp(6px, 1.2svh, 16px) 0 0 !important; min-height: 0 !important;
   }
   /* why it's in there: compact two-column cards */
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why { margin: clamp(8px, 1.8svh, 22px) 0 0 !important; padding: 0 !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why .why-k { font-size: clamp(10px, 1.25svh, 12px) !important; margin: 0 0 clamp(4px, .8svh, 10px) !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why ul { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: clamp(5px, .9svh, 10px) !important; margin: 0 !important; padding: 0 !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why li { padding: clamp(5px, .95svh, 12px) clamp(9px, .9vw, 14px) !important; border-radius: 14px !important; margin: 0 !important; min-height: 0 !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why li b { font-size: clamp(12px, 1.7svh, 16px) !important; line-height: 1.2 !important; margin: 0 0 2px !important; display: block !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why li span { font-size: clamp(11px, 1.5svh, 14.5px) !important; line-height: 1.3 !important; display: block !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why { margin: clamp(8px, 1.8svh, 22px) 0 0 !important; padding: 0 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why .why-k { font-size: clamp(10px, 1.25svh, 12px) !important; margin: 0 0 clamp(4px, .8svh, 10px) !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why ul { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: clamp(5px, .9svh, 10px) !important; margin: 0 !important; padding: 0 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why li { padding: clamp(5px, .95svh, 12px) clamp(9px, .9vw, 14px) !important; border-radius: 14px !important; margin: 0 !important; min-height: 0 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why li b { font-size: clamp(12px, 1.7svh, 16px) !important; line-height: 1.2 !important; margin: 0 0 2px !important; display: block !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why li span { font-size: clamp(11px, 1.5svh, 14.5px) !important; line-height: 1.3 !important; display: block !important; }
   /* an odd card out spans both columns so the grid stays tidy */
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why li:last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why li:last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
 }
 
 /* phones: picture, then everything under it on one screen */
 @media (max-width: 860px) {
-  html body :is(#super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info):is(.sg-section, .caff-section) { padding-top: 10px !important; padding-bottom: 18px !important; min-height: 0 !important; }
+  html body :is(#super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info, #protein-sticks):is(.sg-section, .caff-section) { padding-top: 10px !important; padding-bottom: 18px !important; min-height: 0 !important; }
   html body section#creatine-info.cr-all { padding-top: 14px !important; }
-  html body :is(#super-greens-info .sg-wrap, #hydration-info .sg-wrap, #nootropic-info .sg-wrap, #caffeine-info .caff-wrap, #protein-gummies-info .caff-wrap, #creatine-info .crx) { display: flex !important; flex-direction: column !important; gap: 8px !important; align-items: stretch !important; min-height: 0 !important; }
-  html body :is(#super-greens-info .sg-image, #hydration-info .sg-image, #nootropic-info .sg-image, #caffeine-info .caff-image, #protein-gummies-info .caff-image) {
+  html body :is(#super-greens-info .sg-wrap, #hydration-info .sg-wrap, #nootropic-info .sg-wrap, #protein-sticks .sg-wrap, #caffeine-info .caff-wrap, #protein-gummies-info .caff-wrap, #creatine-info .crx) { display: flex !important; flex-direction: column !important; gap: 8px !important; align-items: stretch !important; min-height: 0 !important; }
+  html body :is(#super-greens-info .sg-image, #hydration-info .sg-image, #nootropic-info .sg-image, #protein-sticks .sg-image, #caffeine-info .caff-image, #protein-gummies-info .caff-image) {
     width: auto !important; max-width: 100% !important; height: 43svh !important; max-height: 43svh !important; aspect-ratio: 1122 / 1402 !important; object-fit: cover !important; align-self: center !important; margin: 0 !important; order: 0 !important;
   }
   html body #creatine-info .crx-img { width: auto !important; height: 43svh !important; max-width: 100% !important; aspect-ratio: 1100 / 1375 !important; align-self: center !important; margin: 0 !important; order: 0 !important; }
   html body #creatine-info .crx-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info) h2,
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info) h2,
   html body #creatine-info .crx-info h3 { font-size: clamp(23px, 6.6vw, 30px) !important; line-height: 1.04 !important; margin: 0 0 5px !important; }
   html body #creatine-info .crx-k { margin: 0 0 4px !important; font-size: 11px !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info) .sg-wrap > div > p:not(.sg-flavor-title),
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks) .sg-wrap > div > p:not(.sg-flavor-title),
   html body :is(#caffeine-info, #protein-gummies-info) .caff-wrap > div > p:not(.caff-label),
   html body #creatine-info .crx-d { font-size: 13.5px !important; line-height: 1.32 !important; margin: 0 0 3px !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack { margin: 8px 0 !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button { padding: 6px 12px !important; font-size: 14px !important; min-height: 0 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack { margin: 8px 0 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button { padding: 6px 12px !important; font-size: 14px !important; min-height: 0 !important; }
   html body :is(.sg-flavor-title, .caff-label, #creatine-info .crx-lbl) { font-size: 14px !important; margin: 6px 0 6px !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info) .sg-flavors,
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks) .sg-flavors,
   html body :is(#caffeine-info, #protein-gummies-info) .caff-choices,
   html body #creatine-info .crx-chips { gap: 6px !important; margin: 0 0 4px !important; flex-wrap: nowrap !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info) .sg-flavors > button,
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks) .sg-flavors > button,
   html body :is(#caffeine-info, #protein-gummies-info) .caff-choices > button,
   html body #creatine-info .crx-chips > button { padding: 6px 10px !important; font-size: 13.5px !important; min-height: 0 !important; white-space: nowrap !important; flex: 1 1 auto !important; }
   html body :is(#caffeine-info, #protein-gummies-info) .caff-facts, html body #creatine-info .crx-facts { margin: 6px 0 !important; font-size: 13px !important; }
@@ -88,38 +88,38 @@ html body :is(#creatine-info, #gummies-info, #super-greens-info, #caffeine-info,
   html body :is(#caffeine-info, #protein-gummies-info) .caff-facts li { white-space: nowrap !important; padding: 0 9px !important; margin: 0 !important; }
   html body :is(#caffeine-info, #protein-gummies-info) .caff-facts li:first-child { padding-left: 0 !important; }
   html body #creatine-info .crx-facts li b { font-size: 18px !important; }
-  html body :is(#super-greens-info .sg-link, #hydration-info .sg-link, #nootropic-info .sg-link, #caffeine-info .caff-link, #protein-gummies-info .caff-link, #creatine-info .crx-btn) { padding: 9px 18px !important; font-size: 16px !important; margin: 6px 0 0 !important; width: 100% !important; min-height: 0 !important; }
+  html body :is(#super-greens-info .sg-link, #hydration-info .sg-link, #nootropic-info .sg-link, #protein-sticks .sg-link, #caffeine-info .caff-link, #protein-gummies-info .caff-link, #creatine-info .crx-btn) { padding: 9px 18px !important; font-size: 16px !important; margin: 6px 0 0 !important; width: 100% !important; min-height: 0 !important; }
   /* why it's in there: one swipeable row */
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why { margin: 10px 0 0 !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why .why-k { font-size: 11px !important; margin: 0 0 6px !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why ul { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 8px !important; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 !important; padding: 0 0 2px !important; grid-template-columns: none !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why ul::-webkit-scrollbar { display: none; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why li { flex: 0 0 72% !important; width: auto !important; scroll-snap-align: start; padding: 8px 12px !important; margin: 0 !important; grid-column: auto !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why li b { font-size: 14px !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why li span { font-size: 12.5px !important; line-height: 1.3 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why { margin: 10px 0 0 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why .why-k { font-size: 11px !important; margin: 0 0 6px !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why ul { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 8px !important; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 !important; padding: 0 0 2px !important; grid-template-columns: none !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why ul::-webkit-scrollbar { display: none; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why li { flex: 0 0 72% !important; width: auto !important; scroll-snap-align: start; padding: 8px 12px !important; margin: 0 !important; grid-column: auto !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why li b { font-size: 14px !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why li span { font-size: 12.5px !important; line-height: 1.3 !important; }
 }
 /* the 30-pack picture sits in a zoom button: keep it centred and the size of the picture */
-html body :is(#creatine-info, #super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info) .pouch-zoom { align-self: center !important; justify-self: center !important; width: auto !important; max-width: 100% !important; margin: 0 !important; }
-html body :is(#creatine-info, #super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info) .pouch-zoom > img { margin: 0 !important; }
+html body :is(#creatine-info, #super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info, #protein-sticks) .pouch-zoom { align-self: center !important; justify-self: center !important; width: auto !important; max-width: 100% !important; margin: 0 !important; }
+html body :is(#creatine-info, #super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info, #protein-sticks) .pouch-zoom > img { margin: 0 !important; }
 
 /* phones: bigger picture, tighter info under it */
 @media (max-width: 860px) {
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info) h2,
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info) h2,
   html body #creatine-info .crx-info h3 { font-size: clamp(21px, 6.2vw, 27px) !important; white-space: normal !important; margin: 2px 0 4px !important; }
-  html body :is(#creatine-info, #super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info) .fit-d { font-size: 13.5px !important; line-height: 1.35 !important; margin: 0 0 8px !important; }
+  html body :is(#creatine-info, #super-greens-info, #caffeine-info, #protein-gummies-info, #hydration-info, #nootropic-info, #protein-sticks) .fit-d { font-size: 13.5px !important; line-height: 1.35 !important; margin: 0 0 8px !important; }
   /* the chips show the flavor, so the "Flavor:" line goes */
-  html body :is(#creatine-info .crx-lbl, #super-greens-info .sg-flavor-title, #hydration-info .sg-flavor-title, #nootropic-info .sg-flavor-title, #caffeine-info .caff-label, #protein-gummies-info .caff-label) { display: none !important; }
+  html body :is(#creatine-info .crx-lbl, #super-greens-info .sg-flavor-title, #hydration-info .sg-flavor-title, #nootropic-info .sg-flavor-title, #protein-sticks .sg-flavor-title, #caffeine-info .caff-label, #protein-gummies-info .caff-label) { display: none !important; }
   /* package choice on one line each */
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack { margin: 0 0 8px !important; gap: 8px !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button { display: flex !important; align-items: baseline !important; justify-content: center !important; gap: 0 4px !important; flex-wrap: wrap !important; white-space: nowrap !important; padding: 8px 4px !important; font-size: 13px !important; line-height: 1.15 !important; min-width: 0 !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button small { display: inline !important; font-size: 11.5px !important; margin: 0 !important; opacity: .85; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button small::before { content: "\00b7  "; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info) .sg-flavors,
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack { margin: 0 0 8px !important; gap: 8px !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button { display: flex !important; align-items: baseline !important; justify-content: center !important; gap: 0 4px !important; flex-wrap: wrap !important; white-space: nowrap !important; padding: 8px 4px !important; font-size: 13px !important; line-height: 1.15 !important; min-width: 0 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button small { display: inline !important; font-size: 11.5px !important; margin: 0 !important; opacity: .85; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .gummy-pack > button small::before { content: "\00b7  "; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks) .sg-flavors,
   html body :is(#caffeine-info, #protein-gummies-info) .caff-choices,
   html body #creatine-info .crx-chips { margin: 0 !important; }
-  html body :is(#super-greens-info .sg-link, #hydration-info .sg-link, #nootropic-info .sg-link, #caffeine-info .caff-link, #protein-gummies-info .caff-link, #creatine-info .crx-btn) { margin: 10px 0 0 !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why { margin: 12px 0 0 !important; }
-  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #caffeine-info, #protein-gummies-info, #creatine-info) .why li { flex-basis: 64% !important; padding: 7px 11px !important; }
+  html body :is(#super-greens-info .sg-link, #hydration-info .sg-link, #nootropic-info .sg-link, #protein-sticks .sg-link, #caffeine-info .caff-link, #protein-gummies-info .caff-link, #creatine-info .crx-btn) { margin: 10px 0 0 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why { margin: 12px 0 0 !important; }
+  html body :is(#super-greens-info, #hydration-info, #nootropic-info, #protein-sticks, #caffeine-info, #protein-gummies-info, #creatine-info) .why li { flex-basis: 64% !important; padding: 7px 11px !important; }
 }
 /* Creatine uses older markup: match it to the other gummies */
 html body #creatine-info .crx-info h3:not(#f1):not(#f2):not(#f3) { font-weight: 400 !important; letter-spacing: -.035em !important; line-height: 1.04 !important; }

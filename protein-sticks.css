@@ -1,5 +1,5 @@
-/* Lovely powder packaging preview */
-#protein-sticks, #stick-labels {
+/* Lovely Protein Stick Packs: labels viewer, plus the one-option package pill */
+#stick-labels {
   --ps-ink: #88204b;
   --ps-accent: #a6265c;
   color: var(--ps-ink);
@@ -7,20 +7,7 @@
   text-align: left;
   color-scheme: light;
 }
-#protein-sticks:not([hidden]) {
-  scroll-margin: calc(var(--hh, 66px) + 18px);
-  margin: clamp(24px, 4vw, 52px) auto 0;
-  display: grid;
-  grid-template-columns: 45% 1fr;
-  align-items: center;
-  overflow: hidden;
-  border: 1px solid white;
-  border-radius: 26px;
-  background: linear-gradient(105deg, #fbe0eb 30%, #fff4f8);
-  box-shadow: 0 14px 34px #83214716;
-}
-#protein-sticks[hidden] { display: none !important; }
-#protein-sticks button, #stick-labels button {
+#stick-labels button {
   cursor: pointer;
   border: 0;
   padding: 0;
@@ -28,91 +15,24 @@
   color: inherit;
   font: inherit;
 }
-#protein-sticks :is(button,a):focus-visible, #stick-labels button:focus-visible {
-  outline: 3px solid #841945;
-  outline-offset: 2px;
-}
-#protein-sticks .ps-photo {
-  width: 100%;
-  cursor: zoom-in;
-  background: #fbe0eb;
-  align-self: stretch;
-  display: grid;
-  place-items: center;
-  outline-offset: -5px;
-}
-#protein-sticks .ps-photo img {
-  width: 100%;
-  max-height: 560px;
-  object-fit: contain;
-  object-position: center;
-  display: block;
-  height: auto;
-}
-#protein-sticks .ps-info { padding: clamp(28px,4vw,60px); }
-#protein-sticks .ps-kicker {
-  margin: 0 0 13px;
-  font: 700 12px/1.3 var(--body);
-  text-transform: uppercase;
-  letter-spacing: .16em;
-}
-#ps-title {
-  margin: 0;
-  font: 500 clamp(38px,4vw,60px)/1.04 var(--body);
-  letter-spacing: -.052em;
-  text-wrap: balance;
-}
-#ps-title em { font-family: var(--display); font-weight: 400; white-space: nowrap; }
-#protein-sticks .ps-summary { margin: 16px 0 22px; font-size: clamp(16px,1.4vw,19px); line-height: 1.45; max-width: 39ch; }
-#protein-sticks .ps-flavors, #protein-sticks .ps-actions, #stick-labels .ps-views {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-#protein-sticks [data-stick-flavor], #stick-labels [data-pack-view] {
+#stick-labels button:focus-visible { outline: 3px solid #841945; outline-offset: 2px; }
+#stick-labels .ps-views { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#stick-labels [data-pack-view] {
   font: 600 14px/1 var(--body);
   border: 1px solid #b849754d;
   border-radius: 99px;
   display: inline-flex;
-  gap: 7px;
   align-items: center;
   padding: 0 14px;
   min-height: 40px;
   background: #ffffff80;
 }
-#protein-sticks [data-stick-flavor]::before {
-  content: "";
-  border-radius: 50%;
-  width: 12px;
-  height: 12px;
-  box-shadow: inset 0 0 0 1px #4f0e322d;
-  background: var(--flavor);
-}
-#protein-sticks [data-stick-flavor="chocolate"] { --flavor: #714a3c; }
-#protein-sticks [data-stick-flavor="vanilla"] { --flavor: white; }
-#protein-sticks [data-stick-flavor="matcha"] { --flavor: #508b2a; }
-#protein-sticks [data-stick-flavor="cookie-butter"] { --flavor: #854c22; }
-#protein-sticks [data-stick-flavor="peanut-butter"] { --flavor: #b97a3b; }
-#protein-sticks [data-stick-flavor]:hover, #stick-labels [data-pack-view]:hover { border-color: var(--ps-accent); }
-#protein-sticks [data-stick-flavor][aria-pressed="true"], #stick-labels [aria-pressed="true"] {
-  background: white;
-  border-color: var(--ps-accent);
-  box-shadow: inset 0 0 0 1px var(--ps-accent);
-}
-#protein-sticks .ps-actions { margin-top: 26px; gap: 14px 22px; }
-#protein-sticks .ps-facts {
-  border-radius: 99px;
-  color: white !important;
-  -webkit-text-fill-color: white !important;
-  padding: 15px 22px;
-  font: 600 16px/1.2 var(--body);
-  background: var(--ps-accent);
-}
-#protein-sticks .ps-facts:hover { background: var(--ps-ink); }
-#protein-sticks .ps-link { font: 600 15px/1.5 var(--body); color: var(--ps-ink); text-decoration: none; }
-#protein-sticks .ps-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-#protein-sticks .ps-note { margin: 18px 0 0; font-size: 13px; line-height: 1.45; max-width: 53ch; }
+#stick-labels [data-pack-view]:hover { border-color: var(--ps-accent); }
+#stick-labels [aria-pressed="true"] { background: white; border-color: var(--ps-accent); box-shadow: inset 0 0 0 1px var(--ps-accent); }
+.gummy-pack.ps-one { grid-template-columns: 1fr !important; }
+.gummy-pack.ps-one button { width: 100%; }
+#protein-sticks .ps-zoomable { cursor: zoom-in; }
+#protein-sticks { scroll-margin-top: calc(var(--hh, 66px) + 10px); }
 html:has(#stick-labels[open]) { overflow: hidden; }
 #stick-labels {
   width: min(970px, 94vw);
@@ -156,13 +76,7 @@ html:has(#stick-labels[open]) { overflow: hidden; }
 #stick-labels.ps-expanded .ps-zoom img { max-width: none; height: auto; width: max(100%, 760px); }
 #stick-labels.ps-expanded[data-view="stick"] .ps-zoom img { width: 480px; margin: auto; }
 @media (max-width: 740px) {
-  #protein-sticks:not([hidden]) { grid-template-columns: 1fr; text-align: center; }
-  #protein-sticks .ps-photo img { max-height: min(320px, 38dvh); }
-  #protein-sticks .ps-info { padding: 16px 14px 22px; }
-  #protein-sticks .ps-summary, #protein-sticks .ps-note { margin: 12px auto 0; }
-  #protein-sticks .ps-flavors { margin-top: 20px; justify-content: center; }
-  #protein-sticks [data-stick-flavor], #stick-labels [data-pack-view] { font-size: 13px; padding: 0 10px; }
-  #protein-sticks .ps-actions { justify-content: center; margin-top: 18px; gap: 9px 18px; }
+  #stick-labels [data-pack-view] { font-size: 13px; padding: 0 10px; }
   #stick-labels .ps-head { padding: 10px 12px; }
   #stick-labels .ps-inside { grid-template-columns: 1fr; padding: 14px; gap: 20px; }
   #stick-labels .ps-package { position: static; }
@@ -172,4 +86,8 @@ html:has(#stick-labels[open]) { overflow: hidden; }
   color: var(--ps-ink) !important;
   -webkit-text-fill-color: var(--ps-ink) !important;
   text-shadow: none !important;
+}
+/* Five flavors need two rows on phones (the gummies have three and fit on one). */
+@media (max-width: 860px) {
+  html body #protein-sticks.sg-section .sg-flavors { flex-wrap: wrap !important; }
 }
