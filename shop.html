@@ -291,7 +291,7 @@ html.embed body #build .pdp-box > #pdp-h { margin-bottom: 4px !important; }
 <link rel="stylesheet" href="satin-gummies.css?v=12">
 <script defer src="satin-gummies.js?v=22"></script>
 <link rel="stylesheet" href="ring.css?v=16">
-<link rel="stylesheet" href="shaker-trio.css?v=3">
+<link rel="stylesheet" href="shaker-trio.css?v=4">
 <link rel="stylesheet" href="nf-sheet.css?v=3">
 </head>
 <body>
@@ -3645,10 +3645,10 @@ html.embed section.pdp { padding-bottom: 0 !important; }
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=42"></script>
+<script src="lovely-cart.js?v=43"></script>
 
 
-<script src="search.js?v=68" defer></script>
+<script src="search.js?v=69" defer></script>
 <script defer src="size-pills.js?v=2"></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 <script>/* builder: clear Subscribe vs One-time choice, like the big DTC shops */(function(){var cb=document.getElementById("box-sub");if(!cb)return;var lab=cb.closest("label");var g=document.createElement("div");g.className="bx-plan";g.setAttribute("role","group");g.setAttribute("aria-label","Purchase type");g.innerHTML='<button type="button" data-bx="sub"><b>Subscribe &amp; save</b><small>Every 4 weeks. Pause anytime.</small></button><button type="button" data-bx="one"><b>One-time purchase</b><small>Full price, no plan</small></button>';lab.parentNode.insertBefore(g,lab);if(window.lvSubPct)window.lvSubPct();function sync(){g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.bx==="sub")===cb.checked?"true":"false")});lab.classList.toggle("bx-off",!cb.checked)}g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var want=b.dataset.bx==="sub";if(cb.checked!==want){cb.checked=want;cb.dispatchEvent(new Event("change",{bubbles:true}));cb.dispatchEvent(new Event("input",{bubbles:true}))}sync()});cb.addEventListener("change",sync);sync()})();</script>

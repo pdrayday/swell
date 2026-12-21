@@ -1,25 +1,25 @@
 // Both catalog cards and the full product view share one set of color variants.
-// Each row contains the image slug, display name, bottle color and studio backdrop.
+// Each row contains the image slug, display name and bottle color.
 (() => {
   const colors = [
-    ['powder-blush', 'Powder Blush', '#e2bacd', '#f8d4e1'],
-    ['dusty-rose', 'Dusty Rose', '#c27093', '#f8d4e1'],
-    ['candy-pink', 'Candy Pink', '#fca5d3', '#f8d4e1'],
-    ['cherry-red', 'Cherry Red', '#cc382e', '#f8d4e1'],
-    ['tangerine', 'Tangerine', '#f86b13', '#f8d4e1'],
-    ['golden-yellow', 'Golden Yellow', '#dba12e', '#f8d4e1'],
-    ['sage', 'Sage', '#96b193', '#f8d4e1'],
-    ['emerald', 'Emerald', '#018864', '#f8d4e1'],
-    ['turquoise', 'Turquoise', '#2fd5d6', '#f8d4e1'],
-    ['royal-blue', 'Royal Blue', '#3376e9', '#f8d4e1'],
-    ['midnight-navy', 'Midnight Navy', '#142a5a', '#f8d4e1'],
-    ['lilac', 'Lilac', '#b9a3dd', '#f8d4e1'],
-    ['deep-plum', 'Deep Plum', '#5f234f', '#f8d4e1'],
-    ['light-tan', 'Light Tan', '#dcbc9b', '#f8d4e1'],
-    ['espresso', 'Espresso', '#5a2e24', '#f8d4e1'],
-    ['pearl-gray', 'Pearl Gray', '#d5d8e2', '#f8d4e1'],
-    ['charcoal', 'Charcoal', '#54565e', '#f8d4e1'],
-    ['black', 'Black', '#101114', '#f8d4e1']
+    ['powder-blush', 'Powder Blush', '#e2bacd'],
+    ['dusty-rose', 'Dusty Rose', '#c27093'],
+    ['candy-pink', 'Candy Pink', '#fca5d3'],
+    ['cherry-red', 'Cherry Red', '#cc382e'],
+    ['tangerine', 'Tangerine', '#f86b13'],
+    ['golden-yellow', 'Golden Yellow', '#dba12e'],
+    ['sage', 'Sage', '#96b193'],
+    ['emerald', 'Emerald', '#018864'],
+    ['turquoise', 'Turquoise', '#2fd5d6'],
+    ['royal-blue', 'Royal Blue', '#3376e9'],
+    ['midnight-navy', 'Midnight Navy', '#142a5a'],
+    ['lilac', 'Lilac', '#b9a3dd'],
+    ['deep-plum', 'Deep Plum', '#5f234f'],
+    ['light-tan', 'Light Tan', '#dcbc9b'],
+    ['espresso', 'Espresso', '#5a2e24'],
+    ['pearl-gray', 'Pearl Gray', '#d5d8e2'],
+    ['charcoal', 'Charcoal', '#54565e'],
+    ['black', 'Black', '#101114']
   ];
   const views = Array.from(document.querySelectorAll('#shaker-bottle, #shaker-info'));
   const card = document.getElementById('shaker-bottle');
@@ -30,18 +30,17 @@
   const sort = document.getElementById('st-sort');
   let selected = colors.find(color => color[0] === params.get('shaker')) || colors[0];
   let count = params.get('pack') === '3' ? '3' : '1';
-  let logo = params.get('logo') === 'filled' ? 'filled' : 'outline';
+  let logo = params.get('logo') === 'outline' ? 'outline' : 'filled';
 
   function setOptions(query) {
     query.set('shaker', selected[0]);
     if (count === '3') query.set('pack', count);
     else query.delete('pack');
-    if (logo === 'filled') query.set('logo', logo);
-    else query.delete('logo');
+    query.set('logo', logo);
   }
 
   function render() {
-    const [key, name, , backdrop] = selected;
+    const [key, name] = selected;
     const trio = count === '3';
     const price = trio ? '34.99' : '14.99';
     const filled = logo === 'filled';
@@ -50,7 +49,6 @@
       const photo = root.querySelector('.shaker-photo');
       photo.classList.toggle('shaker-trio', trio);
       photo.style.setProperty('--shaker-image', 'url("' + src + '")');
-      photo.style.backgroundColor = backdrop;
       const image = root.querySelector('img');
       image.alt = (trio ? 'Three Lovely Shaker Bottles in ' : 'Lovely Shaker Bottle in ') + name +
         (filled ? ' with a filled logo' : ' with an outline logo');

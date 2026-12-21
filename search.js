@@ -23,7 +23,7 @@
     { t: "Lovely Health + Hydration Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#hydration-info", img: "img/gummies-satin/hydration/watermelon.webp?v=17", gum: "hydration", param: "hydration", k: "pouch daily heart electrolytes magnesium zinc vitamin C" },
     { t: "Lovely Mini", d: "Lovely Mini: a little 8 fl oz bottle with 15g protein, in all five flavors.", url: "shop.html?p=15", img: "img/mini/van_tile.webp?v=mA3", k: "mini small little bottle 15g 8 oz kids snack lunchbox vanilla chocolate peanut butter cookie butter matcha" },
     { t: "Lovely Protein Stick Packs", d: "30 sticks per bag with 15g, 30g or 45g protein each, in five flavors.", url: "products.html#protein-sticks", img: "img/protein-sticks/chocolate-front.webp?v=bg1", k: "15g 30g 45g protein powder sticks packets sachets chocolate vanilla matcha peanut butter cookie butter" },
-    { t: "Lovely Shaker Bottle", d: "18 colors, outline or filled logo. $14.99 each or $34.99 for a matching 3-pack.", url: "products.html#shaker-info", img: "img/shakers/powder-blush.webp?v=bg2", shaker: true, k: "shakers accessories protein satin solid outlined orange green grey three 3 pack trio " + SHAKER_COLORS.join(" ") },
+    { t: "Lovely Shaker Bottle", d: "18 colors, outline or filled logo. $14.99 each or $34.99 for a matching 3-pack.", url: "products.html#shaker-info", img: "img/shakers/powder-blush-filled.webp?v=bg2", shaker: true, k: "shakers accessories protein satin solid outlined orange green grey three 3 pack trio " + SHAKER_COLORS.join(" ") },
     { t: "All products", d: "Shakes, gummies, protein stick packs and shaker bottles.", url: "products.html", k: "products everything catalog" },
     { t: "Lovely Pass", d: "One membership for your box and the Lovely fridge. Member prices and points.", url: "index.html#lovelypass", img: "img/shot_pass.webp?v=31", k: "pass membership member points rewards free shake qr code app" },
     { t: "Lovely Nootropic Mushroom Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#nootropic-info", img: "img/gummies-satin/nootropic/watermelon.webp?v=2", gum: "nootropic", param: "nootropic", k: "pouch daily heart lion's mane lions mane cordyceps reishi maitake chaga coriolus mushrooms" },
@@ -185,12 +185,11 @@
       var text = " " + query + " ";
       var colors = SHAKER_COLORS.filter(function (c) { return text.indexOf(" " + c + " ") >= 0; });
       var trio = /\b(?:3|three|trio|3pack)\b/.test(query);
-      var filled = /\b(?:filled|solid)\b/.test(query);
-      if (!trio && !filled && colors.length !== 1) return it;
+      var filled = !/\b(?:outline|outlined)\b/.test(query);
       var key = colors.length === 1 ? colors[0].replace(/ /g, "-") : "powder-blush";
       return Object.assign({}, it, {
         img: "img/shakers/" + key + (filled ? "-filled" : "") + ".webp?v=bg2", trio: trio,
-        url: "products.html?shaker=" + key + (trio ? "&pack=3" : "") + (filled ? "&logo=filled" : "") + "#shaker-info"
+        url: "products.html?shaker=" + key + (trio ? "&pack=3" : "") + (filled ? "&logo=filled" : "&logo=outline") + "#shaker-info"
       });
     }
     if (!it.gum) return it;

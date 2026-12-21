@@ -89,7 +89,7 @@
   function fs(v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(FS_KEY)) || {}; localStorage.setItem(FS_KEY, JSON.stringify(v)); } catch (e) { return {}; } }
   function shk(key) { return SHK.filter(function (x) { return x[0] === key; })[0] || SHK[0]; }
   function giftShaker(kind, state) {
-    var col = shk(state[kind]), filled = state[kind + "Logo"] === "filled";
+    var col = shk(state[kind]), filled = state[kind + "Logo"] !== "outline";
     return {
       key: col[0], color: col[1], hex: col[2], logo: filled ? "filled" : "outline",
       label: col[1] + (filled ? " · Filled logo" : " · Outline logo"),

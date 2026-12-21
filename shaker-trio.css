@@ -5,7 +5,11 @@
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  background-color: #f8deeb;
+}
+/* The portrait files have extended side margins. Blend those margins into
+   the catalog pink without scaling the bottle or cropping its shadow. */
+:where(img[src*="img/shakers/"]) {
+  mask-image: linear-gradient(to right, transparent 18%, black 28% 72%, transparent 82%);
 }
 /* Keep all three 4:5 portraits at their native proportions. The rear
    bottles sit at 19% and 81%, clear of the front bottle's cap. */
@@ -24,9 +28,9 @@
 /* Keep the trio proportions above the store's single-photo sizing rules
    (including the mobile cart's important width and height declarations). */
 @layer shaker-size {
-  .cimg:has(img[src*="img/shakers/"]) { background-color: #f8deeb !important; }
-  .shaker-photo.shaker-trio, .cimg:has(.shaker-photo.shaker-trio), .srch-it .ic:has(.shaker-trio) {
-    background-color: #f8d4e1 !important;
+  .shaker-photo, .cfree-pic, .cshk-img,
+  :is(.cimg, .srch-it .ic):has(img[src*="img/shakers/"]) {
+    background-color: #f8d3e2 !important;
   }
   .shaker-photo.shaker-trio > img {
     width: 89% !important;
