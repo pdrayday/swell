@@ -456,6 +456,7 @@ html body section#pods-info.cr-all.is50::after, html body section#mini-info.cr-a
 <script defer src="protein-sticks.js?v=7"></script>
 <link rel="stylesheet" href="shakers.css?v=2">
 <script defer src="shakers.js?v=4"></script>
+<script defer src="flavor-chips.js?v=2"></script>
 <link rel="stylesheet" href="ring.css?v=16">
 <link rel="stylesheet" href="shaker-trio.css?v=1">
 <link rel="stylesheet" href="fit.css?v=4">
@@ -3921,7 +3922,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=39"></script>
+<script src="lovely-cart.js?v=40"></script>
 <script>/* creatine type switch */
 document.querySelectorAll(".cr-type").forEach(function (b) { b.addEventListener("click", function () {
   document.querySelectorAll(".cr-type").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
