@@ -126,7 +126,28 @@
   var sc = document.createElement("div"), dr = document.createElement("aside");
   sc.className = "cscrim"; dr.className = "cdrawer"; dr.id = "cdrawer"; dr.setAttribute("aria-label", "Your cart"); dr.setAttribute("aria-hidden", "true"); dr.setAttribute("inert", "");
   document.body.appendChild(sc); document.body.appendChild(dr);
-  function paint() { var c = get(), t = totals(c);
+  /* cart thumbnails: the photos are large, so the browser's one-step shrink looks soft; redraw each one at its on-screen size in halving steps */
+  var HQ = {};
+  function hqOne(im) {
+    var src = im.getAttribute("src") || ""; if (!src || /^data:/.test(src) || im.dataset.hqFor === src) return;
+    if (!im.complete || !im.naturalWidth) { im.addEventListener("load", function () { hqOne(im); }, { once: true }); return; }
+    var w = im.clientWidth, h = im.clientHeight; if (!w || !h) return;
+    var d = Math.min(3, window.devicePixelRatio || 1), tw = Math.round(w * d), th = Math.round(h * d), key = src + "|" + tw + "x" + th;
+    if (HQ[key]) { im.src = HQ[key]; im.dataset.hqFor = HQ[key]; return; }
+    try {
+      var nw = im.naturalWidth, nh = im.naturalHeight, fit = getComputedStyle(im).objectFit, sx = 0, sy = 0, sw = nw, sh = nh, dw = tw, dh = th, ox = 0, oy = 0;
+      if (fit === "cover") { var k = Math.max(tw / nw, th / nh); sw = tw / k; sh = th / k; sx = (nw - sw) / 2; sy = (nh - sh) / 2; }
+      else if (fit === "contain") { var k2 = Math.min(tw / nw, th / nh); dw = Math.round(nw * k2); dh = Math.round(nh * k2); ox = (tw - dw) / 2; oy = (th - dh) / 2; }
+      var cur = document.createElement("canvas"), cw = Math.round(sw), ch = Math.round(sh); cur.width = cw; cur.height = ch;
+      var x = cur.getContext("2d"); x.drawImage(im, sx, sy, sw, sh, 0, 0, cw, ch);
+      while (cw / 2 > dw * 1.4) { var nx = document.createElement("canvas"); nx.width = Math.round(cw / 2); nx.height = Math.round(ch / 2); var g = nx.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(cur, 0, 0, nx.width, nx.height); cur = nx; cw = nx.width; ch = nx.height; }
+      var out = document.createElement("canvas"); out.width = tw; out.height = th; var o = out.getContext("2d"); o.imageSmoothingQuality = "high"; o.drawImage(cur, 0, 0, cw, ch, ox, oy, dw, dh);
+      var url = out.toDataURL("image/webp", .92); HQ[key] = url; im.src = url; im.dataset.hqFor = url;
+    } catch (e) {}
+  }
+  function hq() { requestAnimationFrame(function () { document.querySelectorAll(".cdrawer .cimg img, #cartpage .cimg img, .cfree-pic img").forEach(hqOne); }); }
+  function paint() { paint0(); hq(); }
+  function paint0() { var c = get(), t = totals(c);
     var notice = hadSinglePouch ? '<p class="pack-notice" role="status">We removed single pouches from your cart because they’re no longer available. <a href="' + P + 'products.html?package=pouch#st-grid">Shop 30-pack bags</a></p>' : '';
     if (hadPetalPink) notice += '<p class="pack-notice" role="status">The Petal Pink shaker is no longer available and was removed from your cart. <a href="' + P + 'products.html#shaker-info">Choose another color</a></p>';
     document.querySelectorAll(".cartcount").forEach(function (x) { x.hidden = !t.n; x.textContent = t.n; });
@@ -135,7 +156,7 @@
     var pg = document.getElementById("cartpage");
     if (pg && !pg.classList.contains("done")) pg.innerHTML = c.length ? '<div class="cmain">' + notice + reward(c) + '<ul class="clist">' + c.map(line).join("") + '</ul>' + freeShaker(t) + '</div><div class="cside">' + sum(t) +
       '<form id="cform" novalidate><label for="c-email">Email for your reservation</label><input type="email" id="c-email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Reserve my order' + (t.pending ? '' : ' · ' + money(t.total)) + '</button><p class="cmsg" id="c-msg" aria-live="polite"></p></form>' + trust(c) + '<a class="ckeep" href="' + P + 'shop.html">Keep shopping</a></div>' : notice + empty(); }
-  function open() { paint(); dr.removeAttribute("inert"); dr.setAttribute("aria-hidden", "false"); dr.classList.add("on"); sc.classList.add("on"); document.documentElement.classList.add("cart-open"); var x = dr.querySelector(".cx"); if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, 60); }
+  function open() { paint(); setTimeout(hq, 450); dr.removeAttribute("inert"); dr.setAttribute("aria-hidden", "false"); dr.classList.add("on"); sc.classList.add("on"); document.documentElement.classList.add("cart-open"); var x = dr.querySelector(".cx"); if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, 60); }
   function close() { dr.classList.remove("on"); sc.classList.remove("on"); dr.setAttribute("aria-hidden", "true"); dr.setAttribute("inert", ""); document.documentElement.classList.remove("cart-open"); }
   sc.addEventListener("click", close);
   addEventListener("keydown", function (e) { if (e.key === "Escape" && dr.classList.contains("on")) close(); });
