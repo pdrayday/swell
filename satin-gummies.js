@@ -441,7 +441,7 @@
       if (on) {
         dialog.scrollTop = 0;
         back.focus({preventScroll: true});
-        fitPackage(false);
+        fitPackage(true);
       } else {
         dialog.classList.remove('gf-fitted');
         photo.setAttribute('aria-pressed', 'false');

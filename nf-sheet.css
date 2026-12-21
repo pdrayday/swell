@@ -24,19 +24,19 @@
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 0 36px; align-items: start;
   }
   /* Left: the product, big, with its options and add button. */
-  html body .sheet .sh-l .sh-top { grid-template-columns: 1fr; gap: 14px; padding-top: 0; }
-  html body .sheet .sh-l .sh-top .bimg {
+  html body .sheet:not(.gf-large) .sh-l .sh-top { grid-template-columns: 1fr; gap: 14px; padding-top: 0; }
+  html body .sheet:not(.gf-large) .sh-l .sh-top .bimg {
     --tile: clamp(230px, 36vh, 340px);
     width: 100% !important; height: var(--tile) !important; aspect-ratio: auto !important; border-radius: 22px;
   }
-  html body .sheet .sh-l .sh-top .bimg img { height: calc(var(--tile) - 26px) !important; width: auto !important; max-width: 100%; object-fit: contain; }
-  html body .sheet.gummy-facts .sh-l .sh-top .gf-photo img { height: var(--tile) !important; width: 100% !important; }
-  html body .sheet .sh-l .sh-top h2 { padding-right: 0 !important; font-size: 36px !important; }
-  html body .sheet .sh-l .sh-top .kind { font-size: 15px !important; }
-  html body .sheet .sh-l .sh-top p.d { font-size: 15px !important; line-height: 1.5 !important; margin-top: 8px; }
-  html body .sheet .sh-l .sh-size { margin: 16px 0 12px; }
-  html body .sheet .sh-l .sh-add { margin-bottom: 0; }
-  html body .sheet .sh-l .sh-ben { margin: 14px 0 0; }
+  html body .sheet:not(.gf-large) .sh-l .sh-top .bimg img { height: calc(var(--tile) - 26px) !important; width: auto !important; max-width: 100%; object-fit: contain; }
+  html body .sheet.gummy-facts:not(.gf-large) .sh-l .sh-top .gf-photo img { height: var(--tile) !important; width: 100% !important; }
+  html body .sheet:not(.gf-large) .sh-l .sh-top h2 { padding-right: 0 !important; font-size: 36px !important; }
+  html body .sheet:not(.gf-large) .sh-l .sh-top .kind { font-size: 15px !important; }
+  html body .sheet:not(.gf-large) .sh-l .sh-top p.d { font-size: 15px !important; line-height: 1.5 !important; margin-top: 8px; }
+  html body .sheet:not(.gf-large) .sh-l .sh-size { margin: 16px 0 12px; }
+  html body .sheet:not(.gf-large) .sh-l .sh-add { margin-bottom: 0; }
+  html body .sheet:not(.gf-large) .sh-l .sh-ben { margin: 14px 0 0; }
   /* Right: a larger facts panel. */
   html body .sheet .sh-r { padding-top: 4px; }
   html body .sheet .sh-r .nf { max-width: none !important; margin: 0 !important; font-size: 16px !important; padding: 12px 18px 14px !important; }
@@ -50,5 +50,8 @@
 }
 /* Keep the product in view while the facts scroll, when the window is tall enough to show all of it. */
 @media (min-width: 900px) and (min-height: 820px) {
-  html body .sheet .sh-l { position: sticky; top: 26px; }
+  html body .sheet:not(.gf-large) .sh-l { position: sticky; top: 26px; }
 }
+/* Enlarged package: open showing the whole package; "Zoom in" or a tap shows it bigger. */
+.gf-large .sh-l { height: 100%; position: static; }
+.gf-large.gf-fitted .sh-top .gf-photo img { width: 100%; object-fit: contain; }

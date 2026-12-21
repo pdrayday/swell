@@ -12,16 +12,18 @@
   const flavorsOf = root => Array.from(root.querySelectorAll('[data-stick-flavor]'));
   const keys = flavorsOf(roots[0]).map(b => b.dataset.stickFlavor);
   const query = new URLSearchParams(location.search);
-  let flavor = keys.includes(query.get('sticks')) ? query.get('sticks') : keys[0];
+  // Each card and the products-page section keep their own flavor.
+  const flavors = new Map(roots.map(r => [r, r === detail && keys.includes(query.get('sticks')) ? query.get('sticks') : keys[0]]));
+  const flavorOf = root => flavors.get(root) || keys[0];
   let sectionSize = SIZES[query.get('size')] ? +query.get('size') : 30;
   const sizeOf = root => root === detail ? sectionSize : +root.dataset.stickSize || 30;
 
-  const imageURL = (view, size) => {
+  const imageURL = (view, size, flavor) => {
     const version = size === 30 && view !== 'front' ? '?v=2' : '';
     return 'img/protein-sticks/' + (size === 30 ? '' : size + '/') + flavor + '-' + view + '.webp' + version;
   };
-  const option = root => flavorsOf(root).find(b => b.dataset.stickFlavor === flavor);
-  const link = size => 'products.html?sticks=' + flavor + '&size=' + size + '#protein-sticks';
+  const option = root => flavorsOf(root).find(b => b.dataset.stickFlavor === flavorOf(root));
+  const link = (size, flavor) => 'products.html?sticks=' + flavor + '&size=' + size + '#protein-sticks';
 
   function render() {
     roots.forEach(root => {
@@ -32,10 +34,10 @@
       root.querySelectorAll('[data-var]').forEach(el => { el.textContent = name; });
       const img = root.querySelector('img');
       if (img) {
-        if (img.getAttribute('src') !== imageURL('front', size)) img.src = imageURL('front', size);
+        if (img.getAttribute('src') !== imageURL('front', size, flavorOf(root))) img.src = imageURL('front', size, flavorOf(root));
         img.alt = 'Lovely ' + size + 'g Protein Stick Packs, ' + name + ', bag of 30 sticks';
       }
-      root.querySelectorAll('a[href*="#protein-sticks"]').forEach(a => { a.href = link(size); });
+      root.querySelectorAll('a[href*="#protein-sticks"]').forEach(a => { a.href = link(size, flavorOf(root)); });
       if (root === detail) {
         root.querySelectorAll('[data-stick-size]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.stickSize === size)));
         root.querySelectorAll('[data-ps-size]').forEach(el => { el.textContent = size; });
@@ -48,7 +50,7 @@
         }
       }
     });
-    if (detail && location.hash === '#protein-sticks') history.replaceState(history.state, '', link(sectionSize));
+    if (detail && location.hash === '#protein-sticks') history.replaceState(history.state, '', link(sectionSize, flavorOf(detail)));
   }
   roots.forEach(root => {
     root.addEventListener('click', event => {
@@ -56,7 +58,7 @@
       if (!b || !root.contains(b)) return;
       // Keep the generic shake swatch handler from touching this card.
       event.stopPropagation();
-      if (b.dataset.stickFlavor) flavor = b.dataset.stickFlavor;
+      if (b.dataset.stickFlavor) flavors.set(root, b.dataset.stickFlavor);
       else sectionSize = +b.dataset.stickSize;
       render();
     });
@@ -110,7 +112,7 @@
   const addButton = find('.gf-add');
   const views = dialog.querySelectorAll('[data-pack-view]');
   let opener = null, current = 'front', fromRoot = null, size = 30;
-  const nameNow = () => option(roots[0]).dataset.v;
+  const nameNow = () => option(fromRoot || roots[0]).dataset.v;
   const addLabel = () => { addButton.textContent = 'Add ' + size + 'g ' + nameNow() + ' stick packs to cart'; };
 
   function fit(on) {
@@ -119,7 +121,7 @@
   }
   function magnify(on) {
     dialog.classList.toggle('gf-large', on);
-    if (on) { fit(false); dialog.scrollTop = 0; body.scrollTop = 0; find('.gf-back').focus({ preventScroll: true }); }
+    if (on) { fit(true); dialog.scrollTop = 0; body.scrollTop = 0; find('.gf-back').focus({ preventScroll: true }); }
     else { dialog.classList.remove('gf-fitted'); photo.focus({ preventScroll: true }); }
   }
   function showView(view) {
@@ -129,14 +131,14 @@
       btn.setAttribute('aria-pressed', String(active));
       if (active) image.alt = nameNow() + ' protein stick packs, ' + btn.querySelector('b').textContent.toLowerCase();
     });
-    image.src = imageURL(view, size);
+    image.src = imageURL(view, size, flavorOf(fromRoot || roots[0]));
   }
   function open(view, from) {
     opener = from;
     fromRoot = from.closest('.st-card, #protein-sticks');
     size = fromRoot ? sizeOf(fromRoot) : 30;
     const spec = SIZES[size];
-    const chosen = option(roots[0]);
+    const chosen = option(fromRoot || roots[0]);
     const bottle = chosen.dataset.bottle;
     const ref = typeof window.lovelyStickReference === 'function'
       ? window.lovelyStickReference(bottle, size) : { panel: '', ingredients: '', caffeine: '' };
