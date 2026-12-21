@@ -138,7 +138,8 @@
       "#cartpage .cline.cline .cprice{padding:6px 4px 0;font-size:15px}" +
       ".cdrawer .cline.cline{grid-template-columns:108px minmax(0,1fr) auto!important}" +
       ".cdrawer .cline.cline .cimg{width:108px!important;height:124px!important;padding:0!important;border-radius:16px!important;background:#f8d4e1!important;display:block!important;overflow:hidden}" +
-      ".cdrawer .cline.cline .cimg img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important}";
+      ".cdrawer .cline.cline .cimg img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important}" +
+      ".cdrawer .cline.cline .cimg img[src*='img/shakers/']{object-fit:contain!important;background:#f8deeb!important}";
     (document.head || document.documentElement).appendChild(st);
   })();
   window.SwellCart = { add: function (b) { var c = get(); if (isItem(b)) { b.name = String(b.name || "Lovely").slice(0, 80); b.detail = String(b.detail || "").slice(0, 140); b.price = Math.max(0, +b.price || 0); b.img = String(b.img || "").slice(0, 160); b.subOk = b.subOk === true; b.sub = false; } else if (isPod(b)) { b.size = +b.size === 30 ? 30 : 15; b.flavor = Object.prototype.hasOwnProperty.call(NM, b.flavor) ? b.flavor : "van"; b.sub = false; } b.qty = 1; c.push(b); put(c); open(); }, open: open, close: close };

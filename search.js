@@ -6,6 +6,7 @@
   var BASE = me ? me.src.replace(/search\.js(\?.*)?$/, "") : "";
   var u = function (p) { return BASE + p; };
 
+  var SHAKER_COLORS = ["dusty rose", "candy pink", "powder blush", "petal pink", "cherry red", "tangerine", "golden yellow", "sage", "emerald", "turquoise", "royal blue", "midnight navy", "lilac", "deep plum", "light tan", "espresso", "pearl gray", "charcoal", "black"];
   var ITEMS = [
     { t: "Lovely Chocolate", d: "Like a chocolate milkshake. 15g, 30g or 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=mA3", k: "shake chocolate cocoa milkshake flavor 30g 45g protein bottle" },
     { t: "Lovely Vanilla", d: "The everyday base. Great in coffee or a Ninja Creami.", url: "shop.html", img: "img/b_van.webp?v=mA3", k: "shake vanilla flavor coffee creami 30g 45g protein bottle" },
@@ -22,7 +23,8 @@
     { t: "Lovely Health + Hydration Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#hydration-info", img: "img/gummies-satin/hydration/watermelon.webp?v=17", gum: "hydration", param: "hydration", k: "pouch daily heart electrolytes magnesium zinc vitamin C" },
     { t: "Lovely Mini", d: "Lovely Mini: a little 8 fl oz bottle with 15g protein, in all five flavors.", url: "shop.html?p=15", img: "img/mini/van_tile.webp?v=mA3", k: "mini small little bottle 15g 8 oz kids snack lunchbox vanilla chocolate peanut butter cookie butter matcha" },
     { t: "Lovely Protein Stick Packs", d: "30 sticks per bag with 15g, 30g or 45g protein each, in five flavors.", url: "products.html#protein-sticks", img: "img/protein-sticks/chocolate-front.webp", k: "15g 30g 45g protein powder sticks packets sachets chocolate vanilla matcha peanut butter cookie butter" },
-    { t: "All products", d: "Shakes, gummies and protein stick packs.", url: "products.html", k: "products everything catalog" },
+    { t: "Lovely Shaker Bottle", d: "Satin finish with a matching cap and carry loop. Available in 19 colors.", url: "products.html#shaker-info", img: "img/shakers/dusty-rose.webp", shaker: true, k: "shakers accessories protein orange green grey " + SHAKER_COLORS.join(" ") },
+    { t: "All products", d: "Shakes, gummies, protein stick packs and shaker bottles.", url: "products.html", k: "products everything catalog" },
     { t: "Lovely Pass", d: "One membership for your box and the Lovely fridge. Member prices and points.", url: "index.html#lovelypass", img: "img/shot_pass.webp?v=31", k: "pass membership member points rewards free shake qr code app" },
     { t: "Lovely Nootropic Mushroom Gummies", d: "60-gummy container or 1 bag with 30 packs of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#nootropic-info", img: "img/gummies-satin/nootropic/watermelon.webp?v=2", gum: "nootropic", param: "nootropic", k: "pouch daily heart lion's mane lions mane cordyceps reishi maitake chaga coriolus mushrooms" },
     { t: "Find a Lovely fridge", d: "Grab a cold Lovely at studios, gyms and campuses.", url: "index.html#find", img: "img/shot_map.webp?v=30r", k: "fridge find near me location map store where buy cold studio gym campus" },
@@ -175,8 +177,15 @@
     return '<a class="srch-it" href="' + esc(u(it.url)) + '"><span class="ic">' + (it.img ? '<img src="' + esc(u(it.img)) + '" alt="" loading="lazy">' : ICON) + "</span><span class=\"tx\"><b>" + esc(it.t) + "</b><span>" + esc(it.d) + "</span></span></a>";
   }
 
-  // Keep the thumbnail and the linked product on the same flavor and package.
-  function gummyResult(it, query) {
+  // Keep search thumbnails and product links on the selected variant.
+  function productResult(it, query) {
+    if (it.shaker) {
+      var text = " " + query + " ";
+      var colors = SHAKER_COLORS.filter(function (c) { return text.indexOf(" " + c + " ") >= 0; });
+      if (colors.length !== 1) return it;
+      var key = colors[0].replace(/ /g, "-");
+      return Object.assign({}, it, { img: "img/shakers/" + key + ".webp", url: "products.html?shaker=" + key + "#shaker-info" });
+    }
     if (!it.gum) return it;
     var pouch = /\b(?:pouch|bags?|packs?|300|10 (?:gummies|count|ct))\b/.test(query);
     var matches = query.match(/\b(?:watermelon|blue raspberry|sour apple)\b/g) || [];
@@ -211,7 +220,7 @@
       html += '<p class="srch-h">Answer</p><div class="srch-ans"><b>' + esc(top.t) + "</b><p>" + esc(cut(top.d, 420)) + '</p><a href="' + esc(u("faq.html")) + '">More in the FAQ →</a></div>';
       faqs = faqs.slice(1);
     }
-    if (prods.length) html += '<p class="srch-h">Products and pages</p><div class="srch-list">' + prods.map(function (x) { return card(gummyResult(x.it, q.join(" "))); }).join("") + "</div>";
+    if (prods.length) html += '<p class="srch-h">Products and pages</p><div class="srch-list">' + prods.map(function (x) { return card(productResult(x.it, q.join(" "))); }).join("") + "</div>";
     if (faqs.length) html += '<p class="srch-h">Related questions</p><div class="srch-list">' + faqs.map(function (x) { return '<a class="srch-faq" href="' + esc(u("faq.html")) + '"><b>' + esc(x.it.t) + "</b><span>" + esc(cut(x.it.d, 140)) + "</span></a>"; }).join("") + "</div>";
     if (!html) html = FAQ ? '<p class="srch-none">Nothing found for "' + esc(raw) + '". Try another word, or browse the <a href="' + esc(u("faq.html")) + '">FAQ</a>.</p>' : '<p class="srch-none">Searching…</p>';
     body.innerHTML = html;
