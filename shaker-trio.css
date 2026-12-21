@@ -1,0 +1,43 @@
+/* All shaker portraits use the same camera position. Reuse the selected
+   photo for both rear bottles so a color change only loads one asset. */
+.shaker-photo {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background-color: #f8deeb;
+}
+.shaker-trio::before, .shaker-trio::after {
+  content: '';
+  position: absolute;
+  top: 2%;
+  width: 50%;
+  height: 84%;
+  background: var(--shaker-image) center / auto 100% no-repeat;
+  mask-image: linear-gradient(transparent, black 2%, black 98%, transparent);
+}
+.shaker-trio::before { left: 0; }
+.shaker-trio::after { right: 0; }
+.cimg .shaker-trio, .srch-it .ic .shaker-trio { height: 100%; margin: auto; }
+/* Keep the trio proportions above the store's single-photo sizing rules
+   (including the mobile cart's important width and height declarations). */
+@layer shaker-size {
+  .cimg:has(img[src*="img/shakers/"]) { background-color: #f8deeb !important; }
+  .shaker-photo.shaker-trio > img {
+    width: 75% !important;
+    height: 90% !important;
+    object-fit: contain !important;
+    transform: none !important;
+  }
+}
+/* Follow the foreground handle and cap, then retain its full base shadow. */
+.shaker-photo.shaker-trio > img {
+  position: absolute;
+  z-index: 1;
+  left: 12.5%;
+  top: 8%;
+  clip-path: polygon(46% 2%, 62% 2%, 64% 4%, 65.8% 6.5%, 66.9% 12%,
+    69.3% 14.8%, 69.5% 22%, 68.7% 22.5%, 68.6% 88%, 100% 89%,
+    100% 100%, 0 100%, 0 89%, 31.6% 88%, 31.1% 22.5%, 30.4% 22%,
+    30.5% 14.8%, 33.4% 12%, 34.4% 8.5%, 35.3% 7.6%, 38% 7%, 42% 5%);
+}

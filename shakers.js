@@ -5,7 +5,6 @@
     ['dusty-rose', 'Dusty Rose', '#c27093', '#f5dce9'],
     ['candy-pink', 'Candy Pink', '#fca5d3', '#f6dfed'],
     ['powder-blush', 'Powder Blush', '#e2bacd', '#fce4ef'],
-    ['petal-pink', 'Petal Pink', '#e3b7cc', '#f8e2ed'],
     ['cherry-red', 'Cherry Red', '#cc382e', '#f8deea'],
     ['tangerine', 'Tangerine', '#f86b13', '#f7deeb'],
     ['golden-yellow', 'Golden Yellow', '#dba12e', '#f8ddeb'],
@@ -27,13 +26,30 @@
   const detail = document.getElementById('shaker-info');
   if (!card) return;
 
-  function select([key, name, , backdrop]) {
+  const params = new URLSearchParams(location.search);
+  const sort = document.getElementById('st-sort');
+  let selected = colors.find(color => color[0] === params.get('shaker')) || colors[0];
+  let count = params.get('pack') === '3' ? '3' : '1';
+
+  function render() {
+    const [key, name, , backdrop] = selected;
+    const trio = count === '3';
+    const price = trio ? '34.99' : '14.99';
     const src = 'img/shakers/' + key + '.webp';
     views.forEach(root => {
+      const photo = root.querySelector('.shaker-photo');
+      photo.classList.toggle('shaker-trio', trio);
+      photo.style.setProperty('--shaker-image', 'url("' + src + '")');
+      photo.style.backgroundColor = backdrop;
       const image = root.querySelector('img');
-      image.style.backgroundColor = backdrop;
-      image.alt = 'Lovely Shaker Bottle in ' + name;
+      image.alt = (trio ? 'Three Lovely Shaker Bottles in ' : 'Lovely Shaker Bottle in ') + name;
       if (image.getAttribute('src') !== src) image.src = src;
+      const add = root.querySelector('[data-item-add]');
+      add.dataset.price = price;
+      if (root === detail) add.textContent = 'Add to cart · $' + price;
+      root.querySelectorAll('[data-shaker-count]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.shakerCount === count));
+      });
       root.querySelector('[data-var]').textContent = name;
       root.querySelectorAll('[data-shaker-color]').forEach(button => {
         const active = button.dataset.shakerColor === key;
@@ -41,12 +57,38 @@
         button.tabIndex = active ? 0 : -1;
       });
     });
+    card.dataset.price = price;
+    card.querySelector('.st-price b').textContent = '$' + price;
     card.querySelectorAll('a').forEach(a => {
-      a.href = 'products.html?shaker=' + key + '#shaker-info';
+      a.href = 'products.html?shaker=' + key + (trio ? '&pack=3' : '') + '#shaker-info';
     });
   }
 
+  function change() {
+    render();
+    if (location.hash === '#shaker-info' || location.hash === '#shaker-bottle') {
+      const url = new URL(location.href);
+      url.searchParams.set('shaker', selected[0]);
+      if (count === '3') url.searchParams.set('pack', count);
+      else url.searchParams.delete('pack');
+      history.replaceState(history.state, '', url);
+    }
+  }
+
   for (const root of views) {
+    root.querySelectorAll('[data-shaker-count]').forEach(button => {
+      button.addEventListener('click', () => {
+        if (count === button.dataset.shakerCount) return;
+        count = button.dataset.shakerCount;
+        change();
+        if (sort && ['low', 'high'].includes(sort.value)) {
+          const top = button.getBoundingClientRect().top;
+          sort.dispatchEvent(new Event('change'));
+          button.focus({ preventScroll: true });
+          window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
+        }
+      });
+    });
     const group = root.querySelector('.shaker-colors');
     colors.forEach((color, i) => {
       const [key, name, swatch] = color;
@@ -59,12 +101,8 @@
       button.style.setProperty('--swatch', swatch);
       if (root === detail) button.textContent = name;
       button.addEventListener('click', () => {
-        select(color);
-        if (location.hash === '#shaker-info' || location.hash === '#shaker-bottle') {
-          const url = new URL(location.href);
-          url.searchParams.set('shaker', key);
-          history.replaceState(history.state, '', url);
-        }
+        selected = color;
+        change();
       });
       button.addEventListener('keydown', event => {
         const next = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1,
@@ -79,6 +117,5 @@
     });
   }
 
-  const key = new URLSearchParams(location.search).get('shaker');
-  select(colors.find(color => color[0] === key) || colors[0]);
+  render();
 })();

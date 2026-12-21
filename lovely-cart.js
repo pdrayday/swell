@@ -1,14 +1,18 @@
 /* Lovely cart: slide-out drawer + cart page (localStorage "swell-cart") */
 (function () {
   var P = document.documentElement.getAttribute("data-prefix") || "", NM = { choc: "Chocolate", van: "Vanilla", matcha: "Matcha", cbutter: "Cookie Butter", pb: "Peanut Butter" };
-  var hadSinglePouch = false;
+  var hadSinglePouch = false, hadPetalPink = false;
   // Never turn a saved single into a full bag at a higher price.
   function get() {
-    hadSinglePouch = false;
+    hadSinglePouch = hadPetalPink = false;
     try {
       var cart = JSON.parse(localStorage.getItem("swell-cart")) || [];
       cart = cart.filter(function (b) {
         if (b && b.type === "pods") return false;
+        if (isItem(b) && b.img === "img/shakers/petal-pink.webp") {
+          hadPetalPink = true;
+          return false;
+        }
         if (isItem(b) && /^img\/pouches\//.test(b.img) && /\bpouch\s*·\s*10 gummies\b/i.test(b.detail)) {
           hadSinglePouch = true;
           return false;
@@ -20,6 +24,10 @@
         if (item.name === "Lovely Energy Shot Gummies") item.name = "Lovely Energy Gummies";
         if (typeof item.img !== "string") return;
         var image = item.img.split("?")[0];
+        if (image.startsWith("img/shakers/") && +item.price === 25) {
+          item.price = 14.99;
+          item.detail = "1 bottle · " + item.detail;
+        }
         if (/^img\/pouches\/[\w-]+\.webp$/.test(image)) item.img = image + (image.startsWith("img/pouches/nootropic-") ? "?v=9" : "?v=8");
         if (/^img\/gummies-satin\/nootropic\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=2";
         if (/^img\/gummies-satin\/protein\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=16";
@@ -45,7 +53,12 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
   function title(b) { if (isItem(b)) return esc(String(b.name || "Lovely").replace(/^Lovely\s+(?=\S)/, "")); if (isPod(b)) return "Protein Pods · " + b.size + " pods"; var c = counts(b), g = [c[2] ? "15g" : "", c[0] ? "30g" : "", c[1] ? "45g" : ""].filter(Boolean); return b.size + " bottles · " + (g.length > 1 ? g.join(" + ") + " mix" : c[2] ? "15g" : c[1] ? "45g" : "30g"); }
   function mix(b) { if (isItem(b)) return String(b.detail || ""); if (isPod(b)) return NM[b.flavor] || "Vanilla"; return Object.keys(b.items || {}).filter(function (k) { return b.items[k]; }).map(function (k) { return NM[bk(k)] + " × " + b.items[k]; }).join(", "); }
-  function pics(b) { if (isItem(b)) return /^img\/[\w\/.\-]+(\?v=[\w.]+)?$/.test(b.img || "") ? '<img class="pk" src="' + P + String(b.img).replace(/^(img\/gummies\/\w+)_(?:tile|sm)(\.webp)/, "$1$2") + '" alt="">' : ""; if (isPod(b)) { var names = {van:"vanilla",choc:"chocolate",cbutter:"cookie-butter",matcha:"matcha",pb:"peanut-butter"}; return '<img class="pk" src="' + P + 'img/pods15/' + (names[b.flavor] || "vanilla") + '-' + (b.size === 30 ? 30 : 15) + '.webp?v=4" alt="">'; } var ks = Object.keys(b.items || {}).filter(function (k) { return b.items[k]; }); if (ks.length === 1) return '<img class="pk" src="' + P + "img/pk_" + (w(ks[0]) ? "50_" : mk(ks[0]) ? "15_" : "30_") + bk(ks[0]) + (b.size === 24 ? '_two.webp?v=wrap1' : '.webp?v=wrap1') + '" alt="">'; var wrap = mk(ks[0]) ? '_15' : w(ks[0]) ? '_45' : ''; return '<img class="pk" src="' + P + (b.size === 24 ? 'img/pk_mix_two' : 'img/pk_mix_both') + wrap + '.webp?v=wrap1' + '" alt="">'; }
+  function pics(b) {
+    if (isItem(b) && /^img\/shakers\/[a-z-]+\.webp$/.test(b.img) && /^3-pack\b/.test(b.detail)) {
+      var src = P + b.img;
+      return '<span class="shaker-photo shaker-trio" style="--shaker-image:url(' + src + ')"><img class="pk" src="' + src + '" alt=""></span>';
+    }
+    if (isItem(b)) return /^img\/[\w\/.\-]+(\?v=[\w.]+)?$/.test(b.img || "") ? '<img class="pk" src="' + P + String(b.img).replace(/^(img\/gummies\/\w+)_(?:tile|sm)(\.webp)/, "$1$2") + '" alt="">' : ""; if (isPod(b)) { var names = {van:"vanilla",choc:"chocolate",cbutter:"cookie-butter",matcha:"matcha",pb:"peanut-butter"}; return '<img class="pk" src="' + P + 'img/pods15/' + (names[b.flavor] || "vanilla") + '-' + (b.size === 30 ? 30 : 15) + '.webp?v=4" alt="">'; } var ks = Object.keys(b.items || {}).filter(function (k) { return b.items[k]; }); if (ks.length === 1) return '<img class="pk" src="' + P + "img/pk_" + (w(ks[0]) ? "50_" : mk(ks[0]) ? "15_" : "30_") + bk(ks[0]) + (b.size === 24 ? '_two.webp?v=wrap1' : '.webp?v=wrap1') + '" alt="">'; var wrap = mk(ks[0]) ? '_15' : w(ks[0]) ? '_45' : ''; return '<img class="pk" src="' + P + (b.size === 24 ? 'img/pk_mix_two' : 'img/pk_mix_both') + wrap + '.webp?v=wrap1' + '" alt="">'; }
   function totals(c) { var s = 0, h = 0, n = 0, save = 0; c.forEach(function (b) { s += price(b) * b.qty; h += ship(b) * b.qty; n += b.qty; if (b.sub && !isPod(b)) save += (priceAs(b, false) - price(b) + shipAs(b, b.size, false) - ship(b)) * b.qty; if (b.sub && canSub(b)) save += (priceAs(b, false) - price(b)) * b.qty; }); if (c.some(function (b) { return isItem(b) && +b.price > 0 && !(b.sub && canSub(b)); })) h += 7.99; return { sub: s, ship: h, total: s + h, n: n, save: save, hasBoxes: c.some(function (b) { return !isPod(b); }), hasPods: c.some(isPod), pending: c.some(function (b) { return isItem(b) && !price(b); }) }; }
   function planCtl(b, i) {
     var one = priceAs(b, false), sub = priceAs(b, true), pct = Math.round((1 - sub / one) * 100);
@@ -84,6 +97,7 @@
   document.body.appendChild(sc); document.body.appendChild(dr);
   function paint() { var c = get(), t = totals(c);
     var notice = hadSinglePouch ? '<p class="pack-notice" role="status">We removed single pouches from your cart because they’re no longer available. <a href="' + P + 'products.html?package=pouch#st-grid">Shop 30-pack bags</a></p>' : '';
+    if (hadPetalPink) notice += '<p class="pack-notice" role="status">The Petal Pink shaker is no longer available and was removed from your cart. <a href="' + P + 'products.html#shaker-info">Choose another color</a></p>';
     document.querySelectorAll(".cartcount").forEach(function (x) { x.hidden = !t.n; x.textContent = t.n; });
     dr.innerHTML = '<div class="chead"><h2>Your cart' + (t.n ? " <small>(" + t.n + (t.hasPods ? (t.n > 1 ? " items" : " item") : (t.n > 1 ? " boxes" : " box")) + ")</small>" : "") + '</h2><button type="button" class="cx" data-cclose aria-label="Close cart">×</button></div>' +
       (c.length ? '<div class="cscroll">' + notice + reward(c) + '<ul class="clist">' + c.map(line).join("") + "</ul></div>" + '<div class="cfoot">' + sum(t) + '<a class="btn" href="' + P + 'cart.html#checkout">' + (t.pending ? 'Review cart' : 'Checkout · ' + money(t.total)) + '</a>' + trust(c) + "</div>" : notice + empty());

@@ -454,9 +454,10 @@ html body section#pods-info.cr-all.is50::after, html body section#mini-info.cr-a
 <script defer src="satin-gummies.js?v=22"></script>
 <link rel="stylesheet" href="protein-sticks.css?v=4">
 <script defer src="protein-sticks.js?v=6"></script>
-<link rel="stylesheet" href="shakers.css?v=1">
-<script defer src="shakers.js?v=1"></script>
+<link rel="stylesheet" href="shakers.css?v=2">
+<script defer src="shakers.js?v=2"></script>
 <link rel="stylesheet" href="ring.css?v=16">
+<link rel="stylesheet" href="shaker-trio.css?v=1">
 <link rel="stylesheet" href="fit.css?v=4">
 <link rel="stylesheet" href="nf-sheet.css?v=3">
 </head>
@@ -3037,14 +3038,18 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   <a class="st-img photo" href="products.html?nootropic=watermelon#nootropic-info"><img src="img/gummies-satin/nootropic/watermelon.webp?v=2" alt="Lovely Nootropic Mushroom Gummies, Watermelon, 60 gummies" width="1122" height="1402" loading="lazy"></a>
   <div class="st-body"><h3><a href="products.html?nootropic=watermelon#nootropic-info">Nootropic Mushroom Gummies</a></h3><p class="st-var"><span data-var>Watermelon</span> · <span data-cnt>60 gummies</span></p><div class="st-sw" role="group" aria-label="Nootropic Mushroom Gummies flavor"><button type="button" data-k="watermelon" data-v="Watermelon" aria-pressed="true">Watermelon</button><button type="button" data-k="blue-raspberry" data-v="Blue Raspberry" aria-pressed="false">Blue Raspberry</button><button type="button" data-k="sour-apple" data-v="Sour Apple" aria-pressed="false">Sour Apple</button></div><button type="button" class="st-btn" data-item-add data-name="Lovely Nootropic Mushroom Gummies" data-price="24.99">Add to cart</button></div>
 </article>
-<article class="st-card" id="shaker-bottle" data-cat="shakers" data-price="25" data-order="11" data-new="1" data-gname="Lovely Shaker Bottle">
-  <a class="st-img photo" href="products.html?shaker=dusty-rose#shaker-info"><img src="img/shakers/dusty-rose.webp" alt="Lovely Shaker Bottle in Dusty Rose" width="1024" height="1536" loading="lazy"></a>
+<article class="st-card" id="shaker-bottle" data-cat="shakers" data-price="14.99" data-order="11" data-new="1" data-gname="Lovely Shaker Bottle">
+  <a class="st-img photo" href="products.html?shaker=dusty-rose#shaker-info"><span class="shaker-photo"><img src="img/shakers/dusty-rose.webp" alt="Lovely Shaker Bottle in Dusty Rose" width="1024" height="1536" loading="lazy"></span></a>
   <div class="st-body">
     <h3><a href="products.html?shaker=dusty-rose#shaker-info">Shaker Bottle</a></h3>
     <p class="st-var">Color: <span data-var aria-live="polite">Dusty Rose</span></p>
-    <p class="st-price"><b>$25.00</b></p>
+    <p class="st-price"><b>$14.99</b></p>
+    <div class="gummy-pack shaker-pack" role="group" aria-label="Shaker pack size">
+      <button type="button" data-shaker-count="1" data-v="1 bottle" aria-pressed="true">1 bottle<small>$14.99</small></button>
+      <button type="button" data-shaker-count="3" data-v="3-pack" aria-pressed="false">3-pack<small>$34.99</small></button>
+    </div>
     <div class="shaker-colors" role="group" aria-label="Shaker bottle color"></div>
-    <button type="button" class="st-btn" data-item-add data-name="Lovely Shaker Bottle" data-price="25">Add to cart</button>
+    <button type="button" class="st-btn" data-item-add data-name="Lovely Shaker Bottle" data-price="14.99">Add to cart</button>
   </div>
 </article>
   </div>
@@ -3103,13 +3108,17 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
 
 <section class="sg-section" id="shaker-info" aria-labelledby="shaker-title">
   <div class="sg-wrap">
-    <img class="sg-image" src="img/shakers/dusty-rose.webp" alt="Lovely Shaker Bottle in Dusty Rose" width="1024" height="1536" loading="lazy">
+    <span class="sg-image shaker-photo"><img src="img/shakers/dusty-rose.webp" alt="Lovely Shaker Bottle in Dusty Rose" width="1024" height="1536" loading="lazy"></span>
     <div>
       <h2 id="shaker-title">Shaker <em>Bottle</em></h2>
-      <p class="fit-d">A satin finish, matching flip cap and carry loop. One size, 19 colors.</p>
+      <p class="fit-d">A satin finish, matching flip cap and carry loop. One size, 18 colors. Save 22% on three in the same color.</p>
+      <div class="gummy-pack shaker-pack" role="group" aria-label="Shaker pack size">
+        <button type="button" data-shaker-count="1" data-v="1 bottle" aria-pressed="true">1 bottle<small>$14.99</small></button>
+        <button type="button" data-shaker-count="3" data-v="3-pack" aria-pressed="false">3-pack<small>$34.99</small></button>
+      </div>
       <p class="sg-flavor-title">Color: <span data-var aria-live="polite">Dusty Rose</span></p>
       <div class="sg-flavors shaker-colors" role="group" aria-label="Shaker bottle color"></div>
-      <button type="button" class="sg-link" data-item-add data-name="Lovely Shaker Bottle" data-price="25">Add to cart · $25.00</button>
+      <button type="button" class="sg-link" data-item-add data-name="Lovely Shaker Bottle" data-price="14.99">Add to cart · $14.99</button>
     </div>
   </div>
 </section>
@@ -3912,7 +3921,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=37"></script>
+<script src="lovely-cart.js?v=38"></script>
 <script>/* creatine type switch */
 document.querySelectorAll(".cr-type").forEach(function (b) { b.addEventListener("click", function () {
   document.querySelectorAll(".cr-type").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
@@ -3966,7 +3975,7 @@ document.querySelectorAll(".cr-type").forEach(function (b) { b.addEventListener(
   });
 })();</script>
 
-<script src="search.js?v=63" defer></script>
+<script src="search.js?v=64" defer></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 <script>/* Shop all band height */(function(){var s=document.querySelector(".st-top.phx"),b=s&&s.querySelector(".st-bar");if(!b)return;function f(){s.style.setProperty("--band-h",(b.getBoundingClientRect().bottom-s.getBoundingClientRect().top+28)+"px")}f();addEventListener("resize",f);addEventListener("load",f);})();</script>
 <script src="vendor/tint-cycle.js?v=22"></script><script src="vendor/hashfix.js?v=5"></script><script src="vendor/lovely-float.js?v=14"></script>
