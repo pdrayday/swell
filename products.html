@@ -294,9 +294,10 @@ html body .st-top.phx .st-head { margin-top: 0 !important; padding-top: 0 !impor
 html body .st-top.phx .st-head h1 { margin-top: 0 !important; }
 /* shake cards: pack + bottle, like Pick your bottle on the home page */
 html body .st-top.phx .st-card .st-img.box { aspect-ratio: 1100 / 685 !important; background: linear-gradient(135deg, #fff6fa, #f9d2e2 55%, #f6bfd5) !important; }
-html body .st-top.phx .st-card:has(.st-size button[data-p="50"][aria-pressed="true"]) .st-img.box { background: linear-gradient(135deg, #df72a3, #d66d9c 55%, #d26f9c) !important; }
+
 html body .st-top.phx .st-card .st-img.box img { object-fit: contain !important; padding: 2% 3% !important; filter: drop-shadow(0 14px 16px rgba(125,41,79,.25)) !important; width: 100%; height: 100%; }
-html body .st-top.phx .st-card.st-mix .st-img.box { background: linear-gradient(120deg, #fff6fa, #f9d2e2 35%, #df72a3 75%, #d66d9c) !important; }
+
+html body .st-top.phx .st-card.st-mix .st-img.box { background: linear-gradient(120deg, #fff6fa, #f9d2e2 35%, #c9558c 72%, #a0225a) !important; }
 html body .st-top.phx .st-card.st-mix .st-img.box img { padding: 6% 10% !important; }
 html body .st-top.phx .st-card a.st-btn { display: flex !important; align-items: center; justify-content: center; text-decoration: none !important; background: #fff !important; color: #a0225a !important; -webkit-text-fill-color: #a0225a !important; }
 /* creatine: big imagery and an organised breakdown */
@@ -401,7 +402,6 @@ html body section#creatine-info .ctas .btn, html body section#pods-info .ctas .b
   html body .st-top.phx .st-card .st-body .st-size, html body .st-top.phx .st-card .st-body .st-sw { grid-column: 1; margin: 2px 0 0 !important; }
   html body .st-top.phx .st-card .st-body .st-size button { padding: 6px 12px !important; font-size: 13px !important; }
   html body .st-top.phx .st-card .st-body .st-btn { grid-column: 2; margin: 2px 0 0 !important; min-height: 0 !important; padding: 9px 22px !important; width: auto !important; font-size: 14px !important; white-space: nowrap; }
-  html body .st-top.phx .st-card.st-mix .st-body .st-btn { grid-column: 1 / -1; justify-self: end; }
 }
 </style>
 <style id="hash-small">html body footer.site .f-hash .hash, html body footer.site .f-hash .hash * { font-size: clamp(22px, 2vw, 28px) !important; } html body footer.site .f-hash { margin: 14px 0 4px !important; }</style>
@@ -2953,13 +2953,14 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
     <label class="st-sort"><span>Sort</span><select id="st-sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
   </div>
   <div class="st-grid" id="st-grid">
-<article class="st-card st-mix" data-cat="shakes" data-price="98" data-order="-1" data-new="0">
-  <a class="st-img box" href="shop.html#build"><img src="img/pk_mix_both.webp?v=wrap2" alt="Lovely Mix &amp; Match 12-pack in pink satin" width="900" height="651" loading="lazy"></a>
+<article class="st-card st-mix" data-cat="shakes" data-price="98" data-order="-1" data-new="0" data-p="30">
+  <a class="st-img box" href="shop.html?p=30#build"><img class="main" src="img/pk_mix_both.webp?v=wrap2" data-15="img/pk_mix_both_15.webp?v=wrap2" data-30="img/pk_mix_both.webp?v=wrap2" data-50="img/pk_mix_both_45.webp?v=wrap2" alt="Lovely Mix &amp; Match 12-pack in pink satin, 30g protein" width="900" height="651" loading="lazy"></a>
   <div class="st-body">
-    <h3><a href="shop.html#build">Build a box</a><span class="fstripe">Your flavors</span></h3>
+    <h3><a href="shop.html?p=30#build">Build a box</a><span class="fstripe">Your flavors</span></h3>
     <p class="st-var">12 or 24 bottles · any flavors · one size</p>
-    <p class="st-price"><span class="from">From</span> <b>$48</b></p>
-    <a class="st-btn" href="shop.html#build">Build a box</a>
+    <div class="st-size" role="group" aria-label="Protein per bottle"><button type="button" data-p="15" aria-pressed="false">15g</button><button type="button" data-p="30" aria-pressed="true">30g</button><button type="button" data-p="50" aria-pressed="false">45g</button></div>
+    <p class="st-price"><span class="from">From</span> <b data-now>$57</b></p>
+    <a class="st-btn" href="shop.html?p=30#build">Build a box</a>
   </div>
 </article>
 <article class="st-card" data-cat="shakes" data-price="98" data-order="0" data-new="0" data-k="choc" data-p="30">
@@ -3986,6 +3987,12 @@ document.querySelectorAll(".cr-type").forEach(function (b) { b.addEventListener(
       t.parentNode.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === t)); });
       var im = c.querySelector(".st-img img:not(.alt)"); im.src = t.dataset.img; im.removeAttribute("srcset");
       im.alt = im.alt.replace(/, [^,]+$/, ", " + t.dataset.v); var v = c.querySelector("[data-var]"); if (v) v.textContent = t.dataset.v; return; }
+    if (t.parentNode.classList.contains("st-size") && c.classList.contains("st-mix")) {
+      var mp = t.dataset.p, mi = c.querySelector(".st-img img.main"); c.dataset.p = mp;
+      t.parentNode.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === t)); });
+      mi.src = mi.dataset[mp]; mi.alt = mi.alt.replace(/\d+g protein/, (mp === "50" ? "45g" : mp + "g") + " protein");
+      c.querySelectorAll("a[href*='#build']").forEach(function (a) { a.href = "shop.html?p=" + mp + "#build"; });
+      c.querySelector("[data-now]").textContent = { 15: "$48", 30: "$57", 50: "$66" }[mp]; return; }
     if (t.parentNode.classList.contains("st-size")) {
       var p = +t.dataset.p, r = PR[p], img = c.querySelector(".st-img img.main"), alt = c.querySelector(".st-img img.alt"); c.dataset.p = p; if (alt) alt.src = alt.dataset[p];
       t.parentNode.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === t)); });
