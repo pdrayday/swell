@@ -16,7 +16,10 @@
   let sectionSize = SIZES[query.get('size')] ? +query.get('size') : 30;
   const sizeOf = root => root === detail ? sectionSize : +root.dataset.stickSize || 30;
 
-  const imageURL = (view, size) => 'img/protein-sticks/' + (size === 30 ? '' : size + '/') + flavor + '-' + view + '.webp';
+  const imageURL = (view, size) => {
+    const version = size === 30 && view !== 'front' ? '?v=2' : '';
+    return 'img/protein-sticks/' + (size === 30 ? '' : size + '/') + flavor + '-' + view + '.webp' + version;
+  };
   const option = root => flavorsOf(root).find(b => b.dataset.stickFlavor === flavor);
   const link = size => 'products.html?sticks=' + flavor + '&size=' + size + '#protein-sticks';
 
