@@ -3,7 +3,7 @@
   // Three sizes, each a bag of 30 sticks. Each subscription clears 3x LTV:CAC (see claude/gummy-pricing.md).
   const SIZES = {
     15: { price: 64.99, stick: 21, iron: '13%', collagen: '1.2g', allulose: '1.5g' },
-    30: { price: 79.99, stick: 45, iron: '25%', collagen: '2.5g', allulose: '3g' },
+    30: { price: 79.99, stick: 42, iron: '25%', collagen: '2.5g', allulose: '3g' },
     45: { price: 94.99, stick: 63, iron: '25%', collagen: '2.5g', allulose: '3g' }
   };
   const roots = Array.from(document.querySelectorAll('.st-card[data-cat="protein-sticks"], #protein-sticks'));

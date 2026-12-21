@@ -2739,7 +2739,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
     slots.innerHTML = h; slots.classList.toggle("s24", s === 24); slots.style.gridTemplateColumns = "";
     $("packtxt").textContent = s + " bottles · Lovely " + szName(box.protein);
     $("tally").innerHTML = s !== 24 ? "" : Object.keys(box.items).map(function (k) { return '<span class="' + (isW(k) ? "w" : isM(k) ? "m" : "") + '"><img src="' + imgFor(k) + '" alt="">' + nameFor(k) + " × " + box.items[k] + "</span>"; }).join("");
-    document.querySelectorAll(".pk").forEach(function (r) {
+    document.querySelectorAll(".pk[data-id]").forEach(function (r) {
       var id = r.dataset.id, a = box.items[id] || 0, b = box.items[id + "~50"] || 0, m = box.items[id + "~15"] || 0, pp = ONLY30[id] ? 30 : box.protein;
       r.classList.toggle("on", a + b + m > 0); $("q-" + id).textContent = pp === 50 ? b : pp === 15 ? m : a;
       var im = r.querySelector("img"), want = P + "img/" + (pp === 50 ? "sw_" : pp === 15 ? "mb_" : "b_") + id + (pp === 50 ? ".webp?v=mA3" : pp === 15 ? ".webp?v=mA3" : ".webp?v=mA3"); if (im.getAttribute("src") !== want) im.setAttribute("src", want);
