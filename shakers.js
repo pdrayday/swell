@@ -42,7 +42,7 @@
   function render() {
     const [key, name] = selected;
     const trio = count === '3';
-    const price = trio ? '34.99' : '14.99';
+    const price = trio ? '39.99' : '16.99';
     const filled = logo === 'filled';
     const src = 'img/shakers/' + key + (filled ? '-filled' : '') + '.webp?v=bg2';
     views.forEach(root => {

@@ -24,9 +24,10 @@
         if (item.name === "Lovely Energy Shot Gummies") item.name = "Lovely Energy Gummies";
         if (typeof item.img !== "string") return;
         var image = item.img.split("?")[0];
-        if (image.startsWith("img/shakers/") && +item.price === 25) {
-          item.price = 14.99;
-          item.detail = "1 bottle · " + item.detail;
+        if (image.startsWith("img/shakers/") && +item.price === 34.99 && /^3-pack\b/.test(item.detail || "")) item.price = 39.99;
+        if (image.startsWith("img/shakers/") && (+item.price === 25 || +item.price === 14.99)) {
+          item.price = 16.99;
+          if (!/^1 bottle/.test(item.detail)) item.detail = "1 bottle · " + item.detail;
         }
         if (/^img\/pouches\/[\w-]+\.webp$/.test(image)) item.img = image + (image.startsWith("img/pouches/nootropic-") ? "?v=9" : "?v=8");
         if (/^img\/gummies-satin\/nootropic\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=2";
@@ -44,7 +45,7 @@
   function isPod(b) { return b && (b.type === "pods" || b.type === "item"); }
   function counts(b) { var a = 0, z = 0, m = 0; for (var k in (b.items || {})) { if (w(k)) z += b.items[k]; else if (mk(k)) m += b.items[k]; else a += b.items[k]; } return [a, z, m]; }
   function canSub(b) { return isItem(b) && !!b.subOk && +b.price > 0; }
-  function priceAs(b, sub) { if (isItem(b)) { var ip = Math.max(0, +b.price || 0); return sub && canSub(b) ? Math.round(ip * 75) / 100 : ip; } if (isPod(b)) return b.size === 30 ? 49.99 : 29.99; var c = counts(b), t12 = b.size !== 24, t = Math.round((c[0] * (sub ? (t12 ? 4.75 : 98 / 24) : 5) + c[1] * (sub ? (t12 ? 5.5 : 4.99) : 7) + c[2] * (sub ? (t12 ? 4 : 3.25) : 4.49)) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
+  function priceAs(b, sub) { if (isItem(b)) { var ip = Math.max(0, +b.price || 0); return sub && canSub(b) ? Math.round(ip * 75) / 100 : ip; } if (isPod(b)) return b.size === 30 ? 49.99 : 29.99; var c = counts(b), t12 = b.size !== 24, t = Math.round((c[0] * (sub ? (t12 ? 4.75 : 98 / 24) : 5) + c[1] * (sub ? (t12 ? 5.5 : 4.99) : 7) + c[2] * (sub ? (t12 ? 4 : 3.375) : 4.49)) * 100) / 100; if (!sub && Math.abs(t - Math.round(t)) < 0.001) t -= 0.01; return Math.round(t * 100) / 100; }
   function price(b) { return priceAs(b, b.sub); }
   /* gummies: subscribed packages ship free; one-time gummies share one flat charge per order (added in totals) */
   function shipAs(b, size, sub) { if (isItem(b)) return 0; if (isPod(b)) return size === 30 ? 0 : 7.99; return size === 24 ? 0 : 9.99; }
@@ -68,7 +69,7 @@
       (b.sub ? '<label class="cevery">Delivers every <select data-cevery="' + i + '">' + [2, 4, 6, 8].map(function (n) { return '<option value="' + n + '"' + ((b.every || 4) === n ? " selected" : "") + ">" + n + " weeks</option>"; }).join("") + "</select></label>" : "");
   }
   /* gummy containers that subscribe as the 30-pack bag (only bags clear 3x LTV:CAC for these) */
-  var BAGS = { "Super Greens": ["greens", 79.99, 8], "Energy": ["energy", 74.99, 8], "Protein": ["protein", 119.99, 8], "Health + Hydration": ["hydration", 74.99, 8], "Nootropic Mushroom": ["nootropic", 79.99, 9] };
+  var BAGS = { "Super Greens": ["greens", 79.99, 8], "Energy": ["energy", 79.99, 8], "Protein": ["protein", 119.99, 8], "Health + Hydration": ["hydration", 79.99, 8], "Nootropic Mushroom": ["nootropic", 84.99, 9] };
   function bagOf(b) { if (!isItem(b) || b.subOk || !/^Container\b/.test(b.detail || "")) return null; var m = /^Lovely (.+) Gummies$/.exec(b.name || ""); return m && BAGS[m[1]] ? BAGS[m[1]] : null; }
   function toBag(b) { var g = bagOf(b); if (!g) return; var fl = String(b.detail).split(" \u00b7 ").pop(); b.was = { price: b.price, detail: b.detail, img: b.img }; b.price = g[1]; b.detail = "30-pack bag \u00b7 " + fl; b.img = "img/pouches/" + g[0] + "-" + fl.toLowerCase().replace(/\s+/g, "-") + ".webp?v=" + g[2]; b.subOk = true; }
   function bagCtl(b, i) { var g = bagOf(b), sub = Math.round(g[1] * 75) / 100;

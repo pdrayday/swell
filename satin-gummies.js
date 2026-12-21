@@ -27,7 +27,7 @@
     creatine: 54.99, greens: 24.99, energy: 24.99, protein: 29.99, hydration: 24.99, nootropic: 24.99
   };
   const bagPrices = {
-    creatine: 179.99, greens: 79.99, energy: 74.99, protein: 119.99, hydration: 74.99, nootropic: 79.99
+    creatine: 179.99, greens: 79.99, energy: 79.99, protein: 119.99, hydration: 79.99, nootropic: 84.99
   };
   // Creatine is one a day, so its 60-gummy container is the monthly-style refill; the rest subscribe by the 30-pack bag.
   const subPackage = key => key === 'creatine' ? 'container' : 'pouch';
