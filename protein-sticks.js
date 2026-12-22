@@ -2,9 +2,9 @@
 (() => {
   // Three sizes, each a bag of 30 sticks. Each subscription clears 3x LTV:CAC (see claude/gummy-pricing.md).
   const SIZES = {
-    15: { price: 64.99, stick: 21, iron: '13%', collagen: '1.2g', allulose: '1.5g' },
-    30: { price: 79.99, stick: 42, iron: '25%', collagen: '2.5g', allulose: '3g' },
-    45: { price: 94.99, stick: 63, iron: '25%', collagen: '2.5g', allulose: '3g' }
+    15: { price: 64.99, stick: 21, iron: '13%', vitaminC: '33%', collagen: '1.2g', allulose: '1.5g' },
+    30: { price: 79.99, stick: 42, iron: '25%', vitaminC: '67%', collagen: '2.5g', allulose: '3g' },
+    45: { price: 94.99, stick: 63, iron: '25%', vitaminC: '67%', collagen: '2.5g', allulose: '3g' }
   };
   const roots = Array.from(document.querySelectorAll('.st-card[data-cat="protein-sticks"], #protein-sticks'));
   if (!roots.length) return;
@@ -23,7 +23,7 @@
   const sizeOf = root => root === detail ? sectionSize : +root.dataset.stickSize || 30;
 
   const imageURL = (view, size, flavor) => {
-    const version = view === 'front' ? '?v=bg1' : size === 30 ? '?v=2' : '';
+    const version = '?v=satin1';
     return 'img/protein-sticks/' + (size === 30 ? '' : size + '/') + flavor + '-' + view + '.webp' + version;
   };
   const option = root => flavorsOf(root).find(b => b.dataset.stickFlavor === flavorOf(root));
@@ -219,7 +219,7 @@
           <div class="gf-info">
             <h2 id="ps-heading"></h2>
             <p class="kind"><span class="swl"><span>Lovely</span></span> <span class="ps-g">30</span>g Protein Stick Packs · 30 sticks</p>
-            <p class="d">30 pre-measured sticks with <span class="ps-g">30</span>g of protein each. Tear, pour, shake.</p>
+            <p class="d">30 pre-measured sticks · <span class="ps-weight"></span>g of powder each. Tear, pour, shake.</p>
           </div>
         </div>
         <div class="sh-size three gf-options" role="group" aria-label="Package view">
@@ -231,10 +231,10 @@
           <select>${singles.map(b => '<option value="' + b.dataset.stickFlavor + '">' + b.dataset.v + '</option>').join('')}</select>
         </label>
         <button type="button" class="btn sh-add gf-add"></button>
-        <div class="sh-ben"><b>In every stick</b><ul><li><i class="ps-gp">30g</i>protein</li><li><i class="ps-iron">25%</i>iron + vitamin C</li><li><i class="ps-coll">2.5g</i>collagen</li><li><i>0</i>lactose</li></ul><a href="products.html#protein-sticks">Why it matters →</a></div>
+        <div class="sh-ben"><b>Bottle reference</b><ul><li><i class="ps-gp">30g</i>protein</li><li><i class="ps-iron">25%</i>iron</li><li><i class="ps-vitamin-c">67%</i>vitamin C</li><li><i class="ps-coll">2.5g</i>collagen</li><li><i>0</i>lactose</li></ul><a href="products.html#protein-sticks">Why it matters →</a></div>
       </div>
       <div class="sh-r">
-        <p class="ps-reference" hidden>These draft nutrition and ingredient details use the bottle recipe. The powder formula is still in development.</p>
+        <p class="ps-reference">These draft nutrition and ingredient details use the bottle recipe. The powder formula is still in development.</p>
         <div class="ps-table"></div>
         <div class="sh-extra">
           <p><b>Ingredients:</b> <span class="ps-ingredients"></span></p>
@@ -285,17 +285,13 @@
   }
   sample.addEventListener('change', () => showView('stick'));
   function fillFacts(selected) {
-    const spec = SIZES[size];
     const guide = selected.dataset.stickFlavor === MIX;
     const bottle = guide ? 'van' : selected.dataset.bottle;
     const ref = typeof window.lovelyStickReference === 'function'
       ? window.lovelyStickReference(bottle, size) : { panel: '', ingredients: '', caffeine: '' };
-    find('.ps-reference').hidden = !isMix();
     find('.ps-flavor-guide').hidden = !guide;
     find('.ps-note').hidden = isMix();
-    find('.ps-table').innerHTML = isMix() ? ref.panel : (ref.panel || '')
-      .replace('1 serving per container', '30 servings per bag')
-      .replace(/1 bottle \(\d+ mL\)/, '1 stick (' + spec.stick + 'g)');
+    find('.ps-table').innerHTML = ref.panel || '';
     find('.ps-ingredients').textContent = ref.ingredients;
     find('.ps-allergens').textContent = guide ? 'All flavors contain milk. Peanut Butter also contains peanuts.' :
       bottle === 'pb' ? 'Contains milk and peanuts.' : 'Contains milk.';
@@ -309,14 +305,15 @@
     const spec = SIZES[size];
     sample.selectedIndex = 0;
     dialog.querySelectorAll('.ps-g').forEach(el => { el.textContent = size; });
+    find('.ps-weight').textContent = spec.stick;
     find('.ps-gp').textContent = size + 'g';
     find('.ps-iron').textContent = spec.iron;
+    find('.ps-vitamin-c').textContent = spec.vitaminC;
     find('.ps-coll').textContent = spec.collagen;
-    find('.ps-note').textContent = 'Per stick, mixed with water. Total carbohydrate includes ' + spec.allulose +
-      ' allulose (not counted as sugar). ' + spec.collagen + ' collagen peptides per stick.';
+    find('.ps-note').textContent = 'Total carbohydrate includes ' + spec.allulose +
+      ' allulose (not counted as sugar). ' + spec.collagen + ' collagen peptides per bottle.';
     find('#ps-heading').textContent = nameNow();
     find('.sh-ben a').href = link(size, flavorOf(fromRoot));
-    find('.sh-ben b').textContent = isMix() ? 'Bottle reference' : 'In every stick';
     addLabel();
     magnify(false);
     showView(view);
