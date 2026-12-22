@@ -23,3 +23,15 @@
   document.head.appendChild(st);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => paint()); else paint();
 })();
+
+/* Product cards: the price sits in the bottom right corner of the picture. */
+(() => {
+  const place = () => document.querySelectorAll('.st-card').forEach(card => {
+    const pic = card.querySelector('.st-img'), price = card.querySelector('.st-body > .st-price');
+    if (!pic || !price) return;
+    price.classList.add('st-corner');
+    pic.append(price);
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
+  addEventListener('load', place);
+})();
