@@ -3,7 +3,7 @@
 (() => {
   const C = {
     'watermelon': '#de517c', 'blue raspberry': '#1c72ca', 'sour apple': '#7ca10e',
-    'chocolate': '#5c3a2e', 'vanilla': '#ffffff', 'matcha': '#4f8a2b', 'cookie butter': '#8f5a36', 'peanut butter': '#a06c3c'
+    'chocolate': '#5c3a2e', 'vanilla': '#ffffff', 'matcha': '#4f8a2b', 'cookie butter': '#a35d3e', 'peanut butter': '#a06c3c'
   };
   const PICK = '.st-card[data-gname] button, .sg-section button, .cr-all button, .caff-section button, .gummies-info button, .gm-flv button, .nfs-flav button, .fl h3 .nlink, #stick-mix .ps-portion label';
   function strip(b, c, ink) {

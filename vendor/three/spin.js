@@ -6,7 +6,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FRAME = { 15: [601, 1399], 30: [217, 1396], 50: [72, 1397] }, WIDTH = { 15: 300, 30: 340, 50: 370 };
 const K = 1 / 1000, IW = 408, IH = 1400;
 let libs = null, profP = null;
-function lib() { return libs || (libs = Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=5')])); }
+function lib() { return libs || (libs = Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=6')])); }
 function prof() { return profP || (profP = fetch(base + 'img/spin/profile.json?v=2').then(r => r.json())); }
 let prof15P = null; function prof15() { return prof15P || (prof15P = fetch(base + 'img/spin/profile15.json?v=1').then(r => r.json())); }
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
@@ -25,17 +25,17 @@ function setup(fl) {
     const cv = r.domElement; cv.className = 'spin-cv'; cv.setAttribute('aria-hidden', 'true');
     const scene = new THREE.Scene();
     // one studio for every size: matte shrink sleeve, satin cap, soft key light (see bottle.js)
-    B.studio(THREE, scene, r);
+    B.studio(THREE, scene, r, 'p');
     const CAP = { cap0: 222, cap1: 350 }, CAP15 = { cap0: 607, cap1: 764 };
     const geo = B.bottleGeometry(THREE, P, { K, ...CAP, depth: 0.03 }), geo15 = B.bottleGeometry(THREE, P15, { K, ...CAP15, depth: 0.03, capK: 128 / 157 }); // Mini cap the same height as the 30g cap
-    const mats = { 30: B.sleeveMaterial(THREE, null, P, CAP), 15: B.sleeveMaterial(THREE, null, P15, CAP15) };
+    const mats = { 30: B.sleeveMaterial(THREE, null, P, CAP, 'p'), 15: B.sleeveMaterial(THREE, null, P15, CAP15, 'p') };
     const mesh = new THREE.Mesh(geo, mats[30]); scene.add(mesh);
     const cam = new THREE.OrthographicCamera(-IW / 2 * K, IW / 2 * K, 0, -IH * K, -5, 5); cam.position.set(0, 0, 2);
     const y0 = P.y0, y1 = P.y0 + P.r.length - 1, loader = new THREE.TextureLoader(), texs = {};
     const size = () => fl.dataset.p === '50' ? 50 : fl.dataset.p === '15' ? 15 : 30;
     function frame(p) { if (p === 15) { mesh.geometry = geo15; mesh.scale.set(1, 1, 1); mesh.position.set(0, 0, 0); return; } mesh.geometry = geo; const f = FRAME[p], sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30]; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
     async function tex(p) {
-      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + 'bk2').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
+      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + 'bk3').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
       return texs[p];
     }
     async function apply() {
@@ -53,7 +53,7 @@ function setup(fl) {
     fit(); new ResizeObserver(fit).observe(img); addEventListener('resize', fit);
     new MutationObserver(apply).observe(fl, { attributes: true, attributeFilter: ['data-p'] });
     // gentle left-right sway: front label always facing out, both sides of the bottle show
-    const T = 7000, SWAY = 0.165, MID = -0.015; let vis = true, raf = 0;
+    const T = 7000, SWAY = 0.1, MID = -0.03; let vis = true, raf = 0;
     function loop(now) { raf = 0; if (!vis || document.hidden) return; mesh.rotation.y = window.__SPIN_A ?? MID + SWAY * Math.sin(now / T * Math.PI * 2); r.render(scene, cam); raf = requestAnimationFrame(loop); }
     const kick = () => { if (vis && !document.hidden && !raf) raf = requestAnimationFrame(loop); };
     new IntersectionObserver(es => { vis = es.some(e => e.isIntersecting); kick(); }).observe(fl);
