@@ -32,11 +32,8 @@
   // Match the existing flavor chips to the build-your-own stripe on each bag.
   function paintMix(button, size) {
     const ink = size === 45 ? '#922451' : '#fff';
-    button.classList.add('fchip');
-    button.style.setProperty('background', colors[size], 'important');
-    button.style.setProperty('border-color', colors[size], 'important');
-    button.style.setProperty('color', ink, 'important');
-    button.style.setProperty('-webkit-text-fill-color', ink, 'important');
+    button.style.setProperty('--fc', colors[size]);
+    button.style.setProperty('--fi', ink);
   }
 
   function render() {

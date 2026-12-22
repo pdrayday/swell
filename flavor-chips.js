@@ -1,27 +1,31 @@
-// Flavor chips on gummies and stick packs are filled with the flavor's color, matching the stripe on the package.
+// Flavor pickers wear the package's flavor stripe: solid on the left, fading out to the right, no ring.
+// The picked flavor stays solid all the way across and gets a check.
 (() => {
   const C = {
     'watermelon': '#de517c', 'blue raspberry': '#1c72ca', 'sour apple': '#7ca10e',
-    'chocolate': '#5c3a2e', 'vanilla': '#ffffff', 'matcha': '#4f8a2b', 'cookie butter': '#8f5a36', 'peanut butter': '#b07d4c'
+    'chocolate': '#5c3a2e', 'vanilla': '#ffffff', 'matcha': '#4f8a2b', 'cookie butter': '#8f5a36', 'peanut butter': '#a06c3c'
   };
-  function paint(root) {
-    (root || document).querySelectorAll('.st-card[data-gname] button, .sg-section button, .cr-all button, .caff-section button, .gummies-info button').forEach(b => {
-      if (b.closest('.gummy-pack, .shaker-colors, .ps-size')) return;
-      const c = C[(b.dataset.v || b.textContent).trim().toLowerCase()];
-      if (!c || b.classList.contains('fchip')) return;
-      const light = c === '#ffffff';
-      b.classList.add('fchip');
-      b.style.setProperty('--fc', c);
-      b.style.setProperty('background', c, 'important');
-      b.style.setProperty('border-color', light ? 'rgba(160,34,90,.25)' : c, 'important');
-      b.style.setProperty('color', light ? '#a0225a' : '#fff', 'important');
-      b.style.setProperty('-webkit-text-fill-color', light ? '#a0225a' : '#fff', 'important');
+  const PICK = '.st-card[data-gname] button, .sg-section button, .cr-all button, .caff-section button, .gummies-info button, .gm-flv button, .nfs-flav button, .fl h3 .nlink, #stick-mix .ps-portion label';
+  function strip(b, c, ink) {
+    const set = (k, v) => b.style.setProperty(k, v, 'important');
+    b.classList.add('fchip', 'fstrip');
+    b.style.setProperty('--fc', c); b.style.setProperty('--fi', ink);
+    set('background', 'linear-gradient(90deg,var(--fc) calc(100% - var(--fade,36px)),color-mix(in srgb,var(--fc) var(--fe,0%),transparent))');
+    set('border', '0'); set('box-shadow', 'none'); set('border-radius', '3px');
+    set('color', 'var(--fi)'); set('-webkit-text-fill-color', 'var(--fi)'); set('text-shadow', 'none');
+    set('backdrop-filter', 'none'); set('-webkit-backdrop-filter', 'none');
+  }
+  window.lovelyStrip = strip;
+  function paint() {
+    document.querySelectorAll(PICK).forEach(b => {
+      if (b.classList.contains('fstrip') || b.closest('.gummy-pack, .shaker-colors, .ps-size')) return;
+      const t = (b.dataset.v || b.textContent).trim().toLowerCase(), c = C[t];
+      if (c) strip(b, c, c === '#ffffff' ? '#a0225a' : '#fff');
+      else if (t === 'your flavors') strip(b, b.style.getPropertyValue('--fc') || '#a0225a', b.style.getPropertyValue('--fi') || '#fff');
     });
   }
-  const st = document.createElement('style');
-  st.textContent = '.fchip{transition:box-shadow .15s,transform .15s}.fchip[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4px #a0225a!important;font-weight:800!important}.fchip:not([aria-pressed="true"]):hover{transform:translateY(-1px)}';
-  document.head.appendChild(st);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => paint()); else paint();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
+  addEventListener('load', paint);
 })();
 
 /* Product cards: the price sits in the bottom right corner of the picture. */
