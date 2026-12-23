@@ -168,7 +168,7 @@
         'sour-apple': 'Resistant tapioca dextrin, water, cane sugar, tapioca maltodextrin, pectin, natural flavor, citric acid, sodium citrate, butterfly pea flower extract (color), turmeric (color), monk fruit extract, sucralose.'
       },
       allergen: '',
-      note: 'One gummy per serving. Do not exceed one gummy per day.'
+      note: 'Take 2 to 3 gummies a day. Do not exceed 3 gummies per day.'
     },
     greens: {
       serving: 10, weight: 25, gramsSugar: 8,
@@ -330,7 +330,7 @@
 
   // Short line and "In every serving" chips for the facts sheet, laid out like the bottle sheet.
   const sheetCopy = {
-    creatine: ['One gummy per day. Each gummy contains 3 g of creatine and 300 mg of collagen peptides.',
+    creatine: ['Take 2 to 3 gummies a day for 6 to 9 g of creatine. The healthy range is 5 to 10 g a day.',
       [['3g', 'creatine'], ['300mg', 'collagen'], ['2g', 'fiber']]],
     greens: ['Spirulina, kale, spinach, broccoli, mushrooms and prebiotic fiber, plus vitamin C.',
       [['900mg', 'greens + mushrooms'], ['6g', 'prebiotic fiber'], ['89%', 'vitamin C']]],
@@ -404,7 +404,7 @@
       find('.gf-net').textContent = 'Net weight · ' + (count * facts.weight / facts.serving).toLocaleString('en-US') + ' g';
       image.alt = name + ', ' + flavor + ', ' + label + ' back with Supplement Facts and ingredients';
       photo.setAttribute('aria-label', 'Enlarge ' + label.toLowerCase() + ' label');
-      image.src = 'img/gummy-facts/' + folder + product.key + '-' + key + '.webp?v=gf1';
+      image.src = 'img/gummy-facts/' + folder + product.key + '-' + key + '.webp?v=gf2';
     }
     views.forEach(([, label, subtitle], i) => {
       const button = document.createElement('button');
@@ -507,7 +507,7 @@
         if (root === card) {
           const summary = document.createElement('div');
           summary.className = 'gummy-pack gummy-single';
-          summary.textContent = '60 gummies · 1 daily';
+          summary.textContent = '60 gummies\u00a0· 2\u00a0to\u00a03\u00a0a\u00a0day';
           flavors.before(summary);
         }
       }

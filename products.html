@@ -443,7 +443,7 @@ html body .st-top.phx .st-card h3, html body .st-top.phx .st-card h3 a { color: 
 /* shake cards: name as the flavor stripe from the wrap and bottles (thick band, small caps, fades out); price on the bottles line */
 html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body h3 { grid-column: 1 / -1 !important; grid-row: 1 !important; display: flex !important; align-items: center; gap: 12px; min-width: 0; }
 html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body h3 > a:not(.fstripe) { flex: none; white-space: nowrap; }
-html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body h3 .fstripe { flex: 1 1 auto; min-width: 0; display: block; height: 16px; padding: 0 10px; border-radius: 2px; text-align: center; text-indent: .26em; --fade: 24%; background: linear-gradient(90deg,color-mix(in srgb,var(--fline) 0%,transparent) calc(var(--fade)*0),color-mix(in srgb,var(--fline) 15%,transparent) calc(var(--fade)*0.25),color-mix(in srgb,var(--fline) 50%,transparent) calc(var(--fade)*0.5),color-mix(in srgb,var(--fline) 85%,transparent) calc(var(--fade)*0.75),var(--fline) var(--fade),var(--fline) calc(100% - var(--fade)),color-mix(in srgb,var(--fline) 85%,transparent) calc(100% - var(--fade)*0.75),color-mix(in srgb,var(--fline) 50%,transparent) calc(100% - var(--fade)*0.5),color-mix(in srgb,var(--fline) 15%,transparent) calc(100% - var(--fade)*0.25),color-mix(in srgb,var(--fline) 0%,transparent) calc(100% - var(--fade)*0)) !important; color: var(--ftxt, #fff) !important; -webkit-text-fill-color: var(--ftxt, #fff) !important; font: 800 9.5px/16px var(--body) !important; letter-spacing: .26em !important; text-transform: uppercase; text-decoration: none !important; white-space: nowrap; overflow: hidden; }
+html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body h3 .fstripe { flex: 1 1 auto; min-width: 0; display: block; height: 16px; padding: 0 10px; border-radius: 2px; text-align: center; text-indent: .26em; --fade: 14%; background: linear-gradient(90deg,color-mix(in srgb,var(--fline) 0%,transparent) calc(var(--fade)*0),color-mix(in srgb,var(--fline) 15%,transparent) calc(var(--fade)*0.25),color-mix(in srgb,var(--fline) 50%,transparent) calc(var(--fade)*0.5),color-mix(in srgb,var(--fline) 85%,transparent) calc(var(--fade)*0.75),var(--fline) var(--fade),var(--fline) calc(100% - var(--fade)),color-mix(in srgb,var(--fline) 85%,transparent) calc(100% - var(--fade)*0.75),color-mix(in srgb,var(--fline) 50%,transparent) calc(100% - var(--fade)*0.5),color-mix(in srgb,var(--fline) 15%,transparent) calc(100% - var(--fade)*0.25),color-mix(in srgb,var(--fline) 0%,transparent) calc(100% - var(--fade)*0)) !important; color: var(--ftxt, #fff) !important; -webkit-text-fill-color: var(--ftxt, #fff) !important; font: 800 9.5px/16px var(--body) !important; letter-spacing: .26em !important; text-transform: uppercase; text-decoration: none !important; white-space: nowrap; overflow: hidden; }
 html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body h3 a.fstripe:hover { filter: brightness(1.06); }
 html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body .st-var { grid-column: 1 !important; grid-row: 2 !important; }
 html body .st-top.phx .st-card[data-cat="shakes"]:not(#z1) .st-body .st-price { grid-column: 2 !important; grid-row: 2 !important; align-self: center; }
@@ -500,13 +500,13 @@ html body section#pods-info.cr-all.is50::after, html body section#mini-info.cr-a
 <link rel="stylesheet" href="caffeine-gummies.css?v=2">
 <link rel="stylesheet" href="super-greens.css?v=2">
 <link rel="stylesheet" href="satin-gummies.css?v=13">
-<script defer src="satin-gummies.js?v=24"></script>
+<script defer src="satin-gummies.js?v=25"></script>
 <link rel="stylesheet" href="protein-sticks.css?v=10">
 <script defer src="protein-sticks.js?v=23"></script>
 <link rel="stylesheet" href="shakers.css?v=3">
 <script defer src="shakers.js?v=6"></script>
 <script defer src="flavor-chips.js?v=6"></script>
-<link rel="stylesheet" href="ring.css?v=21">
+<link rel="stylesheet" href="ring.css?v=22">
 <link rel="stylesheet" href="shaker-trio.css?v=4">
 <link rel="stylesheet" href="fit.css?v=4">
 <link rel="stylesheet" href="nf-sheet.css?v=3">
@@ -3111,13 +3111,13 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
 </div></section>
 
 <section class="cr-all" id="creatine-info" aria-labelledby="h-crall"><div class="wrap">
-  <div class="cr-top fit-sr"><h2 id="h-crall"><span class="swl"><span>Lovely</span></span> Creatine. <em>One heart a day.</em></h2><p class="lead">The most-studied supplement in strength training, made easy to take every day.</p></div>
+  <div class="cr-top fit-sr"><h2 id="h-crall"><span class="swl"><span>Lovely</span></span> Creatine. <em>2 to 3 hearts a day.</em></h2><p class="lead">The most-studied supplement in strength training, made easy to take every day.</p></div>
 
   <div class="crx" id="gummies-info">
     <div class="crx-img"><img id="gm-img" src="img/gummies/watermelon.webp?v=gf1" alt="Lovely Creatine + Collagen Gummies, Watermelon" width="1100" height="1375" loading="lazy"></div>
     <div class="crx-info">
       <h3>Creatine + Collagen <em>Gummies</em></h3>
-      <p class="crx-d fit-d">60 gummies per container. One gummy a day supplies 3 g of creatine and 300 mg of collagen peptides.</p>
+      <p class="crx-d fit-d">Take 2 to 3 gummies a day. Each has 3&nbsp;g of creatine and 300&nbsp;mg of collagen peptides, and the healthy range is 5 to 10&nbsp;g of creatine a day. 60 gummies per container.</p>
       <p class="crx-lbl">Flavor <span id="gm-name">Watermelon</span></p>
       <div class="crx-chips" id="gm-chips" role="group" aria-label="Gummy flavor"><button type="button" data-i="1" data-src="img/gummies/watermelon.webp?v=gf1" style="--fc:#d81f2a" aria-pressed="true">Watermelon</button><button type="button" data-i="0" data-src="img/gummies/blue.webp?v=gf1" style="--fc:#880095" aria-pressed="false">Blue Raspberry</button><button type="button" data-i="2" data-src="img/gummies/apple.webp?v=gf1" style="--fc:#3f7a1f" aria-pressed="false">Sour Apple</button></div>
       <button type="button" class="btn crx-btn" data-item-add data-name="Lovely Creatine + Collagen Gummies" data-price="54.99">Add to cart</button>
@@ -3126,7 +3126,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   </div>
 
   <div class="crw">
-    <div class="crw-how"><p class="crw-hk">How to take it</p><ol><li><b>One gummy per day</b><span>Do not exceed one gummy per day. Keep out of reach of children.</span></li><li><b>No loading phase</b><span>Just stay consistent. It builds up over a few weeks.</span></li><li><b>Not bulky</b><span>Extra water goes into muscle, not your belly.</span></li></ol><p class="crw-note">Women tend to store, and eat, less creatine than men, so a daily dose matters more.*</p></div>
+    <div class="crw-how"><p class="crw-hk">How to take it, and how it helps</p><ol><li><b>2 to 3 gummies a day</b><span>That&rsquo;s 6 to 9&nbsp;g of creatine. The healthy range is 5 to 10&nbsp;g a day. Do not exceed 3 gummies per day.</span></li><li><b>Strength and power</b><span>Helps you push harder in lifts, sprints and other short, intense efforts.*</span></li><li><b>Lean muscle</b><span>Supports building lean muscle when you strength train.*</span></li></ol><p class="crw-note">Women tend to store, and eat, less creatine than men, so a daily dose matters more.* Keep out of reach of children.</p></div>
   </div>
   <div class="ctas" style="justify-content:center;margin-top:26px"><a class="btn" href="#notify">Get first dibs</a></div>
 </div></section>
@@ -4040,7 +4040,7 @@ document.querySelectorAll(".cr-type").forEach(function (b) { b.addEventListener(
   });
 })();</script>
 
-<script src="search.js?v=78" defer></script>
+<script src="search.js?v=79" defer></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 <script>/* Shop all band height */(function(){var s=document.querySelector(".st-top.phx"),b=s&&s.querySelector(".st-bar");if(!b)return;function f(){s.style.setProperty("--band-h",(b.getBoundingClientRect().bottom-s.getBoundingClientRect().top+28)+"px")}f();addEventListener("resize",f);addEventListener("load",f);})();</script>
 <script src="vendor/tint-cycle.js?v=22"></script><script src="vendor/hashfix.js?v=5"></script><script src="vendor/lovely-float.js?v=14"></script>
