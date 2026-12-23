@@ -28,7 +28,7 @@ if (root) {
 
   async function go() {
     const [THREE, { RoomEnvironment }, B] = await Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=6')]);
-    const [P, P15] = await Promise.all([fetch(base + 'img/spin/profile.json?v=4').then(x => x.json()), fetch(base + 'img/spin/profile15.json?v=3').then(x => x.json())]);
+    const [P, P15] = await Promise.all([fetch(base + 'img/spin/profile.json?v=5').then(x => x.json()), fetch(base + 'img/spin/profile15.json?v=4').then(x => x.json())]);
     const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.setClearColor(0, 0);
     const cv = r.domElement; cv.className = 'nfs-cv'; cv.setAttribute('role', 'img');
