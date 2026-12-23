@@ -50,7 +50,7 @@ if (root) {
     async function show() {
       const my = ++token, f = state.f, p = state.p;
       stage.classList.add('nfs-loading');
-      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=' + 'bk6', true, true)]);
+      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=' + 'bk7', true, true)]);
       if (my !== token) return;
       const mat = mats[p === 15 ? 15 : 30]; mat.map = map; mesh.material = mat; mat.needsUpdate = true; frame(p);
       cv.setAttribute('aria-label', NMP[p] + GL[p] + ' ' + NAMES[f] + ' bottle. Drag to turn it and read the Nutrition Facts.');
