@@ -3,13 +3,12 @@
 
   // One selection for each product, shared across its card and feature section.
   const products = [
-    { cat: 'creatine', key: 'creatine', param: 'creatine-gummies', detail: 'gummies-info', feature: 'gummies', bagVersion: 10 },
+    { cat: 'creatine', key: 'creatine', param: 'creatine-gummies', detail: 'gummies-info', feature: 'gummies' },
     { cat: 'greens', key: 'greens', param: 'greens', detail: 'super-greens-info', feature: 'super-greens' },
     { cat: 'caffeine', key: 'energy', param: 'energy', detail: 'caffeine-info', feature: 'energy-shop' },
     { cat: 'protein-gummies', key: 'protein', param: 'protein-gummies', detail: 'protein-gummies-info' },
     { cat: 'hydration', key: 'hydration', param: 'hydration', detail: 'hydration-info', feature: 'hydration-home' },
-    { cat: 'nootropic', key: 'nootropic', param: 'nootropic', detail: 'nootropic-info', feature: 'nootropic-home',
-      bagVersion: 9, packet: 'img/pouches/nootropic-single-{k}.webp?v=1' }
+    { cat: 'nootropic', key: 'nootropic', param: 'nootropic', detail: 'nootropic-info', feature: 'nootropic-home' }
   ];
   // Keep the existing "pouch" deep links. One cart unit is the entire bag.
   const bag = { packs: 30, each: 10 };
@@ -27,12 +26,20 @@
     creatine: 54.99, greens: 24.99, energy: 24.99, protein: 29.99, hydration: 24.99, nootropic: 24.99
   };
   const bagPrices = {
-    creatine: 179.99, greens: 79.99, energy: 79.99, protein: 119.99, hydration: 79.99, nootropic: 84.99
+    greens: 79.99, energy: 79.99, protein: 119.99, hydration: 79.99, nootropic: 84.99
   };
-  // Creatine is one a day, so its 60-gummy container is the monthly-style refill; the rest subscribe by the 30-pack bag.
-  const subPackage = key => key === 'creatine' ? 'container' : 'pouch';
+  // Only gummies packaged in single-serving pouches offer a bag.
+  const hasBag = product => Object.hasOwn(bagPrices, product.key);
+  const subPackage = product => hasBag(product) ? 'pouch' : 'container';
   const query = new URLSearchParams(location.search);
   const targeted = products.some(product => query.has(product.param));
+
+  // Old links keep their creatine flavor and land on the available container.
+  if (query.get('package') === 'pouch' && query.has('creatine-gummies') &&
+      !products.some(p => hasBag(p) && query.has(p.param))) {
+    query.delete('package');
+    history.replaceState(history.state, '', location.pathname + '?' + query + location.hash);
+  }
 
   function flavorKey(button) {
     return (button.dataset.v || button.textContent.trim()).toLowerCase().replace(/ /g, '-');
@@ -161,7 +168,7 @@
         'sour-apple': 'Resistant tapioca dextrin, water, cane sugar, tapioca maltodextrin, pectin, natural flavor, citric acid, sodium citrate, butterfly pea flower extract (color), turmeric (color), monk fruit extract, sucralose.'
       },
       allergen: '',
-      note: 'One gummy per serving. Each 10-gummy pouch holds 10 servings.'
+      note: 'One gummy per serving. Do not exceed one gummy per day.'
     },
     greens: {
       serving: 10, weight: 25, gramsSugar: 8,
@@ -234,7 +241,7 @@
         'sour-apple': 'Water, cane sugar, resistant tapioca dextrin, tapioca maltodextrin, pectin, citric acid, natural flavor, sodium citrate, butterfly pea flower extract (color), turmeric (color), monk fruit extract, sucralose.'
       },
       allergen: 'Milk',
-      note: ''
+      note: 'Notice: Use this product as a food supplement only. Do not use for weight reduction.'
     },
     hydration: {
       serving: 10, weight: 25, gramsSugar: 8,
@@ -286,7 +293,7 @@
     }
   };
 
-  function factsPanel(facts, slug) {
+  function factsPanel(facts, slug, withBag) {
     const [calories, ...lines] = facts.rows;
     const active = lines.findIndex(([name, , dv]) =>
       dv === '†' && !['Total Sugars', 'Soluble Fiber'].includes(name));
@@ -314,7 +321,8 @@
         <p><b>Other ingredients</b> · ${facts.ingredientsByFlavor[slug]}</p>
         ${facts.allergen ? `<p><b>Contains ${facts.allergen.toLowerCase()}.</b></p>` : ''}
         ${facts.note ? `<p><b>${facts.note}</b></p>` : ''}
-        <p><b>Up to 1 g of sugar per gummy</b> · ${facts.gramsSugar * bag.each / facts.serving} g total sugars per 10-gummy pouch.</p>
+        <p><b>Keep out of reach of children.</b></p>
+        <p><b>Up to 1 g of sugar per gummy</b>${withBag ? ' · ' + facts.gramsSugar * bag.each / facts.serving + ' g total sugars per 10-gummy pouch.' : ''}</p>
         <p class="gf-net"></p>
       </div>`;
   }
@@ -322,7 +330,7 @@
 
   // Short line and "In every serving" chips for the facts sheet, laid out like the bottle sheet.
   const sheetCopy = {
-    creatine: ['Creatine for strength, plus collagen for skin, hair and joints. 3 g creatine per gummy.',
+    creatine: ['One gummy per day. Each gummy contains 3 g of creatine and 300 mg of collagen peptides.',
       [['3g', 'creatine'], ['300mg', 'collagen'], ['2g', 'fiber']]],
     greens: ['Spirulina, kale, spinach, broccoli, mushrooms and prebiotic fiber, plus vitamin C.',
       [['900mg', 'greens + mushrooms'], ['6g', 'prebiotic fiber'], ['89%', 'vitamin C']]],
@@ -341,11 +349,11 @@
     const slug = flavor.toLowerCase().replace(/ /g, '-');
     const folder = slug === 'watermelon' ? '' : slug + '/';
     const [blurb, chips] = sheetCopy[product.key];
-    const views = [
-      ['container', 'Container', packages.container.subtitle, packages.container.count],
+    const views = [['container', 'Container', packages.container.subtitle, packages.container.count]];
+    if (hasBag(product)) views.push(
       ['bag', '30-pack bag', bag.packs + ' × ' + bag.each + ' gummies', total],
       ['pouch', 'Inner pouch', bag.each + ' gummies', bag.each]
-    ];
+    );
     const dialog = document.createElement('dialog');
     dialog.className = 'sheet gummy-facts';
     dialog.setAttribute('aria-labelledby', 'gf-name gf-flavor');
@@ -369,7 +377,7 @@
           <button type="button" class="btn sh-add gf-add"></button>
           <div class="sh-ben"><b>In every serving</b><ul>${chips.map(([v, l]) => '<li><i>' + v + '</i>' + l + '</li>').join('')}</ul><a href="products.html#${product.detail}">Why it matters →</a></div>
         </div>
-        <div class="sh-r">${factsPanel(facts, slug)}</div>
+        <div class="sh-r">${factsPanel(facts, slug, hasBag(product))}</div>
       </div>`;
     const find = selector => dialog.querySelector(selector);
     const body = find('.sh-body');
@@ -390,13 +398,13 @@
       const buy = key === 'container' ? 'container' : 'pouch';
       if (ctl && index !== shown) ctl.setFormat(buy);
       shown = index;
-      find('#gf-name').innerHTML = '<span class="swl"><span>Lovely</span></span> ' + name.replace(/^Lovely /, '') + ' · ' + (key === 'container' ? '60 gummies' : total + ' gummies');
+      find('#gf-name').innerHTML = '<span class="swl"><span>Lovely</span></span> ' + name.replace(/^Lovely /, '') + ' · ' + count + ' gummies';
       addButton.textContent = 'Add ' + flavor + ' ' + (buy === 'container' ? 'container' : bag.packs + '-pack bag') + ' to cart';
       find('.gf-servings').textContent = count / facts.serving;
       find('.gf-net').textContent = 'Net weight · ' + (count * facts.weight / facts.serving).toLocaleString('en-US') + ' g';
       image.alt = name + ', ' + flavor + ', ' + label + ' back with Supplement Facts and ingredients';
       photo.setAttribute('aria-label', 'Enlarge ' + label.toLowerCase() + ' label');
-      image.src = 'img/gummy-facts/' + folder + product.key + '-' + key + '.webp?v=4';
+      image.src = 'img/gummy-facts/' + folder + product.key + '-' + key + '.webp?v=gf1';
     }
     views.forEach(([, label, subtitle], i) => {
       const button = document.createElement('button');
@@ -405,7 +413,8 @@
       button.addEventListener('click', () => select(i));
       choices.append(button);
     });
-    shown = format === 'pouch' ? 1 : 0;
+    if (views.length === 1) choices.remove();
+    shown = format === 'pouch' && hasBag(product) ? 1 : 0;
     select(shown);
     addButton.addEventListener('click', () => {
       const add = ctl && ctl.add();
@@ -488,13 +497,20 @@
     const name = card ? card.dataset.gname : 'Lovely Energy Gummies';
     const views = roots.map(root => {
       const flavors = root.querySelector('.st-sw, .gm-flv, #gm-chips, .sg-flavors, .caff-choices');
-      const picker = packagePicker(name);
-      const label = root.querySelector('.sg-flavor-title, .caff-label, .crx-lbl');
-      // No price breakdown under the picker (kept as a detached, empty node so render() stays simple).
-      const note = document.createElement('div');
-      note.className = 'gummy-pack-note';
-      (label || flavors).before(picker);
+      const picker = hasBag(product) ? packagePicker(name) : null;
       const add = root.querySelector('[data-item-add]');
+      if (picker) {
+        const label = root.querySelector('.sg-flavor-title, .caff-label, .crx-lbl');
+        (label || flavors).before(picker);
+      } else {
+        if (add) add.dataset.pack = packages.container.detail;
+        if (root === card) {
+          const summary = document.createElement('div');
+          summary.className = 'gummy-pack gummy-single';
+          summary.textContent = '60 gummies · 1 daily';
+          flavors.before(summary);
+        }
+      }
       // Cards show the price on its own line; the larger sections carry it on the button.
       let priceLine = root.querySelector('.st-price');
       if (!priceLine && add && root === card) {
@@ -519,7 +535,7 @@
         (priceLine || add).after(facts);
       }
       return {
-        root, picker, note, flavors, add, priceLine,
+        root, picker, flavors, add, priceLine,
         image: root.querySelector('img'),
         buttons: Array.from(flavors.querySelectorAll('button'))
       };
@@ -528,7 +544,7 @@
     // Resolve only known options, never values from the URL as asset paths.
     let selected = views[0].buttons.find(button => flavorKey(button) === query.get(product.param))
       || views[0].buttons.find(button => button.getAttribute('aria-pressed') === 'true');
-    let format = query.get('package') === 'pouch' && (!targeted || query.has(product.param))
+    let format = hasBag(product) && query.get('package') === 'pouch' && (!targeted || query.has(product.param))
       ? 'pouch' : 'container';
 
     function render() {
@@ -541,28 +557,30 @@
       const href = 'products.html?' + params + '#' + product.detail;
       const cardOption = card && views[0].buttons.find(button => flavorKey(button) === slug);
       const container = card ? (cardOption.dataset.img || card.dataset.gum.replace('{k}', slug))
-        : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=17';
+        : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=gf1';
 
       const amount = pouch ? bagPrices[product.key] : containerPrices[product.key];
       const shown = '$' + amount.toFixed(2);
-      views.forEach(({ root, picker, note, buttons, image, add, priceLine }) => {
-        note.hidden = !pouch;
+      views.forEach(({ root, picker, buttons, image, add, priceLine }) => {
         const option = buttons.find(button => flavorKey(button) === slug);
         buttons.forEach(button => button.setAttribute('aria-pressed', String(button === option)));
-        picker.querySelectorAll('button').forEach(button => {
+        picker?.querySelectorAll('button').forEach(button => {
           button.setAttribute('aria-pressed', String(button.dataset.package === format));
         });
 
         // Creatine uses separate tile and full-size container photos.
         const full = option.dataset.src || container.replace('_tile.webp', '.webp');
-        const src = pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=' + (product.bagVersion || 8)
+        const src = pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=gf1'
           : root === card ? container : full;
         if (image.getAttribute('src') !== src) image.src = src;
         image.alt = name + ', ' + flavor + ', ' + (pouch ? pack.detail : pack.count + '-gummy container');
         if (root === detail) {
-          if (product.packet && pouch) {
-            image.dataset.packet = product.packet.replace('{k}', slug);
+          if (pouch) {
+            image.dataset.packet = 'img/pouches/' + product.key + '-single-' + slug + '.webp?v=gf1';
             image.dataset.packetAlt = name + ', ' + flavor + ', inner pouch of ' + bag.each + ' gummies';
+          } else {
+            delete image.dataset.packet;
+            delete image.dataset.packetAlt;
           }
           enableLabelView(image, pouch);
         }
@@ -575,7 +593,7 @@
 
         if (add) {
           add.dataset.price = String(amount);
-          add.dataset.sub = subPackage(product.key) === format ? '1' : '';
+          add.dataset.sub = subPackage(product) === format ? '1' : '';
           const action = pouch ? 'Add ' + bag.packs + '-pack bag' : 'Add to cart';
           add.textContent = priceLine ? action : action + ' \u00b7 ' + shown;
         }
@@ -603,7 +621,7 @@
         selected = button;
         update();
       });
-      picker.addEventListener('click', event => {
+      picker?.addEventListener('click', event => {
         const button = event.target.closest('[data-package]');
         if (!button) return;
         format = button.dataset.package;

@@ -1,14 +1,20 @@
 /* Lovely cart: slide-out drawer + cart page (localStorage "swell-cart") */
 (function () {
   var P = document.documentElement.getAttribute("data-prefix") || "", NM = { choc: "Chocolate", van: "Vanilla", matcha: "Matcha", cbutter: "Cookie Butter", pb: "Peanut Butter" };
-  var hadSinglePouch = false, hadPetalPink = false;
+  var hadCreatineBag = false, hadSinglePouch = false, hadPetalPink = false;
   // Never turn a saved single into a full bag at a higher price.
   function get() {
-    hadSinglePouch = hadPetalPink = false;
+    hadCreatineBag = hadSinglePouch = hadPetalPink = false;
     try {
       var cart = JSON.parse(localStorage.getItem("swell-cart")) || [];
       cart = cart.filter(function (b) {
         if (b && b.type === "pods") return false;
+        // Retire old creatine bags without changing a saved order into a different item.
+        if (isItem(b) && (/^img\/pouches\/creatine-/.test(b.img) ||
+            (/creatine/i.test(b.name) && /\b(?:pouch|bag|30[ -]packs?|300 gummies)\b/i.test(b.detail)))) {
+          hadCreatineBag = true;
+          return false;
+        }
         if (isItem(b) && b.img === "img/shakers/petal-pink.webp") {
           hadPetalPink = true;
           return false;
@@ -30,12 +36,8 @@
           item.price = 16.99;
           if (!/^1 bottle/.test(item.detail)) item.detail = "1 bottle · " + item.detail;
         }
-        if (/^img\/pouches\/[\w-]+\.webp$/.test(image)) item.img = image + (image.startsWith("img/pouches/nootropic-") ? "?v=9" : "?v=8");
-        if (/^img\/gummies-satin\/nootropic\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=2";
-        if (/^img\/gummies-satin\/protein\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=16";
-        if (/^img\/gummies-satin\/(energy-shot|hydration)\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=17";
-        if (/^img\/supergreens-v4\/[\w-]+\.png$/.test(image)) item.img = image + "?v=9";
-        if (/^img\/gummies\/(watermelon|blue|apple)(_sm|_tile)?\.webp$/.test(image)) item.img = image + "?v=51";
+        if (/^img\/(?:pouches\/[\w-]+|gummies-satin\/[\w-]+\/[\w-]+|gummies\/(?:watermelon|blue|apple)(?:_sm|_tile)?)\.webp$/.test(image) ||
+            /^img\/supergreens-v4\/[\w-]+\.png$/.test(image)) item.img = image + "?v=gf1";
       });
       return cart;
     } catch (e) { return []; }
@@ -70,9 +72,9 @@
       (b.sub ? '<label class="cevery">Delivers every <select data-cevery="' + i + '">' + [2, 4, 6, 8].map(function (n) { return '<option value="' + n + '"' + ((b.every || 4) === n ? " selected" : "") + ">" + n + " weeks</option>"; }).join("") + "</select></label>" : "");
   }
   /* gummy containers that subscribe as the 30-pack bag (only bags clear 3x LTV:CAC for these) */
-  var BAGS = { "Super Greens": ["greens", 79.99, 8], "Energy": ["energy", 79.99, 8], "Protein": ["protein", 119.99, 8], "Health + Hydration": ["hydration", 79.99, 8], "Nootropic Mushroom": ["nootropic", 84.99, 9] };
+  var BAGS = { "Super Greens": ["greens", 79.99], "Energy": ["energy", 79.99], "Protein": ["protein", 119.99], "Health + Hydration": ["hydration", 79.99], "Nootropic Mushroom": ["nootropic", 84.99] };
   function bagOf(b) { if (!isItem(b) || b.subOk || !/^Container\b/.test(b.detail || "")) return null; var m = /^Lovely (.+) Gummies$/.exec(b.name || ""); return m && BAGS[m[1]] ? BAGS[m[1]] : null; }
-  function toBag(b) { var g = bagOf(b); if (!g) return; var fl = String(b.detail).split(" \u00b7 ").pop(); b.was = { price: b.price, detail: b.detail, img: b.img }; b.price = g[1]; b.detail = "30-pack bag \u00b7 " + fl; b.img = "img/pouches/" + g[0] + "-" + fl.toLowerCase().replace(/\s+/g, "-") + ".webp?v=" + g[2]; b.subOk = true; }
+  function toBag(b) { var g = bagOf(b); if (!g) return; var fl = String(b.detail).split(" \u00b7 ").pop(); b.was = { price: b.price, detail: b.detail, img: b.img }; b.price = g[1]; b.detail = "30-pack bag \u00b7 " + fl; b.img = "img/pouches/" + g[0] + "-" + fl.toLowerCase().replace(/\s+/g, "-") + ".webp?v=gf1"; b.subOk = true; }
   function bagCtl(b, i) { var g = bagOf(b), sub = Math.round(g[1] * 75) / 100;
     return '<div class="cplan" role="group" aria-label="How often"><button type="button" data-cplan="' + i + '" data-v="sub" aria-pressed="false"><b>Subscribe</b><small>30-pack bag \u00b7 ' + money(sub) + ' \u00b7 save 25%</small></button><button type="button" data-cplan="' + i + '" data-v="one" aria-pressed="true"><b>One time</b><small>' + money(+b.price) + '</small></button></div>'; }
   function line(b, i) { if (isItem(b)) return '<li class="cline cart-item"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + '</b><span>' + esc(mix(b)) + '</span>' + (canSub(b) ? planCtl(b, i) : bagOf(b) ? bagCtl(b, i) : '') + '<div class="cqty"><button type="button" data-cdec="' + i + '" aria-label="One fewer">\u2212</button><output>' + b.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more">+</button><button type="button" class="crm" data-crm="' + i + '">Remove</button></div></div><b class="cprice">' + (+b.price > 0 ? money(price(b) * b.qty) : "Price at launch") + '</b></li>'; if (isPod(b)) return '<li class="cline"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + '</b><span>' + esc(mix(b)) + ' · 15g protein per pod</span><div class="cqty"><button type="button" data-cdec="' + i + '" aria-label="One fewer bag">−</button><output>' + b.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more bag">+</button><a class="crm" href="' + P + 'products.html?pack=' + b.size + '&amp;flavor=' + encodeURIComponent(b.flavor) + '#pods-info">Edit flavor or size</a><button type="button" class="crm" data-crm="' + i + '">Remove</button></div></div><b class="cprice">' + money(price(b) * b.qty) + '</b></li>'; return '<li class="cline"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + "</b><span>" + mix(b) + "</span>" + planCtl(b, i) +
@@ -151,6 +153,7 @@
   function paint() { paint0(); hq(); }
   function paint0() { var c = get(), t = totals(c);
     var notice = hadSinglePouch ? '<p class="pack-notice" role="status">We removed single pouches from your cart because they’re no longer available. <a href="' + P + 'products.html?package=pouch#st-grid">Shop 30-pack bags</a></p>' : '';
+    if (hadCreatineBag) notice += '<p class="pack-notice" role="status">Creatine + Collagen pouches are no longer available. We removed them from your cart. <a href="' + P + 'products.html#gummies-info">View the 60-gummy container</a></p>';
     if (hadPetalPink) notice += '<p class="pack-notice" role="status">The Petal Pink shaker is no longer available and was removed from your cart. <a href="' + P + 'products.html#shaker-info">Choose another color</a></p>';
     document.querySelectorAll(".cartcount").forEach(function (x) { x.hidden = !t.n; x.textContent = t.n; });
     dr.innerHTML = '<div class="chead"><h2>Your cart' + (t.n ? " <small>(" + t.n + (t.hasPods ? (t.n > 1 ? " items" : " item") : (t.n > 1 ? " boxes" : " box")) + ")</small>" : "") + '</h2><button type="button" class="cx" data-cclose aria-label="Close cart">×</button></div>' +

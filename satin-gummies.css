@@ -171,6 +171,15 @@ button.pouch-zoom {
 .st-top .st-card[data-gname] .st-body .st-sw,
 .st-top .st-card[data-gname] .st-body .st-btn { grid-column: 1 / -1 !important; }
 .st-top.phx .st-card[data-gname] .st-body .st-btn { width: 100% !important; }
+.st-card .gummy-pack.gummy-single {
+  grid-template-columns: 1fr;
+  place-items: center;
+  min-height: 46px;
+  color: #98275a;
+  font: 600 13px/1.25 var(--body);
+  text-align: center;
+  text-wrap: balance;
+}
 /* Keep the count legible in both of the creatine section's rotating themes. */
 #creatine-info #gummies-info .gummy-pack button small {
   color: inherit !important;
