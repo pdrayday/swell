@@ -1,6 +1,7 @@
 /* Lovely Protein Stick Packs: the card and section reuse the gummy layout; the facts sheet reuses the gummy sheet. */
 /* bag count beside the title */
 html body .st-card .st-body h3 .st-n { display: inline-block; margin-left: .35em; font: 600 13px/1.2 var(--body); letter-spacing: 0; color: #a0225a !important; -webkit-text-fill-color: #a0225a !important; text-shadow: none !important; white-space: nowrap; }
+@media (max-width: 860px) { html body .st-card .st-body h3 .st-n { margin-left: 0; } }
 #protein-sticks { scroll-margin-top: calc(var(--hh, 66px) + 10px); }
 #protein-sticks .ps-zoomable { cursor: zoom-in; }
 @media (max-width: 860px) {
@@ -48,5 +49,3 @@ html:has(#stick-mix[open]) { overflow: hidden; }
 #stick-mix .sh-r .sh-add { width: 100%; margin-top: 14px; }
 @media (max-width: 899px) { #stick-mix .sh-top .gf-photo { aspect-ratio: auto; height: 150px; } #stick-mix .sh-r { margin-top: 14px; } #stick-mix .ps-portion { padding: 6px 12px; } #stick-mix .ps-portion + .ps-portion { margin-top: 6px; } }
 }
-
-@media (max-width: 860px) { html body .st-card .st-body h3 .st-n { margin-left: 0; } }
