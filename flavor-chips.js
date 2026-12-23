@@ -1,5 +1,5 @@
 // Flavor pickers wear the bottle's flavor line: solid in the middle, fading out at both ends, name centred, no ring.
-// The picked flavor gets a check at the right end.
+// The picked flavor is bigger and lifted (ring.css).
 (() => {
   const C = {
     'watermelon': '#de517c', 'blue raspberry': '#1c72ca', 'sour apple': '#7ca10e',
