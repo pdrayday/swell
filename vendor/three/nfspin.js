@@ -28,7 +28,7 @@ if (root) {
 
   async function go() {
     const [THREE, { RoomEnvironment }, B] = await Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=6')]);
-    const [P, P15] = await Promise.all([fetch(base + 'img/spin/profile.json?v=2').then(x => x.json()), fetch(base + 'img/spin/profile15.json?v=1').then(x => x.json())]);
+    const [P, P15] = await Promise.all([fetch(base + 'img/spin/profile.json?v=3').then(x => x.json()), fetch(base + 'img/spin/profile15.json?v=2').then(x => x.json())]);
     const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.setClearColor(0, 0);
     const cv = r.domElement; cv.className = 'nfs-cv'; cv.setAttribute('role', 'img');
@@ -50,7 +50,7 @@ if (root) {
     async function show() {
       const my = ++token, f = state.f, p = state.p;
       stage.classList.add('nfs-loading');
-      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=' + 'bk3', true, true)]);
+      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=' + 'bk4', true, true)]);
       if (my !== token) return;
       const mat = mats[p === 15 ? 15 : 30]; mat.map = map; mesh.material = mat; mat.needsUpdate = true; frame(p);
       cv.setAttribute('aria-label', NMP[p] + GL[p] + ' ' + NAMES[f] + ' bottle. Drag to turn it and read the Nutrition Facts.');
