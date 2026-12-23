@@ -3,7 +3,7 @@
   if (!window.matchMedia) return;
   var mq = matchMedia('(max-width: 860px)'), el, timer, last = null;
   function box() { try { return JSON.parse(localStorage.getItem('swell-box')) || {}; } catch (e) { return {}; } }
-  function img(k) { var b = k.replace(/~(15|50)$/, ''); return /~50$/.test(k) ? 'img/sw_' + b + '.webp?v=st5' : /~15$/.test(k) ? 'img/mb_' + b + '.webp?v=st5' : 'img/b_' + b + '.webp?v=st5'; }
+  function img(k) { var b = k.replace(/~(15|50)$/, ''); return /~50$/.test(k) ? 'img/sw_' + b + '.webp?v=st6' : /~15$/.test(k) ? 'img/mb_' + b + '.webp?v=st6' : 'img/b_' + b + '.webp?v=st6'; }
   function list(bx) { var a = []; for (var k in (bx.items || {})) for (var i = 0; i < bx.items[k]; i++) a.push(k); return a; }
   function css() {
     if (document.getElementById('bpk-css')) return; var s = document.createElement('style'); s.id = 'bpk-css';

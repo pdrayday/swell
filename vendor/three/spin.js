@@ -7,8 +7,8 @@ const FRAME = { 15: [601, 1399], 30: [217, 1396], 50: [72, 1397] }, WIDTH = { 15
 const K = 1 / 1000, IW = 408, IH = 1400;
 let libs = null, profP = null;
 function lib() { return libs || (libs = Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=6')])); }
-function prof() { return profP || (profP = fetch(base + 'img/spin/profile.json?v=3').then(r => r.json())); }
-let prof15P = null; function prof15() { return prof15P || (prof15P = fetch(base + 'img/spin/profile15.json?v=2').then(r => r.json())); }
+function prof() { return profP || (profP = fetch(base + 'img/spin/profile.json?v=4').then(r => r.json())); }
+let prof15P = null; function prof15() { return prof15P || (prof15P = fetch(base + 'img/spin/profile15.json?v=3').then(r => r.json())); }
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
 if (cards.length && !reduce && hasGL()) cards.forEach(setup);
 
@@ -35,7 +35,7 @@ function setup(fl) {
     const size = () => fl.dataset.p === '50' ? 50 : fl.dataset.p === '15' ? 15 : 30;
     function frame(p) { if (p === 15) { mesh.geometry = geo15; mesh.scale.set(1, 1, 1); mesh.position.set(0, 0, 0); return; } mesh.geometry = geo; const f = FRAME[p], sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30]; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
     async function tex(p) {
-      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + 'bk4').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
+      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + 'bk5').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
       return texs[p];
     }
     async function apply() {
