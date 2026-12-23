@@ -3239,8 +3239,8 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   // ---- account page ----
   function favCard() { var F = [["choc","Chocolate"],["van","Vanilla"],["matcha","Matcha"],["cbutter","Cookie Butter"],["pb","Peanut Butter"]];
     return '<div class="acard favs"><div class="fav-h"><h2>Reorder a favorite</h2><a class="linkbtn" href="' + P + 'products.html">Shop all</a></div><div class="fav-grid">' +
-      '<a class="fav mix" href="' + P + 'shop.html#build"><span class="fav-img"><img src="' + P + 'img/pk_mix_both.webp?v=wrap2" alt="Lovely Mix &amp; Match pack" loading="lazy"></span><b>Mix &amp; Match</b></a>' +
-      F.map(function (f) { return '<a class="fav" href="' + P + 'shop.html?f=' + f[0] + '"><span class="fav-img"><img src="' + P + 'img/hp30_' + f[0] + '.webp?v=wrap2" alt="Lovely ' + f[1] + ' 12-pack and bottle" loading="lazy"></span><b>' + f[1] + '</b></a>'; }).join("") + '</div></div>'; }
+      '<a class="fav mix" href="' + P + 'shop.html#build"><span class="fav-img"><img src="' + P + 'img/pk_mix_both.webp?v=case12a" alt="Lovely Mix &amp; Match pack" loading="lazy"></span><b>Mix &amp; Match</b></a>' +
+      F.map(function (f) { return '<a class="fav" href="' + P + 'shop.html?f=' + f[0] + '"><span class="fav-img"><img src="' + P + 'img/hp30_' + f[0] + '.webp?v=case12a" alt="Lovely ' + f[1] + ' 12-pack and bottle" loading="lazy"></span><b>' + f[1] + '</b></a>'; }).join("") + '</div></div>'; }
   function nextBoxCard(m, items, boxImage) {
     var bs = m.boxSub; if (!bs || bs.status !== "active") return "";
     var NMx = { choc: "Chocolate", van: "Vanilla", cbutter: "Cookie Butter", matcha: "Matcha", pb: "Peanut Butter" };
@@ -3273,7 +3273,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
     var bs = m.boxSub || { status: "off" }, items = null;
     try { var o = JSON.parse(localStorage.getItem("swell-orders")) || []; for (var i = o.length - 1; i >= 0 && !items; i--) (o[i].cart || []).forEach(function (b) { if (!items && b.sub) { items = b.items; } }); } catch (e) {}
     var firstFlavor = Object.keys(items || {}).find(function (k) { return items[k]; });
-    var boxImage = P + "img/" + (bs.size === 24 ? "box_mix_both" : "pk_mix_both") + (/~15$/.test(firstFlavor) ? "_15" : /~50$/.test(firstFlavor) ? "_45" : "") + ".webp?v=wrap2";
+    var boxImage = P + "img/" + (bs.size === 24 ? "box_mix_both" : "pk_mix_both") + (/~15$/.test(firstFlavor) ? "_15" : /~50$/.test(firstFlavor) ? "_45" : "") + ".webp?v=case12a";
     var plans = Object.keys(PLANS).map(function (k) { var x = PLANS[k]; return '<button type="button" class="planopt' + (k === pk ? " on" : "") + '" data-plan="' + k + '" aria-pressed="' + (k === pk) + '"><span class="pn">' + x.name + '</span><span class="pp">' + (x.price ? "$" + x.price + "<small>/mo</small>" : "Free") + '</span><span class="pl">' + x.line+(x.badge ? '<em class="save2">' + x.badge + "</em>" : "") + "</span></button>"; }).join("");
     var homePick = "";
     var subCard = '<div class="acard" id="plan"><h2>Subscriptions</h2>' +
@@ -3362,7 +3362,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=53"></script>
+<script src="lovely-cart.js?v=54"></script>
 <script>/* back buttons */document.querySelectorAll("[data-back]").forEach(function (a) { a.addEventListener("click", function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} }); });</script><script src="search.js?v=77" defer></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 <script src="vendor/tint-cycle.js?v=22"></script><script src="vendor/hashfix.js?v=5"></script>

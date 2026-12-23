@@ -3411,7 +3411,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=53"></script>
+<script src="lovely-cart.js?v=54"></script>
 <script src="search.js?v=77" defer></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 <script>/* tap a #lifeislovely post to see it big */(function(){var box,last;function close(){if(!box)return;box.classList.remove("on");document.documentElement.classList.remove("pz-open");setTimeout(function(){if(box){box.remove();box=null}},220);if(last)try{last.focus()}catch(e){}}

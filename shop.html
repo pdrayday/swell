@@ -2831,7 +2831,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
       <button type="button" data-size="24" aria-pressed="false"><b>24 shakes</b><span>Free shipping</span></button></div></fieldset></div></section>
 <section class="pdp" id="build" aria-labelledby="pdp-h"><div class="wrap pdp-grid">
   <div class="pdp-gal">
-    <div class="pdp-box" aria-label="Your box"><nav class="st-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="products.html">Shop all</a><span aria-hidden="true">/</span><span aria-current="page">Protein shake</span></nav> <h1 id="pdp-h">Premium Protein Shake</h1><h3 id="box-title">12 shakes · 30g protein</h3><div class="pack"><div class="packband"><img src="img/logo.png" alt="Lovely"><span id="packtxt">12 bottles · 15g 8 fl oz, 30g 14 fl oz, 45g 16 fl oz</span></div><div class="slots" id="slots" role="group" aria-label="Bottles in your box"></div><div class="tally" id="tally" aria-live="polite"></div></div><figure class="pdp-carton"><img id="carton-img" src="img/pk_mix_both.webp?v=wrap2" alt="Lovely Mix &amp; Match 12-pack" width="900" height="585"><figcaption id="carton-cap">Ships in the Lovely Mix &amp; Match pack.</figcaption></figure></div>
+    <div class="pdp-box" aria-label="Your box"><nav class="st-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="products.html">Shop all</a><span aria-hidden="true">/</span><span aria-current="page">Protein shake</span></nav> <h1 id="pdp-h">Premium Protein Shake</h1><h3 id="box-title">12 shakes · 30g protein</h3><div class="pack"><div class="packband"><img src="img/logo.png" alt="Lovely"><span id="packtxt">12 bottles · 15g 8 fl oz, 30g 14 fl oz, 45g 16 fl oz</span></div><div class="slots" id="slots" role="group" aria-label="Bottles in your box"></div><div class="tally" id="tally" aria-live="polite"></div></div><figure class="pdp-carton"><img id="carton-img" src="img/pk_mix_both.webp?v=case12a" alt="Lovely Mix &amp; Match 12-pack" width="900" height="585"><figcaption id="carton-cap">Ships in the Lovely Mix &amp; Match pack.</figcaption></figure></div>
   </div>
   <div class="pdp-info">
     
@@ -3032,7 +3032,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
       if (add(keyFor(b.dataset.add, +((b.closest(".fl") || {}).dataset || {}).p || box.protein), 1, b)) { if (_in) { render(); } else { b.dataset.busy = 1; b.innerHTML = CHECK + " Added"; setTimeout(function () { delete b.dataset.busy; render(); }, 450); } }
     });
   });
-  (function () { var ci = $("carton-img"); if (!ci) return; function paint() { var two = box.size === 24, src = P + (two ? "img/pk_mix_two" : "img/pk_mix_both") + (box.protein === 15 ? "_15" : box.protein === 50 ? "_45" : "") + ".webp?v=wrap2"; if (ci.getAttribute("src") !== src) { ci.src = src; ci.setAttribute("height", two ? "1077" : "651"); ci.setAttribute("width", "900"); } ci.alt = two ? "Two Lovely Mix & Match 12-packs stacked, pink and rose satin" : "Lovely Mix & Match 12-pack, pink and rose satin"; $("carton-cap").textContent = two ? "Ships as two Lovely Mix & Match packs." : "Ships in the Lovely Mix & Match pack."; } window.__carton = paint;
+  (function () { var ci = $("carton-img"); if (!ci) return; function paint() { var two = box.size === 24, src = P + (two ? "img/pk_mix_two" : "img/pk_mix_both") + (box.protein === 15 ? "_15" : box.protein === 50 ? "_45" : "") + ".webp?v=case12a"; if (ci.getAttribute("src") !== src) { ci.src = src; ci.setAttribute("height", two ? "1077" : "651"); ci.setAttribute("width", "900"); } ci.alt = two ? "Two Lovely Mix & Match 12-packs stacked, pink and rose satin" : "Lovely Mix & Match 12-pack, pink and rose satin"; $("carton-cap").textContent = two ? "Ships as two Lovely Mix & Match packs." : "Ships in the Lovely Mix & Match pack."; } window.__carton = paint;
     document.querySelectorAll("[data-bcol]").forEach(function (b) { b.addEventListener("click", function () { box.color = b.dataset.bcol; store("swell-box", box); paint(); }); }); document.querySelectorAll("button[data-size]").forEach(function (b) { b.addEventListener("click", function () { setTimeout(paint, 0); }); }); addEventListener("storage", function () { setTimeout(paint, 0); }); paint(); })();
   var slotsEl = $("slots"); if (slotsEl) { var rm = function (e) { var it = e.target.closest("i.f[data-k]"); if (it && (e.type === "click" || e.key === "Enter" || e.key === " ")) { e.preventDefault(); add(it.dataset.k, -1); } }; slotsEl.addEventListener("click", rm); slotsEl.addEventListener("keydown", rm); }
   function takeOne(k, p) { var a = keyFor(k, p), os = [baseK(k), baseK(k) + "~50", baseK(k) + "~15"]; if (box.items[a]) add(a, -1); else for (var oi = 0; oi < 3; oi++) if (box.items[os[oi]]) { add(os[oi], -1); break; } }
@@ -3645,7 +3645,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=53"></script>
+<script src="lovely-cart.js?v=54"></script>
 
 
 <script src="search.js?v=77" defer></script>
