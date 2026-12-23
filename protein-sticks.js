@@ -12,7 +12,7 @@
   const flavorsOf = root => Array.from(root.querySelectorAll('[data-stick-flavor]'));
   const keys = flavorsOf(roots[0]).map(b => b.dataset.stickFlavor);
   const MIX = 'your-flavors';
-  const DEF = keys.includes('matcha') ? 'matcha' : keys[0];
+  const DEF = keys.includes('chocolate') ? 'chocolate' : keys[0];
   const singles = flavorsOf(roots[0]).filter(button => button.dataset.bottle);
   const colors = { 15: '#ce206f', 30: '#934063', 45: '#f1d8e4' };
   const query = new URLSearchParams(location.search);
