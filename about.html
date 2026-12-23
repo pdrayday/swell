@@ -230,7 +230,7 @@ html body main section#compare .cmp-note { margin-top: 10px !important; font-siz
 <style id="drawer-fit">html body .drawer nav { grid-template-rows: repeat(4, minmax(78px, 1fr)) !important; max-height: none !important; } html body .drawer nav a.aff { grid-column: 1 / -1; }</style>
 <style id="mini15-sheet">html body .sh-size.three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } html body .sh-size.three button { min-width: 0 !important; } html body .sh-size.three button b { white-space: nowrap; } html body .sh-size button.m[aria-pressed="true"] { background: #fff !important; }</style>
 <link rel="stylesheet" href="satin-gummies.css?v=6">
-<link rel="stylesheet" href="ring.css?v=23">
+<link rel="stylesheet" href="ring.css?v=24">
 <link rel="stylesheet" href="shaker-trio.css?v=4">
 <link rel="stylesheet" href="nf-sheet.css?v=3">
 </head>
@@ -2737,7 +2737,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
     var slots = $("slots"), h;
     while (slots.children.length > s) slots.lastElementChild.remove();
     for (var i = 0; i < s; i++) { h = list[i]
-      ? '<i class="f' + (isW(list[i]) ? " w" : isM(list[i]) ? " m" : "") + '"><span class="b"><img src="' + imgFor(list[i]) + '" alt="' + (lbl(list[i]) || "Lovely ") + nameFor(list[i]) + '" decoding="sync" style="animation:none"></span><small>' + nameFor(list[i]) + "</small></i>"
+      ? '<i class="f' + (isW(list[i]) ? " w" : isM(list[i]) ? " m" : "") + '"><span class="b"><img src="' + imgFor(list[i]) + '" alt="' + (lbl(list[i]) || "Lovely ") + nameFor(list[i]) + '" decoding="sync" style="animation:none"><em class="sfl" data-f="' + baseK(list[i]) + '" data-n="' + nameFor(list[i]) + '" aria-hidden="true"></em></span><small>' + nameFor(list[i]) + "</small></i>"
       : '<i><span class="b"></span><small></small></i>';
       var cell = slots.children[i]; if (cell && cell._h === h) continue;
       var tmp = document.createElement("div"); tmp.innerHTML = h; var nx = tmp.firstElementChild; nx._h = h; if (cell) slots.replaceChild(nx, cell); else slots.appendChild(nx); }
@@ -3385,7 +3385,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=56"></script>
+<script src="lovely-cart.js?v=57"></script>
 <script>/* back buttons */document.querySelectorAll("[data-back]").forEach(function (a) { a.addEventListener("click", function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} }); });</script><script src="search.js?v=80" defer></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 <script src="vendor/tint-cycle.js?v=22"></script><script src="vendor/hashfix.js?v=5"></script><script src="vendor/lovely-float.js?v=14"></script>

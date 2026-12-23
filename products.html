@@ -506,7 +506,7 @@ html body section#pods-info.cr-all.is50::after, html body section#mini-info.cr-a
 <link rel="stylesheet" href="shakers.css?v=3">
 <script defer src="shakers.js?v=6"></script>
 <script defer src="flavor-chips.js?v=6"></script>
-<link rel="stylesheet" href="ring.css?v=23">
+<link rel="stylesheet" href="ring.css?v=24">
 <link rel="stylesheet" href="shaker-trio.css?v=4">
 <link rel="stylesheet" href="fit.css?v=4">
 <link rel="stylesheet" href="nf-sheet.css?v=3">
@@ -3331,7 +3331,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
     var slots = $("slots"), h;
     while (slots.children.length > s) slots.lastElementChild.remove();
     for (var i = 0; i < s; i++) { h = list[i]
-      ? '<i class="f' + (isW(list[i]) ? " w" : isM(list[i]) ? " m" : "") + '"><span class="b"><img src="' + imgFor(list[i]) + '" alt="' + (lbl(list[i]) || "Lovely ") + nameFor(list[i]) + '" decoding="sync" style="animation:none"></span><small>' + nameFor(list[i]) + "</small></i>"
+      ? '<i class="f' + (isW(list[i]) ? " w" : isM(list[i]) ? " m" : "") + '"><span class="b"><img src="' + imgFor(list[i]) + '" alt="' + (lbl(list[i]) || "Lovely ") + nameFor(list[i]) + '" decoding="sync" style="animation:none"><em class="sfl" data-f="' + baseK(list[i]) + '" data-n="' + nameFor(list[i]) + '" aria-hidden="true"></em></span><small>' + nameFor(list[i]) + "</small></i>"
       : '<i><span class="b"></span><small></small></i>';
       var cell = slots.children[i]; if (cell && cell._h === h) continue;
       var tmp = document.createElement("div"); tmp.innerHTML = h; var nx = tmp.firstElementChild; nx._h = h; if (cell) slots.replaceChild(nx, cell); else slots.appendChild(nx); }
@@ -3984,7 +3984,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=56"></script>
+<script src="lovely-cart.js?v=57"></script>
 <script>/* creatine type switch */
 document.querySelectorAll(".cr-type").forEach(function (b) { b.addEventListener("click", function () {
   document.querySelectorAll(".cr-type").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });

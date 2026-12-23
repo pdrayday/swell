@@ -20,7 +20,7 @@
     var a = list(bx), s = bx.size || 24, p = bx.protein === 50 ? '45g' : bx.protein === 15 ? '15g' : '30g', h = '';
     // one fixed-size card: 24 slots as 12 x 2, 12 slots as 6 x 2
     var cols = s === 12 ? 6 : 12, slots = Math.max(s, a.length);
-    for (var i = 0; i < slots; i++) h += a[i] ? '<i class="f' + (added && i === a.length - 1 ? ' new' : '') + '" style="background-image:url(' + img(a[i]) + ')"></i>' : '<i></i>';
+    for (var i = 0; i < slots; i++) h += a[i] ? '<i class="f' + (added && i === a.length - 1 ? ' new' : '') + '" data-f="' + a[i].replace(/~(15|50)$/, '') + '" style="background-image:url(' + img(a[i]) + ')"></i>' : '<i></i>';
     el.innerHTML = '<p class="bpk-h">Your box <span>' + a.length + ' of ' + s + ' · ' + p + '</span></p><div class="bpk-g c' + cols + '">' + h + '</div><div class="bpk-b"><b style="width:' + Math.min(100, a.length / s * 100) + '%"></b></div>';
     void el.offsetWidth; el.classList.add('on'); document.documentElement.classList.add('bpk-on'); clearTimeout(timer); timer = setTimeout(hide, window.__bpkMs || 500);
   }
