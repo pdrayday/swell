@@ -1,5 +1,5 @@
-// Flavor pickers wear the package's flavor stripe: solid on the left, fading out to the right, no ring.
-// The picked flavor stays solid all the way across and gets a check.
+// Flavor pickers wear the bottle's flavor line: solid in the middle, fading out at both ends, name centred, no ring.
+// The picked flavor gets a check at the right end.
 (() => {
   const C = {
     'watermelon': '#de517c', 'blue raspberry': '#1c72ca', 'sour apple': '#7ca10e',
@@ -10,7 +10,7 @@
     const set = (k, v) => b.style.setProperty(k, v, 'important');
     b.classList.add('fchip', 'fstrip');
     b.style.setProperty('--fc', c); b.style.setProperty('--fi', ink);
-    set('background', 'linear-gradient(90deg,var(--fc) calc(100% - var(--fade,36px)),color-mix(in srgb,var(--fc) var(--fe,0%),transparent))');
+    set('background', 'var(--fbg)');
     set('border', '0'); set('box-shadow', 'none'); set('border-radius', '3px');
     set('color', 'var(--fi)'); set('-webkit-text-fill-color', 'var(--fi)'); set('text-shadow', 'none');
     set('backdrop-filter', 'none'); set('-webkit-backdrop-filter', 'none');
