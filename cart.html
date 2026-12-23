@@ -190,7 +190,7 @@ body { padding-bottom: env(safe-area-inset-bottom, 0px) !important; }
 <style id="drawer-fit">html body .drawer nav { grid-template-rows: repeat(4, minmax(78px, 1fr)) !important; max-height: none !important; } html body .drawer nav a.aff { grid-column: 1 / -1; }</style>
 <style id="mini15-sheet">html body .sh-size.three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } html body .sh-size.three button { min-width: 0 !important; } html body .sh-size.three button b { white-space: nowrap; } html body .sh-size button.m[aria-pressed="true"] { background: #fff !important; }</style>
 <link rel="stylesheet" href="satin-gummies.css?v=6">
-<link rel="stylesheet" href="ring.css?v=22">
+<link rel="stylesheet" href="ring.css?v=23">
 <link rel="stylesheet" href="shaker-trio.css?v=4">
 <link rel="stylesheet" href="nf-sheet.css?v=3">
 </head>
@@ -2624,6 +2624,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   });
 
   // ---------- box (shared across pages): keys "choc" = Lovely 30g, "choc~50" = Lovely 45g ----------
+  var fromStore = false; // true while showing a change made in another panel, so it is not written back
   var box = store("swell-box") || { size: 24, protein: 30, sub: true, every: 4, items: {} };
   for (var bk in box.items) if (!NAMES[bk.replace(/~(15|50)$/, "")]) delete box.items[bk];
   if (box.sub === undefined) box.sub = true;
@@ -2635,7 +2636,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   (function () { var c = { 15: 0, 30: 0, 50: 0 }, best = box.protein; for (var k in box.items) c[sizeOf(k)] += box.items[k]; [15, 30, 50].forEach(function (p) { if (c[p] > c[best]) best = p; }); unify(best); })();
   function setSize(p, quiet) { p = +p; if ([15, 30, 50].indexOf(p) < 0 || p === box.protein) { render(); return; } var had = total(); unify(p); render(); if (window.__carton) window.__carton(); if (!quiet) toast(had ? "Your box is now all <b>" + szName(p) + "</b> bottles. One bottle size per box." : "Building a <b>" + szName(p) + "</b> box."); }
   window.lvBoxSize = function (p) { setSize(p); };
-  addEventListener("storage", function (e) { if (e.key === "swell-box") { try { var nb = JSON.parse(e.newValue); if (nb) { box = nb; if ([15, 30, 50].indexOf(box.protein) < 0) box.protein = 30; render(); } } catch (x) {} } });
+  addEventListener("storage", function (e) { if (e.key === "swell-box") { try { var nb = store("swell-box"); if (nb) { box = nb; if ([15, 30, 50].indexOf(box.protein) < 0) box.protein = 30; fromStore = true; render(); if (window.__carton) window.__carton(); } } catch (x) {} fromStore = false; } });
   function total() { var n = 0; for (var k in box.items) n += box.items[k]; return n; }
   function $(id) { return document.getElementById(id); }
   function isW(k) { return /~50$/.test(k); }
@@ -2663,7 +2664,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
     document.querySelectorAll("[data-add]").forEach(function (b) { var q = count(b.dataset.add); b.classList.toggle("in", q > 0);
       if (!b.dataset.busy) b.innerHTML = q ? '<span class="qb qm" data-q="-1" role="button" aria-label="Remove one">\u2212</span><span class="qt">' + CHECK + " " + q + " in box</span>" + '<span class="qb qp" data-q="1" role="button" aria-label="Add one">+</span>' : (b.dataset.label || "Add to box"); });
     document.querySelectorAll(".fl[id^='flavor-']").forEach(function (fl) { var want = String(box.protein); if (fl.dataset.p !== want) fl.dataset.p = want; fl.classList.toggle("is50", want === "50"); fl.classList.toggle("is15", want === "15"); fl.querySelectorAll(".fl-size button[data-fp]").forEach(function (x) { x.setAttribute("aria-selected", String(x.dataset.fp === want)); }); });
-    if (!$("box-form")) { store("swell-box", box); return; }
+    if (!$("box-form")) { if (!fromStore) store("swell-box", box); return; }
     document.querySelectorAll("[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.size === s)); });
     document.querySelectorAll("button[data-protein]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.protein === box.protein)); });
     $("box-title").textContent = s + " bottles · " + szName(box.protein);
@@ -2680,11 +2681,14 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
     var sub = $("box-submit"), left = s - n;
     if (!sub.classList.contains("done")) { sub.disabled = left > 0; sub.textContent = left > 0 ? "Add " + left + " more" : "Add to cart"; }
     var list = []; Object.keys(box.items).forEach(function (k) { for (var i = 0; i < box.items[k]; i++) list.push(k); });
-    var slots = $("slots"), prev = slots.querySelectorAll("i.f").length, h = "";
-    for (var i = 0; i < s; i++) h += list[i]
-      ? '<i class="f' + (isW(list[i]) ? " w" : isM(list[i]) ? " m" : "") + '"><span class="b"><img src="' + imgFor(list[i]) + '" alt="' + (lbl(list[i]) || "Lovely ") + nameFor(list[i]) + '"' + (i < prev ? ' style="animation:none"' : "") + '></span><small>' + nameFor(list[i]) + "</small></i>"
+    var slots = $("slots"), h;
+    while (slots.children.length > s) slots.lastElementChild.remove();
+    for (var i = 0; i < s; i++) { h = list[i]
+      ? '<i class="f' + (isW(list[i]) ? " w" : isM(list[i]) ? " m" : "") + '"><span class="b"><img src="' + imgFor(list[i]) + '" alt="' + (lbl(list[i]) || "Lovely ") + nameFor(list[i]) + '" decoding="sync" style="animation:none"></span><small>' + nameFor(list[i]) + "</small></i>"
       : '<i><span class="b"></span><small></small></i>';
-    slots.innerHTML = h; slots.classList.toggle("s24", s === 24); slots.style.gridTemplateColumns = "";
+      var cell = slots.children[i]; if (cell && cell._h === h) continue;
+      var tmp = document.createElement("div"); tmp.innerHTML = h; var nx = tmp.firstElementChild; nx._h = h; if (cell) slots.replaceChild(nx, cell); else slots.appendChild(nx); }
+    slots.classList.toggle("s24", s === 24); slots.style.gridTemplateColumns = "";
     $("packtxt").textContent = s + " bottles · Lovely " + szName(box.protein);
     $("tally").innerHTML = s !== 24 ? "" : Object.keys(box.items).map(function (k) { return '<span class="' + (isW(k) ? "w" : isM(k) ? "m" : "") + '"><img src="' + imgFor(k) + '" alt="">' + nameFor(k) + " × " + box.items[k] + "</span>"; }).join("");
     document.querySelectorAll(".pk[data-id]").forEach(function (r) {
@@ -2693,7 +2697,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
       var im = r.querySelector("img"), want = P + "img/" + (pp === 50 ? "sw_" : pp === 15 ? "mb_" : "b_") + id + (pp === 50 ? ".webp?v=mB7" : pp === 15 ? ".webp?v=mB7" : ".webp?v=mB7"); if (im.getAttribute("src") !== want) im.setAttribute("src", want);
       $("mix-" + id).innerHTML = (m ? '<i class="m">' + m + " × 15g</i>" : "") + (a ? "<i>" + a + " × 30g</i>" : "") + (b ? '<i class="w">' + b + " × 45g</i>" : "");
     });
-    store("swell-box", box);
+    if (!fromStore) store("swell-box", box);
   }
   function add(k, n, src) {
     if (n > 0 && sizeOf(k) !== box.protein) { var had0 = total(); unify(sizeOf(k)); if (had0) toast("Your box is now all <b>" + szName(box.protein) + "</b> bottles. One bottle size per box."); }
