@@ -290,7 +290,7 @@ html.embed body #build .pdp-box > #pdp-h { margin-bottom: 4px !important; }
 <style id="mini15-sheet">html body .sh-size.three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } html body .sh-size.three button { min-width: 0 !important; } html body .sh-size.three button b { white-space: nowrap; } html body .sh-size button.m[aria-pressed="true"] { background: #fff !important; }</style>
 <link rel="stylesheet" href="satin-gummies.css?v=13">
 <script defer src="satin-gummies.js?v=25"></script>
-<link rel="stylesheet" href="ring.css?v=25"><script defer src="flavor-chips.js?v=6"></script>
+<link rel="stylesheet" href="ring.css?v=26"><script defer src="flavor-chips.js?v=6"></script>
 <link rel="stylesheet" href="shaker-trio.css?v=4">
 <link rel="stylesheet" href="nf-sheet.css?v=3">
 </head>
@@ -2998,7 +2998,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
     var slots = $("slots"), h;
     while (slots.children.length > s) slots.lastElementChild.remove();
     for (var i = 0; i < s; i++) { h = list[i]
-      ? '<i class="f' + (isW(list[i]) ? " w" : isM(list[i]) ? " m" : "") + '" data-k="' + list[i] + '" role="button" tabindex="0" title="Remove one"><span class="b"><img src="' + imgFor(list[i]) + '" alt="' + (lbl(list[i]) || "Lovely ") + nameFor(list[i]) + '" decoding="sync" style="animation:none"><em class="sfl" data-f="' + baseK(list[i]) + '" data-n="' + nameFor(list[i]) + '" aria-hidden="true"></em></span><small>' + nameFor(list[i]) + "</small></i>"
+      ? '<i class="f' + (isW(list[i]) ? " w" : isM(list[i]) ? " m" : "") + '" data-k="' + list[i] + '" role="button" tabindex="0" title="Remove one"><span class="b"><img src="' + imgFor(list[i]) + '" alt="' + (lbl(list[i]) || "Lovely ") + nameFor(list[i]) + '" decoding="sync" style="animation:none"></span><small>' + nameFor(list[i]) + "</small></i>"
       : '<i><span class="b"></span><small></small></i>';
       var cell = slots.children[i]; if (cell && cell._h === h) continue;
       var tmp = document.createElement("div"); tmp.innerHTML = h; var nx = tmp.firstElementChild; nx._h = h; if (cell) slots.replaceChild(nx, cell); else slots.appendChild(nx); }
