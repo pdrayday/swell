@@ -34,7 +34,7 @@
       ingredients: 'Spirulina, kale, spinach, broccoli, shiitake mushroom extract, chicory root inulin, vitamin C and vitamin B6.'
     }
   };
-  const powderPhoto = (product, slug) => 'img/powders/' + product.key + '-' + slug + '.webp?v=pw1';
+  const powderPhoto = (product, slug) => 'img/powders/' + product.key + '-' + slug + '.webp?v=pw2';
   // One-time prices. The cart takes 25% off the subscribable package and ships it free.
   // Each product's subscription package clears 3x LTV:CAC (see claude/gummy-pricing.md).
   const containerPrices = {
@@ -602,7 +602,7 @@
       const href = 'products.html?' + params + '#' + product.detail;
       const cardOption = card && views[0].buttons.find(button => flavorKey(button) === slug);
       const container = card ? (cardOption.dataset.img || card.dataset.gum.replace('{k}', slug))
-        : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=gf1';
+        : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=gf3';
 
       const amount = isPowder ? powder.price : pouch ? bagPrices[product.key] : containerPrices[product.key];
       const shown = '$' + amount.toFixed(2);
@@ -622,13 +622,13 @@
         // Creatine uses separate tile and full-size container photos.
         const full = option.dataset.src || container.replace('_tile.webp', '.webp');
         const src = isPowder ? powderPhoto(product, slug)
-          : pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=gf1'
+          : pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=gf3'
           : root === card ? container : full;
         if (image.getAttribute('src') !== src) image.src = src;
         image.alt = productName + ', ' + flavor + ', ' + (pouch || isPowder ? pack.detail : pack.count + '-gummy container');
         if (root === detail) {
           if (pouch) {
-            image.dataset.packet = 'img/pouches/' + product.key + '-single-' + slug + '.webp?v=gf1';
+            image.dataset.packet = 'img/pouches/' + product.key + '-single-' + slug + '.webp?v=gf3';
             image.dataset.packetAlt = name + ', ' + flavor + ', inner pouch of ' + bag.each + ' gummies';
           } else {
             delete image.dataset.packet;
