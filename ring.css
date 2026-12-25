@@ -184,3 +184,9 @@ html body :is(.sg-flavors,.caff-choices,.crx-chips,.gm-flv) .fstrip[aria-pressed
 /* white lines hug the top and bottom of each flavor so they read as separate icons; vanilla is white itself, so its lines stand a hair off it */
 html body .fstrip[style*="#ffffff"]:not(#fv1):not(#fv2):not(#fv3):not(#fv4):not(#fv5):not(#fv6):not(#fv7):not(#fv8):not(#fv9):not(#fv10):not(#fv11):not(#fv12):not(#fv13):not(#fv14):not(#fv15):not(#fv16) { --lg: 2px; }
 @media(max-width:860px){html body .st-card .fstrip[aria-pressed="true"]:not(#fq1):not(#fq2):not(#fq3):not(#fq4):not(#fq5):not(#fq6):not(#fq7):not(#fq8):not(#fq9):not(#fq10):not(#fq11):not(#fq12):not(#fq13):not(#fq14):not(#fq15):not(#fq16){margin:3px 0 5px!important}html body .st-card .fstrip[aria-pressed="true"]:first-child:not(#fq1):not(#fq2):not(#fq3):not(#fq4):not(#fq5):not(#fq6):not(#fq7):not(#fq8):not(#fq9):not(#fq10):not(#fq11):not(#fq12):not(#fq13):not(#fq14):not(#fq15):not(#fq16){margin-top:0!important}}
+
+/* desktop: products two across, pictures as big as the screen allows, details in a tight block underneath */
+@media (min-width: 861px) {
+  html body .st-top.phx:not(#tw1):not(#tw2):not(#tw3):not(#tw4):not(#tw5) .st-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px 20px !important; }
+  html body .st-top.phx:not(#tw1):not(#tw2):not(#tw3):not(#tw4):not(#tw5) .st-card:not([data-cat="shakes"]) .st-img { aspect-ratio: auto !important; height: clamp(480px, calc(100vh - 285px), 760px) !important; }
+}

@@ -14,11 +14,11 @@
   const bag = { packs: 30, each: 10 };
   const total = bag.packs * bag.each;
   const packages = {
-    container: { label: 'Container', subtitle: '60 gummies', count: 60, detail: 'Container · 60 gummies' },
+    container: { label: 'Tub', subtitle: '60 gummies', count: 60, detail: 'Tub · 60 gummies' },
     powder: { label: 'Powder', subtitle: 'Mix with water', detail: '1 tub' },
     pouch: {
-      label: bag.packs + ' packs', subtitle: bag.each + ' gummies each', count: total,
-      detail: bag.packs + ' packs of ' + bag.each + ' gummies · ' + total + ' gummies per bag'
+      label: 'Travel packs', subtitle: bag.packs + ' packs of ' + bag.each, count: total,
+      detail: bag.packs + ' travel packs of ' + bag.each + ' gummies · ' + total + ' gummies'
     }
   };
   // One-time tub prices and copy are independent of gummy serving sizes.
@@ -74,9 +74,8 @@
       button.dataset.package = key;
       // The cart reads data-v on each pressed option.
       button.dataset.v = pack.detail;
-      const tub = withPowder && key === 'container';
-      button.append(tub ? 'Gummies' : pack.label, document.createElement('small'));
-      button.lastChild.textContent = tub ? '60 per tub' : pack.subtitle;
+      button.append(pack.label, document.createElement('small'));
+      button.lastChild.textContent = pack.subtitle;
       picker.append(button);
     }
     return picker;
@@ -104,7 +103,7 @@
       options.setAttribute('role', 'group');
       options.setAttribute('aria-label', 'Package photos');
       const photos = [
-        { label: '30-pack bag', src: image.src, alt: image.alt },
+        { label: 'Travel packs', src: image.src, alt: image.alt },
         { label: 'Inner pouch', src: image.dataset.packet, alt: image.dataset.packetAlt }
       ];
       photos.forEach((item, index) => {
@@ -369,9 +368,9 @@
     const slug = flavor.toLowerCase().replace(/ /g, '-');
     const folder = slug === 'watermelon' ? '' : slug + '/';
     const [blurb, chips] = powder ? [powder.description, []] : sheetCopy[product.key];
-    const views = powder ? [] : [['container', 'Container', packages.container.subtitle, packages.container.count]];
+    const views = powder ? [] : [['container', 'Tub', packages.container.subtitle, packages.container.count]];
     if (!powder && hasBag(product)) views.push(
-      ['bag', '30-pack bag', bag.packs + ' × ' + bag.each + ' gummies', total],
+      ['bag', 'Travel packs', bag.packs + ' × ' + bag.each + ' gummies', total],
       ['pouch', 'Inner pouch', bag.each + ' gummies', bag.each]
     );
     const dialog = document.createElement('dialog');
@@ -428,7 +427,7 @@
       if (ctl && index !== shown) ctl.setFormat(buy);
       shown = index;
       find('#gf-name').innerHTML = '<span class="swl"><span>Lovely</span></span> ' + name.replace(/^Lovely /, '') + ' · ' + count + ' gummies';
-      addButton.textContent = 'Add ' + flavor + ' ' + (buy === 'container' ? 'container' : bag.packs + '-pack bag') + ' to cart';
+      addButton.textContent = 'Add ' + flavor + ' ' + (buy === 'container' ? 'tub' : 'travel packs') + ' to cart';
       find('.gf-servings').textContent = count / facts.serving;
       find('.gf-net').textContent = 'Net weight · ' + (count * facts.weight / facts.serving).toLocaleString('en-US') + ' g';
       image.alt = name + ', ' + flavor + ', ' + label + ' back with Supplement Facts and ingredients';
@@ -641,14 +640,14 @@
           .forEach(el => { el.textContent = flavor; });
         root.querySelectorAll('[data-cnt]').forEach(el => { el.textContent = isPowder ? pack.subtitle : pack.count + ' gummies'; });
         root.querySelectorAll('[data-pack-count]').forEach(el => { el.textContent = pack.count; });
-        root.querySelectorAll('[data-pack-name]').forEach(el => { el.textContent = pouch ? 'bag' : 'container'; });
+        root.querySelectorAll('[data-pack-name]').forEach(el => { el.textContent = pouch ? 'bag' : 'tub'; });
         root.querySelectorAll('a[href*="#' + product.detail + '"]').forEach(link => { link.href = href; });
 
         if (add) {
           if (powder) add.dataset.name = productName;
           add.dataset.price = String(amount);
           add.dataset.sub = subPackage(product) === format ? '1' : '';
-          const action = pouch ? 'Add ' + bag.packs + '-pack bag' : 'Add to cart';
+          const action = pouch ? 'Add travel packs' : 'Add to cart';
           add.textContent = priceLine ? action : action + ' \u00b7 ' + shown;
         }
         if (priceLine) {
