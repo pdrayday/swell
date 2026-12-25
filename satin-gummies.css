@@ -78,7 +78,7 @@ button.pouch-zoom {
 .pouch-label button:focus-visible { outline: 2px solid #61203d; outline-offset: 1px; }
 .pouch-label .label-zoom { right: 64px; }
 .pouch-label .label-options ~ .label-view { height: calc(100% - 68px); }
-.pouch-label .label-options ~ .label-view:not(.magnified) img {
+.pouch-label .label-view:not(.magnified) img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -97,7 +97,7 @@ button.pouch-zoom {
   aspect-ratio: 4 / 5;
 }
 
-/* A two-way package choice, separate from the individual flavor buttons. */
+/* The format choice is separate from the individual flavor buttons. */
 .gummy-pack {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
@@ -171,14 +171,43 @@ button.pouch-zoom {
 .st-top .st-card[data-gname] .st-body .st-sw,
 .st-top .st-card[data-gname] .st-body .st-btn { grid-column: 1 / -1 !important; }
 .st-top.phx .st-card[data-gname] .st-body .st-btn { width: 100% !important; }
-.st-card .gummy-pack.gummy-single {
-  grid-template-columns: 1fr;
-  place-items: center;
-  min-height: 46px;
-  color: #98275a;
-  font: 600 13px/1.25 var(--body);
-  text-align: center;
-  text-wrap: balance;
+.gummy-pack.has-powder {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: min(100%, 440px);
+}
+.powder-selected .gummy-dose, #gummies-info.powder-selected ~ .crw { display: none !important; }
+html body #creatine-info #gummies-info.powder-selected .crx-d {
+  color: #91224e !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+.gummy-facts .powder-copy p { margin: 6px 0 0; line-height: 1.55; }
+@media (min-width: 900px) {
+  html body dialog.sheet.gummy-facts.powder-sheet[open]:not(.gf-large) { max-width: min(860px, 94vw) !important; }
+  html body .sheet.powder-sheet:not(.gf-large) .sh-body:has(> .sh-l) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 12px 24px;
+  }
+  .powder-sheet:not(.gf-large) :is(.sh-l, .sh-top) { display: contents !important; }
+  html body .sheet.powder-sheet:not(.gf-large) .sh-l .sh-top .gf-photo {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    height: auto !important;
+    aspect-ratio: 4 / 5 !important;
+  }
+  html body .sheet.gummy-facts.powder-sheet:not(.gf-large) .sh-l .sh-top .gf-photo img { height: 100% !important; }
+  .powder-sheet:not(.gf-large) .sh-r { grid-row: 2; grid-column: 2; }
+  .powder-sheet:not(.gf-large) .powder-copy { margin: 0; }
+}
+html body :is(#super-greens-info, #creatine-info) .gummy-pack.has-powder > button {
+  display: grid !important;
+  padding-inline: 3px !important;
+}
+html body :is(#super-greens-info, #creatine-info) .gummy-pack.has-powder > button small::before {
+  content: none !important;
 }
 /* Keep the count legible in both of the creatine section's rotating themes. */
 #creatine-info #gummies-info .gummy-pack button small {
@@ -192,6 +221,23 @@ button.pouch-zoom {
   .st-card .gummy-pack { padding: 2px; gap: 0; }
   .st-card .gummy-pack button { font-size: 11px; }
   .st-card .gummy-pack small { font-size: 10px; white-space: normal; }
+}
+@container (max-width: 278px) {
+  .st-card .gummy-pack.has-powder {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr;
+  }
+  .st-card .gummy-pack.has-powder:has([data-package="pouch"]) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+  .st-card .gummy-pack.has-powder [data-package="powder"],
+  .st-card .gummy-pack.has-powder:not(:has([data-package="pouch"])) [data-package="container"] {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+  }
 }
 @media (max-width: 700px) {
   .gummy-pack, .gummy-pack-note { width: 100%; }

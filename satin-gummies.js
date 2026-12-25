@@ -15,11 +15,26 @@
   const total = bag.packs * bag.each;
   const packages = {
     container: { label: 'Container', subtitle: '60 gummies', count: 60, detail: 'Container · 60 gummies' },
+    powder: { label: 'Powder', subtitle: 'Mix with water', detail: '1 tub' },
     pouch: {
       label: bag.packs + ' packs', subtitle: bag.each + ' gummies each', count: total,
       detail: bag.packs + ' packs of ' + bag.each + ' gummies · ' + total + ' gummies per bag'
     }
   };
+  // One-time tub prices and copy are independent of gummy serving sizes.
+  const powders = {
+    creatine: {
+      price: 30.00,
+      description: 'Creatine and collagen peptides in a powder you can mix with water.',
+      ingredients: 'Creatine monohydrate and bovine collagen peptides.'
+    },
+    greens: {
+      price: 34.99,
+      description: 'Greens, mushrooms, prebiotic fiber and vitamins in a powder you can mix with water.',
+      ingredients: 'Spirulina, kale, spinach, broccoli, shiitake mushroom extract, chicory root inulin, vitamin C and vitamin B6.'
+    }
+  };
+  const powderPhoto = (product, slug) => 'img/powders/' + product.key + '-' + slug + '.webp?v=pw1';
   // One-time prices. The cart takes 25% off the subscribable package and ships it free.
   // Each product's subscription package clears 3x LTV:CAC (see claude/gummy-pricing.md).
   const containerPrices = {
@@ -45,19 +60,23 @@
     return (button.dataset.v || button.textContent.trim()).toLowerCase().replace(/ /g, '-');
   }
 
-  function packagePicker(name) {
+  function packagePicker(name, formats) {
     const picker = document.createElement('div');
     picker.className = 'gummy-pack';
+    const withPowder = formats.includes('powder');
+    if (withPowder) picker.classList.add('has-powder');
     picker.setAttribute('role', 'group');
-    picker.setAttribute('aria-label', name + ' packaging');
-    for (const [key, pack] of Object.entries(packages)) {
+    picker.setAttribute('aria-label', name.replace(/ Gummies$/, '') + ' format');
+    for (const key of formats) {
+      const pack = packages[key];
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.package = key;
       // The cart reads data-v on each pressed option.
       button.dataset.v = pack.detail;
-      button.append(pack.label, document.createElement('small'));
-      button.lastChild.textContent = pack.subtitle;
+      const tub = withPowder && key === 'container';
+      button.append(tub ? 'Gummies' : pack.label, document.createElement('small'));
+      button.lastChild.textContent = tub ? '60 per tub' : pack.subtitle;
       picker.append(button);
     }
     return picker;
@@ -76,7 +95,7 @@
     view.append(photo);
     const close = document.createElement('button');
     close.type = 'button';
-    close.setAttribute('aria-label', 'Close bag label');
+    close.setAttribute('aria-label', image.dataset.packet ? 'Close bag label' : 'Close powder photo');
     close.textContent = '×';
     // The individual pouch is a second label view of the same bag.
     if (image.dataset.packet) {
@@ -104,20 +123,20 @@
         });
         options.append(choice);
       });
-      const zoom = document.createElement('button');
-      zoom.type = 'button';
-      zoom.className = 'label-zoom';
-      zoom.textContent = '+';
-      zoom.setAttribute('aria-label', 'Zoom in');
-      zoom.addEventListener('click', () => {
-        const magnified = view.classList.toggle('magnified');
-        zoom.textContent = magnified ? '−' : '+';
-        zoom.setAttribute('aria-label', magnified ? 'Fit image' : 'Zoom in');
-        centerPhoto();
-      });
-      dialog.append(options, zoom);
+      dialog.append(options);
     }
-    dialog.append(view, close);
+    const zoom = document.createElement('button');
+    zoom.type = 'button';
+    zoom.className = 'label-zoom';
+    zoom.textContent = '+';
+    zoom.setAttribute('aria-label', 'Zoom in');
+    zoom.addEventListener('click', () => {
+      const magnified = view.classList.toggle('magnified');
+      zoom.textContent = magnified ? '−' : '+';
+      zoom.setAttribute('aria-label', magnified ? 'Fit image' : 'Zoom in');
+      centerPhoto();
+    });
+    dialog.append(zoom, view, close);
     dialog.addEventListener('click', event => {
       if (!event.target.closest('.label-options, .label-zoom')) dialog.close();
     });
@@ -345,23 +364,25 @@
   };
 
   function showNutrition(product, name, flavor, format, trigger, ctl) {
+    const powder = format === 'powder' && powders[product.key];
     const facts = nutrition[product.key];
     const slug = flavor.toLowerCase().replace(/ /g, '-');
     const folder = slug === 'watermelon' ? '' : slug + '/';
-    const [blurb, chips] = sheetCopy[product.key];
-    const views = [['container', 'Container', packages.container.subtitle, packages.container.count]];
-    if (hasBag(product)) views.push(
+    const [blurb, chips] = powder ? [powder.description, []] : sheetCopy[product.key];
+    const views = powder ? [] : [['container', 'Container', packages.container.subtitle, packages.container.count]];
+    if (!powder && hasBag(product)) views.push(
       ['bag', '30-pack bag', bag.packs + ' × ' + bag.each + ' gummies', total],
       ['pouch', 'Inner pouch', bag.each + ' gummies', bag.each]
     );
     const dialog = document.createElement('dialog');
     dialog.className = 'sheet gummy-facts';
+    if (powder) dialog.classList.add('powder-sheet');
     dialog.setAttribute('aria-labelledby', 'gf-name gf-flavor');
     dialog.innerHTML = `
       <div class="sh-grab"><span aria-hidden="true"></span>
-        <button type="button" class="gf-back">← Back to facts</button>
+        <button type="button" class="gf-back">← Back to ${powder ? 'ingredients' : 'facts'}</button>
         <button type="button" class="gf-fit">Fit package</button>
-        <button type="button" class="sh-x press gf-close" aria-label="Close nutrition facts" autofocus>×</button>
+        <button type="button" class="sh-x press gf-close" aria-label="Close ${powder ? 'ingredients' : 'nutrition facts'}" autofocus>×</button>
       </div>
       <div class="sh-body">
         <div class="sh-l">
@@ -375,9 +396,9 @@
           </div>
           <div class="sh-size three gf-options" role="group" aria-label="Package"></div>
           <button type="button" class="btn sh-add gf-add"></button>
-          <div class="sh-ben"><b>In every serving</b><ul>${chips.map(([v, l]) => '<li><i>' + v + '</i>' + l + '</li>').join('')}</ul><a href="products.html#${product.detail}">Why it matters →</a></div>
+          ${powder ? '' : `<div class="sh-ben"><b>In every serving</b><ul>${chips.map(([v, l]) => '<li><i>' + v + '</i>' + l + '</li>').join('')}</ul><a href="products.html#${product.detail}">Why it matters →</a></div>`}
         </div>
-        <div class="sh-r">${factsPanel(facts, slug, hasBag(product))}</div>
+        <div class="sh-r">${powder ? `<div class="sh-ben powder-copy"><b>Key ingredients</b><p>${powder.ingredients}</p></div>` : factsPanel(facts, slug, hasBag(product))}</div>
       </div>`;
     const find = selector => dialog.querySelector(selector);
     const body = find('.sh-body');
@@ -391,6 +412,14 @@
     find('#gf-flavor').textContent = flavor;
 
     function select(index) {
+      if (powder) {
+        find('#gf-name').textContent = name;
+        addButton.textContent = 'Add to cart · $' + powder.price.toFixed(2);
+        image.alt = name + ', ' + flavor;
+        image.src = powderPhoto(product, slug);
+        photo.setAttribute('aria-label', 'Enlarge powder photo');
+        return;
+      }
       const [key, label, subtitle, count] = views[index];
       Array.from(choices.children).forEach((button, i) => {
         button.setAttribute('aria-pressed', String(i === index));
@@ -413,7 +442,7 @@
       button.addEventListener('click', () => select(i));
       choices.append(button);
     });
-    if (views.length === 1) choices.remove();
+    if (views.length < 2) choices.remove();
     shown = format === 'pouch' && hasBag(product) ? 1 : 0;
     select(shown);
     addButton.addEventListener('click', () => {
@@ -424,7 +453,7 @@
       clearTimeout(addButton.t);
       addButton.t = setTimeout(() => select(shown), 1600);
     });
-    find('.sh-ben a').addEventListener('click', () => dialog.close());
+    find('.sh-ben a')?.addEventListener('click', () => dialog.close());
 
     // In the full-size view, center the printed panel rather than the empty lid.
     function centerPanel() {
@@ -495,22 +524,38 @@
     if (!roots.length) return;
 
     const name = card ? card.dataset.gname : 'Lovely Energy Gummies';
+    const powder = powders[product.key];
+    const powderName = name.replace(/ Gummies$/, ' Powder');
+    const formats = ['container'];
+    if (hasBag(product)) formats.push('pouch');
+    if (powder) formats.push('powder');
+
+    // Save the original product copy so the gummy directions return on switching back.
+    const copy = [];
+    function alternate(element, text) {
+      if (element) copy.push({ element, original: element.textContent, text });
+    }
+    if (powder) {
+      alternate(card?.querySelector('.st-body h3 a'), powderName.replace(/^Lovely /, ''));
+      alternate(detail?.querySelector('.crx-info h3 em, #sg-product-title em'), 'Powder');
+      alternate(detail?.querySelector('.fit-d'), powder.description);
+      if (product.key === 'creatine') {
+        alternate(document.querySelector('#h-crall em'), 'Mix with water.');
+        alternate(feature?.querySelector('.tag.new'), powderName);
+        alternate(feature?.querySelector('#h-gmhome em'), 'by the scoop.');
+        alternate(feature?.querySelector('.lead'), powder.description);
+        alternate(feature?.querySelector('.ctas .btn'), 'See the powder');
+      } else {
+        alternate(detail?.querySelector('.why li:last-child span'), 'Ascorbic acid.');
+      }
+    }
     const views = roots.map(root => {
       const flavors = root.querySelector('.st-sw, .gm-flv, #gm-chips, .sg-flavors, .caff-choices');
-      const picker = hasBag(product) ? packagePicker(name) : null;
+      const picker = packagePicker(name, formats);
       const add = root.querySelector('[data-item-add]');
-      if (picker) {
-        const label = root.querySelector('.sg-flavor-title, .caff-label, .crx-lbl');
-        (label || flavors).before(picker);
-      } else {
-        if (add) add.dataset.pack = packages.container.detail;
-        if (root === card) {
-          const summary = document.createElement('div');
-          summary.className = 'gummy-pack gummy-single';
-          summary.textContent = '60 gummies\u00a0· 2\u00a0to\u00a03\u00a0a\u00a0day';
-          flavors.before(summary);
-        }
-      }
+      if (powder) flavors.setAttribute('aria-label', 'Flavor');
+      const label = root.querySelector('.sg-flavor-title, .caff-label, .crx-lbl');
+      (label || flavors).before(picker);
       // Cards show the price on its own line; the larger sections carry it on the button.
       let priceLine = root.querySelector('.st-price');
       if (!priceLine && add && root === card) {
@@ -519,15 +564,14 @@
         priceLine.append(document.createElement('b'));
         add.before(priceLine);
       }
+      let facts;
       if (root === card || root === detail) {
-        const facts = document.createElement('button');
+        facts = document.createElement('button');
         facts.type = 'button';
         facts.className = 'nf-link gummy-facts-link';
-        facts.textContent = 'Nutrition facts';
         facts.setAttribute('aria-haspopup', 'dialog');
-        facts.setAttribute('aria-label', 'Nutrition facts for ' + name);
         facts.addEventListener('click', () => {
-          showNutrition(product, name, selected.dataset.v || selected.textContent.trim(), format, facts, {
+          showNutrition(product, format === 'powder' ? powderName : name, selected.dataset.v || selected.textContent.trim(), format, facts, {
             setFormat: f => { if (f !== format) { format = f; update(); } },
             add: () => root.querySelector('[data-item-add]')
           });
@@ -535,7 +579,7 @@
         (priceLine || add).after(facts);
       }
       return {
-        root, picker, flavors, add, priceLine,
+        root, picker, flavors, add, priceLine, facts,
         image: root.querySelector('img'),
         buttons: Array.from(flavors.querySelectorAll('button'))
       };
@@ -544,36 +588,45 @@
     // Resolve only known options, never values from the URL as asset paths.
     let selected = views[0].buttons.find(button => flavorKey(button) === query.get(product.param))
       || views[0].buttons.find(button => button.getAttribute('aria-pressed') === 'true');
-    let format = hasBag(product) && query.get('package') === 'pouch' && (!targeted || query.has(product.param))
-      ? 'pouch' : 'container';
+    const requested = query.get('package');
+    let format = formats.includes(requested) && (!targeted || query.has(product.param)) ? requested : 'container';
 
     function render() {
       const slug = flavorKey(selected);
       const flavor = selected.dataset.v || selected.textContent.trim();
       const pack = packages[format];
       const pouch = format === 'pouch';
+      const isPowder = format === 'powder';
+      const productName = isPowder ? powderName : name;
       const params = new URLSearchParams([[product.param, slug]]);
-      if (pouch) params.set('package', 'pouch');
+      if (format !== 'container') params.set('package', format);
       const href = 'products.html?' + params + '#' + product.detail;
       const cardOption = card && views[0].buttons.find(button => flavorKey(button) === slug);
       const container = card ? (cardOption.dataset.img || card.dataset.gum.replace('{k}', slug))
         : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=gf1';
 
-      const amount = pouch ? bagPrices[product.key] : containerPrices[product.key];
+      const amount = isPowder ? powder.price : pouch ? bagPrices[product.key] : containerPrices[product.key];
       const shown = '$' + amount.toFixed(2);
-      views.forEach(({ root, picker, buttons, image, add, priceLine }) => {
+      copy.forEach(({ element, original, text }) => { element.textContent = isPowder ? text : original; });
+      views.forEach(({ root, picker, buttons, image, add, priceLine, facts }) => {
+        root.classList.toggle('powder-selected', isPowder);
+        if (facts) {
+          facts.textContent = isPowder ? 'Key ingredients' : 'Nutrition facts';
+          facts.setAttribute('aria-label', facts.textContent + ' for ' + productName);
+        }
         const option = buttons.find(button => flavorKey(button) === slug);
         buttons.forEach(button => button.setAttribute('aria-pressed', String(button === option)));
-        picker?.querySelectorAll('button').forEach(button => {
+        picker.querySelectorAll('button').forEach(button => {
           button.setAttribute('aria-pressed', String(button.dataset.package === format));
         });
 
         // Creatine uses separate tile and full-size container photos.
         const full = option.dataset.src || container.replace('_tile.webp', '.webp');
-        const src = pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=gf1'
+        const src = isPowder ? powderPhoto(product, slug)
+          : pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=gf1'
           : root === card ? container : full;
         if (image.getAttribute('src') !== src) image.src = src;
-        image.alt = name + ', ' + flavor + ', ' + (pouch ? pack.detail : pack.count + '-gummy container');
+        image.alt = productName + ', ' + flavor + ', ' + (pouch || isPowder ? pack.detail : pack.count + '-gummy container');
         if (root === detail) {
           if (pouch) {
             image.dataset.packet = 'img/pouches/' + product.key + '-single-' + slug + '.webp?v=gf1';
@@ -582,16 +635,17 @@
             delete image.dataset.packet;
             delete image.dataset.packetAlt;
           }
-          enableLabelView(image, pouch);
+          enableLabelView(image, pouch || isPowder);
         }
         root.querySelectorAll('[data-var], #gm-name, [data-sg-name], [data-hydration-name], [data-caff-name], [data-pg-name]')
           .forEach(el => { el.textContent = flavor; });
-        root.querySelectorAll('[data-cnt]').forEach(el => { el.textContent = pack.count + ' gummies'; });
+        root.querySelectorAll('[data-cnt]').forEach(el => { el.textContent = isPowder ? pack.subtitle : pack.count + ' gummies'; });
         root.querySelectorAll('[data-pack-count]').forEach(el => { el.textContent = pack.count; });
         root.querySelectorAll('[data-pack-name]').forEach(el => { el.textContent = pouch ? 'bag' : 'container'; });
         root.querySelectorAll('a[href*="#' + product.detail + '"]').forEach(link => { link.href = href; });
 
         if (add) {
+          if (powder) add.dataset.name = productName;
           add.dataset.price = String(amount);
           add.dataset.sub = subPackage(product) === format ? '1' : '';
           const action = pouch ? 'Add ' + bag.packs + '-pack bag' : 'Add to cart';
@@ -601,7 +655,10 @@
           priceLine.hidden = false;
           (priceLine.querySelector('b') || priceLine).textContent = shown;
         }
-        if (root === card) root.dataset.price = String(amount);
+        if (root === card) {
+          root.dataset.price = String(amount);
+          if (powder) root.dataset.gname = productName;
+        }
       });
       return href;
     }
@@ -621,7 +678,7 @@
         selected = button;
         update();
       });
-      picker?.addEventListener('click', event => {
+      picker.addEventListener('click', event => {
         const button = event.target.closest('[data-package]');
         if (!button) return;
         format = button.dataset.package;
