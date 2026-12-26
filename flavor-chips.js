@@ -1,4 +1,4 @@
-// Flavor pickers wear the bottle's flavor line: solid in the middle, fading out at both ends, name centred, no ring.
+// Flavor pickers are rounded pills in the flavor's color with a thin white outline, like the site's other buttons.
 // The picked flavor is bigger and lifted (ring.css).
 (() => {
   const C = {
@@ -11,7 +11,7 @@
     b.classList.add('fchip', 'fstrip');
     b.style.setProperty('--fc', c); b.style.setProperty('--fi', ink);
     set('background', 'var(--fbg)');
-    set('border', '0'); set('box-shadow', 'none'); set('border-radius', '3px');
+    set('border', '0'); set('box-shadow', 'var(--fsh)'); set('border-radius', '999px');
     set('color', 'var(--fi)'); set('-webkit-text-fill-color', 'var(--fi)'); set('text-shadow', 'none');
     set('backdrop-filter', 'none'); set('-webkit-backdrop-filter', 'none');
   }
