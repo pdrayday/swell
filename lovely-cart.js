@@ -43,7 +43,7 @@
         if (typeof item.img !== "string") return;
         var image = item.img.split("?")[0];
         if (/^img\/powders\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=pw2";
-        if (/^img\/protein-sticks\/(?:(?:15|45)\/)?[\w-]+-front\.webp$/.test(image)) item.img = image + "?v=satin4";
+        if (/^img\/protein-sticks\/(?:(?:15|45)\/)?[\w-]+-front\.webp$/.test(image)) item.img = image + "?v=satin5";
         if (image.startsWith("img/shakers/") && +item.price === 34.99 && /^3-pack\b/.test(item.detail || "")) item.price = 39.99;
         if (image.startsWith("img/shakers/") && (+item.price === 25 || +item.price === 14.99)) {
           item.price = 16.99;
