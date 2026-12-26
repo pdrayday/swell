@@ -4,6 +4,13 @@ html body .st-card .st-body h3 .st-n { display: inline-block; margin-left: .35em
 @media (max-width: 860px) { html body .st-card .st-body h3 .st-n { margin-left: 0; } }
 #protein-sticks { scroll-margin-top: calc(var(--hh, 66px) + 10px); }
 #protein-sticks .ps-zoomable { cursor: zoom-in; }
+/* Keep the full scene in view when the desktop grid changes aspect ratio.
+   The image edges share this blush with the space beside or above them. */
+.st-card[data-cat="protein-sticks"] .st-img.photo > img {
+  object-fit: contain;
+  background-color: #f8d3e2;
+  transform: none;
+}
 @media (max-width: 860px) {
   html body #protein-sticks.sg-section .sg-flavors { flex-wrap: wrap !important; }
 }
