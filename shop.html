@@ -290,7 +290,7 @@ html.embed body #build .pdp-box > #pdp-h { margin-bottom: 4px !important; }
 <style id="mini15-sheet">html body .sh-size.three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } html body .sh-size.three button { min-width: 0 !important; } html body .sh-size.three button b { white-space: nowrap; } html body .sh-size button.m[aria-pressed="true"] { background: #fff !important; }</style>
 <link rel="stylesheet" href="satin-gummies.css?v=14">
 <script defer src="satin-gummies.js?v=29"></script>
-<link rel="stylesheet" href="ring.css?v=32"><script defer src="flavor-chips.js?v=8"></script>
+<link rel="stylesheet" href="ring.css?v=33"><script defer src="flavor-chips.js?v=8"></script>
 <link rel="stylesheet" href="shaker-trio.css?v=4">
 <link rel="stylesheet" href="nf-sheet.css?v=3">
 </head>
@@ -301,8 +301,8 @@ html.embed body #build .pdp-box > #pdp-h { margin-bottom: 4px !important; }
 :root {
   --bg: #f4cfde; --bg-2: #f4c2d6; --surface: #eec0d2; --surface-2: #f2b8cf;
   --fg: #a0225a; --muted: #a0225a; --line: rgba(255,255,255, .7);
-  --ink: #ffffff; --ink-2: #fff5fb; --on-ink: #e0468b; --em: #ffffff; --pink: #e0468b;
-  --stage: #fbd6e5; --stage-muted: #a0225a; --good: #c7ecce; --good-ink: #17431f;
+  --ink: #ffffff; --ink-2: #fff5fb; --on-ink: #a0225a; --em: #ffffff; --pink: #a0225a;
+  --stage: #fbd6e5; --stage-muted: #a0225a; --good: #f8d4e1; --good-ink: #a0225a;
   --display: "Source Serif 4", "Source Serif Pro", Georgia, serif;
   --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --max: 1180px; --r: 20px;
@@ -558,11 +558,11 @@ a.opt { color: inherit; text-decoration: none; margin-bottom: 12px; }
 .tally span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 6px; border-radius: 999px; background: #fff; font: 600 12.5px/1 var(--body); color: #2a121d; }
 .tally img { height: 22px; width: auto; }
 .bar { height: 8px; border-radius: 4px; background: rgba(26,18,22,.12); overflow: hidden; } .bar span { display: block; height: 100%; width: 0; background: #1a1216; transition: width .4s var(--spring); }
-.summary .row { display: flex; justify-content: space-between; font-weight: 600; font-size: 14.5px; } .summary .ok { color: #1f6b33; }
+.summary .row { display: flex; justify-content: space-between; font-weight: 600; font-size: 14.5px; } .summary .ok { color: #a0225a; }
 .summary input { width: 100%; padding: 14px 16px; border-radius: 999px; border: 1.5px solid rgba(26,18,22,.2); background: #fff; color: #1a1216; font-size: 16px; }
 .summary .btn { width: 100%; background: var(--ink); color: var(--on-ink); }
 .summary .btn[disabled] { opacity: .45; cursor: not-allowed; }
-.summary .btn.done { background: #1f6b33; color: var(--wk,#fff); }
+.summary .btn.done { background: #a0225a; color: var(--wk,#fff); }
 .links { display: flex; gap: 14px; font: 600 14px var(--body); } .links button { border: 0; background: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: inherit; }
 .assure { color: var(--muted); font-size: 13px; }
 @media (max-width: 980px) { .builder { grid-template-columns: 1fr; } .summary { position: static; } }
@@ -821,19 +821,19 @@ footer.site ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8p
 .plancur.sm { background: var(--bg); color: var(--fg); } .plancur.sm small { color: var(--muted); opacity: 1; }
 .plancur b { display: block; font: 700 21px/1.15 var(--display); margin-top: 6px; } .plancur small { display: block; opacity: .8; font-size: 13.5px; margin-top: 2px; }
 .plancur .pr { font: 700 30px/1 var(--display); white-space: nowrap; } .plancur .pr small, .planopt .pp small { font: 600 13px var(--body); opacity: .8; }
-.tagp { display: inline-block; padding: 4px 8px; border-radius: 6px; background: #c7ecce; color: #17431f; font: 800 10.5px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+.tagp { display: inline-block; padding: 4px 8px; border-radius: 6px; background: #f8d4e1; color: #a0225a; font: 800 10.5px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; }
 .tagp.off { background: var(--surface); color: var(--muted); }
 .pbar { height: 8px; border-radius: 4px; background: var(--bg); overflow: hidden; margin-top: 6px; } .pbar i { display: block; height: 100%; background: var(--ink); border-radius: 4px; }
 .subh { font: 700 15px/1 var(--body) !important; margin: 20px 0 10px; }
 .plans { display: grid; gap: 8px; }
 .planopt { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; text-align: left; padding: 12px 14px; border-radius: 16px; border: 2px solid transparent; background: var(--bg); color: var(--fg); cursor: pointer; }
 .planopt.on { border-color: var(--ink); } .planopt .pn { font-weight: 700; } .planopt .pp { font: 700 18px/1 var(--display); grid-row: span 2; align-self: center; } .planopt .pl { font-size: 13px; color: var(--muted); }
-.save2 { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 6px; background: #c7ecce; color: #17431f; font: 800 11px/1.4 var(--body); font-style: normal; }
+.save2 { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 6px; background: #f8d4e1; color: #a0225a; font: 800 11px/1.4 var(--body); font-style: normal; }
 .homepick { display: grid; gap: 8px; margin-top: 10px; padding: 14px; border-radius: 16px; background: var(--bg); }
 .homepick label b { display: block; font-size: 15px; } .homepick label span { color: var(--muted); font-size: 13px; }
 .homepick select { padding: 12px 14px; border-radius: 12px; border: 0; background: #fff; color: #1a1216; font: 600 15px var(--body); }
 .subbtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.pass-plan { max-width: 380px; margin: 12px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 999px; background: #c7ecce; color: #17431f; text-decoration: none; font-size: 14px; }
+.pass-plan { max-width: 380px; margin: 12px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 999px; background: #f8d4e1; color: #a0225a; text-decoration: none; font-size: 14px; }
 .pass-plan span { font-weight: 800; }
 .pulls { list-style: none; margin: 0; padding: 0; } .pulls li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
 .pulls li:first-child { border-top: 0; } .pulls img { height: 46px; width: auto; } .pulls li div { flex: 1; } .pulls small { display: block; color: var(--muted); }
@@ -1067,7 +1067,7 @@ ol.steps h3 { font-size: 22px; } ol.steps p { color: var(--muted); font-size: 15
 .ad-tbl .ad-av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); font: 800 12px/1 var(--body); flex: none; }
 .ad-tbl small { display: block; color: var(--muted); font-size: 12px; }
 .pill { display: inline-block; padding: 4px 8px; border-radius: 999px; font: 700 11.5px/1 var(--body); background: var(--surface); }
-.pill.ok { background: #c7ecce; color: #17431f; }
+.pill.ok { background: #f8d4e1; color: #a0225a; }
 @media (max-width: 560px) { .ad-tbl .xs { display: none; } .ad-tbl td, .ad-tbl th { padding-inline: 6px; } .ad-tbl { font-size: 13.5px; } }
 .ad-scroll { overflow-x: auto; position: relative; }
 .ad-team-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
@@ -1604,7 +1604,7 @@ html body .hstage .hs-glow { display: none !important; }
 html body h1 em, html body h2 em, html body .hs-kick em { color: var(--tomato-deep) !important; -webkit-text-fill-color: var(--tomato-deep) !important; }
 html body .wclass .wc-h em { color: var(--tomato-deep) !important; }
 /* search button as visible as cart and account */
-html body header.top .srch-btn .sav { background: #fff !important; color: #e0468b !important; }
+html body header.top .srch-btn .sav { background: #fff !important; color: #a0225a !important; }
 /* wider palette, used sparingly */
 html body .ctas a.btn.alt[href], html body .btn.alt.pass-open, html body .wc-go, html body form button.btn:not(.alt), html body .mbar .go { background-size: 160% 100% !important; background-position: 0 0 !important; transition: background-position .35s ease, transform .2s ease !important; }
 @media (hover: hover) { html body .ctas a.btn.alt[href]:hover, html body .btn.alt.pass-open:hover, html body .wc-go:hover, html body form button.btn:not(.alt):hover { background-position: 100% 0 !important; } }
@@ -2137,7 +2137,7 @@ html body .hstage h1::before { text-shadow: none !important; }
 .cevery select { font: 600 12px/1 var(--body); color: #a0225a; border: 1px solid rgba(160,34,90,.3); border-radius: 8px; padding: 4px 6px; background: #fff; }
 .cqty a.crm { margin-left: 8px; }
 .csum .cgift span em, .csum .cgift span em { font-style: normal; font-size: 11px; opacity: .75; margin-left: 4px; }
-.csum .cgift b, .csum .csave b { color: #1f8a4c !important; -webkit-text-fill-color: #1f8a4c !important; }
+.csum .cgift b, .csum .csave b { color: #a0225a !important; -webkit-text-fill-color: #a0225a !important; }
 .csum > div { display: flex; justify-content: space-between; }
 .ctrust { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
 .ctrust li { position: relative; padding-left: 20px; font: 500 12px/1.35 var(--body); color: #a0225a; }
@@ -2841,7 +2841,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
     
      <div class="bprice"><div><b id="bp-total">$99.60</b><span id="bp-per">30g bottles</span></div><span id="bp-ship">Free shipping</span></div>
     <div class="pdp-prog"><div><div class="row"><span id="box-count">0 of 12</span><span class="ok" id="box-save">+ $9.99 shipping</span></div><div class="bar" style="margin-top:8px"><span id="box-bar"></span></div></div><div class="links"><button type="button" id="fill">Fill the rest for me</button><button type="button" id="clear">Clear</button></div></div>
-    <label class="subq"><input type="checkbox" id="box-sub" checked><span><b>Subscribe: every <select id="box-every" aria-label="How often"><option value="2">2 weeks</option><option value="4" selected>4 weeks</option></select></b><small>Save 18%. Skip or pause anytime.</small></span></label>
+    <label class="subq"><input type="checkbox" id="box-sub" checked><span><b>Subscribe: every <select id="box-every" aria-label="How often"><option value="2">2 weeks</option><option value="4" selected>4 weeks</option></select></b><small>Save 19%. Skip or pause anytime.</small></span></label>
     <button class="btn" type="submit" id="box-submit" disabled>Add 12 more</button> <ul class="ctrust bx-trust"><li>No charge until your box ships</li><li>Skip, swap or pause anytime</li><li>Free shaker with your first box</li></ul>
     <p id="box-msg" class="assure" aria-live="polite"></p>
     </form>
@@ -2977,7 +2977,7 @@ html.embed section.pdp { padding-bottom: 0 !important; }
     document.querySelectorAll("[data-add]").forEach(function (b) { var q = count(b.dataset.add); b.classList.toggle("in", q > 0);
       if (!b.dataset.busy) b.innerHTML = q ? '<span class="qb qm" data-q="-1" role="button" aria-label="Remove one">\u2212</span><span class="qt">' + CHECK + " " + q + " in box</span>" + '<span class="qb qp" data-q="1" role="button" aria-label="Add one">+</span>' : (b.dataset.label || "Add to box"); });
     document.querySelectorAll(".fl[id^='flavor-']").forEach(function (fl) { var want = String(box.protein); if (fl.dataset.p !== want) fl.dataset.p = want; fl.classList.toggle("is50", want === "50"); fl.classList.toggle("is15", want === "15"); fl.querySelectorAll(".fl-size button[data-fp]").forEach(function (x) { x.setAttribute("aria-selected", String(x.dataset.fp === want)); }); });
-    window.lvSubPct = function () { var t12 = box.size !== 24, pc = box.protein === 50 ? (t12 ? 21 : 29) : box.protein === 15 ? (t12 ? 11 : 28) : (t12 ? 5 : 18); document.querySelectorAll('[data-bx="sub"] > b').forEach(function (x) { x.textContent = "Subscribe & save " + pc + "%"; }); }; window.lvSubPct();
+    window.lvSubPct = function () { var t12 = box.size !== 24, pc = box.protein === 50 ? (t12 ? 21 : 31) : box.protein === 15 ? (t12 ? 11 : 26) : (t12 ? 5 : 19); document.querySelectorAll('[data-bx="sub"] > b').forEach(function (x) { x.textContent = "Subscribe & save " + pc + "%"; }); }; window.lvSubPct();
     if (!$("box-form")) { if (!fromStore) store("swell-box", box); return; }
     document.querySelectorAll("[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.size === s)); });
     document.querySelectorAll("button[data-protein]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.protein === box.protein)); });
@@ -3649,10 +3649,10 @@ html.embed section.pdp { padding-bottom: 0 !important; }
   var mapEl = document.getElementById("find"), tick = 0;
   if (mapEl && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(tick); if (e.isIntersecting) tick = setInterval(declutter, 300); }); }).observe(mapEl);
 })();</script>
-<script src="lovely-cart.js?v=62"></script>
+<script src="lovely-cart.js?v=63"></script>
 
 
-<script src="search.js?v=86" defer></script>
+<script src="search.js?v=87" defer></script>
 <script defer src="size-pills.js?v=3"></script>
 <script>/* overlay header */(function(){var h=document.querySelector("header.top.over"),r=document.documentElement;if(!h)return;function sz(){r.style.setProperty("--hh",h.offsetHeight+"px")}function sc(){h.classList.toggle("solid",scrollY>24)}sz();sc();addEventListener("resize",sz);addEventListener("scroll",sc,{passive:true});})();</script>
 <script>/* builder: clear Subscribe vs One-time choice, like the big DTC shops */(function(){var cb=document.getElementById("box-sub");if(!cb)return;var lab=cb.closest("label");var g=document.createElement("div");g.className="bx-plan";g.setAttribute("role","group");g.setAttribute("aria-label","Purchase type");g.innerHTML='<button type="button" data-bx="sub"><b>Subscribe &amp; save</b><small>Every 4 weeks. Pause anytime.</small></button><button type="button" data-bx="one"><b>One-time purchase</b><small>Full price, no plan</small></button>';lab.parentNode.insertBefore(g,lab);if(window.lvSubPct)window.lvSubPct();function sync(){g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.bx==="sub")===cb.checked?"true":"false")});lab.classList.toggle("bx-off",!cb.checked)}g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var want=b.dataset.bx==="sub";if(cb.checked!==want){cb.checked=want;cb.dispatchEvent(new Event("change",{bubbles:true}));cb.dispatchEvent(new Event("input",{bubbles:true}))}sync()});cb.addEventListener("change",sync);sync()})();</script>

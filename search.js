@@ -13,8 +13,8 @@
     { t: "Lovely Cookie Butter", d: "Spiced speculoos cookie butter in a sweet cream base.", url: "shop.html", img: "img/b_cbutter.webp?v=st10", k: "shake cookie butter biscoff speculoos dessert flavor 30g 45g protein bottle" },
     { t: "Lovely Matcha", d: "The coffee-shop order with 30g protein. Natural caffeine from matcha.", url: "shop.html", img: "img/b_matcha.webp?v=st10", k: "shake matcha green tea latte flavor caffeine 30g 45g protein bottle" },
     { t: "Lovely Peanut Butter", d: "Salty-sweet, like a peanut butter milkshake. Contains peanuts.", url: "shop.html", img: "img/b_pb.webp?v=st10", k: "shake peanut butter pb nut allergy flavor 30g 45g protein bottle" },
-    { t: "Lovely 45g", d: "The bigger coral 16oz bottle with 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=st10", k: "45g fifty big bigger coral bottle 16oz more protein bulk gym" },
-    { t: "Build a box", d: "Mix flavors and sizes in a 24-pack. Subscribe and save, skip anytime.", url: "shop.html", k: "shop buy order box 24 pack 12 pack subscribe subscription price cost save delivery shipping" },
+    { t: "Lovely 45g", d: "The bigger deep rose 16oz bottle with 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=st10", k: "45g fifty big bigger coral bottle 16oz more protein bulk gym" },
+    { t: "Build a box", d: "Mix flavors in a 12-pack or 24-pack. Subscribe and save, skip anytime.", url: "shop.html", k: "shop buy order box 24 pack 12 pack subscribe subscription price cost save delivery shipping" },
     { t: "Lovely Super Greens Gummies", d: "60-gummy tub or 30 travel packs of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#super-greens-info", img: "img/supergreens-v4/watermelon.png?v=gf4", gum: "greens", param: "greens", k: "pouch daily heart spirulina kale spinach broccoli mushrooms vitamin c" },
     { t: "Lovely Protein Gummies", d: "60-gummy tub or 30 travel packs of 10 gummies each (300 total). 2 g of protein per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#protein-gummies-info", img: "img/gummies-satin/protein/watermelon.webp?v=gf4", gum: "protein", param: "protein-gummies", k: "pouch daily heart whey fiber BCAAs" },
     { t: "Lovely Energy Gummies", d: "60-gummy tub or 30 travel packs of 10 gummies each (300 total). 5 mg of caffeine per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#caffeine-info", img: "img/gummies-satin/energy-shot/watermelon.webp?v=gf4", gum: "energy", param: "energy", k: "pouch daily shot heart L-carnitine L-theanine citicoline" },
@@ -112,18 +112,18 @@
     ".srch-bar input::placeholder{color:#d87ca5}" +
     ".srch-x{border:0;background:var(--surface,#f4c0d5);color:#a0225a;width:38px;height:38px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;flex:none}" +
     ".srch-body{overflow-y:auto;padding:0 12px 14px;overscroll-behavior:contain}" +
-    ".srch-h{font:700 11.5px/1 var(--body,system-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--wk,#fff);margin:14px 6px 8px}" +
+    ".srch-h{font:700 11.5px/1 var(--body,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#a0225a!important;-webkit-text-fill-color:#a0225a!important;margin:14px 6px 8px}" +
     ".srch-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px}" +
     ".srch-chips button{border:0;border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.55);color:#a0225a;font:600 13.5px/1 var(--body,system-ui);cursor:pointer}" +
     ".srch-ans{background:#fff;border-radius:18px;padding:16px 18px;color:#a0225a}" +
-    ".srch-ans>b{display:block;font:700 18px/1.25 var(--display,Georgia,serif);color:#d23a7e;margin-bottom:6px}" +
+    ".srch-ans>b{display:block;font:700 18px/1.25 var(--display,Georgia,serif);color:#a0225a;margin-bottom:6px}" +
     ".srch-ans p{margin:0;font-size:15px;line-height:1.5;color:#9e255b}" +
-    ".srch-ans a{display:inline-block;margin-top:8px;font:700 13.5px var(--body,system-ui);color:#d23a7e}" +
+    ".srch-ans a{display:inline-block;margin-top:8px;font:700 13.5px var(--body,system-ui);color:#a0225a}" +
     ".srch-list{display:grid;gap:6px}" +
     ".srch-it{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:#a0225a}" +
     ".srch-it:hover,.srch-it:focus-visible{background:#fff;outline:none}" +
     ".srch-it .ic{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden}" +
-    ".srch-it .ic img{width:100%;height:100%;object-fit:contain}" +
+    ".srch-it .ic img{width:40px!important;height:40px!important;max-height:40px!important;object-fit:contain!important}" +
     ".srch-it .tx>b{display:block;font:700 15px/1.25 var(--body,system-ui)}" +
     ".srch-it .tx>span{display:block;font-size:13px;line-height:1.35;color:#a0225a}" +
     ".srch-faq{display:block;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:#a0225a}" +
@@ -131,8 +131,8 @@
     ".srch-faq>b{display:block;font:700 14.5px/1.3 var(--body,system-ui)}" +
     ".srch-faq>span{display:block;font-size:13px;line-height:1.4;color:#a0225a;margin-top:3px}" +
     ".srch-bar input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}" +
-    ".srch-none{padding:14px 8px;color:var(--wk,#fff);font-size:15px}" +
-    ".srch-none a{color:var(--wk,#fff);font-weight:700}" +
+    ".srch-none{padding:14px 8px;color:#a0225a;font-size:15px}" +
+    ".srch-none a{color:#a0225a;font-weight:700}" +
     "html.srch-lock,html.srch-lock body{overflow:hidden}" +
     "@media (max-width:560px){.srch{top:calc(8px + env(safe-area-inset-top,0px));width:calc(100vw - 16px);border-radius:22px}.srch-bar{margin:10px;height:52px}}" +
     "@media (prefers-reduced-motion:reduce){.srch,.srch-scrim{transition:none}}";

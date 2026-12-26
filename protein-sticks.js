@@ -231,7 +231,7 @@
         <div class="sh-ben"><b>Bottle reference</b><ul><li><i class="ps-gp">30g</i>protein</li><li><i class="ps-iron">25%</i>iron</li><li><i class="ps-vitamin-c">67%</i>vitamin C</li><li><i class="ps-coll">2.5g</i>collagen</li><li><i>0</i>lactose</li></ul><a href="products.html#protein-sticks">Why it matters →</a></div>
       </div>
       <div class="sh-r">
-        <p class="ps-reference">These draft nutrition and ingredient details use the bottle recipe. The powder formula is still in development.</p>
+        <p class="ps-reference">Draft nutrition facts, based on the bottle recipe.</p>
         <div class="ps-table"></div>
         <div class="sh-extra">
           <p><b>Ingredients:</b> <span class="ps-ingredients"></span></p>
