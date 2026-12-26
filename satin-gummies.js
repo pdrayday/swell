@@ -432,7 +432,7 @@
       find('.gf-net').textContent = 'Net weight · ' + (count * facts.weight / facts.serving).toLocaleString('en-US') + ' g';
       image.alt = name + ', ' + flavor + ', ' + label + ' back with Supplement Facts and ingredients';
       photo.setAttribute('aria-label', 'Enlarge ' + label.toLowerCase() + ' label');
-      image.src = 'img/gummy-facts/' + folder + product.key + '-' + key + '.webp?v=gf4';
+      image.src = 'img/gummy-facts/' + folder + product.key + '-' + key + '.webp?v=gf5';
     }
     views.forEach(([, label, subtitle], i) => {
       const button = document.createElement('button');
@@ -602,7 +602,7 @@
       const href = 'products.html?' + params + '#' + product.detail;
       const cardOption = card && views[0].buttons.find(button => flavorKey(button) === slug);
       const container = card ? (cardOption.dataset.img || card.dataset.gum.replace('{k}', slug))
-        : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=gf4';
+        : 'img/gummies-satin/energy-shot/' + slug + '.webp?v=gf5';
 
       const amount = isPowder ? powder.price : pouch ? bagPrices[product.key] : containerPrices[product.key];
       const shown = '$' + amount.toFixed(2);
@@ -622,13 +622,13 @@
         // Creatine uses separate tile and full-size container photos.
         const full = option.dataset.src || container.replace('_tile.webp', '.webp');
         const src = isPowder ? powderPhoto(product, slug)
-          : pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=gf4'
+          : pouch ? 'img/pouches/' + product.key + '-' + slug + '.webp?v=gf5'
           : root === card ? container : full;
         if (image.getAttribute('src') !== src) image.src = src;
         image.alt = productName + ', ' + flavor + ', ' + (pouch || isPowder ? pack.detail : pack.count + '-gummy container');
         if (root === detail) {
           if (pouch) {
-            image.dataset.packet = 'img/pouches/' + product.key + '-single-' + slug + '.webp?v=gf4';
+            image.dataset.packet = 'img/pouches/' + product.key + '-single-' + slug + '.webp?v=gf5';
             image.dataset.packetAlt = name + ', ' + flavor + ', inner pouch of ' + bag.each + ' gummies';
           } else {
             delete image.dataset.packet;

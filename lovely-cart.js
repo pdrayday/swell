@@ -3,8 +3,15 @@
   var P = document.documentElement.getAttribute("data-prefix") || "", NM = { choc: "Chocolate", van: "Vanilla", matcha: "Matcha", cbutter: "Cookie Butter", pb: "Peanut Butter" };
   /* Prices for everything in a cart. Saved carts are brought up to these, so an old cart never shows an old price. */
   var STICKS = { 15: 81.99, 30: 111.99, 45: 142.99 };
-  var TUBS = { "Creatine + Collagen": 54.99, "Super Greens": 24.99, "Energy": 24.99, "Protein": 29.99, "Health + Hydration": 24.99, "Nootropic Mushroom": 24.99 };
-  var PACKS = { "Super Greens": 79.99, "Energy": 79.99, "Protein": 119.99, "Health + Hydration": 79.99, "Nootropic Mushroom": 84.99 };
+  var TUBS = { "Creatine + Collagen": 54.99, "Super Greens": 24.99, "Energy": 24.99, "Protein": 29.99, "Health + Hydration": 24.99, "Nootropic": 24.99 };
+  var PACKS = { "Super Greens": 79.99, "Energy": 79.99, "Protein": 119.99, "Health + Hydration": 79.99, "Nootropic": 84.99 };
+  function gummyImage(src) {
+    if (typeof src !== "string") return src;
+    var image = src.split("?")[0];
+    if (/^img\/(?:pouches\/[\w-]+|gummies-satin\/[\w-]+\/[\w-]+|gummies\/(?:watermelon|blue|apple)(?:_sm|_tile)?)\.webp$/.test(image) ||
+        /^img\/supergreens-v4\/[\w-]+\.png$/.test(image)) return image + "?v=gf5";
+    return src;
+  }
   function reprice(item) {
     var d = String(item.detail || ""), n = String(item.name || ""), m;
     d = item.detail = d.replace(/^Container\b/, "Tub").replace(/^30-pack bag\b/, "30 travel packs").replace(/^30 packs of 10 gummies \u00b7 300 gummies per bag/, "30 travel packs of 10 gummies \u00b7 300 gummies");
@@ -39,6 +46,7 @@
       cart.forEach(function (item) {
         if (!isItem(item)) return;
         if (item.name === "Lovely Energy Shot Gummies") item.name = "Lovely Energy Gummies";
+        if (item.name === "Lovely Nootropic Mushroom Gummies") item.name = "Lovely Nootropic Gummies";
         reprice(item);
         if (typeof item.img !== "string") return;
         var image = item.img.split("?")[0];
@@ -49,8 +57,8 @@
           item.price = 16.99;
           if (!/^1 bottle/.test(item.detail)) item.detail = "1 bottle · " + item.detail;
         }
-        if (/^img\/(?:pouches\/[\w-]+|gummies-satin\/[\w-]+\/[\w-]+|gummies\/(?:watermelon|blue|apple)(?:_sm|_tile)?)\.webp$/.test(image) ||
-            /^img\/supergreens-v4\/[\w-]+\.png$/.test(image)) item.img = image + "?v=gf4";
+        item.img = gummyImage(item.img);
+        if (item.was && item.was.img) item.was.img = gummyImage(item.was.img);
       });
       return cart;
     } catch (e) { return []; }
@@ -85,9 +93,9 @@
       (b.sub ? '<label class="cevery">Delivers every <select data-cevery="' + i + '">' + [2, 4, 6, 8].map(function (n) { return '<option value="' + n + '"' + ((b.every || 4) === n ? " selected" : "") + ">" + n + " weeks</option>"; }).join("") + "</select></label>" : "");
   }
   /* gummy containers that subscribe as the 30-pack bag (only bags clear 3x LTV:CAC for these) */
-  var BAGS = { "Super Greens": ["greens", 79.99], "Energy": ["energy", 79.99], "Protein": ["protein", 119.99], "Health + Hydration": ["hydration", 79.99], "Nootropic Mushroom": ["nootropic", 84.99] };
+  var BAGS = { "Super Greens": ["greens", 79.99], "Energy": ["energy", 79.99], "Protein": ["protein", 119.99], "Health + Hydration": ["hydration", 79.99], "Nootropic": ["nootropic", 84.99] };
   function bagOf(b) { if (!isItem(b) || b.subOk || !/^Tub\b/.test(b.detail || "")) return null; var m = /^Lovely (.+) Gummies$/.exec(b.name || ""); return m && BAGS[m[1]] ? BAGS[m[1]] : null; }
-  function toBag(b) { var g = bagOf(b); if (!g) return; var fl = String(b.detail).split(" \u00b7 ").pop(); b.was = { price: b.price, detail: b.detail, img: b.img }; b.price = g[1]; b.detail = "30 travel packs \u00b7 " + fl; b.img = "img/pouches/" + g[0] + "-" + fl.toLowerCase().replace(/\s+/g, "-") + ".webp?v=gf4"; b.subOk = true; }
+  function toBag(b) { var g = bagOf(b); if (!g) return; var fl = String(b.detail).split(" \u00b7 ").pop(); b.was = { price: b.price, detail: b.detail, img: b.img }; b.price = g[1]; b.detail = "30 travel packs \u00b7 " + fl; b.img = "img/pouches/" + g[0] + "-" + fl.toLowerCase().replace(/\s+/g, "-") + ".webp?v=gf5"; b.subOk = true; }
   function bagCtl(b, i) { var g = bagOf(b), sub = Math.round(g[1] * 75) / 100;
     return '<div class="cplan" role="group" aria-label="How often"><button type="button" data-cplan="' + i + '" data-v="sub" aria-pressed="false"><b>Subscribe</b><small>Travel packs \u00b7 ' + money(sub) + ' \u00b7 save 25%</small></button><button type="button" data-cplan="' + i + '" data-v="one" aria-pressed="true"><b>One time</b><small>' + money(+b.price) + '</small></button></div>'; }
   function line(b, i) { if (isItem(b)) return '<li class="cline cart-item"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + '</b><span>' + esc(mix(b)) + '</span>' + (canSub(b) ? planCtl(b, i) : bagOf(b) ? bagCtl(b, i) : '') + '<div class="cqty"><button type="button" data-cdec="' + i + '" aria-label="One fewer">\u2212</button><output>' + b.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more">+</button><button type="button" class="crm" data-crm="' + i + '">Remove</button></div></div><b class="cprice">' + (+b.price > 0 ? money(price(b) * b.qty) : "Price at launch") + '</b></li>'; if (isPod(b)) return '<li class="cline"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + '</b><span>' + esc(mix(b)) + ' · 15g protein per pod</span><div class="cqty"><button type="button" data-cdec="' + i + '" aria-label="One fewer bag">−</button><output>' + b.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more bag">+</button><a class="crm" href="' + P + 'products.html?pack=' + b.size + '&amp;flavor=' + encodeURIComponent(b.flavor) + '#pods-info">Edit flavor or size</a><button type="button" class="crm" data-crm="' + i + '">Remove</button></div></div><b class="cprice">' + money(price(b) * b.qty) + '</b></li>'; return '<li class="cline"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + "</b><span>" + mix(b) + "</span>" + planCtl(b, i) +
