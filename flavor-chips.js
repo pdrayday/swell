@@ -1,4 +1,4 @@
-// Flavor pickers are rounded pills in the flavor's color with a thin white outline, like the site's other buttons.
+// Bottles (build a box, bottle label) wear the bottle's flavor line; stick packs and gummies get rounded pills.
 // The picked flavor is bigger and lifted (ring.css).
 (() => {
   const C = {
@@ -8,10 +8,11 @@
   const PICK = '.st-card[data-gname] button, .sg-section button, .cr-all button, .caff-section button, .gummies-info button, .gm-flv button, .nfs-flav button, .fl h3 .nlink, #stick-mix .ps-portion label';
   function strip(b, c, ink) {
     const set = (k, v) => b.style.setProperty(k, v, 'important');
-    b.classList.add('fchip', 'fstrip');
+    const line = !!b.closest('.fl, .nfs-flav');
+    b.classList.add('fchip', 'fstrip'); b.classList.toggle('bline', line);
     b.style.setProperty('--fc', c); b.style.setProperty('--fi', ink);
     set('background', 'var(--fbg)');
-    set('border', '0'); set('box-shadow', 'var(--fsh)'); set('border-radius', '999px');
+    set('border', '0'); set('box-shadow', line ? 'none' : 'var(--fsh)'); set('border-radius', line ? '3px' : '999px');
     set('color', 'var(--fi)'); set('-webkit-text-fill-color', 'var(--fi)'); set('text-shadow', 'none');
     set('backdrop-filter', 'none'); set('-webkit-backdrop-filter', 'none');
   }
