@@ -5,6 +5,7 @@
   var STICKS = { 15: 81.99, 30: 111.99, 45: 142.99 };
   var TUBS = { "Creatine + Collagen": 54.99, "Super Greens": 24.99, "Energy": 24.99, "Protein": 29.99, "Health + Hydration": 24.99, "Nootropic": 24.99 };
   var PACKS = { "Super Greens": 79.99, "Energy": 79.99, "Protein": 119.99, "Health + Hydration": 79.99, "Nootropic": 84.99 };
+  var BAG_LABEL = "30-pack of 10";
   function gummyImage(src) {
     if (typeof src !== "string") return src;
     var image = src.split("?")[0];
@@ -14,10 +15,13 @@
   }
   function reprice(item) {
     var d = String(item.detail || ""), n = String(item.name || ""), m;
-    d = item.detail = d.replace(/^Container\b/, "Tub").replace(/^30-pack bag\b/, "30 travel packs").replace(/^30 packs of 10 gummies \u00b7 300 gummies per bag/, "30 travel packs of 10 gummies \u00b7 300 gummies");
+    // Normalize saved bag names before selecting the bag or tub price.
+    d = item.detail = d.replace(/^Container\b/, "Tub")
+      .replace(/\b30 (?:travel )?packs of 10 gummies \u00b7 300 gummies(?: per bag)?\b/, BAG_LABEL + " \u00b7 300 gummies")
+      .replace(/\b30(?:-pack bag| travel packs)\b/, BAG_LABEL);
     if (item.was) item.was.detail = String(item.was.detail || "").replace(/^Container\b/, "Tub");
     if (/Stick Packs$/.test(n)) { m = /(15|30|45)g/.exec(n + " " + d); item.price = STICKS[m ? m[1] : /protein-sticks\/15\//.test(item.img) ? 15 : /protein-sticks\/45\//.test(item.img) ? 45 : 30]; }
-    else if ((m = /^Lovely (.+) Gummies$/.exec(n))) { var t = /travel packs/.test(d) ? PACKS[m[1]] : TUBS[m[1]]; if (t) item.price = t; if (item.was && TUBS[m[1]]) item.was.price = TUBS[m[1]]; }
+    else if ((m = /^Lovely (.+) Gummies$/.exec(n))) { var t = d.includes(BAG_LABEL) ? PACKS[m[1]] : TUBS[m[1]]; if (t) item.price = t; if (item.was && TUBS[m[1]]) item.was.price = TUBS[m[1]]; }
   }
   var hadCreatineBag = false, hadSinglePouch = false, hadPetalPink = false;
   // Never turn a saved single into a full bag at a higher price.
@@ -51,7 +55,7 @@
         if (typeof item.img !== "string") return;
         var image = item.img.split("?")[0];
         if (/^img\/powders\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=pw2";
-        if (/^img\/protein-sticks\/(?:(?:15|45)\/)?[\w-]+-front\.webp$/.test(image)) item.img = image + "?v=pm1";
+        if (/^img\/protein-sticks\/(?:(?:15|45)\/)?[\w-]+-front\.webp$/.test(image)) item.img = image + "?v=satin8";
         if (image.startsWith("img/shakers/") && +item.price === 34.99 && /^3-pack\b/.test(item.detail || "")) item.price = 39.99;
         if (image.startsWith("img/shakers/") && (+item.price === 25 || +item.price === 14.99)) {
           item.price = 16.99;
@@ -95,9 +99,9 @@
   /* gummy containers that subscribe as the 30-pack bag (only bags clear 3x LTV:CAC for these) */
   var BAGS = { "Super Greens": ["greens", 79.99], "Energy": ["energy", 79.99], "Protein": ["protein", 119.99], "Health + Hydration": ["hydration", 79.99], "Nootropic": ["nootropic", 84.99] };
   function bagOf(b) { if (!isItem(b) || b.subOk || !/^Tub\b/.test(b.detail || "")) return null; var m = /^Lovely (.+) Gummies$/.exec(b.name || ""); return m && BAGS[m[1]] ? BAGS[m[1]] : null; }
-  function toBag(b) { var g = bagOf(b); if (!g) return; var fl = String(b.detail).split(" \u00b7 ").pop(); b.was = { price: b.price, detail: b.detail, img: b.img }; b.price = g[1]; b.detail = "30 travel packs \u00b7 " + fl; b.img = "img/pouches/" + g[0] + "-" + fl.toLowerCase().replace(/\s+/g, "-") + ".webp?v=gf5"; b.subOk = true; }
+  function toBag(b) { var g = bagOf(b); if (!g) return; var fl = String(b.detail).split(" \u00b7 ").pop(); b.was = { price: b.price, detail: b.detail, img: b.img }; b.price = g[1]; b.detail = BAG_LABEL + " \u00b7 " + fl; b.img = "img/pouches/" + g[0] + "-" + fl.toLowerCase().replace(/\s+/g, "-") + ".webp?v=gf5"; b.subOk = true; }
   function bagCtl(b, i) { var g = bagOf(b), sub = Math.round(g[1] * 75) / 100;
-    return '<div class="cplan" role="group" aria-label="How often"><button type="button" data-cplan="' + i + '" data-v="sub" aria-pressed="false"><b>Subscribe</b><small>Travel packs \u00b7 ' + money(sub) + ' \u00b7 save 25%</small></button><button type="button" data-cplan="' + i + '" data-v="one" aria-pressed="true"><b>One time</b><small>' + money(+b.price) + '</small></button></div>'; }
+    return '<div class="cplan" role="group" aria-label="How often"><button type="button" data-cplan="' + i + '" data-v="sub" aria-pressed="false"><b>Subscribe</b><small>' + BAG_LABEL + ' \u00b7 ' + money(sub) + ' \u00b7 save 25%</small></button><button type="button" data-cplan="' + i + '" data-v="one" aria-pressed="true"><b>One time</b><small>' + money(+b.price) + '</small></button></div>'; }
   function line(b, i) { if (isItem(b)) return '<li class="cline cart-item"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + '</b><span>' + esc(mix(b)) + '</span>' + (canSub(b) ? planCtl(b, i) : bagOf(b) ? bagCtl(b, i) : '') + '<div class="cqty"><button type="button" data-cdec="' + i + '" aria-label="One fewer">\u2212</button><output>' + b.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more">+</button><button type="button" class="crm" data-crm="' + i + '">Remove</button></div></div><b class="cprice">' + (+b.price > 0 ? money(price(b) * b.qty) : "Price at launch") + '</b></li>'; if (isPod(b)) return '<li class="cline"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + '</b><span>' + esc(mix(b)) + ' · 15g protein per pod</span><div class="cqty"><button type="button" data-cdec="' + i + '" aria-label="One fewer bag">−</button><output>' + b.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more bag">+</button><a class="crm" href="' + P + 'products.html?pack=' + b.size + '&amp;flavor=' + encodeURIComponent(b.flavor) + '#pods-info">Edit flavor or size</a><button type="button" class="crm" data-crm="' + i + '">Remove</button></div></div><b class="cprice">' + money(price(b) * b.qty) + '</b></li>'; return '<li class="cline"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + "</b><span>" + mix(b) + "</span>" + planCtl(b, i) +
     '<div class="cqty"><button type="button" data-cdec="' + i + '" aria-label="One fewer box">−</button><output>' + b.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more box">+</button><a class="crm" href="' + P + 'shop.html#build">Edit flavors</a><button type="button" class="crm" data-crm="' + i + '">Remove</button></div></div><b class="cprice">' + money(price(b) * b.qty) + "</b></li>"; }
   /* reward bar: free shipping + double points on 24-bottle boxes */
@@ -173,7 +177,7 @@
   function hq() { requestAnimationFrame(function () { document.querySelectorAll(".cdrawer .cimg img, #cartpage .cimg img, .cfree-pic img").forEach(hqOne); }); }
   function paint() { paint0(); hq(); }
   function paint0() { var c = get(), t = totals(c);
-    var notice = hadSinglePouch ? '<p class="pack-notice" role="status">We removed single pouches from your cart because they’re no longer available. <a href="' + P + 'products.html?package=pouch#st-grid">Shop travel packs</a></p>' : '';
+    var notice = hadSinglePouch ? '<p class="pack-notice" role="status">We removed single pouches from your cart because they’re no longer available. <a href="' + P + 'products.html?package=pouch#st-grid">Shop the ' + BAG_LABEL + '</a></p>' : '';
     if (hadCreatineBag) notice += '<p class="pack-notice" role="status">Creatine + Collagen pouches are no longer available. We removed them from your cart. <a href="' + P + 'products.html#gummies-info">View the 60-gummy tub</a></p>';
     if (hadPetalPink) notice += '<p class="pack-notice" role="status">The Petal Pink shaker is no longer available and was removed from your cart. <a href="' + P + 'products.html#shaker-info">Choose another color</a></p>';
     document.querySelectorAll(".cartcount").forEach(function (x) { x.hidden = !t.n; x.textContent = t.n; });

@@ -6,6 +6,31 @@
 .st-card [data-cnt] { white-space: nowrap; }
 .st-card .gummy-dose { display: block; }
 
+/* Preserve the photographed headroom above the tubs and resealable bags,
+   including on hover. The desktop cards vary in both width and height. */
+.st-card:is([data-gum], [data-cat="creatine"]):not(.powder-selected) .st-img.photo {
+  --lv: 0; /* Keep the surround matched to the photos during the site's tint cycle. */
+}
+.st-card:is([data-gum], [data-cat="creatine"]):not(.powder-selected) .st-img.photo > img {
+  object-fit: contain;
+  transform: none;
+}
+@media (min-width: 861px) {
+  .st-card:is([data-gum], [data-cat="creatine"]):not(.powder-selected) .st-img.photo > img {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    /* Feather just the empty pink border into the card background. */
+    mask-image: linear-gradient(to right, transparent, black 4% 96%, transparent),
+                linear-gradient(to bottom, transparent, black 4% 96%, transparent);
+    mask-composite: intersect;
+  }
+}
+
 /* Use the same 4:5 product frame for both formats. */
 button.pouch-zoom {
   display: block;
