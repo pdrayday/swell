@@ -2,13 +2,13 @@
 const base = new URL('../../', import.meta.url).href;
 const cards = [...document.querySelectorAll('[data-spin]')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Source photos are 408x1400; first/last opaque rows and bottle width per size, so the 3D bottle sits exactly on the photo.
-const FRAME = { 15: [601, 1399], 30: [217, 1396], 50: [72, 1397] }, WIDTH = { 15: 300, 30: 340, 50: 370 };
+// Source photos are 408x1400: every size is the same width (392px) and stands on row 1397, so the 3D bottle sits exactly on the photo.
+const PW = 392, FLOOR = 1397;
 const K = 1 / 1000, IW = 408, IH = 1400;
 let libs = null, profP = null;
 function lib() { return libs || (libs = Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=eb1')])); }
-function prof() { return profP || (profP = fetch(base + 'img/spin/profile.json?v=eb1').then(r => r.json())); }
-let prof15P = null; function prof15() { return prof15P || (prof15P = fetch(base + 'img/spin/profile15.json?v=eb1').then(r => r.json())); }
+function prof() { return profP || (profP = fetch(base + 'img/spin/profile.json?v=sz1').then(r => r.json())); }
+let prof15P = null; function prof15() { return prof15P || (prof15P = fetch(base + 'img/spin/profile15.json?v=sz1').then(r => r.json())); }
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
 if (cards.length && !reduce && hasGL()) cards.forEach(setup);
 
@@ -26,23 +26,22 @@ function setup(fl) {
     const scene = new THREE.Scene();
     // one studio for every size: matte shrink sleeve, satin cap, soft key light (see bottle.js)
     B.studio(THREE, scene, r, 'p');
-    const CAP = { cap0: 222, cap1: 350 }, CAP15 = { cap0: 607, cap1: 764 };
-    const geo = B.bottleGeometry(THREE, P, { K, ...CAP, depth: 0.03 }), geo15 = B.bottleGeometry(THREE, P15, { K, ...CAP15, depth: 0.03, capK: 128 / 157 }); // Mini cap the same height as the 30g cap
-    const mats = { 30: B.sleeveMaterial(THREE, null, P, CAP, 'p'), 15: B.sleeveMaterial(THREE, null, P15, CAP15, 'p') };
-    const mesh = new THREE.Mesh(geo, mats[30]); scene.add(mesh);
+    const SH = { 15: P15, 30: P, 50: P.p50 }, geos = {}, mats = {}, scales = {};
+    for (const p of [15, 30, 50]) { const o = SH[p], c = { cap0: o.cap0, cap1: o.cap1 }; geos[p] = B.bottleGeometry(THREE, o, { K, ...c, depth: 0.03 }); mats[p] = B.sleeveMaterial(THREE, null, o, c, 'p'); scales[p] = PW / 2 / Math.max(...o.r); }
+    const mesh = new THREE.Mesh(geos[30], mats[30]); scene.add(mesh);
     const cam = new THREE.OrthographicCamera(-IW / 2 * K, IW / 2 * K, 0, -IH * K, -5, 5); cam.position.set(0, 0, 2);
-    const y0 = P.y0, y1 = P.y0 + P.r.length - 1, loader = new THREE.TextureLoader(), texs = {};
+    const loader = new THREE.TextureLoader(), texs = {};
     const size = () => fl.dataset.p === '50' ? 50 : fl.dataset.p === '15' ? 15 : 30;
-    function frame(p) { if (p === 15) { mesh.geometry = geo15; mesh.scale.set(1, 1, 1); mesh.position.set(0, 0, 0); return; } mesh.geometry = geo; const f = FRAME[p], sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30]; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
+    function frame(p) { const k = scales[p]; mesh.geometry = geos[p]; mesh.scale.set(k, k, k); mesh.position.set(0, FLOOR * K * (k - 1), 0); }
     async function tex(p) {
-      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + 'eb1').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
+      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + 'sz1').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
       return texs[p];
     }
     async function apply() {
       const want = size();
       cv.style.display = '';
       const t = await tex(want);
-      if (size() !== want) return; const mat = mats[want === 15 ? 15 : 30]; mat.map = t; mat.needsUpdate = true; mesh.material = mat; frame(want); fl.classList.add('spinning'); }
+      if (size() !== want) return; const mat = mats[want]; mat.map = t; mat.needsUpdate = true; mesh.material = mat; frame(want); fl.classList.add('spinning'); }
     await apply();
     pic.style.position = 'relative'; pic.appendChild(cv);
     function fit() {

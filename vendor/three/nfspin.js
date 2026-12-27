@@ -1,8 +1,8 @@
 /* "What's in it" bottle: drag to spin, flavor + size tabs. Falls back to the static label image. */
 const root = document.querySelector('[data-nfspin]');
 const base = new URL('../../', import.meta.url).href;
-const FRAME = { 15: [217, 1396], 30: [217, 1396], 50: [72, 1397] }, WIDTH = { 15: 340, 30: 340, 50: 370 }, GL = { 15: '15g', 30: '30g', 50: '45g' }, NMP = { 15: 'Lovely Mini ', 30: 'Lovely ', 50: 'Lovely ' };
-const K = 1 / 1000, IW = 408, IH = 1400, CX = 192, CB = 1402, CTS = { 30: 205, 50: 60 }; let CT = 205;
+const PW = 357, GL = { 15: '15g', 30: '30g', 50: '45g' }, NMP = { 15: 'Lovely Mini ', 30: 'Lovely ', 50: 'Lovely ' };
+const K = 1 / 1000, IW = 408, IH = 1400, CX = 192, CT = 205; let CB = 1150;
 const NAMES = { choc: 'Chocolate', van: 'Vanilla', matcha: 'Matcha', cbutter: 'Cookie Butter', pb: 'Peanut Butter' };
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
 
@@ -28,31 +28,30 @@ if (root) {
 
   async function go() {
     const [THREE, { RoomEnvironment }, B] = await Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=eb1')]);
-    const [P, P15] = await Promise.all([fetch(base + 'img/spin/profile.json?v=eb1').then(x => x.json()), fetch(base + 'img/spin/profile15.json?v=eb1').then(x => x.json())]);
+    const [P, P15] = await Promise.all([fetch(base + 'img/spin/profile.json?v=sz1').then(x => x.json()), fetch(base + 'img/spin/profile15.json?v=sz1').then(x => x.json())]);
     const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.setClearColor(0, 0);
     const cv = r.domElement; cv.className = 'nfs-cv'; cv.setAttribute('role', 'img');
     const scene = new THREE.Scene();
     B.studio(THREE, scene, r, 'p');
-    const CAP = { cap0: 222, cap1: 350 }, CAP15 = { cap0: 607, cap1: 764 }, mats = { 30: B.sleeveMaterial(THREE, null, P, CAP, 'p'), 15: B.sleeveMaterial(THREE, null, P15, CAP15, 'p') };
-    const geo = B.bottleGeometry(THREE, P, { K, depth: 0.03 }), geo15 = B.bottleGeometry(THREE, P15, { K, cap0: 607, cap1: 764, depth: 0.03, capK: 128 / 157 });
-    const mesh = new THREE.Mesh(geo, mats[30]); scene.add(mesh);
+    // same width for every size, each one taller than the last (true to scale)
+    const SH = { 15: P15, 30: P, 50: P.p50 }, geos = {}, mats = {}, scales = {};
+    for (const p of [15, 30, 50]) { const o = SH[p], c = { cap0: o.cap0, cap1: o.cap1 }; geos[p] = B.bottleGeometry(THREE, o, { K, ...c, depth: 0.03 }); mats[p] = B.sleeveMaterial(THREE, null, o, c, 'p'); scales[p] = PW / 2 / Math.max(...o.r); }
+    const mesh = new THREE.Mesh(geos[30], mats[30]); scene.add(mesh);
     const cam = new THREE.OrthographicCamera(-CX * K, CX * K, -CT * K, -CB * K, -5, 5); cam.position.set(0, 0, 2);
-    const y0 = P.y0, y1 = P.y0 + P.r.length - 1, L = new THREE.TextureLoader(), cache = {};
+    const L = new THREE.TextureLoader(), cache = {};
     const maxA = Math.min(8, r.capabilities.getMaxAnisotropy());
     function load(u, color, off) {
       return cache[u] || (cache[u] = L.loadAsync(base + u).then(t => { if (color) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; if (off) t.offset.x = 0.5; t.anisotropy = maxA; return t; }));
     }
-    function frame(p) { CT = CTS[30]; cam.top = -CT * K; cam.updateProjectionMatrix(); fit(); if (p === 15) { mesh.geometry = geo15; mesh.scale.set(S15, S15, S15); mesh.position.set(0.03 * CX * K, (S15 - 1) * (P15.y0 + P15.r.length - 1) * K, 0); return; } mesh.geometry = geo; const f = FRAME[30], k = (FRAME[30][1] + 1 - FRAME[30][0]) / (FRAME[p][1] + 1 - FRAME[p][0]), sy = (f[1] + 1 - f[0]) / (y1 + 1 - y0), sx = WIDTH[p] / WIDTH[30] * k; mesh.scale.set(sx, sy, sx); mesh.position.set(0, -f[0] * K + y0 * K * sy, 0); }
-    // the Mini is shown larger in this close-up viewer so its back label reads as clearly as the 30g's
-    const S15 = 1.24;
+    function frame(p) { const k = scales[p], tall = p === 50 ? 50 : 30; mesh.geometry = geos[p]; mesh.scale.set(k, k, k); mesh.position.set(0, (SH[p].y0 * k - CT - 7) * K, 0); CB = Math.round(CT + 14 + SH[tall].r.length * scales[tall]); cam.bottom = -CB * K; cam.updateProjectionMatrix(); fit(); }
     let token = 0;
     async function show() {
       const my = ++token, f = state.f, p = state.p;
       stage.classList.add('nfs-loading');
-      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=' + 'eb1', true, true)]);
+      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=' + 'sz1', true, true)]);
       if (my !== token) return;
-      const mat = mats[p === 15 ? 15 : 30]; mat.map = map; mesh.material = mat; mat.needsUpdate = true; frame(p);
+      const mat = mats[p]; mat.map = map; mesh.material = mat; mat.needsUpdate = true; frame(p);
       cv.setAttribute('aria-label', NMP[p] + GL[p] + ' ' + NAMES[f] + ' bottle. Drag to turn it and read the Nutrition Facts.');
       stage.classList.remove('nfs-loading'); draw();
     }
