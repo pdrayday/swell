@@ -82,7 +82,7 @@
   }
   var SATIN = /hero_bd_[wm]_bg\d*\.webp/;
   /* multiply the satin by a coral filter: folds and highlights stay, only the colour turns red (matches the red box) */
-  var TONE = "color-mix(in srgb, #fff, #eba2c3 calc(var(--lv) * 100%))", VEIL = "linear-gradient(" + TONE + ", " + TONE + ")";
+  var TONE = "color-mix(in srgb, #fff, #f4a1c7 calc(var(--lv) * 100%))", VEIL = "linear-gradient(" + TONE + ", " + TONE + ")";
   function fixStyle(sd) {
     var props = []; for (var i = 0; i < sd.length; i++) props.push(sd[i]);
     props.forEach(function (p) {
@@ -113,7 +113,7 @@
       var d = el.__lvr; if (!d) { d = document.createElement("i"); d.className = "lv-red"; d.setAttribute("aria-hidden", "true"); el.insertBefore(d, el.firstChild); el.__lvr = d; }
       if (cs.position === "static") el.style.position = "relative";
       el.style.isolation = "isolate";
-      d.style.backgroundImage = "url(" + m[1].replace(/hero_bd_([wm])_bg\d*\.webp/, "hero_bd_$1_red.webp?v=6") + ")";
+      d.style.backgroundImage = "url(" + m[1].replace(/hero_bd_([wm])_bg\d*\.webp/, "hero_bd_$1_red.webp?v=eb1") + ")";
       d.style.backgroundSize = pick(cs.backgroundSize); d.style.backgroundPosition = pick(cs.backgroundPosition); d.style.backgroundRepeat = pick(cs.backgroundRepeat); d.style.backgroundAttachment = pick(cs.backgroundAttachment);
     });
   }
@@ -146,7 +146,7 @@
   }
   addEventListener("resize", function () { [].forEach.call(document.querySelectorAll("img"), function (im) { if (im.__lvi) syncImg(im); }); });
   var st2 = document.createElement("style");
-  st2.textContent = ".lv-red-img{position:absolute;margin:0 !important;max-width:none !important;pointer-events:none;opacity:var(--lv);z-index:1;user-select:none}html{background-color:color-mix(in srgb,#f4cfde,#d46d9b calc(var(--lv) * 100%)) !important}html body::before{background:color-mix(in srgb,#f4cfde,#d46d9b calc(var(--lv) * 100%)) !important}.lv-red{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--lv);border-radius:inherit;display:block}";
+  st2.textContent = ".lv-red-img{position:absolute;margin:0 !important;max-width:none !important;pointer-events:none;opacity:var(--lv);z-index:1;user-select:none}html{background-color:color-mix(in srgb,#f8ccdf,#e46fa8 calc(var(--lv) * 100%)) !important}html body::before{background:color-mix(in srgb,#f8ccdf,#e46fa8 calc(var(--lv) * 100%)) !important}.lv-red{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--lv);border-radius:inherit;display:block}";
   document.head.appendChild(st2);
   function run() {
     [].forEach.call(document.styleSheets, function (s) { if (s.ownerNode === st || s.ownerNode === st2) return; try { walk(s.cssRules); } catch (e) {} });
@@ -156,7 +156,7 @@
     });
   }
   /* the phone's status-bar strip and the browser tint follow the cycle too */
-  var meta = document.querySelector('meta[name="theme-color"]'); if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; meta.content = "#f4cfde"; document.head.appendChild(meta); }
+  var meta = document.querySelector('meta[name="theme-color"]'); if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; meta.content = "#f8ccdf"; document.head.appendChild(meta); }
   function tick() {
     var lv = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lv")) || 0;
     var a = [244, 207, 222], b = [212, 109, 155], c = a.map(function (v, i) { return Math.round(v + (b[i] - v) * lv); });

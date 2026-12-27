@@ -8,28 +8,28 @@
 
   var SHAKER_COLORS = ["dusty rose", "candy pink", "powder blush", "cherry red", "tangerine", "golden yellow", "sage", "emerald", "turquoise", "royal blue", "midnight navy", "lilac", "deep plum", "light tan", "espresso", "pearl gray", "charcoal", "black"];
   var ITEMS = [
-    { t: "Lovely Chocolate", d: "Like a chocolate milkshake. 15g, 30g or 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=pm1", k: "shake chocolate cocoa milkshake flavor 30g 45g protein bottle" },
-    { t: "Lovely Vanilla", d: "The everyday base. Great in coffee or a Ninja Creami.", url: "shop.html", img: "img/b_van.webp?v=pm1", k: "shake vanilla flavor coffee creami 30g 45g protein bottle" },
-    { t: "Lovely Cookie Butter", d: "Spiced speculoos cookie butter in a sweet cream base.", url: "shop.html", img: "img/b_cbutter.webp?v=pm1", k: "shake cookie butter biscoff speculoos dessert flavor 30g 45g protein bottle" },
-    { t: "Lovely Matcha", d: "The coffee-shop order with 30g protein. Natural caffeine from matcha.", url: "shop.html", img: "img/b_matcha.webp?v=pm1", k: "shake matcha green tea latte flavor caffeine 30g 45g protein bottle" },
-    { t: "Lovely Peanut Butter", d: "Salty-sweet, like a peanut butter milkshake. Contains peanuts.", url: "shop.html", img: "img/b_pb.webp?v=pm1", k: "shake peanut butter pb nut allergy flavor 30g 45g protein bottle" },
-    { t: "Lovely 45g", d: "The bigger deep rose 16oz bottle with 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=pm1", k: "45g fifty big bigger coral bottle 16oz more protein bulk gym" },
+    { t: "Lovely Chocolate", d: "Like a chocolate milkshake. 15g, 30g or 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=eb1", k: "shake chocolate cocoa milkshake flavor 30g 45g protein bottle" },
+    { t: "Lovely Vanilla", d: "The everyday base. Great in coffee or a Ninja Creami.", url: "shop.html", img: "img/b_van.webp?v=eb1", k: "shake vanilla flavor coffee creami 30g 45g protein bottle" },
+    { t: "Lovely Cookie Butter", d: "Spiced speculoos cookie butter in a sweet cream base.", url: "shop.html", img: "img/b_cbutter.webp?v=eb1", k: "shake cookie butter biscoff speculoos dessert flavor 30g 45g protein bottle" },
+    { t: "Lovely Matcha", d: "The coffee-shop order with 30g protein. Natural caffeine from matcha.", url: "shop.html", img: "img/b_matcha.webp?v=eb1", k: "shake matcha green tea latte flavor caffeine 30g 45g protein bottle" },
+    { t: "Lovely Peanut Butter", d: "Salty-sweet, like a peanut butter milkshake. Contains peanuts.", url: "shop.html", img: "img/b_pb.webp?v=eb1", k: "shake peanut butter pb nut allergy flavor 30g 45g protein bottle" },
+    { t: "Lovely 45g", d: "The bigger 16 oz bottle with 45g protein.", url: "shop.html", img: "img/b_choc.webp?v=eb1", k: "45g fifty big bigger coral bottle 16oz more protein bulk gym" },
     { t: "Build a box", d: "Mix flavors in a 12-pack or 24-pack. Subscribe and save, skip anytime.", url: "shop.html", k: "shop buy order box 24 pack 12 pack subscribe subscription price cost save delivery shipping" },
-    { t: "Lovely Super Greens Gummies", d: "60-gummy tub or a 30-pack of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#super-greens-info", img: "img/supergreens-v4/watermelon.png?v=gf5", gum: "greens", param: "greens", k: "pouch daily heart spirulina kale spinach broccoli mushrooms vitamin c" },
-    { t: "Lovely Protein Gummies", d: "60-gummy tub or a 30-pack of 10 gummies each (300 total). 2 g of protein per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#protein-gummies-info", img: "img/gummies-satin/protein/watermelon.webp?v=gf5", gum: "protein", param: "protein-gummies", k: "pouch daily heart whey fiber BCAAs" },
-    { t: "Lovely Energy Gummies", d: "60-gummy tub or a 30-pack of 10 gummies each (300 total). 5 mg of caffeine per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#caffeine-info", img: "img/gummies-satin/energy-shot/watermelon.webp?v=gf5", gum: "energy", param: "energy", k: "pouch daily shot heart L-carnitine L-theanine citicoline" },
-    { t: "Lovely Creatine + Collagen Gummies", d: "60-gummy tub. 2 to 3 gummies a day, with 3 g creatine and 300 mg collagen peptides in each. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#gummies-info", img: "img/gummies/watermelon_sm.webp?v=gf5", gum: "creatine", param: "creatine-gummies", k: "daily heart chew jar" },
+    { t: "Lovely Super Greens Gummies", d: "60-gummy tub or a 30-pack of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#super-greens-info", img: "img/supergreens-v4/watermelon.png?v=eb1", gum: "greens", param: "greens", k: "pouch daily heart spirulina kale spinach broccoli mushrooms vitamin c" },
+    { t: "Lovely Protein Gummies", d: "60-gummy tub or a 30-pack of 10 gummies each (300 total). 2 g of protein per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#protein-gummies-info", img: "img/gummies-satin/protein/watermelon.webp?v=eb1", gum: "protein", param: "protein-gummies", k: "pouch daily heart whey fiber BCAAs" },
+    { t: "Lovely Energy Gummies", d: "60-gummy tub or a 30-pack of 10 gummies each (300 total). 5 mg of caffeine per gummy. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#caffeine-info", img: "img/gummies-satin/energy-shot/watermelon.webp?v=eb1", gum: "energy", param: "energy", k: "pouch daily shot heart L-carnitine L-theanine citicoline" },
+    { t: "Lovely Creatine + Collagen Gummies", d: "60-gummy tub. 2 to 3 gummies a day, with 3 g creatine and 300 mg collagen peptides in each. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#gummies-info", img: "img/gummies/watermelon_sm.webp?v=eb1", gum: "creatine", param: "creatine-gummies", k: "daily heart chew jar" },
     { t: "Ninja Creami recipes", d: "Turn a Lovely into protein ice cream at home.", url: "products.html#creami", k: "ninja creami recipe ice cream homemade freeze pint milkshake sorbet" },
-    { t: "Lovely Health + Hydration Gummies", d: "60-gummy tub or a 30-pack of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#hydration-info", img: "img/gummies-satin/hydration/watermelon.webp?v=gf5", gum: "hydration", param: "hydration", k: "pouch daily heart electrolytes magnesium zinc vitamin C" },
-    { t: "Lovely Mini", d: "Lovely Mini: a little 8 fl oz bottle with 15g protein, in all five flavors.", url: "shop.html?p=15", img: "img/mini/van_tile.webp?v=pm1", k: "mini small little bottle 15g 8 oz kids snack lunchbox vanilla chocolate peanut butter cookie butter matcha" },
-    { t: "Lovely Protein Stick Packs", d: "30 sticks per bag with 15g, 30g or 45g protein each, in five flavors.", url: "products.html#protein-sticks", img: "img/protein-sticks/chocolate-front.webp?v=satin8", k: "15g 30g 45g protein powder sticks packets sachets chocolate vanilla matcha peanut butter cookie butter" },
-    { t: "Lovely Shaker Bottle", d: "18 colors, outline or filled logo. $16.99 each or $39.99 for a matching 3-pack.", url: "products.html#shaker-info", img: "img/shakers/powder-blush-filled.webp?v=bg2", shaker: true, k: "shakers accessories protein satin solid outlined orange green grey three 3 pack trio " + SHAKER_COLORS.join(" ") },
+    { t: "Lovely Health + Hydration Gummies", d: "60-gummy tub or a 30-pack of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#hydration-info", img: "img/gummies-satin/hydration/watermelon.webp?v=eb1", gum: "hydration", param: "hydration", k: "pouch daily heart electrolytes magnesium zinc vitamin C" },
+    { t: "Lovely Mini", d: "Lovely Mini: a little 8 fl oz bottle with 15g protein, in all five flavors.", url: "shop.html?p=15", img: "img/mini/van_tile.webp?v=eb1", k: "mini small little bottle 15g 8 oz kids snack lunchbox vanilla chocolate peanut butter cookie butter matcha" },
+    { t: "Lovely Protein Stick Packs", d: "30 sticks per bag with 15g, 30g or 45g protein each, in five flavors.", url: "products.html#protein-sticks", img: "img/protein-sticks/chocolate-front.webp?v=eb1", k: "15g 30g 45g protein powder sticks packets sachets chocolate vanilla matcha peanut butter cookie butter" },
+    { t: "Lovely Shaker Bottle", d: "18 colors, outline or filled logo. $16.99 each or $39.99 for a matching 3-pack.", url: "products.html#shaker-info", img: "img/shakers/powder-blush-filled.webp?v=eb1", shaker: true, k: "shakers accessories protein satin solid outlined orange green grey three 3 pack trio " + SHAKER_COLORS.join(" ") },
     { t: "All products", d: "Protein milkshakes, gummies, powders, protein stick packs and shaker bottles.", url: "products.html", k: "products everything catalog" },
-    { t: "Lovely Pass", d: "One membership for your box and the Lovely fridge. Member prices and points.", url: "index.html#lovelypass", img: "img/shot_pass.webp?v=31", k: "pass membership member points rewards free shake qr code app" },
-    { t: "Lovely Nootropic Gummies", d: "60-gummy tub or a 30-pack of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#nootropic-info", img: "img/gummies-satin/nootropic/watermelon.webp?v=gf5", gum: "nootropic", param: "nootropic", k: "pouch daily heart lion's mane lions mane cordyceps reishi maitake chaga coriolus mushrooms" },
-    { t: "Lovely Creatine + Collagen Powder", d: "Mix with water. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#gummies-info", img: "img/powders/creatine-watermelon.webp?v=pw2", powder: true, param: "creatine-gummies", k: "scoop tub monohydrate peptides" },
-    { t: "Lovely Super Greens Powder", d: "Mix with water. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#super-greens-info", img: "img/powders/greens-watermelon.webp?v=pw2", powder: true, param: "greens", k: "scoop tub spirulina kale spinach broccoli mushrooms vitamin c" },
-    { t: "Find a Lovely fridge", d: "Grab a cold Lovely at studios, gyms and campuses.", url: "index.html#find", img: "img/shot_map.webp?v=30r", k: "fridge find near me location map store where buy cold studio gym campus" },
+    { t: "Lovely Pass", d: "One membership for your box and the Lovely fridge. Member prices and points.", url: "index.html#lovelypass", img: "img/shot_pass.webp?v=eb1", k: "pass membership member points rewards free shake qr code app" },
+    { t: "Lovely Nootropic Gummies", d: "60-gummy tub or a 30-pack of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#nootropic-info", img: "img/gummies-satin/nootropic/watermelon.webp?v=eb1", gum: "nootropic", param: "nootropic", k: "pouch daily heart lion's mane lions mane cordyceps reishi maitake chaga coriolus mushrooms" },
+    { t: "Lovely Creatine + Collagen Powder", d: "Mix with water. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#gummies-info", img: "img/powders/creatine-watermelon.webp?v=eb1", powder: true, param: "creatine-gummies", k: "scoop tub monohydrate peptides" },
+    { t: "Lovely Super Greens Powder", d: "Mix with water. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#super-greens-info", img: "img/powders/greens-watermelon.webp?v=eb1", powder: true, param: "greens", k: "scoop tub spirulina kale spinach broccoli mushrooms vitamin c" },
+    { t: "Find a Lovely fridge", d: "Grab a cold Lovely at studios, gyms and campuses.", url: "index.html#find", img: "img/shot_map.webp?v=eb1", k: "fridge find near me location map store where buy cold studio gym campus" },
     { t: "Stock Lovely at your studio", d: "Own a studio or gym? Get a Lovely fridge.", url: "index.html#host", k: "studio owner gym host fridge wholesale stock business partner" },
     { t: "Become an affiliate", d: "Creators and instructors earn commission.", url: "affiliate.html", k: "affiliate ambassador creator influencer commission earn partner code" },
     { t: "About Lovely", d: "Why we made the shake you actually want to drink.", url: "about.html", k: "about story founder company brand who" },
@@ -97,42 +97,42 @@
   }
 
   var css = "" +
-    ".srch-btn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--fg,#a0225a);cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}" +
-    ".srch-btn .sav{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--surface,#f4c0d5);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}" +
+    ".srch-btn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--fg,#b52b6b);cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}" +
+    ".srch-btn .sav{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--surface,#f8bed6);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}" +
     ".srch-btn:active .sav{transform:scale(.9)}" +
     ".srch-btn.srch-m{display:none}" +
     "@media (max-width:1100px){.srch-btn.srch-m{display:grid}.srch-btn.srch-d{display:none}}" +
-    ".srch-scrim{position:fixed;inset:0;z-index:95;background:rgba(20,8,13,.42);opacity:0;transition:opacity .25s}" +
+    ".srch-scrim{position:fixed;inset:0;z-index:95;background:rgba(21,8,13,.42);opacity:0;transition:opacity .25s}" +
     ".srch-open .srch-scrim{opacity:1}" +
-    ".srch{position:fixed;z-index:96;left:50%;top:calc(14px + env(safe-area-inset-top,0px));width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 28px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;background:var(--bg,#f8cdde);border-radius:26px;box-shadow:0 30px 70px -20px rgba(40,10,23,.55);transform:translate(-50%,-14px) scale(.98);opacity:0;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s;overflow:hidden}" +
+    ".srch{position:fixed;z-index:96;left:50%;top:calc(14px + env(safe-area-inset-top,0px));width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 28px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;background:var(--bg,#fbcbdf);border-radius:26px;box-shadow:0 30px 70px -20px rgba(38,12,23,.55);transform:translate(-50%,-14px) scale(.98);opacity:0;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s;overflow:hidden}" +
     ".srch-open .srch{transform:translate(-50%,0);opacity:1}" +
-    ".srch-bar{display:flex;align-items:center;gap:10px;margin:12px;padding:0 8px 0 16px;height:56px;border-radius:999px;background:#fff;color:#a0225a;flex:none}" +
+    ".srch-bar{display:flex;align-items:center;gap:10px;margin:12px;padding:0 8px 0 16px;height:56px;border-radius:999px;background:#fff;color:#b52b6b;flex:none}" +
     ".srch-bar svg{flex:none;opacity:.7}" +
-    ".srch-bar input{flex:1;min-width:0;border:0;outline:none;background:none;font:500 17px/1.2 var(--body,system-ui);color:#a0225a}" +
-    ".srch-bar input::placeholder{color:#d87ca5}" +
-    ".srch-x{border:0;background:var(--surface,#f4c0d5);color:#a0225a;width:38px;height:38px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;flex:none}" +
+    ".srch-bar input{flex:1;min-width:0;border:0;outline:none;background:none;font:500 17px/1.2 var(--body,system-ui);color:#b52b6b}" +
+    ".srch-bar input::placeholder{color:#e97db2}" +
+    ".srch-x{border:0;background:var(--surface,#f8bed6);color:#b52b6b;width:38px;height:38px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;flex:none}" +
     ".srch-body{overflow-y:auto;padding:0 12px 14px;overscroll-behavior:contain}" +
-    ".srch-h{font:700 11.5px/1 var(--body,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#a0225a!important;-webkit-text-fill-color:#a0225a!important;margin:14px 6px 8px}" +
+    ".srch-h{font:700 11.5px/1 var(--body,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#b52b6b!important;-webkit-text-fill-color:#b52b6b!important;margin:14px 6px 8px}" +
     ".srch-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px}" +
-    ".srch-chips button{border:0;border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.55);color:#a0225a;font:600 13.5px/1 var(--body,system-ui);cursor:pointer}" +
-    ".srch-ans{background:#fff;border-radius:18px;padding:16px 18px;color:#a0225a}" +
-    ".srch-ans>b{display:block;font:700 18px/1.25 var(--display,Georgia,serif);color:#a0225a;margin-bottom:6px}" +
-    ".srch-ans p{margin:0;font-size:15px;line-height:1.5;color:#9e255b}" +
-    ".srch-ans a{display:inline-block;margin-top:8px;font:700 13.5px var(--body,system-ui);color:#a0225a}" +
+    ".srch-chips button{border:0;border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.55);color:#b52b6b;font:600 13.5px/1 var(--body,system-ui);cursor:pointer}" +
+    ".srch-ans{background:#fff;border-radius:18px;padding:16px 18px;color:#b52b6b}" +
+    ".srch-ans>b{display:block;font:700 18px/1.25 var(--display,Georgia,serif);color:#b52b6b;margin-bottom:6px}" +
+    ".srch-ans p{margin:0;font-size:15px;line-height:1.5;color:#b42d6b}" +
+    ".srch-ans a{display:inline-block;margin-top:8px;font:700 13.5px var(--body,system-ui);color:#b52b6b}" +
     ".srch-list{display:grid;gap:6px}" +
-    ".srch-it{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:#a0225a}" +
+    ".srch-it{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:#b52b6b}" +
     ".srch-it:hover,.srch-it:focus-visible{background:#fff;outline:none}" +
     ".srch-it .ic{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden}" +
     ".srch-it .ic img{width:40px!important;height:40px!important;max-height:40px!important;object-fit:contain!important}" +
     ".srch-it .tx>b{display:block;font:700 15px/1.25 var(--body,system-ui)}" +
-    ".srch-it .tx>span{display:block;font-size:13px;line-height:1.35;color:#a0225a}" +
-    ".srch-faq{display:block;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:#a0225a}" +
+    ".srch-it .tx>span{display:block;font-size:13px;line-height:1.35;color:#b52b6b}" +
+    ".srch-faq{display:block;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:#b52b6b}" +
     ".srch-faq:hover,.srch-faq:focus-visible{background:#fff;outline:none}" +
     ".srch-faq>b{display:block;font:700 14.5px/1.3 var(--body,system-ui)}" +
-    ".srch-faq>span{display:block;font-size:13px;line-height:1.4;color:#a0225a;margin-top:3px}" +
+    ".srch-faq>span{display:block;font-size:13px;line-height:1.4;color:#b52b6b;margin-top:3px}" +
     ".srch-bar input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}" +
-    ".srch-none{padding:14px 8px;color:#a0225a;font-size:15px}" +
-    ".srch-none a{color:#a0225a;font-weight:700}" +
+    ".srch-none{padding:14px 8px;color:#b52b6b;font-size:15px}" +
+    ".srch-none a{color:#b52b6b;font-weight:700}" +
     "html.srch-lock,html.srch-lock body{overflow:hidden}" +
     "@media (max-width:560px){.srch{top:calc(8px + env(safe-area-inset-top,0px));width:calc(100vw - 16px);border-radius:22px}.srch-bar{margin:10px;height:52px}}" +
     "@media (prefers-reduced-motion:reduce){.srch,.srch-scrim{transition:none}}";
@@ -190,7 +190,7 @@
       var filled = !/\b(?:outline|outlined)\b/.test(query);
       var key = colors.length === 1 ? colors[0].replace(/ /g, "-") : "powder-blush";
       return Object.assign({}, it, {
-        img: "img/shakers/" + key + (filled ? "-filled" : "") + ".webp?v=bg2", trio: trio,
+        img: "img/shakers/" + key + (filled ? "-filled" : "") + ".webp?v=eb1", trio: trio,
         url: "products.html?shaker=" + key + (trio ? "&pack=3" : "") + (filled ? "&logo=filled" : "&logo=outline") + "#shaker-info"
       });
     }
@@ -201,7 +201,7 @@
     var flavor = matches.length === 1 ? matches[0].replace(" ", "-") : "watermelon";
     var img;
     if (pouch) {
-      img = "img/pouches/" + it.gum + "-" + flavor + ".webp?v=gf5";
+      img = "img/pouches/" + it.gum + "-" + flavor + ".webp?v=eb1";
     } else {
       var shortName = { "blue-raspberry": "blue", "sour-apple": "apple" };
       img = it.img.replace("watermelon", it.gum === "creatine" && shortName[flavor] || flavor);

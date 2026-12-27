@@ -21,8 +21,8 @@
     document.querySelectorAll(PICK).forEach(b => {
       if (b.classList.contains('fstrip') || b.closest('.gummy-pack, .shaker-colors, .ps-size')) return;
       const t = (b.dataset.v || b.textContent).trim().toLowerCase(), c = C[t];
-      if (c) strip(b, c, c === '#ffffff' ? '#a0225a' : '#fff');
-      else if (t === 'your flavors') strip(b, b.style.getPropertyValue('--fc') || '#a0225a', b.style.getPropertyValue('--fi') || '#fff');
+      if (c) strip(b, c, c === '#ffffff' ? '#b52b6b' : '#fff');
+      else if (t === 'your flavors') strip(b, b.style.getPropertyValue('--fc') || '#b52b6b', b.style.getPropertyValue('--fi') || '#fff');
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
