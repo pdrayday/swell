@@ -44,7 +44,7 @@
     const trio = count === '3';
     const price = trio ? '39.99' : '16.99';
     const filled = logo === 'filled';
-    const src = 'img/shakers/' + key + (filled ? '-filled' : '') + '.webp?v=eb1';
+    const src = 'img/shakers/' + key + (filled ? '-filled' : '') + '.webp?v=ws2';
     views.forEach(root => {
       const photo = root.querySelector('.shaker-photo');
       photo.classList.toggle('shaker-trio', trio);
