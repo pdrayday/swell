@@ -2,13 +2,13 @@
 const base = new URL('../../', import.meta.url).href;
 const cards = [...document.querySelectorAll('[data-spin]')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Source photos are 408x1400: every size is the same width (392px) and stands on row 1397, so the 3D bottle sits exactly on the photo.
-const PW = 392, FLOOR = 1397;
+// Source photos are 408x1400: each size keeps its real width (45g = 392px) and stands on row 1397, so the 3D bottle sits exactly on the photo.
+const PW = { 15: 363.2, 30: 377.6, 50: 392 }, FLOOR = 1397;
 const K = 1 / 1000, IW = 408, IH = 1400;
 let libs = null, profP = null;
 function lib() { return libs || (libs = Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=eb1')])); }
-function prof() { return profP || (profP = fetch(base + 'img/spin/profile.json?v=sz1').then(r => r.json())); }
-let prof15P = null; function prof15() { return prof15P || (prof15P = fetch(base + 'img/spin/profile15.json?v=sz1').then(r => r.json())); }
+function prof() { return profP || (profP = fetch(base + 'img/spin/profile.json?v=sp1').then(r => r.json())); }
+let prof15P = null; function prof15() { return prof15P || (prof15P = fetch(base + 'img/spin/profile15.json?v=sp1').then(r => r.json())); }
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
 if (cards.length && !reduce && hasGL()) cards.forEach(setup);
 
@@ -27,14 +27,14 @@ function setup(fl) {
     // one studio for every size: matte shrink sleeve, satin cap, soft key light (see bottle.js)
     B.studio(THREE, scene, r, 'p');
     const SH = { 15: P15, 30: P, 50: P.p50 }, geos = {}, mats = {}, scales = {};
-    for (const p of [15, 30, 50]) { const o = SH[p], c = { cap0: o.cap0, cap1: o.cap1 }; geos[p] = B.bottleGeometry(THREE, o, { K, ...c, depth: 0.03 }); mats[p] = B.sleeveMaterial(THREE, null, o, c, 'p'); scales[p] = PW / 2 / Math.max(...o.r); }
+    for (const p of [15, 30, 50]) { const o = SH[p], c = { cap0: o.cap0, cap1: o.cap1 }; geos[p] = B.bottleGeometry(THREE, o, { K, ...c, depth: 0.03 }); mats[p] = B.sleeveMaterial(THREE, null, o, c, 'p'); scales[p] = PW[p] / 2 / Math.max(...o.r); }
     const mesh = new THREE.Mesh(geos[30], mats[30]); scene.add(mesh);
     const cam = new THREE.OrthographicCamera(-IW / 2 * K, IW / 2 * K, 0, -IH * K, -5, 5); cam.position.set(0, 0, 2);
     const loader = new THREE.TextureLoader(), texs = {};
     const size = () => fl.dataset.p === '50' ? 50 : fl.dataset.p === '15' ? 15 : 30;
     function frame(p) { const k = scales[p]; mesh.geometry = geos[p]; mesh.scale.set(k, k, k); mesh.position.set(0, FLOOR * K * (k - 1), 0); }
     async function tex(p) {
-      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + 'sz1').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
+      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + 'sp1').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
       return texs[p];
     }
     async function apply() {
