@@ -1,7 +1,7 @@
 /* "What's in it" bottle: drag to spin, flavor + size tabs. Falls back to the static label image. */
 const root = document.querySelector('[data-nfspin]');
 const base = new URL('../../', import.meta.url).href;
-const PW = { 15: 330.8, 30: 343.9, 50: 357 }, GL = { 15: '15g', 30: '30g', 50: '45g' }, NMP = { 15: 'Lovely Mini ', 30: 'Lovely ', 50: 'Lovely ' };
+const PW = { 15: 294.3, 30: 319.1, 50: 357 }, GL = { 15: '15g', 30: '30g', 50: '45g' }, NMP = { 15: 'Lovely Mini ', 30: 'Lovely ', 50: 'Lovely ' };
 const K = 1 / 1000, IW = 408, IH = 1400, CX = 192, CT = 205; let CB = 1150;
 const NAMES = { choc: 'Chocolate', van: 'Vanilla', matcha: 'Matcha', cbutter: 'Cookie Butter', pb: 'Peanut Butter' };
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
@@ -28,7 +28,7 @@ if (root) {
 
   async function go() {
     const [THREE, { RoomEnvironment }, B] = await Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=eb1')]);
-    const [P, P15] = await Promise.all([fetch(base + 'img/spin/profile.json?v=sp1').then(x => x.json()), fetch(base + 'img/spin/profile15.json?v=sp1').then(x => x.json())]);
+    const [P, P15] = await Promise.all([fetch(base + 'img/spin/profile.json?v=sz1').then(x => x.json()), fetch(base + 'img/spin/profile15.json?v=sz1').then(x => x.json())]);
     const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.setClearColor(0, 0);
     const cv = r.domElement; cv.className = 'nfs-cv'; cv.setAttribute('role', 'img');
@@ -49,7 +49,7 @@ if (root) {
     async function show() {
       const my = ++token, f = state.f, p = state.p;
       stage.classList.add('nfs-loading');
-      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=' + 'sp1', true, true)]);
+      const [map] = await Promise.all([load('img/spin/hi/' + f + p + '.webp?v=' + 'sz1', true, true)]);
       if (my !== token) return;
       const mat = mats[p]; mat.map = map; mesh.material = mat; mat.needsUpdate = true; frame(p);
       cv.setAttribute('aria-label', NMP[p] + GL[p] + ' ' + NAMES[f] + ' bottle. Drag to turn it and read the Nutrition Facts.');
