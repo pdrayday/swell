@@ -3,7 +3,7 @@
   if (!window.matchMedia) return;
   var mq = matchMedia('(max-width: 860px)'), el, timer, last = null;
   function box() { try { return JSON.parse(localStorage.getItem('swell-box')) || {}; } catch (e) { return {}; } }
-  function img(k) { var b = k.replace(/~(15|50)$/, ''); return /~50$/.test(k) ? 'img/sw_' + b + '.webp?v=sz4' : /~15$/.test(k) ? 'img/mb_' + b + '.webp?v=sz4' : 'img/b_' + b + '.webp?v=sz4'; }
+  function img(k) { var b = k.replace(/~(15|50)$/, ''); return /~50$/.test(k) ? 'img/sw_' + b + '.webp?v=sz5' : /~15$/.test(k) ? 'img/mb_' + b + '.webp?v=sz5' : 'img/b_' + b + '.webp?v=sz5'; }
   function list(bx) { var a = []; for (var k in (bx.items || {})) for (var i = 0; i < bx.items[k]; i++) a.push(k); return a; }
   var NM = { choc: 'Chocolate', van: 'Vanilla', matcha: 'Matcha', cbutter: 'Cookie Butter', pb: 'Peanut Butter' };
   function names(a) { var c = {}; a.forEach(function (k) { k = k.replace(/~(15|50)$/, ''); c[k] = (c[k] || 0) + 1; }); return Object.keys(c).map(function (k) { return '<span>' + (NM[k] || k) + ' × ' + c[k] + '</span>'; }).join(' '); }
