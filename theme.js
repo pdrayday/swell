@@ -9,7 +9,7 @@
   var R = document.documentElement;
   var P = 8000; /* each section holds a shade for 8 s, like the pitch deck hero */
   var PLAN = [
-    /* none: the landing screen stays near-white pink like the rest of the site */
+    { sel: ".hstage", c: "sec-pl" }
   ];
   var EZ = "cubic-bezier(.25,.5,.4,1)", EZB = "cubic-bezier(.45,.05,.55,.95)";
   var COLP = ["color", "-webkit-text-fill-color", "fill", "stroke"];
