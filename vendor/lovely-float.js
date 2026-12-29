@@ -9,7 +9,7 @@
     "[data-lfloat]>:not(.lfloat):not(.lv-red){position:relative;z-index:1}" +
     ".lfloat i{position:absolute;display:block;aspect-ratio:1110/456;-webkit-mask:url(" + P + "img/icons/logo.svg) center/contain no-repeat;mask:url(" + P + "img/icons/logo.svg) center/contain no-repeat;" +
     "animation:lf-drift var(--d,14s) ease-in-out var(--dl,0s) infinite;will-change:transform}" +
-    ".lfloat i.w{background:#fff;filter:drop-shadow(0 2px 10px rgba(136,27,79,.18))}" +
+    ".lfloat i.w{background:#fff;filter:drop-shadow(0 2px 10px rgba(218,77,148,.18))}" +
     ".lfloat i.p{background:color-mix(in srgb,#e469a3,#e471a9 calc(var(--lv,0)*100%))}" +
     "@keyframes lf-drift{0%,100%{transform:translate(0,0) rotate(var(--r0,0deg))}25%{transform:translate(var(--ax),var(--ay)) rotate(var(--r1,0deg))}50%{transform:translate(var(--bx),var(--by)) rotate(var(--r0,0deg))}75%{transform:translate(var(--cx),var(--cy)) rotate(var(--r1,0deg))}}" +
     ".lfloat i.t{left:0;top:0;animation:lf-travel var(--d,24s) linear var(--dl,0s) infinite}" +

@@ -1,6 +1,6 @@
 /* Lovely Protein Stick Packs: the card and section reuse the gummy layout; the facts sheet reuses the gummy sheet. */
 /* bag count beside the title */
-html body .st-card .st-body h3 .st-n { display: inline-block; margin-left: .35em; font: 600 13px/1.2 var(--body); letter-spacing: 0; color: #b52b6b !important; -webkit-text-fill-color: #b52b6b !important; text-shadow: none !important; white-space: nowrap; }
+html body .st-card .st-body h3 .st-n { display: inline-block; margin-left: .35em; font: 600 13px/1.2 var(--body); letter-spacing: 0; color: #da4d94 !important; -webkit-text-fill-color: #da4d94 !important; text-shadow: none !important; white-space: nowrap; }
 @media (max-width: 860px) { html body .st-card .st-body h3 .st-n { margin-left: 0; } }
 #protein-sticks { scroll-margin-top: calc(var(--hh, 66px) + 10px); }
 #protein-sticks .ps-zoomable { cursor: zoom-in; }
@@ -28,7 +28,7 @@ html body .st-card .st-body h3 .st-n { display: inline-block; margin-left: .35em
 
 /* Mixed bags use the same flavor pills and the existing label viewer. */
 .ps-sheet .ps-sample { display: flex; gap: 12px; align-items: center; margin: 8px 0 12px; font-size: 14px; font-weight: 600; }
-.ps-sheet .ps-sample select { flex: 1; min-width: 0; padding: 7px 12px; border: 1px solid #fff; border-radius: 20px; color: #a72a62; background: #fff5f9; font-size: 16px; }
+.ps-sheet .ps-sample select { flex: 1; min-width: 0; padding: 7px 12px; border: 1px solid #fff; border-radius: 20px; color: #da4d94; background: #fff5f9; font-size: 16px; }
 .ps-sheet .ps-reference { font-size: 14px; margin-bottom: 12px; }
 .ps-sheet .ps-flavor-guide { margin-top: 12px; }
 .ps-sheet .ps-flavor-guide p { margin-top: 4px; }
@@ -41,21 +41,21 @@ html:has(#stick-mix[open]) { overflow: hidden; }
 #stick-mix h2 em { font-style: italic; }
 #stick-mix .sh-r button:not(.sh-add) { cursor: pointer; border: 0; color: inherit; padding: 0; background: none; }
 #stick-mix button:disabled { cursor: default; opacity: .43; }
-#stick-mix :focus-visible { outline: 2px solid #b52b6b; outline-offset: 1px; }
-#stick-mix .sh-r { color: #aa2963; }
+#stick-mix :focus-visible { outline: 2px solid #da4d94; outline-offset: 1px; }
+#stick-mix .sh-r { color: #da4d94; }
 #stick-mix .ps-progress { display: flex; gap: 14px; align-items: center; padding-right: 48px; }
 #stick-mix .ps-progress strong { flex: 1; font-size: 17px; font-variant-numeric: tabular-nums; }
 #stick-mix .ps-progress button { padding: 7px 0; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 #stick-mix .ps-bar { background: #fff; height: 7px; border-radius: 7px; margin: 4px 0 12px; }
-#stick-mix .ps-bar::before { content: ''; display: block; border-radius: inherit; width: var(--filled); background: #c73678; height: 100%; }
+#stick-mix .ps-bar::before { content: ''; display: block; border-radius: inherit; width: var(--filled); background: #da4d94; height: 100%; }
 #stick-mix .ps-portion { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; gap: 6px; background: rgba(255,255,255,.55); border-radius: 16px; }
 #stick-mix .ps-portion + .ps-portion { margin-top: 8px; }
 #stick-mix .ps-portion label { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
-#stick-mix .ps-portion label::before { content: ''; flex: none; width: 16px; height: 16px; background: var(--dot); border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(181,43,107,.4); }
-#stick-mix .ps-step { display: flex; border-radius: 99px; border: 1px solid rgba(181,43,107,.18); background: #fff; }
-#stick-mix .ps-step button { width: 38px; height: 38px; border-radius: 50%; font-size: 21px; line-height: 1; color: #b52b6b; -webkit-text-fill-color: #b52b6b; }
+#stick-mix .ps-portion label::before { content: ''; flex: none; width: 16px; height: 16px; background: var(--dot); border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(218,77,148,.4); }
+#stick-mix .ps-step { display: flex; border-radius: 99px; border: 1px solid rgba(218,77,148,.18); background: #fff; }
+#stick-mix .ps-step button { width: 38px; height: 38px; border-radius: 50%; font-size: 21px; line-height: 1; color: #da4d94; -webkit-text-fill-color: #da4d94; }
 #stick-mix .ps-step button:not(:disabled):hover { background: #fde2ee; }
-#stick-mix input { appearance: textfield; width: 38px; border: 0; padding: 0; font-size: 16px; font-weight: 700; text-align: center; background: transparent; color: #aa2963; -webkit-text-fill-color: #aa2963; }
+#stick-mix input { appearance: textfield; width: 38px; border: 0; padding: 0; font-size: 16px; font-weight: 700; text-align: center; background: transparent; color: #da4d94; -webkit-text-fill-color: #da4d94; }
 #stick-mix input::-webkit-inner-spin-button, #stick-mix input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 #stick-mix .ps-guide, #stick-mix .ps-plan { font-size: 13px; line-height: 1.4; margin-top: 12px; }
 #stick-mix .ps-plan { text-align: center; text-wrap: balance; margin-top: 8px; }

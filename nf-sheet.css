@@ -4,7 +4,7 @@
 .gummy-facts .gf-photo { position: relative; }
 .gummy-facts .gf-zoom {
   position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 50%;
-  display: grid; place-items: center; background: #fff; color: #b52b6b;
+  display: grid; place-items: center; background: #fff; color: #da4d94;
   box-shadow: 0 6px 14px -8px rgba(85,15,47,.5); pointer-events: none;
 }
 .gummy-facts .gf-zoom svg { display: block; }

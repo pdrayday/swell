@@ -533,7 +533,7 @@
     // Save the original product copy so the gummy directions return on switching back.
     const copy = [];
     function alternate(element, text) {
-      if (element) copy.push({ element, original: element.textContent, text });
+      if (element) copy.push({ element, original: element.textContent, html: element.innerHTML, text });
     }
     if (powder) {
       alternate(card?.querySelector('.st-body h3 a'), powderName.replace(/^Lovely /, ''));
@@ -607,7 +607,7 @@
 
       const amount = isPowder ? powder.price : pouch ? bagPrices[product.key] : containerPrices[product.key];
       const shown = '$' + amount.toFixed(2);
-      copy.forEach(({ element, original, text }) => { element.textContent = isPowder ? text : original; });
+      copy.forEach(({ element, html, text }) => { if (isPowder) element.textContent = text; else element.innerHTML = html; });
       views.forEach(({ root, picker, buttons, image, add, priceLine, facts }) => {
         root.classList.toggle('powder-selected', isPowder);
         if (facts) {

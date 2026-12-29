@@ -9,7 +9,7 @@
   var R = document.documentElement;
   var P = 8000; /* each section holds a shade for 8 s, like the pitch deck hero */
   var PLAN = [
-    { sel: ".hstage", c: "sec-pl" }
+    /* none: the landing screen stays near-white pink like the rest of the site */
   ];
   var EZ = "cubic-bezier(.25,.5,.4,1)", EZB = "cubic-bezier(.45,.05,.55,.95)";
   var COLP = ["color", "-webkit-text-fill-color", "fill", "stroke"];
@@ -23,7 +23,7 @@
   /* light type gets a soft rose glow, dark type a soft white halo, so each reads on whatever it sits on */
   var GL = document.createElement("style");
   GL.textContent =
-    "html[class] body .wk-sh.wk-sh.wk-sh{text-shadow:0 1px 2px rgba(123,24,70,.52),0 0 14px rgba(146,31,85,.5)!important}" +
+    "html[class] body .wk-sh.wk-sh.wk-sh{text-shadow:0 1px 2px rgba(218,77,148,.52),0 0 14px rgba(218,77,148,.5)!important}" +
     "html[class] body .lk-sh.lk-sh.lk-sh{text-shadow:0 0 1px rgba(255,255,255,.55),0 0 10px rgba(255,255,255,.7)!important}" +
     ".th-probe,.th-probe *,.th-probe::before,.th-probe::after,.th-probe *::before,.th-probe *::after{transition:none!important}" +
     "html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe:not(#zz)::before,html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe:not(#zz)::after,html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe .thbg:not(#zz)::before,html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe .thbg:not(#zz)::after,html[class] body .th-probe.th-probe.th-probe.th-probe.th-probe .hs-draw:not(#zz){transition:none!important}" +

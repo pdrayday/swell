@@ -65,7 +65,7 @@
   border: 0;
   border-radius: 999px;
   font: 650 13px/1.15 var(--body, system-ui);
-  color: var(--rg-ink, #b52b6b);
+  color: var(--rg-ink, #da4d94);
   background: rgba(255, 255, 255, .1);
   box-shadow: var(--rg-ring, inset 0 0 0 1.5px white);
   cursor: pointer;

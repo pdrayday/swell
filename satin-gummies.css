@@ -47,7 +47,7 @@ button.pouch-zoom {
 @media (max-width: 700px) {
   .sg-wrap .pouch-zoom, .caff-layout .pouch-zoom { max-width: 560px; }
 }
-.pouch-zoom:focus-visible { outline: 3px solid #8d2757; outline-offset: -5px; }
+.pouch-zoom:focus-visible { outline: 3px solid #da4d94; outline-offset: -5px; }
 .pouch-zoom::after, .pouch-label > button {
   position: absolute;
   right: 12px;
@@ -60,7 +60,7 @@ button.pouch-zoom {
   border: none;
   border-radius: 50%;
   background: #fffffff2;
-  color: #af2d6a;
+  color: #da4d94;
   box-shadow: 0 2px 8px #85255224;
   font: 24px/1 Arial, sans-serif;
 }
@@ -95,12 +95,12 @@ button.pouch-zoom {
   border: none;
   border-radius: 30px;
   font: 600 14px/1.2 var(--body);
-  color: #ae2d6a;
+  color: #da4d94;
   background: transparent;
   cursor: pointer;
 }
-.pouch-label .label-options button[aria-pressed="true"] { background: #c63579; color: white; }
-.pouch-label button:focus-visible { outline: 2px solid #712046; outline-offset: 1px; }
+.pouch-label .label-options button[aria-pressed="true"] { background: #da4d94; color: white; }
+.pouch-label button:focus-visible { outline: 2px solid #da4d94; outline-offset: 1px; }
 .pouch-label .label-zoom { right: 64px; }
 .pouch-label .label-options ~ .label-view { height: calc(100% - 68px); }
 .pouch-label .label-view:not(.magnified) img {
@@ -134,7 +134,7 @@ button.pouch-zoom {
   gap: 3px;
   border-radius: 100px;
   background: rgba(255, 255, 255, .88);
-  box-shadow: inset 0 0 0 1px rgba(182, 52, 113, .14);
+  box-shadow: inset 0 0 0 1px rgba(218, 77, 148, .14);
 }
 .gummy-pack button {
   display: grid;
@@ -148,7 +148,7 @@ button.pouch-zoom {
   background: transparent;
   cursor: pointer;
   font: 700 15px/1.15 var(--body);
-  color: #ae2d6a;
+  color: #da4d94;
   -webkit-text-fill-color: currentColor;
   text-transform: none;
   letter-spacing: normal;
@@ -164,18 +164,18 @@ button.pouch-zoom {
 }
 .gummy-pack button:hover { background-color: #fde2ed; }
 .gummy-pack button[aria-pressed="true"] {
-  background-color: #c63579;
+  background-color: #da4d94;
   color: white;
   box-shadow: 0 1px 4px #8d2a5940;
 }
-.gummy-pack button:focus-visible { outline: 3px solid #712046; outline-offset: 2px; }
+.gummy-pack button:focus-visible { outline: 3px solid #da4d94; outline-offset: 2px; }
 .gummy-pack-note {
   grid-column: 1 / -1;
   width: min(100%, 350px);
   font: 500 14px/1.4 var(--body);
   text-align: center;
   margin: -4px 0 14px;
-  color: #5b1433;
+  color: #da4d94;
   -webkit-text-fill-color: currentColor;
   text-shadow: none;
   text-wrap: balance;
@@ -204,7 +204,7 @@ button.pouch-zoom {
 }
 .powder-selected .gummy-dose, #gummies-info.powder-selected ~ .crw { display: none !important; }
 html body #creatine-info #gummies-info.powder-selected .crx-d {
-  color: #a5285f !important;
+  color: #da4d94 !important;
   -webkit-text-fill-color: currentColor !important;
   text-shadow: none !important;
 }
@@ -275,7 +275,7 @@ html body :is(#super-greens-info, #creatine-info) .gummy-pack.has-powder > butto
   padding: 14px;
   border-radius: 14px;
   background: #fde2ed;
-  color: #712046;
+  color: #da4d94;
   font: 500 14px/1.45 var(--body);
 }
 .pack-notice a { color: inherit; text-decoration: underline; }
@@ -299,7 +299,7 @@ html body .gummy-facts-link.nf-link {
   margin: 4px 0;
   font: 600 14px/1.25 var(--body);
   text-underline-offset: 3px;
-  color: var(--wk,#b52b6b);
+  color: var(--wk,#da4d94);
   -webkit-text-fill-color: currentColor;
   cursor: pointer;
 }
@@ -329,16 +329,16 @@ dialog.sheet.gummy-facts {
   border: 0;
   max-width: none;
   font: inherit;
-  color: #b52b6b;
+  color: #da4d94;
   color-scheme: light dark; /* same as the page, so Chrome does not auto-darken the pop-up */
 }
 .gummy-facts::backdrop { background: rgba(21,8,13,.45); }
 html body .gummy-facts :is(button, p, span, b, div) {
-  color: #b52b6b;
+  color: #da4d94;
   -webkit-text-fill-color: currentColor;
   text-shadow: none;
 }
-.gummy-facts button:focus-visible { outline: 2px solid #b52b6b; outline-offset: 2px; }
+.gummy-facts button:focus-visible { outline: 2px solid #da4d94; outline-offset: 2px; }
 .gummy-facts .sh-grab { cursor: default; }
 .gummy-facts .sh-x { padding: 0; }
 .gummy-facts .sh-top .gf-photo {

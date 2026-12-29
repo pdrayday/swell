@@ -14,7 +14,7 @@
   const MIX = 'your-flavors';
   const DEF = keys.includes('chocolate') ? 'chocolate' : keys[0];
   const singles = flavorsOf(roots[0]).filter(button => button.dataset.bottle);
-  const colors = { 15: '#ce2170', 30: '#a4406c', 45: '#f7d5e4' };
+  const colors = { 15: '#da4d94', 30: '#da4d94', 45: '#f7d5e4' };
   const query = new URLSearchParams(location.search);
   // Each card and the products-page section keep their own flavor.
   const flavors = new Map(roots.map(r => [r, r === detail && keys.includes(query.get('sticks')) ? query.get('sticks') : DEF]));
@@ -31,7 +31,7 @@
 
   // Match the existing flavor chips to the build-your-own stripe on each bag.
   function paintMix(button, size) {
-    const ink = size === 45 ? '#a72a62' : '#fff';
+    const ink = size === 45 ? '#da4d94' : '#fff';
     button.style.setProperty('--fc', colors[size]);
     button.style.setProperty('--fi', ink);
   }
