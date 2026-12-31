@@ -1,8 +1,7 @@
 // Lovely Protein Stick Packs: the product card (home and products pages), the products-page section and the labels viewer.
 (() => {
-  // Three sizes, each a bag of 30 sticks. Each subscription clears 3x LTV:CAC (see claude/gummy-pricing.md).
+  // Two sizes, each a bag of 30 sticks. Each subscription clears 3x LTV:CAC (see claude/gummy-pricing.md).
   const SIZES = {
-    15: { price: 81.99, stick: 21, iron: '13%', vitaminC: '33%', collagen: '1.2g', allulose: '1.5g' },
     30: { price: 111.99, stick: 42, iron: '25%', vitaminC: '67%', collagen: '2.5g', allulose: '3g' },
     45: { price: 142.99, stick: 63, iron: '25%', vitaminC: '67%', collagen: '2.5g', allulose: '3g' }
   };
@@ -14,7 +13,7 @@
   const MIX = 'your-flavors';
   const DEF = keys.includes('chocolate') ? 'chocolate' : keys[0];
   const singles = flavorsOf(roots[0]).filter(button => button.dataset.bottle);
-  const colors = { 15: '#da4d94', 30: '#da4d94', 45: '#f7d5e4' };
+  const colors = { 30: '#da4d94', 45: '#f7d5e4' };
   const query = new URLSearchParams(location.search);
   // Each card and the products-page section keep their own flavor.
   const flavors = new Map(roots.map(r => [r, r === detail && keys.includes(query.get('sticks')) ? query.get('sticks') : DEF]));
@@ -23,8 +22,7 @@
   const sizeOf = root => root === detail ? sectionSize : +root.dataset.stickSize || 30;
 
   const imageURL = (view, size, flavor) => {
-    const version = view === 'front' ? '?v=mist1' : '?v=nb6';
-    return 'img/protein-sticks/' + (size === 30 ? '' : size + '/') + flavor + '-' + view + '.webp' + version;
+    return 'img/protein-sticks/' + (size === 30 ? '' : size + '/') + flavor + '-' + view + '.webp?v=fd1';
   };
   const option = root => flavorsOf(root).find(b => b.dataset.stickFlavor === flavorOf(root));
   const link = (size, flavor) => 'products.html?sticks=' + flavor + '&size=' + size + '#protein-sticks';
