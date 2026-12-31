@@ -27,7 +27,7 @@ if (root) {
   }
 
   async function go() {
-    const [THREE, { RoomEnvironment }, B] = await Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=eb1')]);
+    const [THREE, { RoomEnvironment }, B] = await Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=th1')]);
     const [P, P15] = await Promise.all([fetch(base + 'img/spin/profile.json?v=nb6').then(x => x.json()), fetch(base + 'img/spin/profile15.json?v=nb6').then(x => x.json())]);
     const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.setClearColor(0, 0);

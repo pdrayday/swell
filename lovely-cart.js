@@ -99,7 +99,7 @@
   /* gummy containers that subscribe as the 30-pack bag (only bags clear 3x LTV:CAC for these) */
   var BAGS = { "Super Greens": ["greens", 79.99], "Energy": ["energy", 79.99], "Protein": ["protein", 119.99], "Health + Hydration": ["hydration", 79.99], "Nootropic": ["nootropic", 84.99] };
   function bagOf(b) { if (!isItem(b) || b.subOk || !/^Tub\b/.test(b.detail || "")) return null; var m = /^Lovely (.+) Gummies$/.exec(b.name || ""); return m && BAGS[m[1]] ? BAGS[m[1]] : null; }
-  function toBag(b) { var g = bagOf(b); if (!g) return; var fl = String(b.detail).split(" \u00b7 ").pop(); b.was = { price: b.price, detail: b.detail, img: b.img }; b.price = g[1]; b.detail = BAG_LABEL + " \u00b7 " + fl; b.img = "img/pouches/" + g[0] + "-" + fl.toLowerCase().replace(/\s+/g, "-") + ".webp?v=eb1"; b.subOk = true; }
+  function toBag(b) { var g = bagOf(b); if (!g) return; var fl = String(b.detail).split(" \u00b7 ").pop(); b.was = { price: b.price, detail: b.detail, img: b.img }; b.price = g[1]; b.detail = BAG_LABEL + " \u00b7 " + fl; b.img = "img/pouches/" + g[0] + "-" + fl.toLowerCase().replace(/\s+/g, "-") + ".webp?v=th1"; b.subOk = true; }
   function bagCtl(b, i) { var g = bagOf(b), sub = Math.round(g[1] * 75) / 100;
     return '<div class="cplan" role="group" aria-label="How often"><button type="button" data-cplan="' + i + '" data-v="sub" aria-pressed="false"><b>Subscribe</b><small>' + BAG_LABEL + ' \u00b7 ' + money(sub) + ' \u00b7 save 25%</small></button><button type="button" data-cplan="' + i + '" data-v="one" aria-pressed="true"><b>One time</b><small>' + money(+b.price) + '</small></button></div>'; }
   function line(b, i) { if (isItem(b)) return '<li class="cline cart-item"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + '</b><span>' + esc(mix(b)) + '</span>' + (canSub(b) ? planCtl(b, i) : bagOf(b) ? bagCtl(b, i) : '') + '<div class="cqty"><button type="button" data-cdec="' + i + '" aria-label="One fewer">\u2212</button><output>' + b.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more">+</button><button type="button" class="crm" data-crm="' + i + '">Remove</button></div></div><b class="cprice">' + (+b.price > 0 ? money(price(b) * b.qty) : "Price at launch") + '</b></li>'; if (isPod(b)) return '<li class="cline"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + '</b><span>' + esc(mix(b)) + ' · 15g protein per pod</span><div class="cqty"><button type="button" data-cdec="' + i + '" aria-label="One fewer bag">−</button><output>' + b.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more bag">+</button><a class="crm" href="' + P + 'products.html?pack=' + b.size + '&amp;flavor=' + encodeURIComponent(b.flavor) + '#pods-info">Edit flavor or size</a><button type="button" class="crm" data-crm="' + i + '">Remove</button></div></div><b class="cprice">' + money(price(b) * b.qty) + '</b></li>'; return '<li class="cline"><div class="cimg">' + pics(b) + '</div><div class="cinfo"><b>' + title(b) + "</b><span>" + mix(b) + "</span>" + planCtl(b, i) +
@@ -122,7 +122,7 @@
     return {
       key: col[0], color: col[1], hex: col[2], logo: filled ? "filled" : "outline",
       label: col[1] + (filled ? " · Filled logo" : " · Outline logo"),
-      src: P + "img/shakers/" + col[0] + (filled ? "-filled" : "") + ".webp?v=eb1"
+      src: P + "img/shakers/" + col[0] + (filled ? "-filled" : "") + ".webp?v=th1"
     };
   }
   function giftOrder(kind, state, why) {

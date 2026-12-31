@@ -433,7 +433,7 @@
       find('.gf-net').textContent = 'Net weight · ' + (count * facts.weight / facts.serving).toLocaleString('en-US') + ' g';
       image.alt = name + ', ' + flavor + ', ' + label + ' back with Supplement Facts and ingredients';
       photo.setAttribute('aria-label', 'Enlarge ' + label.toLowerCase() + ' label');
-      image.src = 'img/gummy-facts/' + folder + product.key + '-' + key + '.webp?v=eb1';
+      image.src = 'img/gummy-facts/' + folder + product.key + '-' + key + '.webp?v=th1';
     }
     views.forEach(([, label, subtitle], i) => {
       const button = document.createElement('button');

@@ -6,7 +6,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PW = { 15: 304, 30: 329.6, 50: 360 }, FLOOR = 1397;
 const K = 1 / 1000, IW = 408, IH = 1400;
 let libs = null, profP = null;
-function lib() { return libs || (libs = Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=eb1')])); }
+function lib() { return libs || (libs = Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=th1')])); }
 function prof() { return profP || (profP = fetch(base + 'img/spin/profile.json?v=nb6').then(r => r.json())); }
 let prof15P = null; function prof15() { return prof15P || (prof15P = fetch(base + 'img/spin/profile15.json?v=nb6').then(r => r.json())); }
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }

@@ -114,7 +114,7 @@
       var d = el.__lvr; if (!d) { d = document.createElement("i"); d.className = "lv-red"; d.setAttribute("aria-hidden", "true"); el.insertBefore(d, el.firstChild); el.__lvr = d; }
       if (cs.position === "static") el.style.position = "relative";
       el.style.isolation = "isolate";
-      d.style.backgroundImage = "url(" + m[1].replace(/hero_bd_([wm])_bg\d*\.webp/, "hero_bd_$1_red.webp?v=eb1") + ")";
+      d.style.backgroundImage = "url(" + m[1].replace(/hero_bd_([wm])_bg\d*\.webp/, "hero_bd_$1_red.webp?v=th1") + ")";
       d.style.backgroundSize = pick(cs.backgroundSize); d.style.backgroundPosition = pick(cs.backgroundPosition); d.style.backgroundRepeat = pick(cs.backgroundRepeat); d.style.backgroundAttachment = pick(cs.backgroundAttachment);
     });
   }
