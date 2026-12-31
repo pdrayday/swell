@@ -7,8 +7,8 @@ const PW = { 15: 304, 30: 329.6, 50: 360 }, FLOOR = 1397;
 const K = 1 / 1000, IW = 408, IH = 1400;
 let libs = null, profP = null;
 function lib() { return libs || (libs = Promise.all([import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./bottle.js?v=eb1')])); }
-function prof() { return profP || (profP = fetch(base + 'img/spin/profile.json?v=nb2').then(r => r.json())); }
-let prof15P = null; function prof15() { return prof15P || (prof15P = fetch(base + 'img/spin/profile15.json?v=nb2').then(r => r.json())); }
+function prof() { return profP || (profP = fetch(base + 'img/spin/profile.json?v=nb3').then(r => r.json())); }
+let prof15P = null; function prof15() { return prof15P || (prof15P = fetch(base + 'img/spin/profile15.json?v=nb3').then(r => r.json())); }
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
 if (cards.length && !reduce && hasGL()) cards.forEach(setup);
 
@@ -34,7 +34,7 @@ function setup(fl) {
     const size = () => fl.dataset.p === '50' ? 50 : fl.dataset.p === '15' ? 15 : 30;
     function frame(p) { const k = scales[p]; mesh.geometry = geos[p]; mesh.scale.set(k, k, k); mesh.position.set(0, FLOOR * K * (k - 1), 0); }
     async function tex(p) {
-      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + 'nb2').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
+      if (!texs[p]) texs[p] = loader.loadAsync(base + 'img/spin/' + id + p + '.webp?v=' + 'nb3').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.offset.x = 0.5; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; });
       return texs[p];
     }
     async function apply() {
@@ -52,7 +52,7 @@ function setup(fl) {
     fit(); new ResizeObserver(fit).observe(img); addEventListener('resize', fit);
     new MutationObserver(apply).observe(fl, { attributes: true, attributeFilter: ['data-p'] });
     // gentle left-right sway: front label always facing out, both sides of the bottle show
-    const T = 7000, SWAY = 0.05, MIDS = { 15: -0.1751, 30: -0.2907, 50: -0.3172 }, MID = () => MIDS[size()]; // turned so the whole label (logo, flavor line, grams) sits in the middle of the view
+    const T = 7000, SWAY = 0.05, MIDS = { 15: -0.1751, 30: -0.1407, 50: -0.1672 }, MID = () => MIDS[size()]; // turned so the whole label (logo, flavor line, grams) sits in the middle of the view
     let vis = true, raf = 0;
     function loop(now) { raf = 0; if (!vis || document.hidden) return; mesh.rotation.y = window.__SPIN_A ?? MID() + SWAY * Math.sin(now / T * Math.PI * 2); r.render(scene, cam); raf = requestAnimationFrame(loop); }
     const kick = () => { if (vis && !document.hidden && !raf) raf = requestAnimationFrame(loop); };

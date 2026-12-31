@@ -23,7 +23,7 @@
   const sizeOf = root => root === detail ? sectionSize : +root.dataset.stickSize || 30;
 
   const imageURL = (view, size, flavor) => {
-    const version = view === 'front' ? '?v=nb2' : '?v=nb2';
+    const version = view === 'front' ? '?v=nb3' : '?v=nb3';
     return 'img/protein-sticks/' + (size === 30 ? '' : size + '/') + flavor + '-' + view + '.webp' + version;
   };
   const option = root => flavorsOf(root).find(b => b.dataset.stickFlavor === flavorOf(root));
