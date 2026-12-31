@@ -9,17 +9,17 @@
   "theme_color": "#fbcbdb",
   "icons": [
     {
-      "src": "img/icons/icon-192.png?v=th1",
+      "src": "img/icons/icon-192.png?v=th2",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "img/icons/icon-512.png?v=th1",
+      "src": "img/icons/icon-512.png?v=th2",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "img/icons/icon-maskable-512.png?v=th1",
+      "src": "img/icons/icon-maskable-512.png?v=th2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
