@@ -3243,14 +3243,14 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
   // ---- account page ----
   function favCard() { var F = [["choc","Chocolate"],["van","Vanilla"],["matcha","Matcha"],["cbutter","Cookie Butter"],["pb","Peanut Butter"]];
     return '<div class="acard favs"><div class="fav-h"><h2>Reorder a favorite</h2><a class="linkbtn" href="' + P + 'products.html">Shop all</a></div><div class="fav-grid">' +
-      '<a class="fav mix" href="' + P + 'shop.html#build"><span class="fav-img"><img src="' + P + 'img/pk_mix_both.webp?v=nb4" alt="Lovely Mix &amp; Match pack" loading="lazy"></span><b>Mix &amp; Match</b></a>' +
-      F.map(function (f) { return '<a class="fav" href="' + P + 'shop.html?f=' + f[0] + '"><span class="fav-img"><img src="' + P + 'img/hp30_' + f[0] + '.webp?v=nb4" alt="Lovely ' + f[1] + ' 12-pack and bottle" loading="lazy"></span><b>' + f[1] + '</b></a>'; }).join("") + '</div></div>'; }
+      '<a class="fav mix" href="' + P + 'shop.html#build"><span class="fav-img"><img src="' + P + 'img/pk_mix_both.webp?v=nb5" alt="Lovely Mix &amp; Match pack" loading="lazy"></span><b>Mix &amp; Match</b></a>' +
+      F.map(function (f) { return '<a class="fav" href="' + P + 'shop.html?f=' + f[0] + '"><span class="fav-img"><img src="' + P + 'img/hp30_' + f[0] + '.webp?v=nb5" alt="Lovely ' + f[1] + ' 12-pack and bottle" loading="lazy"></span><b>' + f[1] + '</b></a>'; }).join("") + '</div></div>'; }
   function nextBoxCard(m, items, boxImage) {
     var bs = m.boxSub; if (!bs || bs.status !== "active") return "";
     var NMx = { choc: "Chocolate", van: "Vanilla", cbutter: "Cookie Butter", matcha: "Matcha", pb: "Peanut Butter" };
     if (!items) items = bs.size === 24 ? { choc: 5, van: 5, pb: 5, matcha: 5, cbutter: 4 } : { choc: 3, van: 3, pb: 2, matcha: 2, cbutter: 2 };
     var ks = Object.keys(items).filter(function (k) { return items[k]; });
-    var pics = ks.slice(0, 6).map(function (k) { var b = k.replace(/~(15|50)$/, ""); return '<figure class="nb-b"><img src="' + P + "img/" + (/~50$/.test(k) ? "sw_" : /~15$/.test(k) ? "mb_" : "b_") + b + '.webp?v=nb4" alt="' + NMx[b] + '"><figcaption>' + NMx[b] + (/~50$/.test(k) ? ' 45g' : /~15$/.test(k) ? ' Mini' : '') + '<b>×' + items[k] + '</b></figcaption></figure>'; }).join("");
+    var pics = ks.slice(0, 6).map(function (k) { var b = k.replace(/~(15|50)$/, ""); return '<figure class="nb-b"><img src="' + P + "img/" + (/~50$/.test(k) ? "sw_" : /~15$/.test(k) ? "mb_" : "b_") + b + '.webp?v=nb5" alt="' + NMx[b] + '"><figcaption>' + NMx[b] + (/~50$/.test(k) ? ' 45g' : /~15$/.test(k) ? ' Mini' : '') + '<b>×' + items[k] + '</b></figcaption></figure>'; }).join("");
     var list = ks.map(function (k) { return NMx[k.replace(/~(15|50)$/, "")] + (/~50$/.test(k) ? " 45g" : /~15$/.test(k) ? " Mini" : "") + " × " + items[k]; }).join(" · ");
     var days = Math.max(0, Math.round((new Date(bs.next + "T12:00") - new Date()) / 864e5));
     return '<div class="acard nextbox"><div class="nb-top"><div><span class="tagp">Next box</span><h2>' + nice(bs.next) + '</h2><small>' + (days === 0 ? "Ships today" : "Ships in " + days + " day" + (days === 1 ? "" : "s")) + " · " + (bs.size || 12) + ' bottles · double points</small></div><img class="nb-pack" src="' + boxImage + '" alt="Lovely Mix &amp; Match pack"></div>' +
@@ -3277,7 +3277,7 @@ html body section.shelf .fl h3 .nlink[data-drink="van"] { color: var(--wk,#fff);
     var bs = m.boxSub || { status: "off" }, items = null;
     try { var o = JSON.parse(localStorage.getItem("swell-orders")) || []; for (var i = o.length - 1; i >= 0 && !items; i--) (o[i].cart || []).forEach(function (b) { if (!items && b.sub) { items = b.items; } }); } catch (e) {}
     var firstFlavor = Object.keys(items || {}).find(function (k) { return items[k]; });
-    var boxImage = P + "img/" + (bs.size === 24 ? "box_mix_both" : "pk_mix_both") + (/~15$/.test(firstFlavor) ? "_15" : /~50$/.test(firstFlavor) ? "_45" : "") + ".webp?v=nb4";
+    var boxImage = P + "img/" + (bs.size === 24 ? "box_mix_both" : "pk_mix_both") + (/~15$/.test(firstFlavor) ? "_15" : /~50$/.test(firstFlavor) ? "_45" : "") + ".webp?v=nb5";
     var plans = Object.keys(PLANS).map(function (k) { var x = PLANS[k]; return '<button type="button" class="planopt' + (k === pk ? " on" : "") + '" data-plan="' + k + '" aria-pressed="' + (k === pk) + '"><span class="pn">' + x.name + '</span><span class="pp">' + (x.price ? "$" + x.price + "<small>/mo</small>" : "Free") + '</span><span class="pl">' + x.line+(x.badge ? '<em class="save2">' + x.badge + "</em>" : "") + "</span></button>"; }).join("");
     var homePick = "";
     var subCard = '<div class="acard" id="plan"><h2>Subscriptions</h2>' +
