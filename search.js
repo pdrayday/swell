@@ -24,11 +24,12 @@
     { t: "Lovely Mini", d: "Lovely Mini: a little 5 fl oz bottle with 15g protein, in all five flavors.", url: "shop.html?p=15", img: "img/mini/van_tile.webp?v=nb6", k: "mini small little bottle 15g 5 oz kids snack lunchbox vanilla chocolate peanut butter cookie butter matcha" },
     { t: "Lovely Protein Stick Packs", d: "30 sticks per bag with 15g, 30g or 45g protein each, in five flavors.", url: "products.html#protein-sticks", img: "img/protein-sticks/chocolate-front.webp?v=mist1", k: "15g 30g 45g protein powder sticks packets sachets chocolate vanilla matcha peanut butter cookie butter" },
     { t: "Lovely Shaker Bottle", d: "18 colors, outline or filled logo. $16.99 each or $39.99 for a matching 3-pack.", url: "products.html#shaker-info", img: "img/shakers/powder-blush-filled.webp?v=ws2", shaker: true, k: "shakers accessories protein satin solid outlined orange green grey three 3 pack trio " + SHAKER_COLORS.join(" ") },
-    { t: "All products", d: "Protein milkshakes, gummies, powders, protein stick packs and shaker bottles.", url: "products.html", k: "products everything catalog" },
+    { t: "All products", d: "Protein milkshakes, gummies, drink mixes, protein stick packs and shaker bottles.", url: "products.html", k: "products everything catalog" },
     { t: "Lovely Pass", d: "One membership for your box and the Lovely fridge. Member prices and points.", url: "index.html#lovelypass", img: "img/shot_pass.webp?v=th1", k: "pass membership member points rewards free shake qr code app" },
     { t: "Lovely Nootropic Gummies", d: "60-gummy tub or a 30-pack of 10 gummies each (300 total). Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#nootropic-info", img: "img/gummies-satin/nootropic/watermelon.webp?v=th1", gum: "nootropic", param: "nootropic", k: "pouch daily heart lion's mane lions mane cordyceps reishi maitake chaga coriolus mushrooms" },
-    { t: "Lovely Creatine + Collagen Powder", d: "Mix with water. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#gummies-info", img: "img/powders/creatine-watermelon.webp?v=wt3", powder: true, param: "creatine-gummies", k: "scoop tub monohydrate peptides" },
-    { t: "Lovely Super Greens Powder", d: "Mix with water. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#super-greens-info", img: "img/powders/greens-watermelon.webp?v=th1", powder: true, param: "greens", k: "scoop tub spirulina kale spinach broccoli mushrooms vitamin c" },
+    { t: "Lovely Creatine + Collagen Stick Packs", d: "30 powdered drink mix sticks. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#gummies-info", img: "img/drink-sticks/creatine-watermelon.webp", sticks: true, param: "creatine-gummies", k: "powder water bag packets monohydrate peptides" },
+    { t: "Lovely Super Greens Stick Packs", d: "30 powdered drink mix sticks. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#super-greens-info", img: "img/drink-sticks/greens-watermelon.webp", sticks: true, param: "greens", k: "powder water bag packets spirulina kale spinach broccoli mushrooms vitamin c" },
+    { t: "Lovely Health + Hydration Stick Packs", d: "30 powdered drink mix sticks. Watermelon, Blue Raspberry or Sour Apple.", url: "products.html#hydration-info", img: "img/drink-sticks/hydration-watermelon.webp", sticks: true, param: "hydration", k: "powder water bag packets electrolytes magnesium zinc vitamin c" },
     { t: "Find a Lovely fridge", d: "Grab a cold Lovely at studios, gyms and campuses.", url: "index.html#find", img: "img/shot_map.webp?v=th1", k: "fridge find near me location map store where buy cold studio gym campus" },
     { t: "Stock Lovely at your studio", d: "Own a studio or gym? Get a Lovely fridge.", url: "index.html#host", k: "studio owner gym host fridge wholesale stock business partner" },
     { t: "Become an affiliate", d: "Creators and instructors earn commission.", url: "affiliate.html", k: "affiliate ambassador creator influencer commission earn partner code" },
@@ -194,10 +195,10 @@
         url: "products.html?shaker=" + key + (trio ? "&pack=3" : "") + (filled ? "&logo=filled" : "&logo=outline") + "#shaker-info"
       });
     }
-    if (!it.gum && !it.powder) return it;
+    if (!it.gum && !it.sticks) return it;
     var pouch = it.gum && it.gum !== "creatine" && /\b(?:pouch|bags?|packs?|300|10 (?:gummies|count|ct))\b/.test(query);
     var matches = query.match(/\b(?:watermelon|blue raspberry|sour apple)\b/g) || [];
-    if (!it.powder && !pouch && matches.length !== 1) return it;
+    if (!it.sticks && !pouch && matches.length !== 1) return it;
     var flavor = matches.length === 1 ? matches[0].replace(" ", "-") : "watermelon";
     var img;
     if (pouch) {
@@ -206,7 +207,7 @@
       var shortName = { "blue-raspberry": "blue", "sour-apple": "apple" };
       img = it.img.replace("watermelon", it.gum === "creatine" && shortName[flavor] || flavor);
     }
-    var params = it.param + "=" + flavor + (it.powder ? "&package=powder" : pouch ? "&package=pouch" : "");
+    var params = it.param + "=" + flavor + (it.sticks ? "&package=sticks" : pouch ? "&package=pouch" : "");
     return Object.assign({}, it, { img: img, url: it.url.replace("#", "?" + params + "#") });
   }
 

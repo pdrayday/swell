@@ -3,6 +3,7 @@
   var P = document.documentElement.getAttribute("data-prefix") || "", NM = { choc: "Chocolate", van: "Vanilla", matcha: "Matcha", cbutter: "Cookie Butter", pb: "Peanut Butter" };
   /* Prices for everything in a cart. Saved carts are brought up to these, so an old cart never shows an old price. */
   var STICKS = { 15: 81.99, 30: 111.99, 45: 142.99 };
+  var DRINK_STICKS = { "Creatine + Collagen": 30, "Super Greens": 34.99, "Health + Hydration": 34.99 };
   var TUBS = { "Creatine + Collagen": 54.99, "Super Greens": 24.99, "Energy": 24.99, "Protein": 29.99, "Health + Hydration": 24.99, "Nootropic": 24.99 };
   var PACKS = { "Super Greens": 79.99, "Energy": 79.99, "Protein": 119.99, "Health + Hydration": 79.99, "Nootropic": 84.99 };
   var BAG_LABEL = "30-pack of 10";
@@ -20,20 +21,26 @@
       .replace(/\b30 (?:travel )?packs of 10 gummies \u00b7 300 gummies(?: per bag)?\b/, BAG_LABEL + " \u00b7 300 gummies")
       .replace(/\b30(?:-pack bag| travel packs)\b/, BAG_LABEL);
     if (item.was) item.was.detail = String(item.was.detail || "").replace(/^Container\b/, "Tub");
-    if (/Stick Packs$/.test(n)) { m = /(15|30|45)g/.exec(n + " " + d); item.price = STICKS[m ? m[1] : /protein-sticks\/15\//.test(item.img) ? 15 : /protein-sticks\/45\//.test(item.img) ? 45 : 30]; }
+    if (/Protein Stick Packs$/.test(n)) { m = /(15|30|45)g/.exec(n + " " + d); item.price = STICKS[m ? m[1] : /protein-sticks\/15\//.test(item.img) ? 15 : /protein-sticks\/45\//.test(item.img) ? 45 : 30]; }
+    else if ((m = /^Lovely (.+) Stick Packs$/.exec(n)) && Object.hasOwn(DRINK_STICKS, m[1])) item.price = DRINK_STICKS[m[1]];
     else if ((m = /^Lovely (.+) Gummies$/.exec(n))) { var t = d.includes(BAG_LABEL) ? PACKS[m[1]] : TUBS[m[1]]; if (t) item.price = t; if (item.was && TUBS[m[1]]) item.was.price = TUBS[m[1]]; }
   }
-  var hadCreatineBag = false, hadSinglePouch = false, hadPetalPink = false;
+  var hadCreatineBag = false, hadSinglePouch = false, hadPetalPink = false, hadPowderTub = false;
   // Never turn a saved single into a full bag at a higher price.
   function get() {
-    hadCreatineBag = hadSinglePouch = hadPetalPink = false;
+    hadCreatineBag = hadSinglePouch = hadPetalPink = hadPowderTub = false;
     try {
       var cart = JSON.parse(localStorage.getItem("swell-cart")) || [];
       cart = cart.filter(function (b) {
         if (b && b.type === "pods") return false;
+        // Retire discontinued powder tubs without substituting a different package.
+        if (isItem(b) && /^Lovely (Creatine \+ Collagen|Super Greens) Powder$/.test(b.name)) {
+          hadPowderTub = true;
+          return false;
+        }
         // Retire old creatine bags without changing a saved order into a different item.
         if (isItem(b) && (/^img\/pouches\/creatine-/.test(b.img) ||
-            (/creatine/i.test(b.name) && /\b(?:pouch|bag|30[ -]packs?|300 gummies)\b/i.test(b.detail)))) {
+            (/creatine.*gummies/i.test(b.name) && /\b(?:pouch|bag|30[ -]packs?|300 gummies)\b/i.test(b.detail)))) {
           hadCreatineBag = true;
           return false;
         }
@@ -54,7 +61,6 @@
         reprice(item);
         if (typeof item.img !== "string") return;
         var image = item.img.split("?")[0];
-        if (/^img\/powders\/[\w-]+\.webp$/.test(image)) item.img = image + "?v=pw2";
         if (/^img\/protein-sticks\/(?:(?:15|45)\/)?[\w-]+-front\.webp$/.test(image)) item.img = image + "?v=mist1";
         if (image.startsWith("img/shakers/") && +item.price === 34.99 && /^3-pack\b/.test(item.detail || "")) item.price = 39.99;
         if (image.startsWith("img/shakers/") && (+item.price === 25 || +item.price === 14.99)) {
@@ -178,6 +184,7 @@
   function paint() { paint0(); hq(); }
   function paint0() { var c = get(), t = totals(c);
     var notice = hadSinglePouch ? '<p class="pack-notice" role="status">We removed single pouches from your cart because they’re no longer available. <a href="' + P + 'products.html?package=pouch#st-grid">Shop the ' + BAG_LABEL + '</a></p>' : '';
+    if (hadPowderTub) notice += '<p class="pack-notice" role="status">We removed discontinued powder tubs from your cart. Shop 30-stick bags of <a href="' + P + 'products.html?creatine-gummies=watermelon&amp;package=sticks#gummies-info">Creatine + Collagen</a> or <a href="' + P + 'products.html?greens=watermelon&amp;package=sticks#super-greens-info">Super Greens</a>.</p>';
     if (hadCreatineBag) notice += '<p class="pack-notice" role="status">Creatine + Collagen pouches are no longer available. We removed them from your cart. <a href="' + P + 'products.html#gummies-info">View the 60-gummy tub</a></p>';
     if (hadPetalPink) notice += '<p class="pack-notice" role="status">The Petal Pink shaker is no longer available and was removed from your cart. <a href="' + P + 'products.html#shaker-info">Choose another color</a></p>';
     document.querySelectorAll(".cartcount").forEach(function (x) { x.hidden = !t.n; x.textContent = t.n; });
