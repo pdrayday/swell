@@ -40,7 +40,7 @@
       ingredients: 'Electrolytes, magnesium, zinc and vitamin C.'
     }
   };
-  const stickPhoto = (product, slug) => 'img/drink-sticks/' + product.key + '-' + slug + '.webp';
+  const stickPhoto = (product, slug) => 'img/drink-sticks/' + product.key + '-' + slug + '.webp?v=ck2';
   // One-time prices. The cart takes 25% off the subscribable package and ships it free.
   // Each product's subscription package clears 3x LTV:CAC (see claude/gummy-pricing.md).
   const containerPrices = {
